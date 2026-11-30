@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Research papers</h1>
-      <div class="meta">Last updated: 2026-11-27</div>
+      <div class="meta">Last updated: 2026-11-30</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Nov 26 to 27 additions are a second closed-form bridge for hidden states and a machine-assisted claim that did not survive its first readers. <a href="#statebridge">StateBridge</a> rotates the last 64 hidden states of one agent&rsquo;s message into the input space of another agent on the same model, with no training, and beats text handoff by 2.4 to 2.9 points; <a href="#platos-key">Plato&rsquo;s Key</a> did the cross-model version two days earlier. A <a href="#quantum-gravity-chandrasekaran">quantum-gravity paper</a> written with 400 million ChatGPT Astra tokens went viral as a solution, and a physicist&rsquo;s reading is that it builds one floor of the house: the state it defines covers part of the algebra, and nobody has shown a sensible extension exists.</p>
         <p>The Nov 25 to 26 cycle is three papers on what moves between layers, loops and models. Hazy Research&rsquo;s <a href="#platos-key">Plato&rsquo;s Key</a> fits one rotation and one scale in closed form so one LLM can use another&rsquo;s hidden states, with 41% median transfer across 12 base models, and brings back 18% of facts a model stores but cannot recall. <a href="#mixture-of-loops-transformer">MoLT</a> reuses keys and values across loops and reports 1.7 times OLMo3&rsquo;s token efficiency at 700M; it is the third looped design in a week and the one with code. <a href="#stable-gated-deltanet-2">Stable Gated DeltaNet-2</a> traces long-context training blow-ups to non-normal erasure and, with a bounded state, lifts 128K RULER from 4.82 to 11.62 at 1.6B parameters.</p>
         <p>The Nov 24 cycle is two more machine-produced proofs, from two labs on the same day. Anthropic posted a Lean-checked proof that VP &ne; VNP over every field, found by an internal Claude model, and says no human mathematician has checked it. OpenAI&rsquo;s math repository added a manuscript claiming the matrix multiplication exponent is exactly 9/4, with a Lean development for the division-free case, among 730 manuscripts it describes as raw research data at different stages of verification. Neither has outside review yet. Separately, IBM&rsquo;s GIST gives graph transformers linear-cost spectral attention and runs on meshes of 750,000 nodes.</p>
         <p>The Nov 23 to 24 cycle adds an architecture write-up and a second claim on the Riemann story. Google&rsquo;s <a href="#deepcrossattention">DeepCrossAttention</a> lets each layer weight and route the outputs of earlier layers and, by the authors&rsquo; figures, reaches the same quality up to three times faster; the paper is from ICML 2025 and only the post is new. On <a href="#riemann-hypothesis-lean-proof">the Lean proof</a>, Alp&ouml;ge&rsquo;s own note says he worked with Claude and that the method reaches the generalized hypothesis, and Ravi Vakil announced an unrelated human-only proposed proof by Alessandro Masullo on the same day.</p>
         <p>The Nov 20 to 23 cycle is led by a proof. Levent Alp&ouml;ge&rsquo;s <a href="#riemann-hypothesis-lean-proof">Riemann Hypothesis library</a> is 17 million lines of Lean that compile, and the Lean FRO and the Mathlib Initiative confirm with two independent tools that it proves Mathlib&rsquo;s statement. The Wall Street Journal reports that he is an Anthropic researcher who worked with AI; the Lean statement is silent on method, so the checker has settled the result and said nothing about how it was found.</p>
-        <p>Two preprints fill out the cycle. NVIDIA&rsquo;s <a href="#cpu-arc">CPU-ARC</a> compiles a reasoning trace into a CPU-executable cache that is 16 to 291&times; cheaper to invoke than the model it came from, with parity claimed in the abstract and no benchmark named. A <a href="#ai-language-hard-to-understand">psycholinguistic study</a> opens a section on model-written text: all nine models tested use more hard-to-process constructions than human writers, and fine-tuning under a length penalty reproduces the drift. <a href="#tufazip">tufazip</a>&rsquo;s 105.39 MB turns out to include the weights and the decoder.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>Two preprints fill out the cycle. NVIDIA&rsquo;s <a href="#cpu-arc">CPU-ARC</a> compiles a reasoning trace into a CPU-executable cache that is 16 to 291&times; cheaper to invoke than the model it came from, with parity claimed in the abstract and no benchmark named. A <a href="#ai-language-hard-to-understand">psycholinguistic study</a> opens a section on model-written text: all nine models tested use more hard-to-process constructions than human writers, and fine-tuning under a length penalty reproduces the drift. <a href="#tufazip">tufazip</a>&rsquo;s 105.39 MB turns out to include the weights and the decoder.</p>
           <p>The Nov 20&ndash;22 cycle adds a section and fills in one entry. <a href="#tufazip">tufazip</a> opens Lossless neural compression: 1 GB of Wikipedia in 105.39 MB, with the decompressor&rsquo;s size and run time still unstated. AlphaSignal&rsquo;s deep dive fills in <a href="#e-means">e-means</a>: 24 benchmarks, 8&ndash;15&times; faster than Faiss on CPU, shipped in Faiss 1.16.0 under MIT, but only for offline indexing and not inside managed vector databases.</p>
           <p>The Nov 19 addition is a lab measuring its own researchers. OpenAI says its agents now <a href="#openai-research-acceleration">finish nearly half</a> of internal two-to-four-hour research tasks on their own, that the heaviest users are pulling ahead, and that more human effort is going to safety and alignment. It belongs with the productivity studies, and it carries their usual caveat in its strongest form: the tasks, the staff and the reporting are all OpenAI&rsquo;s.</p>
           <p>The Nov 17 addition is a compression result. Stanford&rsquo;s <a href="#memorilla">Memorilla</a> squeezes a corpus into 16 memory tokens for a frozen Qwen3-8B and reaches 84.33% on FactKG with 108&times; fewer document tokens than full context. The item that carried it does not give the full-context score, so the accuracy given up is unstated.</p>
@@ -95,7 +96,7 @@
           <li><a href="#self-supervised-and-domain-foundation-models">Self-supervised &amp; domain foundation models <span class="n">3</span></a></li>
           <li><a href="#agent-productivity-studies">Agent productivity studies <span class="n">4</span></a></li>
           <li><a href="#learning-rules-beyond-backpropagation">Learning rules beyond backpropagation <span class="n">1</span></a></li>
-          <li><a href="#attention-and-long-context-architecture">Attention &amp; long-context architecture <span class="n">18</span></a></li>
+          <li><a href="#attention-and-long-context-architecture">Attention &amp; long-context architecture <span class="n">19</span></a></li>
           <li><a href="#retrieval-model-architecture">Retrieval-model architecture <span class="n">5</span></a></li>
           <li><a href="#decoding-and-inference">Decoding &amp; inference <span class="n">3</span></a></li>
           <li><a href="#io-aware-kernels-and-data-pipeline-primitives">IO-aware kernels &amp; data-pipeline primitives <span class="n">3</span></a></li>
@@ -104,7 +105,7 @@
           <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">5</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">2</span></a></li>
           <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">7</span></a></li>
-          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">11</span></a></li>
+          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">12</span></a></li>
           <li><a href="#verifiers-and-runtime-monitors">Verifiers &amp; runtime monitors <span class="n">4</span></a></li>
           <li><a href="#pretraining-on-a-consumer-budget">Pretraining on a consumer budget <span class="n">1</span></a></li>
           <li><a href="#evaluate-then-act-decompositions">Evaluate-then-act decompositions <span class="n">3</span></a></li>
@@ -198,6 +199,14 @@
         <h3>Attention &amp; long-context architecture</h3>
         <p class="lead">Two constraints sit on the same mechanism: what attention costs per token once context is long, and the fact that latent computation is thrown away at every token boundary. Judge cost results on whether quality held at the claimed context length, and state-carrying results on whether anything was measured beyond the proposal.</p>
 
+        <article class="story" id="statebridge">
+          <span class="when">2026-11-27</span>
+          <h4><a href="https://arxiv.org/abs/2608.13317">StateBridge passes 64 hidden states between same-model agents without training and beats text handoff by 2.4 to 2.9 points</a></h4>
+          <p>Yanwen Peng and colleagues at the University of Sheffield let agents built on the same LLM hand each other hidden states in place of text. The sender&rsquo;s final-layer states for the last <strong>64 tokens</strong> of its message are rotated toward the token-embedding space in closed form, rescaled, blended 70/30 with the nearest vocabulary embedding and prepended to the receiver&rsquo;s prompt.</p>
+          <p>In a planner, critic, refiner and judge chain on three Qwen3 models and OLMo3-7B-Think it beat the best of a single agent, text handoff and LatentMAS by <strong>2.4 to 2.9 points</strong> on average, and reached 52.5% against 45.5% on GPQA-Diamond with Qwen3-8B. The code is Apache 2.0; it needs both agents to run the same model, and the largest model tested has 32B parameters.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2608.13317">arXiv</a> &middot; <a href="https://github.com/YanwenPneg/StateBridge">GitHub</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#communicating-agents%E2%80%99-thoughts">The Batch write-up</a> &middot; <span class="via">via The Batch (Nov 27)</span></div>
+        </article>
+
         <article class="story" id="mixture-of-loops-transformer">
           <span class="when">2026-11-26</span>
           <h4><a href="https://arxiv.org/abs/2611.34923">Mixture-of-Loops Transformer reuses KV memory across loops and reports 1.7&times; token efficiency over OLMo3 at 700M</a></h4>
@@ -214,16 +223,17 @@
                   <div class="sources"><a href="https://arxiv.org/abs/2611.34051">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
                 </article>
 
-        <article class="story" id="ibm-gist">
-                          <span class="when">2026-11-24</span>
-                          <h4><a href="https://github.com/IBM/gist-neurips-2026">IBM&rsquo;s GIST gives graph transformers linear-cost spectral attention and runs on meshes of 750,000 nodes</a></h4>
-                          <p><strong>GIST</strong>, the Gauge-Invariant Spectral Transformer from IBM Research and ETH Zurich, replaces exact Laplacian eigenvectors with random spectral features whose inner products do not change with the choice of spectral basis. Preprocessing and attention then cost O(N) on sparse graphs, where an exact eigendecomposition costs O(N<sup>3</sup>) time.</p>
-                          <p>By AlphaSignal&rsquo;s summary it reaches <strong>0.0017 MSE on AirfRANS against 0.0142 for Transolver</strong> and scales to DrivAerNet++ car meshes of up to 750,000 nodes. The paper, accepted at NeurIPS 2026, also bounds how far predictions drift when one surface is meshed differently. Code and reproduction scripts are public.</p>
-                          <div class="sources"><a href="https://github.com/IBM/gist-neurips-2026">GitHub</a> &middot; <span class="via">via AlphaSignal (Nov 25)</span></div>
-                        </article>
 
         <details>
-          <summary>Earlier in this section (15)</summary>
+          <summary>Earlier in this section (16)</summary>
+
+          <article class="story" id="ibm-gist">
+                            <span class="when">2026-11-24</span>
+                            <h4><a href="https://github.com/IBM/gist-neurips-2026">IBM&rsquo;s GIST gives graph transformers linear-cost spectral attention and runs on meshes of 750,000 nodes</a></h4>
+                            <p><strong>GIST</strong>, the Gauge-Invariant Spectral Transformer from IBM Research and ETH Zurich, replaces exact Laplacian eigenvectors with random spectral features whose inner products do not change with the choice of spectral basis. Preprocessing and attention then cost O(N) on sparse graphs, where an exact eigendecomposition costs O(N<sup>3</sup>) time.</p>
+                            <p>By AlphaSignal&rsquo;s summary it reaches <strong>0.0017 MSE on AirfRANS against 0.0142 for Transolver</strong> and scales to DrivAerNet++ car meshes of up to 750,000 nodes. The paper, accepted at NeurIPS 2026, also bounds how far predictions drift when one surface is meshed differently. Code and reproduction scripts are public.</p>
+                            <div class="sources"><a href="https://github.com/IBM/gist-neurips-2026">GitHub</a> &middot; <span class="via">via AlphaSignal (Nov 25)</span></div>
+                          </article>
 
           <article class="story" id="deepcrossattention">
                             <span class="when">2026-11-23</span>
@@ -642,7 +652,15 @@
 
       <section class="topic-section" id="machine-produced-proof-and-its-provenance">
         <h3>Machine-produced proof and its provenance</h3>
-        <p class="lead">Eleven machine-produced results checked by something other than the model: Lean for seven proofs, a physicist for a nine-loop calculation, domain experts for a calculation toolkit, verification code for AlphaEvolve&rsquo;s constructions, formal proof for Signal&rsquo;s protocol code. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order and disclosed training data.</p>
+        <p class="lead">Twelve machine-assisted results: Lean for seven proofs, a physicist for a nine-loop calculation, domain experts for a toolkit, verification code for AlphaEvolve&rsquo;s constructions, formal proof for Signal&rsquo;s protocol code, physicists who found a quantum-gravity construction unfinished. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order and disclosed training data.</p>
+
+        <article class="story" id="quantum-gravity-chandrasekaran">
+          <span class="when">2026-11-26</span>
+          <h4><a href="https://nirmalyakajuri.substack.com/p/its-so-over-for-quantum-gravity">A quantum-gravity paper written with 400 million ChatGPT Astra tokens leaves the hard step open, physicists say</a></h4>
+          <p>Venkatesa Chandrasekaran, a Stanford postdoc who also works at OpenAI, posted a paper proposing a quantization of gravity built from causal diamonds, and credits <strong>400 million tokens</strong> of discussion and proof work with ChatGPT Astra. Physicist Nirmalya Kajuri&rsquo;s reading is that it is not yet a quantization of gravity: the paper defines a state on part of the algebra and relies on a theorem that some extension to the whole exists, without showing that any extension is physically sensible.</p>
+          <p>Kajuri calls the work interesting and estimates it would once have taken one to two years and several papers. The test he names for any candidate theory, a finite two-loop graviton scattering amplitude, has not been attempted.</p>
+          <div class="sources"><a href="https://nirmalyakajuri.substack.com/p/its-so-over-for-quantum-gravity">Nirmalya Kajuri (commentary; the paper itself is not linked in the issue)</a> &middot; <span class="via">via TLDR (Nov 27)</span></div>
+        </article>
 
         <article class="story" id="vp-vnp-anthropic">
           <span class="when">2026-11-24</span>
@@ -660,16 +678,17 @@
           <div class="sources"><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">GitHub (paper)</a> &middot; <span class="via">via TLDR AI (Nov 25)</span></div>
         </article>
 
-        <article class="story" id="riemann-hypothesis-lean-proof">
-          <span class="when">2026-11-20</span>
-          <h4><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">A 17-million-line Lean proof of the Riemann Hypothesis compiles, and the Lean and Mathlib maintainers confirm it proves Mathlib&rsquo;s statement</a></h4>
-          <p>Levent Alp&ouml;ge released a proof of the Riemann Hypothesis on November 20 as a Lean library of <strong>17 million lines</strong>. In a joint statement the Lean FRO and the Mathlib Initiative say the library compiles and that two independent tools, comparator and con-leche, confirm the theorem it proves is exactly Mathlib&rsquo;s statement of the hypothesis.</p>
-          <p>The Wall Street Journal, as summarised by TLDR, describes Alp&ouml;ge as an Anthropic researcher who worked with AI to find the proof; the Lean statement says nothing about how it was produced. What is still missing is a human-readable account of the argument, which TLDR AI says the mathematical community is expected to supply in the coming weeks. <em>Updated Nov 24:</em> Alp&ouml;ge&rsquo;s own note, quoted by Simon Willison, says he found the proof working with Claude and that the method extends to the Generalized Riemann Hypothesis. The same day Ravi Vakil announced an unrelated, human-only proposed proof of the generalized hypothesis by Alessandro Masullo, under review by Brian Conrad for months and released early as a draft.</p>
-          <div class="sources"><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean community blog</a> &middot; <span class="via">via TLDR AI (Nov 23), TLDR (Nov 23), Simon Willison (Nov 24)</span></div>
-        </article>
 
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="riemann-hypothesis-lean-proof">
+            <span class="when">2026-11-20</span>
+            <h4><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">A 17-million-line Lean proof of the Riemann Hypothesis compiles, and the Lean and Mathlib maintainers confirm it proves Mathlib&rsquo;s statement</a></h4>
+            <p>Levent Alp&ouml;ge released a proof of the Riemann Hypothesis on November 20 as a Lean library of <strong>17 million lines</strong>. In a joint statement the Lean FRO and the Mathlib Initiative say the library compiles and that two independent tools, comparator and con-leche, confirm the theorem it proves is exactly Mathlib&rsquo;s statement of the hypothesis.</p>
+            <p>The Wall Street Journal, as summarised by TLDR, describes Alp&ouml;ge as an Anthropic researcher who worked with AI to find the proof; the Lean statement says nothing about how it was produced. What is still missing is a human-readable account of the argument, which TLDR AI says the mathematical community is expected to supply in the coming weeks. <em>Updated Nov 24:</em> Alp&ouml;ge&rsquo;s own note, quoted by Simon Willison, says he found the proof working with Claude and that the method extends to the Generalized Riemann Hypothesis. The same day Ravi Vakil announced an unrelated, human-only proposed proof of the generalized hypothesis by Alessandro Masullo, under review by Brian Conrad for months and released early as a draft.</p>
+            <div class="sources"><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean community blog</a> &middot; <span class="via">via TLDR AI (Nov 23), TLDR (Nov 23), Simon Willison (Nov 24)</span></div>
+          </article>
 
           <article class="story" id="alphaproof-code">
             <span class="when">2026-11-11</span>
@@ -848,6 +867,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-11-27</span><span class="label"><a href="#statebridge">StateBridge passes 64 hidden states between same-model agents without training and beats text handoff by 2.4 to 2.9 points</a></span></li>
+        <li><span class="date">2026-11-26</span><span class="label"><a href="#quantum-gravity-chandrasekaran">A quantum-gravity paper written with 400 million ChatGPT Astra tokens leaves the hard step open, physicists say</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#mixture-of-loops-transformer">Mixture-of-Loops Transformer reuses KV memory across loops and reports 1.7&times; token efficiency over OLMo3 at 700M</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#stable-gated-deltanet-2">Stable Gated DeltaNet-2 traces long-context training failures to non-normal erasure and lifts 128K RULER by 6.8 points</a></span></li>
         <li><span class="date">2026-11-25</span><span class="label"><a href="#platos-key">Plato&rsquo;s Key: one rotation and a scale let one LLM use another&rsquo;s hidden states, at 41% median transfer</a></span></li>

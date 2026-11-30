@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-11-24</div>
+      <div class="meta">Last updated: 2026-11-30</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Nov 26 to 27 additions both measure cost from outside the vendor. <a href="#clear-tokenizer-tax">CLEAR&rsquo;s tokenizer study</a> counts tokens for the same sentences across about 200 languages and finds the worst-served language paying up to 17&times; the best, with Google&rsquo;s tokenizers at 5.1&times; the only general-purpose family to earn a B. An <a href="#openai-6-2-cost-tuning">independent leaderboard</a> finds OpenAI&rsquo;s Astra 6.2 and Sol 6.2 spending fewer reasoning and output tokens per task than the models they replace, and reads that as tuning for cost. The first is a count anyone can rerun; the second is one site&rsquo;s data and an inference about intent.</p>
         <p>The Nov 20 to 23 cycle is OpenAI proposing two instruments of its own. Its <a href="#openai-perplexity-and-intelligence">perplexity post</a> asks labs to report held-out loss as a common scale and places GPT-3.5 at about 0.99, GPT-4 at about 0.91 and current models below 0.8, all measured on OpenAI&rsquo;s own evaluation dataset. <a href="#medchembench">MedChemBench</a> gives GPT-6.2 Astra 84.5% of the credit on 99 medicinal-chemistry problems, with structure reading at 95.4% and compound selection near half, and OpenAI says the score does not show that a model can find a drug.</p>
         <p><a href="#metr-q4-2026-capability-update">METR&rsquo;s Q4 update</a> comes from the evaluator&rsquo;s side: task length doubling roughly every 3.6 months, human baseliners who typically cannot beat the frontier models, and a statement that public evidence cannot rule out a sharp speed-up in AI research. METR adds that its tasks are artificially unfriendly to humans, which is the caveat to read first.</p>
         <p>The Nov 20 cycle is two companies grading agents on their own ground. Stripe&rsquo;s <a href="#stripe-integration-evals">integration evals</a> show how much a scoring rule decides: 14 coding agents average 78.1% with partial credit and 29.4% when every required criterion must pass, a gap wider than any difference between the agents. Chrome&rsquo;s <a href="#chrome-mirror-dimension">mirror dimension</a> moves browser-agent testing off the live web into thousands of synthetic sites, where Google says one engineer now gets over 1,000 attack candidates a day; whether a pass in the mirror holds on the real web is not measured.</p>
         <p>The Nov 19 addition measures time rather than pass rate. On Kernel&rsquo;s private bug-fix benchmark, <a href="#gemini-4-carbon-step-count">Gemini 4 Carbon</a> took close to an hour where Opus 5.5 and GPT-6 Astra took minutes, using about seven times Astra&rsquo;s steps, half of them unnecessary by Kernel&rsquo;s count. The benchmark cannot be rerun from outside, but step count is exactly what a headline score hides and what an agent bill is made of.</p>
-        <p>The Nov 18 cycle adds one harness study that makes the section&rsquo;s argument at scale. <a href="#frontierharness-eval-v1-1">FrontierHarness Eval v1.1</a> ran 22 harness configurations against five models over 27,280 runs: ranked by cost per task the median harness moved 11 of 22 places, and Codex CLI fell from first with GLM-5.3 to 16th with Kimi-K3. A harness score without its model is now visibly incomplete.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 18 cycle adds one harness study that makes the section&rsquo;s argument at scale. <a href="#frontierharness-eval-v1-1">FrontierHarness Eval v1.1</a> ran 22 harness configurations against five models over 27,280 runs: ranked by cost per task the median harness moved 11 of 22 places, and Codex CLI fell from first with GLM-5.3 to 16th with Kimi-K3. A harness score without its model is now visibly incomplete.</p>
           <p>The Nov 17 cycle is three instruments that say more about the test than about the model. METR&rsquo;s <a href="#metr-eval-tells">eval-tells study</a> finds Opus 5.5 agents separating 19 alignment evals from 36 capability evals at AUC 1.00, and makes no claim about whether that changes behaviour. <a href="#dominobench">DominoBench</a> has frontier models at 34% or less on falling-domino pairs unaided and at 82&ndash;92% once told which calculation to run. <a href="#inclusionmed">InclusionMed</a> merges four clinical benchmarks and scores frontier models between 17.5 and 49.1 out of 100.</p>
           <p>The Nov 16 cycle is a lab writing down its own eval practice. Anthropic&rsquo;s <a href="#anthropic-safety-eval-practice">safety-eval post</a> sets floors of 100 items for a multi-turn eval and 1,000 for a single-turn one, warns that multi-turn API intervals can exceed &plusmn;10 points, and shows the product surface changing a result: a romance-scam eval on claude.ai split Opus 5 and Opus 5.5 at 98% and 94%. Its single-turn suites, 16 policy areas in seven languages, put every recent model between 94% and 98% harmless, so the spread that remains is in multi-turn work.</p>
           <p>The Nov 14 addition is a usage count that no benchmark matches. David Talby, citing Vishwanath et al., reports that <a href="#clinician-query-mix">documentation and administration made up 36.2%</a> of 127,833 clinician queries to a hospital LLM assistant and diagnosis 3.7%, while the median of 58 public clinical benchmarks contains no documentation request at all. The paper was not linked, so the figures rest on the note.</p>
@@ -105,7 +106,7 @@
         <ul>
           <li><a href="#document-ocr-vlm-parsing">Document OCR &amp; VLM parsing <span class="n">3</span></a></li>
           <li><a href="#coding-benchmarks-swe-bench">Coding benchmarks (SWE-bench) <span class="n">8</span></a></li>
-          <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">9</span></a></li>
+          <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">11</span></a></li>
           <li><a href="#active-parameter-efficiency-benchmarks">Active-parameter efficiency benchmarks <span class="n">1</span></a></li>
           <li><a href="#post-eval-failure-modes">Post-eval failure modes <span class="n">3</span></a></li>
           <li><a href="#from-vibes-to-discipline">From vibes to discipline <span class="n">12</span></a></li>
@@ -222,7 +223,23 @@
 
       <section class="topic-section" id="scores-denominated-in-money">
         <h3>Scores denominated in money</h3>
-        <p class="lead">Money is the unit here rather than rank. In each case the dollar figure overturns or narrows what the score alone would support, and in each case it is only as good as its denominator &mdash; per task, per solve, per artifact, per reasoning setting, per developer who stayed.</p>
+        <p class="lead">Money is the unit here rather than rank. In each case the dollar figure overturns or narrows what the score alone would support, and in each case it is only as good as its denominator &mdash; per task, per solve, per artifact, per reasoning setting, per language, per developer who stayed.</p>
+
+        <article class="story" id="clear-tokenizer-tax">
+          <span class="when">2026-11-27</span>
+          <h4><a href="https://clear-languages.org/blog/the-tokenizer-tax">CLEAR grades tokenizers on FLORES-200: the same content costs up to 17x more tokens in the worst-served language</a></h4>
+          <p>The Coalition for Language Equity in AI Research tokenized the same FLORES-200 sentences in about 200 languages with tokenizers from every major lab and reports the ratio between the most and least expensive language. It runs from <strong>2.7&times;</strong> for Meta&rsquo;s NLLB-200 to <strong>17&times;</strong> in the worst case; one sentence costs 13 tokens in English, 26 in Malayalam and 78 in Amharic under the GPT-5 tokenizer.</p>
+          <p>On CLEAR&rsquo;s A-to-F scale no general-purpose frontier model beats a B, which goes to Google&rsquo;s Gemini and Gemma family at 5.1&times;, and most get an F for exceeding 12&times;. Among the top 20 languages by web presence the ratios stay between 1.5&times; and 3.1&times;, so the gap opens only past the languages labs already optimise for; the study is dated Sep 29 and predates the newest models.</p>
+          <div class="sources"><a href="https://clear-languages.org/blog/the-tokenizer-tax">CLEAR</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#how-the-%E2%80%9Ctoken-tax%E2%80%9D-hurts-non-english-users">The Batch write-up</a> &middot; <span class="via">via The Batch (Nov 27)</span></div>
+        </article>
+
+        <article class="story" id="openai-6-2-cost-tuning">
+          <span class="when">2026-11-26</span>
+          <h4><a href="https://micjm.com/blog/openai-is-in-cost-control-mode/">An outside leaderboard finds Astra 6.2 and Sol 6.2 reason and write less per task than their predecessors</a></h4>
+          <p>A blog that runs a head-to-head leaderboard on real work compared OpenAI&rsquo;s Astra 6.2 and Sol 6.2 with their predecessors on tokens spent per task against the opponent in the same battle. Both new models produce fewer output tokens and fewer reasoning tokens: the p-value for the drop in reasoning is <strong>0.00013 for Sol and 0.0064 for Astra</strong>, and for output 0.0055 and 0.022.</p>
+          <p>The author reads this as tuning for cost, to a degree that makes both models outliers for how little they reason. That is an inference from one leaderboard&rsquo;s own data; the post shows charts but no table of token counts, and OpenAI has not commented.</p>
+          <div class="sources"><a href="https://micjm.com/blog/openai-is-in-cost-control-mode/">micjm.com (independent analysis)</a> &middot; <span class="via">via TLDR (Nov 27)</span></div>
+        </article>
 
         <article class="story" id="vals-reasoning-effort">
           <span class="when">2026-11-04</span>
@@ -232,24 +249,26 @@
           <div class="sources"><a href="https://www.vals.ai/blogs/reasoning-effort">Vals AI</a> &middot; <span class="via">via TLDR AI (Nov 4)</span></div>
         </article>
 
-        <article class="story" id="glean-jev-enterprise-tasks">
-          <span class="when">2026-09-29</span>
-          <h4><a href="https://x.com/tonygentilcore/status/2104639390266036251">Glean ran Jev on four enterprise decision jobs: an 8.1&times; median speedup on routing, and reranking that still needed tie-breaks</a></h4>
-          <p>Glean&rsquo;s Tony Gentilcore ran <a href="model-releases.html">Jev</a> against four bounded enterprise decision tasks &mdash; query classification, model routing, reranking and citation-support judging. The routing test showed an <strong>8.1&times; median speedup</strong> on positive-transfer cases, while reranking still needed production tie-breaks.</p>
-          <p>The denominator is the thing to read, as everywhere in this section: the median is taken over the cases where Jev transferred, not over all of them, and the write-up is a thread rather than a published dataset.</p>
-          <div class="sources"><a href="https://x.com/tonygentilcore/status/2104639390266036251">Tony Gentilcore on X</a> (thread) &middot; <span class="via">via Unwind AI (Sep 29)</span></div>
-        </article>
 
-        <article class="story" id="context7-jev-parsing">
-          <span class="when">2026-09-20</span>
-          <h4><a href="https://x.com/Context7AI/status/2101009668655272243">Context7 finds Jev 10&ndash;170&times; faster and one task where it scores 27% against 93%</a></h4>
-          <p>Context7 ran <a href="model-releases.html">Jev</a> against Gemini Flash and DeepSeek across five parsing jobs. It tied on three, <strong>won page classification 85% to 56%</strong>, and <strong>collapsed on crawl-root selection at 27% against 93%</strong>, while being <strong>10&ndash;170&times; faster and 3&ndash;20&times; cheaper</strong> throughout.</p>
-          <p>This is the first outside measurement on this page to price Jev and score it in the same run, and the answer is not a ranking. Bounded page-level judgements are where the typed decision holds; the task that needs a model of the whole site is where it stops, and being 100&times; faster at 27% is worth nothing. Read against <a href="#jev-as-a-judge">the LangChain judge result</a>, the two agree on the boundary rather than contradicting each other: cheap works where the question is local.</p>
-          <div class="sources"><a href="https://x.com/Context7AI/status/2101009668655272243">Context7</a> &middot; <span class="via">via Unwind AI (Sep 20)</span></div>
-        </article>
 
         <details>
-          <summary>Earlier in this section (6)</summary>
+          <summary>Earlier in this section (8)</summary>
+
+          <article class="story" id="glean-jev-enterprise-tasks">
+            <span class="when">2026-09-29</span>
+            <h4><a href="https://x.com/tonygentilcore/status/2104639390266036251">Glean ran Jev on four enterprise decision jobs: an 8.1&times; median speedup on routing, and reranking that still needed tie-breaks</a></h4>
+            <p>Glean&rsquo;s Tony Gentilcore ran <a href="model-releases.html">Jev</a> against four bounded enterprise decision tasks &mdash; query classification, model routing, reranking and citation-support judging. The routing test showed an <strong>8.1&times; median speedup</strong> on positive-transfer cases, while reranking still needed production tie-breaks.</p>
+            <p>The denominator is the thing to read, as everywhere in this section: the median is taken over the cases where Jev transferred, not over all of them, and the write-up is a thread rather than a published dataset.</p>
+            <div class="sources"><a href="https://x.com/tonygentilcore/status/2104639390266036251">Tony Gentilcore on X</a> (thread) &middot; <span class="via">via Unwind AI (Sep 29)</span></div>
+          </article>
+
+          <article class="story" id="context7-jev-parsing">
+            <span class="when">2026-09-20</span>
+            <h4><a href="https://x.com/Context7AI/status/2101009668655272243">Context7 finds Jev 10&ndash;170&times; faster and one task where it scores 27% against 93%</a></h4>
+            <p>Context7 ran <a href="model-releases.html">Jev</a> against Gemini Flash and DeepSeek across five parsing jobs. It tied on three, <strong>won page classification 85% to 56%</strong>, and <strong>collapsed on crawl-root selection at 27% against 93%</strong>, while being <strong>10&ndash;170&times; faster and 3&ndash;20&times; cheaper</strong> throughout.</p>
+            <p>This is the first outside measurement on this page to price Jev and score it in the same run, and the answer is not a ranking. Bounded page-level judgements are where the typed decision holds; the task that needs a model of the whole site is where it stops, and being 100&times; faster at 27% is worth nothing. Read against <a href="#jev-as-a-judge">the LangChain judge result</a>, the two agree on the boundary rather than contradicting each other: cheap works where the question is local.</p>
+            <div class="sources"><a href="https://x.com/Context7AI/status/2101009668655272243">Context7</a> &middot; <span class="via">via Unwind AI (Sep 20)</span></div>
+          </article>
 
           <article class="story" id="jev-as-a-judge">
             <span class="when">2026-09-20</span>
@@ -1059,6 +1078,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-11-27</span><span class="label"><a href="#clear-tokenizer-tax">CLEAR grades tokenizers on FLORES-200: the same content costs up to 17x more tokens in the worst-served language</a></span></li>
+        <li><span class="date">2026-11-26</span><span class="label"><a href="#openai-6-2-cost-tuning">An outside leaderboard finds Astra 6.2 and Sol 6.2 reason and write less per task than their predecessors</a></span></li>
         <li><span class="date">2026-11-23</span><span class="label"><a href="#openai-perplexity-and-intelligence">OpenAI proposes log-perplexity as a shared progress metric and places GPT-3.5 at about 0.99 and GPT-4 at about 0.91</a></span></li>
         <li><span class="date">2026-11-20</span><span class="label"><a href="#metr-q4-2026-capability-update">METR measures agent task length doubling roughly every 3.6 months and typically cannot recruit baseliners who beat frontier models</a></span></li>
         <li><span class="date">2026-11-20</span><span class="label"><a href="#medchembench">OpenAI&rsquo;s MedChemBench gives GPT-6.2 Astra 84.5% of the credit on 99 medicinal-chemistry problems drawn from 117 papers and patents</a></span></li>
