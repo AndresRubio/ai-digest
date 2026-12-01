@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-11-30</div>
+      <div class="meta">Last updated: 2026-12-01</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Nov 28 addition is the strongest form yet of evidence constructed rather than diffs skimmed. <a href="#verified-garbage">Verified Garbage</a> is a cryptography library whose assembly, for six instruction sets and every algorithm pyca/cryptography uses, was written and optimised by LLMs and then proved in Lean to match its specification and run in constant time. Nobody reviews the assembly or the proofs; review moves to the specifications of the algorithms and the instruction sets, which LLMs also drafted and humans checked. That is the same move as <a href="#fast-anything">fast-anything</a>&rsquo;s replayed-call check, taken to the point where the check is a proof, and its weak point is plain: a wrong spec is proved faithfully.</p>
         <p>The Nov 27 update puts documentation behind <a href="#antigravity-orchestrator-settings">Antigravity&rsquo;s Orchestrator</a>, which until now rested on a product lead&rsquo;s posts. It is one agent in one context with the model swapped underneath: a larger model plans without touching the code, Hydrogen carries the plan out, and control returns to the planner after a check fails twice. Google says Carbon with Hydrogen came close to Carbon alone on Terminal-Bench, 19% faster and on 24% less quota, without publishing the scores.</p>
         <p>The Nov 25 to 26 cycle is agents doing narrow engineering jobs under a check they cannot argue with. <a href="#fast-anything">fast-anything</a> profiles an app, has a coding agent port only the slowest function to Rust, and enables the port only once it matches every one of up to 500 recorded calls plus derived edge cases; its example port compared bytes instead of characters, and 148 calls caught it. Google&rsquo;s <a href="#gemma-4-tuning-hub">Gemma 4 fine-tuning hub</a> pairs 17 guides with a <code>gemma-trainer</code> skill so a coding agent can run jobs such as QLoRA, which fits the 31B in about 22GB, on a local machine.</p>
         <p>The Nov 23 to 24 cycle is tools leaving the chat window. Claude artifacts now install as Mac and Windows apps, in beta, with permissions that reset on every update and no review by Anthropic before install. Google Antigravity lets the user choose the planner and the executor models separately, and moved Gemini 4 Carbon down to paid Pro. Uber described 5,000 agent skills run a million times a month, with agent-reported failures turned into eval cases; that entry rests on a summary, since the article sits behind a login.</p>
         <p>The Nov 23 to 24 cycle is about what happens after the agent has written the code. <a href="#claude-ship">Claude Ship</a> adds two beta agents to Code Review: one keeps a pull request green and records how to undo each fix, the other approves routine changes against a policy file the team keeps in the repo. Branch rules still decide what merges, and the doubled merge count is Anthropic reporting on its own team. <a href="#ladybird-wpt-agents">Ladybird</a> shipped its first alpha after agents added roughly 60,000 web-platform-test passes in five days; the project does not name the models.</p>
-        <p>The Nov 20 addition is a small one. Google Antigravity&rsquo;s <a href="#antigravity-btw-fork">/btw</a> now forks the session into a parallel thread with full context, which can be explored and promoted back while the main agent keeps working. It puts the parallel-session habit of that section inside a single agent, and the post gives no token cost for a fork.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 20 addition is a small one. Google Antigravity&rsquo;s <a href="#antigravity-btw-fork">/btw</a> now forks the session into a parallel thread with full context, which can be explored and promoted back while the main agent keeps working. It puts the parallel-session habit of that section inside a single agent, and the post gives no token cost for a fork.</p>
           <p>The Nov 20 cycle is an agent checking another agent&rsquo;s diagnosis. OpenAI&rsquo;s <a href="#openai-performance-factory">Performance Factory</a> has Codex chase ChatGPT performance regressions and a second Codex session try to disprove each root cause; OpenAI graded 70 of 100 suggestions accurate, the useful number because it says how often a person still has to finish the job. <a href="#firecrawl-local">Firecrawl Local</a> packs the scraper into one binary and a localhost MCP server; the 37&times; speed claim is AlphaSignal&rsquo;s, not the README&rsquo;s.</p>
           <p>The Nov 19 cycle measures overhead the user never typed. A developer found that <a href="#antigravity-quota-measurement">Google Antigravity</a> drops its prompt cache after a five-minute pause and opens even a five-word prompt with 13,800 to 16,800 tokens of instructions, MCP schemas and skills, which is where its weekly quota goes. On the spec side, a paper finds that giving an agent a <a href="#program-skeletons">program skeleton</a> alongside tests cuts mean test error by 48.4% across four models, so the structure a human writes down still pays.</p>
           <p>The Nov 18 cycle is the cost of the agent&rsquo;s own context. <a href="#claude-code-code-mode">Code Mode</a> has Claude write one JavaScript program that chains Bash, Read and Edit instead of a round-trip per call, terminal-only and with no published saving. <a href="#context-has-a-price">Context Has a Price</a> measures the other side over 20,000 runs: retrieved code cut searches 18&ndash;34% but raised cost 33&ndash;42% under a tenth-price cache, because cheaper prompts changed what the agent did next. Anthropic&rsquo;s <a href="#claude-docs-chaos-loop">chaos loop</a> had Claude load-test Claude Docs before launch, which then saw 60 server errors in 2 billion requests.</p>
@@ -137,7 +138,7 @@
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">19</span></a></li>
           <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">21</span></a></li>
-          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">50</span></a></li>
+          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">51</span></a></li>
           <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">11</span></a></li>
         </ul>
       </nav>
@@ -1569,6 +1570,14 @@
         <h3>Working when the agent writes the code</h3>
         <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. The large productivity numbers here are organisations reporting on themselves, and so are the first quality figures: a revert share and defects per hundred merged PRs.</p>
 
+        <article class="story" id="verified-garbage">
+          <span class="when">2026-11-28</span>
+          <h4><a href="https://verified-garbage.dev/posts/announcing-verified-garbage/">Verified Garbage: an LLM-written cryptography library in assembly, every routine formally proved correct and constant-time</a></h4>
+          <p><strong>Verified Garbage</strong> implements every cryptographic algorithm used by pyca/cryptography in hand-tuned assembly for x86, x86-64, ARMv7, ARM64, PPC64le and RISCV64, and proves in Lean that each routine matches its specification and runs in constant time. LLMs wrote the assembly, the proofs and the optimisations, and it ships as a Rust crate with a rustls provider, benchmarked against OpenSSL 4.1.0 and AWS-LC 5.12.0.</p>
+          <p>The trusted base is the specifications of the algorithms and instruction sets, which LLMs also wrote and humans reviewed; a wrong spec would be proved faithfully. The maintainers call it an experiment and expect scepticism.</p>
+          <div class="sources"><a href="https://verified-garbage.dev/posts/announcing-verified-garbage/">Verified Garbage</a> &middot; <a href="https://crates.io/crates/verified-garbage">crates.io</a> &middot; <span class="via">via TLDR AI (Nov 30)</span></div>
+        </article>
+
         <article class="story" id="fast-anything">
           <span class="when">2026-11-26</span>
           <h4><a href="https://github.com/EL4CTEO/fast-anything">fast-anything has a coding agent port only an app&rsquo;s slowest functions to Rust, then replays 500 recorded calls before enabling the port</a></h4>
@@ -1585,16 +1594,16 @@
                   <div class="sources"><a href="https://claude.com/resources/articles/introducing-claude-ship">Anthropic</a> &middot; <a href="https://code.claude.com/docs/en/claude-ship">Docs</a> &middot; <span class="via">via TLDR AI (Nov 24), TLDR (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24), Forward Future (Nov 24)</span></div>
                 </article>
 
-        <article class="story" id="ladybird-wpt-agents">
-                  <span class="when">2026-11-23</span>
-                  <h4><a href="https://ladybird.org/posts/alpha/">Ladybird ships its first alpha after coding agents added about 60,000 web-platform-test passes in five days</a></h4>
-                  <p>The Ladybird browser, built on its own engine, released its <strong>first alpha</strong> for macOS and Linux. Its October newsletter says the project gained <strong>75,650</strong> passes on the roughly 2.25-million-subtest web-platform-tests suite that month, passing Safari Technology Preview, and that most of the gain came in five days (about 2.12 million on October 22 to 2.18 million on October 27) from pointing coding agents at the suite and asking them to fill in missing functionality.</p>
-                  <p>The project does not say which models it used, and it makes no security promises for the alpha: Simon Willison, who tested it, will not sign in to sensitive accounts with it.</p>
-                  <div class="sources"><a href="https://ladybird.org/posts/alpha/">Ladybird</a> &middot; <a href="https://ladybird.org/newsletter/2026-10-31/">October newsletter</a> &middot; <a href="https://simonwillison.net/2026/Nov/23/ladybird/">Simon Willison</a> &middot; <span class="via">via Simon Willison (Nov 24), TLDR (Nov 24), The Code (Nov 24)</span></div>
-                </article>
-
         <details>
-          <summary>Earlier in this section (47)</summary>
+          <summary>Earlier in this section (48)</summary>
+
+          <article class="story" id="ladybird-wpt-agents">
+                    <span class="when">2026-11-23</span>
+                    <h4><a href="https://ladybird.org/posts/alpha/">Ladybird ships its first alpha after coding agents added about 60,000 web-platform-test passes in five days</a></h4>
+                    <p>The Ladybird browser, built on its own engine, released its <strong>first alpha</strong> for macOS and Linux. Its October newsletter says the project gained <strong>75,650</strong> passes on the roughly 2.25-million-subtest web-platform-tests suite that month, passing Safari Technology Preview, and that most of the gain came in five days (about 2.12 million on October 22 to 2.18 million on October 27) from pointing coding agents at the suite and asking them to fill in missing functionality.</p>
+                    <p>The project does not say which models it used, and it makes no security promises for the alpha: Simon Willison, who tested it, will not sign in to sensitive accounts with it.</p>
+                    <div class="sources"><a href="https://ladybird.org/posts/alpha/">Ladybird</a> &middot; <a href="https://ladybird.org/newsletter/2026-10-31/">October newsletter</a> &middot; <a href="https://simonwillison.net/2026/Nov/23/ladybird/">Simon Willison</a> &middot; <span class="via">via Simon Willison (Nov 24), TLDR (Nov 24), The Code (Nov 24)</span></div>
+                  </article>
 
           <article class="story" id="openai-performance-factory">
                     <span class="when">2026-11-20</span>
@@ -2063,6 +2072,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-11-28</span><span class="label"><a href="#verified-garbage">Verified Garbage: an LLM-written cryptography library in assembly, every routine formally proved correct and constant-time</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#fast-anything">fast-anything has a coding agent port only an app&rsquo;s slowest functions to Rust, then replays 500 recorded calls before enabling it</a></span></li>
         <li><span class="date">2026-11-25</span><span class="label"><a href="#gemma-4-tuning-hub">Google&rsquo;s Gemma 4 fine-tuning hub ships 17 guides and a gemma-trainer skill that lets coding agents run tuning jobs locally</a></span></li>
         <li><span class="date">2026-11-24</span><span class="label"><a href="#uber-agent-skills">Uber runs 5,000 agent skills a million times a month and turns agent-reported failures into eval cases</a></span></li>
