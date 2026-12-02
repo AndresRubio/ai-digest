@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-01</div>
+      <div class="meta">Last updated: 2026-12-02</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 1 cycle is review becoming a pipeline stage with more than one reviewer. Anthropic&rsquo;s <a href="#claude-security-github-action">Claude Security</a> now runs as a GitHub Action whose verifier agents confirm each finding and can block the merge, with patches never applied automatically and a token bill that grows with every re-check. GitHub rebuilt <a href="#copilot-code-review-ensemble">Copilot code review</a> on the arithmetic that two independent reviewers with a 60% catch rate find a bug 84% of the time, and added a Max tier. AWS&rsquo;s <a href="#aws-project-c2">Project C2</a> pairs the LLM with automated reasoning and reports over 800 bugs in 22 open-source projects. Every one of those figures is the vendor&rsquo;s own. Separately, <a href="#cursor-becomes-grok-build">Cursor is now Grok Build</a>, rewritten for a claimed 3 to 10&times; speedup, and users retag @Build from December 7.</p>
         <p>The Nov 28 addition is the strongest form yet of evidence constructed rather than diffs skimmed. <a href="#verified-garbage">Verified Garbage</a> is a cryptography library whose assembly, for six instruction sets and every algorithm pyca/cryptography uses, was written and optimised by LLMs and then proved in Lean to match its specification and run in constant time. Nobody reviews the assembly or the proofs; review moves to the specifications of the algorithms and the instruction sets, which LLMs also drafted and humans checked. That is the same move as <a href="#fast-anything">fast-anything</a>&rsquo;s replayed-call check, taken to the point where the check is a proof, and its weak point is plain: a wrong spec is proved faithfully.</p>
         <p>The Nov 27 update puts documentation behind <a href="#antigravity-orchestrator-settings">Antigravity&rsquo;s Orchestrator</a>, which until now rested on a product lead&rsquo;s posts. It is one agent in one context with the model swapped underneath: a larger model plans without touching the code, Hydrogen carries the plan out, and control returns to the planner after a check fails twice. Google says Carbon with Hydrogen came close to Carbon alone on Terminal-Bench, 19% faster and on 24% less quota, without publishing the scores.</p>
         <p>The Nov 25 to 26 cycle is agents doing narrow engineering jobs under a check they cannot argue with. <a href="#fast-anything">fast-anything</a> profiles an app, has a coding agent port only the slowest function to Rust, and enables the port only once it matches every one of up to 500 recorded calls plus derived edge cases; its example port compared bytes instead of characters, and 148 calls caught it. Google&rsquo;s <a href="#gemma-4-tuning-hub">Gemma 4 fine-tuning hub</a> pairs 17 guides with a <code>gemma-trainer</code> skill so a coding agent can run jobs such as QLoRA, which fits the 31B in about 22GB, on a local machine.</p>
         <p>The Nov 23 to 24 cycle is tools leaving the chat window. Claude artifacts now install as Mac and Windows apps, in beta, with permissions that reset on every update and no review by Anthropic before install. Google Antigravity lets the user choose the planner and the executor models separately, and moved Gemini 4 Carbon down to paid Pro. Uber described 5,000 agent skills run a million times a month, with agent-reported failures turned into eval cases; that entry rests on a summary, since the article sits behind a login.</p>
-        <p>The Nov 23 to 24 cycle is about what happens after the agent has written the code. <a href="#claude-ship">Claude Ship</a> adds two beta agents to Code Review: one keeps a pull request green and records how to undo each fix, the other approves routine changes against a policy file the team keeps in the repo. Branch rules still decide what merges, and the doubled merge count is Anthropic reporting on its own team. <a href="#ladybird-wpt-agents">Ladybird</a> shipped its first alpha after agents added roughly 60,000 web-platform-test passes in five days; the project does not name the models.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 23 to 24 cycle is about what happens after the agent has written the code. <a href="#claude-ship">Claude Ship</a> adds two beta agents to Code Review: one keeps a pull request green and records how to undo each fix, the other approves routine changes against a policy file the team keeps in the repo. Branch rules still decide what merges, and the doubled merge count is Anthropic reporting on its own team. <a href="#ladybird-wpt-agents">Ladybird</a> shipped its first alpha after agents added roughly 60,000 web-platform-test passes in five days; the project does not name the models.</p>
           <p>The Nov 20 addition is a small one. Google Antigravity&rsquo;s <a href="#antigravity-btw-fork">/btw</a> now forks the session into a parallel thread with full context, which can be explored and promoted back while the main agent keeps working. It puts the parallel-session habit of that section inside a single agent, and the post gives no token cost for a fork.</p>
           <p>The Nov 20 cycle is an agent checking another agent&rsquo;s diagnosis. OpenAI&rsquo;s <a href="#openai-performance-factory">Performance Factory</a> has Codex chase ChatGPT performance regressions and a second Codex session try to disprove each root cause; OpenAI graded 70 of 100 suggestions accurate, the useful number because it says how often a person still has to finish the job. <a href="#firecrawl-local">Firecrawl Local</a> packs the scraper into one binary and a localhost MCP server; the 37&times; speed claim is AlphaSignal&rsquo;s, not the README&rsquo;s.</p>
           <p>The Nov 19 cycle measures overhead the user never typed. A developer found that <a href="#antigravity-quota-measurement">Google Antigravity</a> drops its prompt cache after a five-minute pause and opens even a five-word prompt with 13,800 to 16,800 tokens of instructions, MCP schemas and skills, which is where its weekly quota goes. On the spec side, a paper finds that giving an agent a <a href="#program-skeletons">program skeleton</a> alongside tests cuts mean test error by 48.4% across four models, so the structure a human writes down still pays.</p>
@@ -137,8 +138,8 @@
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">19</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">19</span></a></li>
-          <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">21</span></a></li>
-          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">51</span></a></li>
+          <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">22</span></a></li>
+          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">54</span></a></li>
           <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">11</span></a></li>
         </ul>
       </nav>
@@ -1395,6 +1396,14 @@
         <h3>The agentic harness: build vs buy</h3>
         <p class="lead">The harness is a discrete, standardizable component, commoditizing into a few batteries-included frameworks. The durable test for harness code is whether it helps inspect, verify, recover or merge the model&rsquo;s work. Buying one increasingly means buying the surrounding development platform; the <a href="agents.html">Agents</a> page carries this argument from the framework side.</p>
 
+        <article class="story" id="cursor-becomes-grok-build">
+          <span class="when">2026-11-30</span>
+          <h4><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Cursor becomes Grok Build after a ground-up rewrite SpaceX says runs 3 to 10&times; faster</a></h4>
+          <p>SpaceX renamed <strong>Cursor</strong>, which it acquired in August, to <strong>Grok Build</strong>, and says the app was rewritten from scratch to run 3 to 10&times; faster with less memory. SpaceX&rsquo;s own terminal tool keeps its interface but now runs Cursor&rsquo;s software to coordinate coding agents, and supports models from Anthropic, Google and some open-weight families.</p>
+          <p>Users must tag @Build instead of @Cursor in Slack and GitHub from December 7. OpenAI, which had planned to cut Cursor&rsquo;s access on November 12, is on a temporary extension with no end date.</p>
+          <div class="sources"><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Engadget</a> &middot; <a href="https://x.com/build/status/2127470300136964424">Grok Build on X</a> &middot; <span class="via">via TLDR AI (Dec 1), Forward Future (Dec 1)</span></div>
+        </article>
+
         <article class="story" id="cursor-live-apps">
           <span class="when">2026-11-06</span>
           <h4><a href="https://x.com/cursor_ai/status/2118458629091426304">Cursor builds a live app from a description, sets up its database, runs security checks and deploys it to a shareable link</a></h4>
@@ -1410,16 +1419,16 @@
           <div class="sources"><a href="https://claude.com/resources/articles/unified-claude-enterprise">Anthropic</a> &middot; <span class="via">via TLDR AI (Oct 26)</span></div>
         </article>
 
-        <article class="story" id="uber-minion-devpods">
-          <span class="when">2026-10-21</span>
-          <h4><a href="https://newsletter.pragmaticengineer.com/p/ubers-ai-infra-from-the-inside">Uber&rsquo;s Minion ships about 15% of production PRs on dev-platform plumbing the company started building in 2017</a></h4>
-          <p>On Gergely Orosz&rsquo;s podcast, Uber Distinguished Engineer Uday Medisetty says the background coding agent <strong>Minion</strong> now ships roughly <strong>15% of Uber&rsquo;s production pull requests</strong>. It runs on <strong>DevPods</strong>, cloud dev boxes Uber began building in 2017 that start in seconds with repos cloned and build caches warm; the MCP Gateway came together quickly because service API contracts already lived in one registry; and agents validate their branches on Slate, a private staging path that routes a test account through the changed code over Jaeger tracing.</p>
-          <p>It is the build side of this section with the bill of materials visible: the companies gaining most from agents already had developer-platform teams, and the transferable pieces are one documented build-and-test command, warm cloud workspaces, a contract registry to generate tools from and a safe end-to-end test path. The 15% is Uber&rsquo;s figure, with no defect or revert rate beside it.</p>
-          <div class="sources"><a href="https://newsletter.pragmaticengineer.com/p/ubers-ai-infra-from-the-inside">The Pragmatic Engineer</a> (podcast) &middot; <span class="via">via The Code (Oct 21)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (18)</summary>
+          <summary>Earlier in this section (19)</summary>
+
+          <article class="story" id="uber-minion-devpods">
+            <span class="when">2026-10-21</span>
+            <h4><a href="https://newsletter.pragmaticengineer.com/p/ubers-ai-infra-from-the-inside">Uber&rsquo;s Minion ships about 15% of production PRs on dev-platform plumbing the company started building in 2017</a></h4>
+            <p>On Gergely Orosz&rsquo;s podcast, Uber Distinguished Engineer Uday Medisetty says the background coding agent <strong>Minion</strong> now ships roughly <strong>15% of Uber&rsquo;s production pull requests</strong>. It runs on <strong>DevPods</strong>, cloud dev boxes Uber began building in 2017 that start in seconds with repos cloned and build caches warm; the MCP Gateway came together quickly because service API contracts already lived in one registry; and agents validate their branches on Slate, a private staging path that routes a test account through the changed code over Jaeger tracing.</p>
+            <p>It is the build side of this section with the bill of materials visible: the companies gaining most from agents already had developer-platform teams, and the transferable pieces are one documented build-and-test command, warm cloud workspaces, a contract registry to generate tools from and a safe end-to-end test path. The 15% is Uber&rsquo;s figure, with no defect or revert rate beside it.</p>
+            <div class="sources"><a href="https://newsletter.pragmaticengineer.com/p/ubers-ai-infra-from-the-inside">The Pragmatic Engineer</a> (podcast) &middot; <span class="via">via The Code (Oct 21)</span></div>
+          </article>
 
           <article class="story" id="opencode-2-0">
             <span class="when">2026-10-14</span>
@@ -1570,32 +1579,56 @@
         <h3>Working when the agent writes the code</h3>
         <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. The large productivity numbers here are organisations reporting on themselves, and so are the first quality figures: a revert share and defects per hundred merged PRs.</p>
 
-        <article class="story" id="verified-garbage">
-          <span class="when">2026-11-28</span>
-          <h4><a href="https://verified-garbage.dev/posts/announcing-verified-garbage/">Verified Garbage: an LLM-written cryptography library in assembly, every routine formally proved correct and constant-time</a></h4>
-          <p><strong>Verified Garbage</strong> implements every cryptographic algorithm used by pyca/cryptography in hand-tuned assembly for x86, x86-64, ARMv7, ARM64, PPC64le and RISCV64, and proves in Lean that each routine matches its specification and runs in constant time. LLMs wrote the assembly, the proofs and the optimisations, and it ships as a Rust crate with a rustls provider, benchmarked against OpenSSL 4.1.0 and AWS-LC 5.12.0.</p>
-          <p>The trusted base is the specifications of the algorithms and instruction sets, which LLMs also wrote and humans reviewed; a wrong spec would be proved faithfully. The maintainers call it an experiment and expect scepticism.</p>
-          <div class="sources"><a href="https://verified-garbage.dev/posts/announcing-verified-garbage/">Verified Garbage</a> &middot; <a href="https://crates.io/crates/verified-garbage">crates.io</a> &middot; <span class="via">via TLDR AI (Nov 30)</span></div>
+        <article class="story" id="copilot-code-review-ensemble">
+          <span class="when">2026-12-01</span>
+          <h4><a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/">GitHub rebuilds Copilot code review around several independent reviewers on complementary models, and adds a Max tier</a></h4>
+          <p>GitHub found that at a fixed price several smaller, independent reviewers on complementary models often beat one reviewer on a stronger model, and rebuilt <strong>Copilot code review</strong> to merge their findings into one review. The arithmetic is the argument: a reviewer with a 60% chance of catching a bug finds it 84% of the time when run twice and 94% three times, at two and three times the cost.</p>
+          <p>The design now runs the Lite and Balanced tiers and a new Max tier for high-stakes pull requests, tuned on 30,000 internal reviews, which GitHub says gives the most coverage of critical issues. The tier comparisons are GitHub&rsquo;s own.</p>
+          <div class="sources"><a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/">GitHub blog</a> &middot; <span class="via">via TLDR AI (Dec 1)</span></div>
         </article>
 
-        <article class="story" id="fast-anything">
-          <span class="when">2026-11-26</span>
-          <h4><a href="https://github.com/EL4CTEO/fast-anything">fast-anything has a coding agent port only an app&rsquo;s slowest functions to Rust, then replays 500 recorded calls before enabling the port</a></h4>
-          <p><strong>fast-anything</strong> profiles a Python, Node, Ruby or other app, ranks functions by time and portability, records up to 500 real calls to the chosen one, and hands a coding agent (Claude, Codex or any stdin-reading command) a one-function Rust crate to fill. Nothing is swapped in until every recorded call, plus derived edge cases such as NaN, -0.0 and non-ASCII input, matches the original; a port that is correct but slower per call is not enabled either, and every fifth call is held out of the agent&rsquo;s folder.</p>
-          <p>The README&rsquo;s example is a port that compared bytes instead of characters, which looked right and was caught by 148 of the 500 replayed calls. The swap is one marked block that disables with an environment variable.</p>
-          <div class="sources"><a href="https://github.com/EL4CTEO/fast-anything">GitHub</a> &middot; <span class="via">via AAIF newsletter (Nov 26)</span></div>
+        <article class="story" id="claude-security-github-action">
+          <span class="when">2026-11-30</span>
+          <h4><a href="https://code.claude.com/docs/en/claude-security">Claude Security runs as a GitHub Action that reviews pull requests with verifier agents and can block the merge</a></h4>
+          <p>Anthropic extended its <strong>Claude Security</strong> plugin for Claude Code into CI: a GitHub Action reviews each pull request for vulnerabilities, separate verifier agents confirm findings and review patches, and it can block the merge. It also triages SARIF output from scanners such as CodeQL, Semgrep or Snyk into prioritised valid findings, and maps attack surface for dormant endpoints and auth flows that still accept input.</p>
+          <p>Fixes arrive as patch files that are never applied automatically. It is in beta on paid plans, the Claude API and cloud providers, the Action does not accept subscription sign-in, and the repeated verification makes scans token-heavy, so AlphaSignal suggests running without merge-blocking first to measure the cost.</p>
+          <div class="sources"><a href="https://code.claude.com/docs/en/claude-security">Claude Code docs</a> &middot; <a href="https://alphasignal.ai/news/anthropic-s-claude-security-now-blocks-github-merges-with-multi-agent">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 1), The Code (Dec 1)</span></div>
         </article>
 
-        <article class="story" id="claude-ship">
-                  <span class="when">2026-11-24</span>
-                  <h4><a href="https://claude.com/resources/articles/introducing-claude-ship">Claude Ship adds two beta agents that fix a pull request and approve it against a policy file in the repo</a></h4>
-                  <p>Anthropic released <strong>Claude Ship</strong> in beta: the existing Code Review plus two new agents. <strong>PR Steward</strong> pushes fixes for failing CI, merge conflicts and review comments, notes how to undo each one, and is designed not to approve or merge. <strong>Claude Approvals</strong> reads an approval policy the team keeps as a file in the repository and approves routine changes or asks for a human. A new <code>/ship</code> command in Claude Code pushes, opens the PR, reviews it and watches it for up to seven days.</p>
-                  <p>Branch rules still decide what merges, and Anthropic recommends starting Approvals in observe-only mode. Its own figure is that merged PRs on the Claude Code team more than doubled from June to September while the reverted share fell by over 40%; that is the vendor reporting on itself, with review as one layer of a wider process.</p>
-                  <div class="sources"><a href="https://claude.com/resources/articles/introducing-claude-ship">Anthropic</a> &middot; <a href="https://code.claude.com/docs/en/claude-ship">Docs</a> &middot; <span class="via">via TLDR AI (Nov 24), TLDR (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24), Forward Future (Nov 24)</span></div>
-                </article>
+        <article class="story" id="aws-project-c2">
+          <span class="when">2026-11-30</span>
+          <h4><a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss">AWS Project C2 pairs LLMs with automated reasoning and found over 800 bugs across 22 open-source projects</a></h4>
+          <p>AWS described <strong>Project Code Confidence (C2)</strong>, which combines agentic LLMs with automated reasoning, the mathematical-logic tooling AWS uses to prove system properties, to find rare bugs such as race conditions and thread-safety faults that models alone miss. On 22 popular open-source projects it found over 800 bugs, with fixes shared with maintainers, and AWS is also running it on Aurora, DynamoDB and EBS.</p>
+          <p>Access opens to select customers first. The bug count is AWS&rsquo;s own, from projects it chose.</p>
+          <div class="sources"><a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss">Amazon</a> &middot; <span class="via">via TLDR AI (Dec 1)</span></div>
+        </article>
 
         <details>
-          <summary>Earlier in this section (48)</summary>
+          <summary>Earlier in this section (51)</summary>
+
+          <article class="story" id="verified-garbage">
+            <span class="when">2026-11-28</span>
+            <h4><a href="https://verified-garbage.dev/posts/announcing-verified-garbage/">Verified Garbage: an LLM-written cryptography library in assembly, every routine formally proved correct and constant-time</a></h4>
+            <p><strong>Verified Garbage</strong> implements every cryptographic algorithm used by pyca/cryptography in hand-tuned assembly for x86, x86-64, ARMv7, ARM64, PPC64le and RISCV64, and proves in Lean that each routine matches its specification and runs in constant time. LLMs wrote the assembly, the proofs and the optimisations, and it ships as a Rust crate with a rustls provider, benchmarked against OpenSSL 4.1.0 and AWS-LC 5.12.0.</p>
+            <p>The trusted base is the specifications of the algorithms and instruction sets, which LLMs also wrote and humans reviewed; a wrong spec would be proved faithfully. The maintainers call it an experiment and expect scepticism.</p>
+            <div class="sources"><a href="https://verified-garbage.dev/posts/announcing-verified-garbage/">Verified Garbage</a> &middot; <a href="https://crates.io/crates/verified-garbage">crates.io</a> &middot; <span class="via">via TLDR AI (Nov 30)</span></div>
+          </article>
+
+          <article class="story" id="fast-anything">
+            <span class="when">2026-11-26</span>
+            <h4><a href="https://github.com/EL4CTEO/fast-anything">fast-anything has a coding agent port only an app&rsquo;s slowest functions to Rust, then replays 500 recorded calls before enabling the port</a></h4>
+            <p><strong>fast-anything</strong> profiles a Python, Node, Ruby or other app, ranks functions by time and portability, records up to 500 real calls to the chosen one, and hands a coding agent (Claude, Codex or any stdin-reading command) a one-function Rust crate to fill. Nothing is swapped in until every recorded call, plus derived edge cases such as NaN, -0.0 and non-ASCII input, matches the original; a port that is correct but slower per call is not enabled either, and every fifth call is held out of the agent&rsquo;s folder.</p>
+            <p>The README&rsquo;s example is a port that compared bytes instead of characters, which looked right and was caught by 148 of the 500 replayed calls. The swap is one marked block that disables with an environment variable.</p>
+            <div class="sources"><a href="https://github.com/EL4CTEO/fast-anything">GitHub</a> &middot; <span class="via">via AAIF newsletter (Nov 26)</span></div>
+          </article>
+
+          <article class="story" id="claude-ship">
+                    <span class="when">2026-11-24</span>
+                    <h4><a href="https://claude.com/resources/articles/introducing-claude-ship">Claude Ship adds two beta agents that fix a pull request and approve it against a policy file in the repo</a></h4>
+                    <p>Anthropic released <strong>Claude Ship</strong> in beta: the existing Code Review plus two new agents. <strong>PR Steward</strong> pushes fixes for failing CI, merge conflicts and review comments, notes how to undo each one, and is designed not to approve or merge. <strong>Claude Approvals</strong> reads an approval policy the team keeps as a file in the repository and approves routine changes or asks for a human. A new <code>/ship</code> command in Claude Code pushes, opens the PR, reviews it and watches it for up to seven days.</p>
+                    <p>Branch rules still decide what merges, and Anthropic recommends starting Approvals in observe-only mode. Its own figure is that merged PRs on the Claude Code team more than doubled from June to September while the reverted share fell by over 40%; that is the vendor reporting on itself, with review as one layer of a wider process.</p>
+                    <div class="sources"><a href="https://claude.com/resources/articles/introducing-claude-ship">Anthropic</a> &middot; <a href="https://code.claude.com/docs/en/claude-ship">Docs</a> &middot; <span class="via">via TLDR AI (Nov 24), TLDR (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24), Forward Future (Nov 24)</span></div>
+                  </article>
 
           <article class="story" id="ladybird-wpt-agents">
                     <span class="when">2026-11-23</span>
@@ -2072,6 +2105,10 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-01</span><span class="label"><a href="#copilot-code-review-ensemble">GitHub rebuilds Copilot code review around several independent reviewers on complementary models, and adds a Max tier</a></span></li>
+        <li><span class="date">2026-11-30</span><span class="label"><a href="#cursor-becomes-grok-build">Cursor becomes Grok Build after a ground-up rewrite SpaceX says runs 3 to 10&times; faster</a></span></li>
+        <li><span class="date">2026-11-30</span><span class="label"><a href="#claude-security-github-action">Claude Security runs as a GitHub Action that reviews pull requests with verifier agents and can block the merge</a></span></li>
+        <li><span class="date">2026-11-30</span><span class="label"><a href="#aws-project-c2">AWS Project C2 pairs LLMs with automated reasoning and found over 800 bugs across 22 open-source projects</a></span></li>
         <li><span class="date">2026-11-28</span><span class="label"><a href="#verified-garbage">Verified Garbage: an LLM-written cryptography library in assembly, every routine formally proved correct and constant-time</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#fast-anything">fast-anything has a coding agent port only an app&rsquo;s slowest functions to Rust, then replays 500 recorded calls before enabling it</a></span></li>
         <li><span class="date">2026-11-25</span><span class="label"><a href="#gemma-4-tuning-hub">Google&rsquo;s Gemma 4 fine-tuning hub ships 17 guides and a gemma-trainer skill that lets coding agents run tuning jobs locally</a></span></li>

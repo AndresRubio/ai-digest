@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-01</div>
+      <div class="meta">Last updated: 2026-12-02</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 1 addition is a browser that ships its own agent interface. From Safari 27, macOS includes an <a href="#safari-mcp-server">MCP server inside safaridriver</a>, so Claude Code, Codex or Cursor can drive a real Safari with nothing to install; Flavio Copes found 17 tools, no resources or prompts, and tab tools that fail until a controlled window exists. It adds a sixth route to the browser section&rsquo;s list.</p>
         <p>The Nov 30 update adds a rank and no score. NVIDIA&rsquo;s <a href="#nvidia-auto-ontology">Auto Ontology</a>, the semantic layer that hands agents certified business definitions over MCP, CLI or API, now claims first place on the BIRD-Interact and BEAVER text-to-SQL leaderboards. When it shipped on Nov 1 its eval repo held a harness and no results, so this is the first outcome claim; the README shows the rank as badges, and the margin has to be read from the leaderboards.</p>
         <p>The Nov 29 addition says the memory stack matters less than where the memory lands in the prompt. <a href="#bridge-minimal-rag-memory">BRIDGE</a>, from Chicago and Berkeley, is notes, hybrid search and time-ordered rendering with nothing else, and it matches graph and reflection frameworks on three memory benchmarks at 17 to 154&times; fewer tokens than full history. The paper&rsquo;s probes then test whether the agent applies a remembered rule: BRIDGE found the rule every time and the model ignored it, until a pass that copies retrieved rules into a labelled header took rule application from 52.6% to 94.7%. It is the same split the <a href="#graph-rag-reasoning-bottleneck">KET-RAG audit</a> found three days earlier, retrieval succeeding and the answer still failing.</p>
         <p>The Nov 26 addition is an audit of what happens after retrieval. A paper on the graph-RAG system <a href="#graph-rag-reasoning-bottleneck">KET-RAG</a> finds its retriever covers the gold answer in 77 to 91% of multi-hop questions while final accuracy is 35 to 78%, so most errors come from reasoning over context that was already there. Splitting the question into SPARQL-style triple patterns adds up to 14 points, and a graph-walk compression cuts context by about 60%, enough for an 8B model to match an unaugmented 70B at about a twelfth of the cost. The paper dates from March and was surfaced now by AlphaSignal.</p>
         <p>The Nov 24 to 25 cycle widens the protocol and puts a number against the swarm. MCP now carries Skills in public beta, so a server ships its own instructions beside its tools, and Tasks and Elicitation are generally available for background jobs and mid-call approval. Paradigm 3 then tested the multi-agent pattern this page has been filling with: at equal token budgets, swarms finished about six times faster and scored about 7% lower than one agent, and a single agent allowed to restart with a fresh context beat them again. The authors read earlier swarm gains as one agent going stale.</p>
-        <p>The Nov 23 addition is a payment step moving into the call. <a href="#natural-voice">Natural Voice</a> lets a voice agent take card details without handing the caller to a link, with Natural carrying the PCI scope that otherwise covers the model, telephony, transcripts and logs. Its 40% to 80% conversion figure is anecdotal. It follows <a href="#chatgpt-wallet">ChatGPT Wallet</a> and <a href="#gemini-tasks-calls-purchases">Gemini tasks</a>, the other entries this month where an agent completes a purchase.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 23 addition is a payment step moving into the call. <a href="#natural-voice">Natural Voice</a> lets a voice agent take card details without handing the caller to a link, with Natural carrying the PCI scope that otherwise covers the model, telephony, transcripts and logs. Its 40% to 80% conversion figure is anecdotal. It follows <a href="#chatgpt-wallet">ChatGPT Wallet</a> and <a href="#gemini-tasks-calls-purchases">Gemini tasks</a>, the other entries this month where an agent completes a purchase.</p>
           <p>The Nov 18&ndash;20 cycle is the board that lets a team of agents work. Replit&rsquo;s <a href="#replit-agent-swarms">optimization benchmark</a> found 32 Opus agents sped NumPy workloads up 18.9&times; in two hours against 3.7&times; for one, but only on separable work and only when they posted to a shared board; GPT-6-family swarms mostly did no better than a single agent. Vercel shipped that board as a product: <a href="#vercel-board">Board</a> lets agents from different harnesses claim tasks and post results, and Vercel says the v0 factory built on it merges over half its PRs.</p>
           <p>The rest is agents moving into places people already work. Google gave the Gemini Mac app <a href="#gemini-mac-computer-use">computer use</a> in an isolated background window, US-only and on paid plans, and put <a href="#gemini-api-tool-retrieval">Tool Retrieval</a> into the Gemini API so tool schemas load only when needed, with no token figures yet. Nous&rsquo;s <a href="#hermes-enterprise">Hermes Enterprise</a> lands in Teams and Azure sandboxes and lets a team share the skills one person&rsquo;s agent learned.</p>
           <p>The Nov 19 cycle is a manager agent and the plumbing a large team of agents needs. Cognition&rsquo;s <a href="#devin-bots">Devin Bots</a> take a goal, run several Devin agents in parallel and only ping a human for decisions; the 4.5x-more-PRs-per-message figure is Cognition&rsquo;s and comes with no quality measure. Below it, <a href="#kagent-1-0">kagent 1.0</a> sandboxes each Kubernetes agent in gVisor or a microVM with credentials held at the gateway, and an AAIF post shows <a href="#dynamic-tool-retrieval">on-demand tool retrieval</a> cutting input tokens 17&ndash;40% while still finding every required tool for only 45.2% of queries.</p>
@@ -133,7 +134,7 @@
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">19</span></a></li>
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">13</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
-          <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">22</span></a></li>
+          <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">23</span></a></li>
           <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">12</span></a></li>
           <li><a href="#on-device-and-local-agents">On-device &amp; local agents <span class="n">9</span></a></li>
           <li><a href="#agentic-retrieval">Agentic retrieval <span class="n">5</span></a></li>
@@ -1148,7 +1149,15 @@
 
       <section class="topic-section" id="browser-and-computer-use-agents">
         <h3>Browser &amp; computer-use agents</h3>
-        <p class="lead">Five ways an agent drives a browser: infer the page from pixels, call actions a cooperating site publishes, borrow a logged-in profile, compile the site into a deterministic API once, or write code against the DevTools protocol directly. Sites now answer back, some by publishing tools and some, like United, by refusing agents outright.</p>
+        <p class="lead">Six ways an agent drives a browser: infer the page from pixels, call cooperating sites&rsquo; published actions, borrow a logged-in profile, compile the site into an API once, write code against the DevTools protocol, or use an MCP server the browser ships. Sites now answer back, some by publishing tools and some, like United, by refusing agents outright.</p>
+
+        <article class="story" id="safari-mcp-server">
+          <span class="when">2026-12-01</span>
+          <h4><a href="https://flaviocopes.com/safari-mcp/">Safari 27 ships an MCP server inside safaridriver, exposing 17 browser tools to coding agents with nothing to install</a></h4>
+          <p>From Safari 27 (and Technology Preview 247), macOS ships <strong>an MCP server inside <code>/usr/bin/safaridriver</code></strong>, started with <code>--mcp</code>, so Claude Code, Codex or Cursor can drive a real Safari with no npm package, Node runtime or Chromium download. Flavio Copes probed it on macOS 27.2.1: it exposes 17 tools and no resources or prompts, and tab tools can error until a controlled window exists, so a session should open by navigating to a URL.</p>
+          <p>His write-up also compares it with Playwright MCP and Chrome DevTools MCP.</p>
+          <div class="sources"><a href="https://flaviocopes.com/safari-mcp/">Flavio Copes</a> &middot; <span class="via">via TLDR (Dec 1)</span></div>
+        </article>
 
         <article class="story" id="gemini-mac-computer-use">
           <span class="when">2026-11-19</span>
@@ -1165,16 +1174,16 @@
           <div class="sources"><a href="https://github.com/cloudflare/kitesurf">GitHub</a> &middot; <span class="via">via The Code (Nov 17)</span></div>
         </article>
 
-        <article class="story" id="hark-handoff-2">
-          <span class="when">2026-11-16</span>
-          <h4><a href="https://hark.com/articles/introducing-hark-handoff-now-2x-faster">Hark&rsquo;s Handoff&sup2; finishes web tasks about 2&times; faster after RL that penalized latency</a></h4>
-          <p>Hark released <strong>Handoff&sup2;</strong>, the computer-use agent in Hark Pro, trained with reinforcement learning that penalized wasted turns and latency, which taught it to batch actions. It completes <strong>82%</strong> of Hark&rsquo;s 478 internal web tasks, up from 73%, about 2&times; faster end to end than v1, in a dedicated cloud virtual computer per request.</p>
-          <p>Every number is Hark&rsquo;s own, and MarkTechPost notes that 82% still trails Claude Opus 5.5 at max effort by up to five points in the same harness.</p>
-          <div class="sources"><a href="https://hark.com/articles/introducing-hark-handoff-now-2x-faster">Hark</a> &middot; <a href="https://www.marktechpost.com/2026/11/16/hark-handoff-2-computer-use-agent-2x-faster/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Nov 18)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (19)</summary>
+          <summary>Earlier in this section (20)</summary>
+
+          <article class="story" id="hark-handoff-2">
+            <span class="when">2026-11-16</span>
+            <h4><a href="https://hark.com/articles/introducing-hark-handoff-now-2x-faster">Hark&rsquo;s Handoff&sup2; finishes web tasks about 2&times; faster after RL that penalized latency</a></h4>
+            <p>Hark released <strong>Handoff&sup2;</strong>, the computer-use agent in Hark Pro, trained with reinforcement learning that penalized wasted turns and latency, which taught it to batch actions. It completes <strong>82%</strong> of Hark&rsquo;s 478 internal web tasks, up from 73%, about 2&times; faster end to end than v1, in a dedicated cloud virtual computer per request.</p>
+            <p>Every number is Hark&rsquo;s own, and MarkTechPost notes that 82% still trails Claude Opus 5.5 at max effort by up to five points in the same harness.</p>
+            <div class="sources"><a href="https://hark.com/articles/introducing-hark-handoff-now-2x-faster">Hark</a> &middot; <a href="https://www.marktechpost.com/2026/11/16/hark-handoff-2-computer-use-agent-2x-faster/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Nov 18)</span></div>
+          </article>
 
           <article class="story" id="browser-use-1-0">
             <span class="when">2026-11-12</span>
@@ -1928,6 +1937,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-01</span><span class="label"><a href="#safari-mcp-server">Safari 27 ships an MCP server inside safaridriver, exposing 17 browser tools to coding agents with nothing to install</a></span></li>
         <li><span class="date">2026-11-29</span><span class="label"><a href="#bridge-minimal-rag-memory">BRIDGE, a minimal RAG memory, matches heavier agent-memory stacks, and one prompt change lifts rule-following from 52.6% to 94.7%</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#graph-rag-reasoning-bottleneck">An audit of KET-RAG finds retrieval surfaces the answer 77&ndash;91% of the time while reasoning gets 35&ndash;78% right</a></span></li>
         <li><span class="date">2026-11-25</span><span class="label"><a href="#swarms-do-not-raise-the-roof">Paradigm 3: at equal token budgets, agent swarms run about 6&times; faster and score about 7% lower than one agent</a></span></li>

@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-11-27</div>
+      <div class="meta">Last updated: 2026-12-02</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 1 addition carries the pi adapter to a new base and states its limit outright. Hugging Face&rsquo;s harness-hub trained an RL LoRA so <a href="#inkling-2-mini-pi-adapted">Inkling-2-Mini runs leaner under pi</a>: with time to spare it solves the same Terminal-Bench 2.1 tasks with 22% to 33% fewer tool calls and about 40% fewer output tokens, which under a one-hour cap becomes 44.2% to 56.9%. At four hours the gain is not significant, and the card says the adapter makes the model quicker without making it more capable, the plainest statement yet of what training inside the harness buys.</p>
         <p>The Nov 20 to 26 cycle is about where the signal comes from when rollouts fail or the reward can be fooled. <a href="#splice-all-fail-rollouts">SPLICE</a> turns all-fail groups, which give group-relative RL nothing, into training targets by splicing short options into failed trajectories, and beats GRPO by 2.8 to 9.8 points on SWE-bench Verified and BrowseComp-Plus. A <a href="#counterfactual-sql-rewards">counterfactual text-to-SQL reward</a> runs each query on hidden database copies and cuts fully paid reward hacks from 54.1% to 1.9%, though training on it did not raise in-domain accuracy and one seed reversed the result. ByteDance Seed and HKU&rsquo;s <a href="#bytedance-laminar">Laminar</a> decouples rollout, training and weight sync and takes Qwen3-Coder-30B-A3B from 46.6% to 52.2% on SWE-bench Verified. A March study resurfaced on Nov 25 shows <a href="#video-sft-temporal-trap">video fine-tuning eroding image skills</a> until each sample gets its own frame budget.</p>
         <p>The Nov 24 cycle is a recipe carried to new bases and an environment with a clock. Harvey applied its Tenet post-training recipe to four US open-weight models, and Muse Spark Open became the first model past 30% all-pass on Legal Agent Bench, with the other three above 20%; the benchmark and the recipe are both Harvey&rsquo;s. Epochal&rsquo;s Time Portal lets an agent browse the web as it stood on a past date, so forecasting evals and RL environments can run without later information leaking in. Its coverage claim is the company&rsquo;s own.</p>
         <p>The Nov 22 to 24 cycle has a model editing itself and a lab describing the machinery it trains with. In <a href="#selfwrite">SELFWRITE</a>, Qwen3.8-27B writes programs that build low-rank edits to its own weights, and five generations lift held-out maths accuracy from 76.30% to 77.75% without a gradient step; it is one model on one dataset. Microsoft AI&rsquo;s <a href="#mai-rocket">Rocket</a> post describes asynchronous GRPO on Ray with an SGLang fork, post-training MAI Base 2 with no distillation from other labs. Rocket is not released and no score comes with it.</p>
         <p>The Nov 20 update widens the <a href="#qwen3-8-27b-pi-adapted">pi adapter</a> into a method. Hugging Face trained one RL LoRA per harness for pi, Hermes Agent and OpenCode on Qwen3.8-27B and merged the three into a single super-adapter. With pi, Terminal-Bench 2.1 rises from 39% to 55% pass@1 while average tokens per task fall from 2.9K to 1.5K, and the post says scores cannot be compared across harnesses because pi compacts context and the other two do not.</p>
-        <p>The Nov 16&ndash;20 cycle is two ways of improving a 27B model. RadixArk&rsquo;s <a href="#daisyrose-27b">DaisyRose-27B</a> is RL on 1,200 tasks rebuilt around Qwen3.8-27B&rsquo;s own mistakes, doubling its Terminal-Bench 4.1 score from 5.6% to 12.0% while other benchmarks moved 1 to 4 points; the cost claim, 57% less GPU time at 37% MFU, is about the trainer more than the model. A CMU and Stanford paper skips training altogether: an open 27B model <a href="#self-rewriting-weights">rewrites its own weights</a> by reasoning about its failures and gains 6.6 points on unseen problems, though only the largest model in its family manages it.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 16&ndash;20 cycle is two ways of improving a 27B model. RadixArk&rsquo;s <a href="#daisyrose-27b">DaisyRose-27B</a> is RL on 1,200 tasks rebuilt around Qwen3.8-27B&rsquo;s own mistakes, doubling its Terminal-Bench 4.1 score from 5.6% to 12.0% while other benchmarks moved 1 to 4 points; the cost claim, 57% less GPU time at 37% MFU, is about the trainer more than the model. A CMU and Stanford paper skips training altogether: an open 27B model <a href="#self-rewriting-weights">rewrites its own weights</a> by reasoning about its failures and gains 6.6 points on unseen problems, though only the largest model in its family manages it.</p>
           <p>The Nov 19 addition is the training loop as a product. Prime Intellect&rsquo;s <a href="#prime-intellect-model-factory">Model Factory</a> puts RL, supervised fine-tuning, pre-training and inference behind one control plane, with checkpoint recovery and node replacement for long runs, billed per GPU-hour. It is the rl-environment layer this page has watched in open implementations, now offered as a hosted service; no results or prices come with it.</p>
           <p>The Nov 18 cycle is two ways to improve a fixed model without retraining it. Hugging Face&rsquo;s <a href="#qwen3-8-27b-pi-adapted">pi adapter</a> is a rank-32 LoRA trained with RL inside the pi harness that lifts Qwen3.8-27B from 39.2% to 64.7% on SWE-bench Pro with thinking off, the accuracy thinking mode already had at about 4.5&times; fewer tokens. A <a href="#agents-self-improve-unprompted">self-improvement paper</a> gives a frozen agent a budget and note-taking tools and finds capable models invent their own curriculum, with notes that transfer to new games.</p>
           <p>The Nov 17 cycle opens a section on numerical correctness. Google&rsquo;s <a href="#zero-tim">ZERO-TIM</a> makes the sampler&rsquo;s and the trainer&rsquo;s log-probabilities bitwise identical across 64 TPU v5p chips by fixing the order of floating-point reductions, removing at the source the mismatch that score centering corrects for statistically. Brandon Amos&rsquo;s <a href="#divergence-numerical-issues">paper on divergences</a> shows KL and Jensen-Shannon computations losing precision when two distributions nearly match, the regime distillation and RL work in, and supplies stable reformulations. Neither reports what the fix changes in a real training run.</p>
@@ -87,7 +88,7 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#rl-on-black-box-models">RL on black-box models <span class="n">2</span></a></li>
-          <li><a href="#rl-inside-the-agent-harness">RL inside the agent harness <span class="n">6</span></a></li>
+          <li><a href="#rl-inside-the-agent-harness">RL inside the agent harness <span class="n">7</span></a></li>
           <li><a href="#expertise-in-the-training-signal">Expertise in the training signal <span class="n">4</span></a></li>
           <li><a href="#distillation-at-frontier-scale">Distillation at frontier scale <span class="n">6</span></a></li>
           <li><a href="#targeted-post-training-for-failure-modes">Targeted post-training for failure modes <span class="n">8</span></a></li>
@@ -127,6 +128,14 @@
         <h3>RL inside the agent harness</h3>
         <p class="lead">Train in the harness the agent will actually run in, and the policy learns the loop rather than an approximation of it. The catch surfaces here too: model and scaffold optimise the same behaviour, so the order you tune them in changes the result. Ask what each training environment leaves out.</p>
 
+        <article class="story" id="inkling-2-mini-pi-adapted">
+          <span class="when">2026-12-01</span>
+          <h4><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">An RL-trained LoRA for Inkling-2-Mini under the pi harness lifts Terminal-Bench 2.1 from 44.2% to 56.9% under a one-hour limit by doing less work</a></h4>
+          <p>Hugging Face&rsquo;s harness-hub trained a <strong>LoRA adapter for Thinking Machines&rsquo; Inkling-2-Mini</strong> with reinforcement learning in TRL to run as the model behind the pi coding agent. With a generous time budget it solves as many Terminal-Bench 2.1 tasks as the base model with 22% to 33% fewer tool calls and about 40% fewer output tokens; under a one-hour limit per task that becomes 44.2% to 56.9% (avg@3), while at four hours the gain, 58.1% to 61.0%, is not significant.</p>
+          <p>The card says plainly that the adapter does not make the model more capable when time is unlimited. The Code&rsquo;s summary of 25 minutes against 60 does not match the card, which gives 17 to 10 minutes average time to solve on shared tasks.</p>
+          <div class="sources"><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">Hugging Face model card</a> &middot; <span class="via">via The Code (Dec 1)</span></div>
+        </article>
+
         <article class="story" id="daisyrose-27b">
           <span class="when">2026-11-20</span>
           <h4><a href="https://www.radixark.com/blog/daisyrose-27b">RadixArk&rsquo;s DaisyRose-27B doubles Qwen3.8-27B on Terminal-Bench 4.1, 5.6% to 12.0%</a></h4>
@@ -144,15 +153,15 @@
           <div class="sources"><a href="https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted">Hugging Face</a> &middot; <a href="https://www.marktechpost.com/2026/11/18/hugging-face-qwen3-8-27b-pi-adapted-lora/">MarkTechPost</a> &middot; <a href="https://huggingface.co/blog/harness-adapters-at-scale">Hugging Face blog</a> &middot; <span class="via">via MarkTechPost (Nov 18), TLDR AI (Nov 23)</span></div>
         </article>
 
-        <article class="story" id="perplexity-computer-real-world-training">
-          <span class="when">2026-09-23</span>
-          <h4><a href="https://www.perplexity.ai/hub/blog/learning-from-real-world-experience">Perplexity trains Computer on real sessions, user-corrected failures included</a></h4>
-          <p>Perplexity combined <strong>rejection-sampling fine-tuning</strong> on successful sessions with <strong>hint-guided self-distillation</strong> on failures a user corrected, so its Computer agent learns from both halves of production traffic rather than from a synthetic environment. It is the limit case of training in the harness the agent runs in &mdash; the harness is the product. The reported gain is modest and operational: live tool-call failures fell from 2.24% to 1.77% between two trained checkpoints of the same GLM 5.2 base, user dissatisfaction did not move significantly, and the weights are not released.</p>
-          <div class="sources"><a href="https://www.perplexity.ai/hub/blog/learning-from-real-world-experience">Perplexity</a> &middot; <a href="https://arxiv.org/abs/2601.18734">OPSD paper</a> &middot; <span class="via">via TLDR AI (Sep 23), MarkTechPost (Sep 25)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (3)</summary>
+          <summary>Earlier in this section (4)</summary>
+
+          <article class="story" id="perplexity-computer-real-world-training">
+            <span class="when">2026-09-23</span>
+            <h4><a href="https://www.perplexity.ai/hub/blog/learning-from-real-world-experience">Perplexity trains Computer on real sessions, user-corrected failures included</a></h4>
+            <p>Perplexity combined <strong>rejection-sampling fine-tuning</strong> on successful sessions with <strong>hint-guided self-distillation</strong> on failures a user corrected, so its Computer agent learns from both halves of production traffic rather than from a synthetic environment. It is the limit case of training in the harness the agent runs in &mdash; the harness is the product. The reported gain is modest and operational: live tool-call failures fell from 2.24% to 1.77% between two trained checkpoints of the same GLM 5.2 base, user dissatisfaction did not move significantly, and the weights are not released.</p>
+            <div class="sources"><a href="https://www.perplexity.ai/hub/blog/learning-from-real-world-experience">Perplexity</a> &middot; <a href="https://arxiv.org/abs/2601.18734">OPSD paper</a> &middot; <span class="via">via TLDR AI (Sep 23), MarkTechPost (Sep 25)</span></div>
+          </article>
 
           <article class="story" id="salesforce-distillation-harness">
             <span class="when">2026-09-11</span>
@@ -766,6 +775,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-01</span><span class="label"><a href="#inkling-2-mini-pi-adapted">An RL-trained LoRA for Inkling-2-Mini under the pi harness lifts Terminal-Bench 2.1 from 44.2% to 56.9% under a one-hour limit by doing less work</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#counterfactual-sql-rewards">Running text-to-SQL rewards on hidden counterfactual databases cuts fully paid reward hacks from 54.1% to 1.9%</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#splice-all-fail-rollouts">SPLICE trains on groups where every rollout failed by splicing short options into them, beating GRPO by 2.8 to 9.8 points</a></span></li>
         <li><span class="date">2026-11-25</span><span class="label"><a href="#video-sft-temporal-trap">Video fine-tuning degrades image skills in multimodal LLMs; a per-sample frame budget of about 11 frames recovers them</a></span></li>
