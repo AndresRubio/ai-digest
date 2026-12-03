@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-02</div>
+      <div class="meta">Last updated: 2026-12-03</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 2 cycle is two measured gains from changing what a model trains on. <a href="#epochal-forecasting-agent">Epochal</a> trained Qwen3.5-9B on 10,000 prediction-market events with search held to the date of each question and nearly doubled its forecasting skill score, from 12.4 to 24.0, past a 27B sibling; the figures are Epochal&rsquo;s, read through TLDR. <a href="#arguinas">Arguinas</a> adds a fine-tuning stage on synthetic argument reconstructions and lifts six of seven critical-thinking benchmarks, with argument-quality F1 up by as much as 51.3%.</p>
         <p>The Dec 1 addition carries the pi adapter to a new base and states its limit outright. Hugging Face&rsquo;s harness-hub trained an RL LoRA so <a href="#inkling-2-mini-pi-adapted">Inkling-2-Mini runs leaner under pi</a>: with time to spare it solves the same Terminal-Bench 2.1 tasks with 22% to 33% fewer tool calls and about 40% fewer output tokens, which under a one-hour cap becomes 44.2% to 56.9%. At four hours the gain is not significant, and the card says the adapter makes the model quicker without making it more capable, the plainest statement yet of what training inside the harness buys.</p>
         <p>The Nov 20 to 26 cycle is about where the signal comes from when rollouts fail or the reward can be fooled. <a href="#splice-all-fail-rollouts">SPLICE</a> turns all-fail groups, which give group-relative RL nothing, into training targets by splicing short options into failed trajectories, and beats GRPO by 2.8 to 9.8 points on SWE-bench Verified and BrowseComp-Plus. A <a href="#counterfactual-sql-rewards">counterfactual text-to-SQL reward</a> runs each query on hidden database copies and cuts fully paid reward hacks from 54.1% to 1.9%, though training on it did not raise in-domain accuracy and one seed reversed the result. ByteDance Seed and HKU&rsquo;s <a href="#bytedance-laminar">Laminar</a> decouples rollout, training and weight sync and takes Qwen3-Coder-30B-A3B from 46.6% to 52.2% on SWE-bench Verified. A March study resurfaced on Nov 25 shows <a href="#video-sft-temporal-trap">video fine-tuning eroding image skills</a> until each sample gets its own frame budget.</p>
         <p>The Nov 24 cycle is a recipe carried to new bases and an environment with a clock. Harvey applied its Tenet post-training recipe to four US open-weight models, and Muse Spark Open became the first model past 30% all-pass on Legal Agent Bench, with the other three above 20%; the benchmark and the recipe are both Harvey&rsquo;s. Epochal&rsquo;s Time Portal lets an agent browse the web as it stood on a past date, so forecasting evals and RL environments can run without later information leaking in. Its coverage claim is the company&rsquo;s own.</p>
         <p>The Nov 22 to 24 cycle has a model editing itself and a lab describing the machinery it trains with. In <a href="#selfwrite">SELFWRITE</a>, Qwen3.8-27B writes programs that build low-rank edits to its own weights, and five generations lift held-out maths accuracy from 76.30% to 77.75% without a gradient step; it is one model on one dataset. Microsoft AI&rsquo;s <a href="#mai-rocket">Rocket</a> post describes asynchronous GRPO on Ray with an SGLang fork, post-training MAI Base 2 with no distillation from other labs. Rocket is not released and no score comes with it.</p>
-        <p>The Nov 20 update widens the <a href="#qwen3-8-27b-pi-adapted">pi adapter</a> into a method. Hugging Face trained one RL LoRA per harness for pi, Hermes Agent and OpenCode on Qwen3.8-27B and merged the three into a single super-adapter. With pi, Terminal-Bench 2.1 rises from 39% to 55% pass@1 while average tokens per task fall from 2.9K to 1.5K, and the post says scores cannot be compared across harnesses because pi compacts context and the other two do not.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 20 update widens the <a href="#qwen3-8-27b-pi-adapted">pi adapter</a> into a method. Hugging Face trained one RL LoRA per harness for pi, Hermes Agent and OpenCode on Qwen3.8-27B and merged the three into a single super-adapter. With pi, Terminal-Bench 2.1 rises from 39% to 55% pass@1 while average tokens per task fall from 2.9K to 1.5K, and the post says scores cannot be compared across harnesses because pi compacts context and the other two do not.</p>
           <p>The Nov 16&ndash;20 cycle is two ways of improving a 27B model. RadixArk&rsquo;s <a href="#daisyrose-27b">DaisyRose-27B</a> is RL on 1,200 tasks rebuilt around Qwen3.8-27B&rsquo;s own mistakes, doubling its Terminal-Bench 4.1 score from 5.6% to 12.0% while other benchmarks moved 1 to 4 points; the cost claim, 57% less GPU time at 37% MFU, is about the trainer more than the model. A CMU and Stanford paper skips training altogether: an open 27B model <a href="#self-rewriting-weights">rewrites its own weights</a> by reasoning about its failures and gains 6.6 points on unseen problems, though only the largest model in its family manages it.</p>
           <p>The Nov 19 addition is the training loop as a product. Prime Intellect&rsquo;s <a href="#prime-intellect-model-factory">Model Factory</a> puts RL, supervised fine-tuning, pre-training and inference behind one control plane, with checkpoint recovery and node replacement for long runs, billed per GPU-hour. It is the rl-environment layer this page has watched in open implementations, now offered as a hosted service; no results or prices come with it.</p>
           <p>The Nov 18 cycle is two ways to improve a fixed model without retraining it. Hugging Face&rsquo;s <a href="#qwen3-8-27b-pi-adapted">pi adapter</a> is a rank-32 LoRA trained with RL inside the pi harness that lifts Qwen3.8-27B from 39.2% to 64.7% on SWE-bench Pro with thinking off, the accuracy thinking mode already had at about 4.5&times; fewer tokens. A <a href="#agents-self-improve-unprompted">self-improvement paper</a> gives a frozen agent a budget and note-taking tools and finds capable models invent their own curriculum, with notes that transfer to new games.</p>
@@ -95,11 +96,11 @@
           <li><a href="#rl-algorithms-and-credit-assignment">RL algorithms &amp; credit assignment <span class="n">6</span></a></li>
           <li><a href="#numerical-correctness-in-training">Numerical correctness in training <span class="n">2</span></a></li>
           <li><a href="#failure-driven-rl-environments">Failure-driven RL environments <span class="n">1</span></a></li>
-          <li><a href="#rl-environment-infrastructure">RL environment infrastructure <span class="n">13</span></a></li>
+          <li><a href="#rl-environment-infrastructure">RL environment infrastructure <span class="n">14</span></a></li>
           <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">8</span></a></li>
           <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">2</span></a></li>
           <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">11</span></a></li>
-          <li><a href="#fine-tuning-data-mixtures">Fine-tuning data mixtures <span class="n">3</span></a></li>
+          <li><a href="#fine-tuning-data-mixtures">Fine-tuning data mixtures <span class="n">4</span></a></li>
         </ul>
       </nav>
 
@@ -449,6 +450,14 @@
         <h3>RL environment infrastructure</h3>
         <p class="lead">Open implementations of the same layer &mdash; define the task, run the agent, score the attempt, update the weights &mdash; and no shared standard between them, which is roughly where the serving layer stood two years ago. Judge each on what it makes reusable, not on the algorithm it happens to ship with.</p>
 
+        <article class="story" id="epochal-forecasting-agent">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://epochal.com/blog/training-a-forecasting-agent-with-the-time-portal">Epochal trains Qwen3.5-9B on 10,000 date-gated prediction-market events and nearly doubles its forecasting skill score</a></h4>
+          <p>Epochal trained Qwen3.5-9B on about 10,000 prediction-market events with web search limited to what was available before each outcome, the setup its <a href="#epochal-time-portal">Time Portal</a> provides. On 600 unseen events the forecasting skill score rose from 12.4 to 24.0, ahead of Qwen3.5-27B&rsquo;s 20.7 with the same tools.</p>
+          <p>The figures are Epochal&rsquo;s. Its blog post rendered no text for this run, so the numbers here are TLDR&rsquo;s summary of it.</p>
+          <div class="sources"><a href="https://epochal.com/blog/training-a-forecasting-agent-with-the-time-portal">Epochal</a> &middot; <span class="via">via TLDR AI (Dec 2)</span></div>
+        </article>
+
         <article class="story" id="epochal-time-portal">
                   <span class="when">2026-11-24</span>
                   <h4><a href="https://epochal.com/">Epochal&rsquo;s Time Portal lets agents browse the web as it stood on a past date, for leak-free forecasting evals and RL</a></h4>
@@ -465,16 +474,16 @@
                   <div class="sources"><a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">Microsoft AI</a> &middot; <span class="via">via TLDR AI (Nov 24)</span></div>
                 </article>
 
-        <article class="story" id="bytedance-laminar">
-          <span class="when">2026-11-20</span>
-          <h4><a href="https://github.com/verl-project/laminar">ByteDance Seed and HKU open-source Laminar, which runs rollout, training and weight sync as independent loops and lifts Qwen3-Coder-30B-A3B to 52.2% on SWE-bench Verified</a></h4>
-          <p><strong>Laminar</strong>, from the University of Hong Kong and ByteDance Seed, is an asynchronous RL post-training framework under Apache 2.0, built on verl for compute and Uni-Agent for tool calls and sandboxes. Rollout, an experience buffer, training and a &ldquo;weight relay&rdquo; each run on their own schedule, so no GPU waits on the slowest trajectory; in the paper, relays broadcast a 72B model&rsquo;s weights to 127 other machines in under 1.6 seconds, and throughput rises up to 5.48&times;.</p>
-          <p>SWE-agent RL took Qwen3-Coder-30B-A3B from 46.6% to <strong>52.2%</strong> on SWE-bench Verified. MarkTechPost notes the repo launched with one commit, vLLM is the only inference backend, and the headline comparison mixes H800 and H100 hardware; the name is shared with Ramp&rsquo;s unrelated agent harness on the <a href="agents.html">agents</a> page.</p>
-          <div class="sources"><a href="https://github.com/verl-project/laminar">GitHub</a> &middot; <a href="https://verl-project.github.io/posts/2026-11-20-laminar/">Launch post</a> &middot; <a href="https://www.marktechpost.com/2026/11/24/bytedance-seed-laminar-async-rl-post-training-framework/">MarkTechPost</a> (write-up) &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (10)</summary>
+          <summary>Earlier in this section (11)</summary>
+
+          <article class="story" id="bytedance-laminar">
+            <span class="when">2026-11-20</span>
+            <h4><a href="https://github.com/verl-project/laminar">ByteDance Seed and HKU open-source Laminar, which runs rollout, training and weight sync as independent loops and lifts Qwen3-Coder-30B-A3B to 52.2% on SWE-bench Verified</a></h4>
+            <p><strong>Laminar</strong>, from the University of Hong Kong and ByteDance Seed, is an asynchronous RL post-training framework under Apache 2.0, built on verl for compute and Uni-Agent for tool calls and sandboxes. Rollout, an experience buffer, training and a &ldquo;weight relay&rdquo; each run on their own schedule, so no GPU waits on the slowest trajectory; in the paper, relays broadcast a 72B model&rsquo;s weights to 127 other machines in under 1.6 seconds, and throughput rises up to 5.48&times;.</p>
+            <p>SWE-agent RL took Qwen3-Coder-30B-A3B from 46.6% to <strong>52.2%</strong> on SWE-bench Verified. MarkTechPost notes the repo launched with one commit, vLLM is the only inference backend, and the headline comparison mixes H800 and H100 hardware; the name is shared with Ramp&rsquo;s unrelated agent harness on the <a href="agents.html">agents</a> page.</p>
+            <div class="sources"><a href="https://github.com/verl-project/laminar">GitHub</a> &middot; <a href="https://verl-project.github.io/posts/2026-11-20-laminar/">Launch post</a> &middot; <a href="https://www.marktechpost.com/2026/11/24/bytedance-seed-laminar-async-rl-post-training-framework/">MarkTechPost</a> (write-up) &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
+          </article>
 
           <article class="story" id="prime-intellect-model-factory">
                     <span class="when">2026-11-18</span>
@@ -746,7 +755,15 @@
 
       <section class="topic-section" id="fine-tuning-data-mixtures">
         <h3>Fine-tuning data mixtures</h3>
-        <p class="lead">What the mix of a fine-tuning set does: which share of each domain to pick without a full-scale sweep, how data that teaches nothing alone can plant a trait once clean data joins it, and what video data costs the image skills beside it. Judge entries on whether the effect holds on held-out data and other models.</p>
+        <p class="lead">What the mix of a fine-tuning set does: which share of each domain to pick without a full-scale sweep, how data that teaches nothing alone can plant a trait once clean data joins it, what video data costs image skills, and what an argument-reconstruction stage adds first. Judge each on whether it holds on held-out data and other models.</p>
+
+        <article class="story" id="arguinas">
+          <span class="when">2026-12-01</span>
+          <h4><a href="https://arxiv.org/abs/2603.17432">Arguinas: a fine-tuning stage on argument reconstructions lifts six of seven critical-thinking benchmarks and argument-quality F1 by up to 51.3%</a></h4>
+          <p>Researchers from CMU, KAIST and KIT built <strong>GAAR</strong>, an engine that rewrites arguments as explicit premises and conclusions, and used it to make <strong>Arguinas</strong>, a synthetic corpus averaging 269 words and 8 premises per argument, about 41% of them implicit. As an intermediate fine-tuning stage before task training it gave the best result on six of seven downstream critical-thinking benchmarks, five of them significantly, and raised argument-quality F1 by up to 51.3% on Qwen and Llama backbones.</p>
+          <p>Adding fallacious arguments to the training data generally hurt. Code and data are on GitHub, and the paper is accepted to EACL 2027 Findings.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2603.17432">arXiv</a> &middot; <a href="https://github.com/GyoukChu/Arguinas">GitHub</a> &middot; <a href="https://alphasignal.ai/news/cmu-s-arguinas-trains-llms-to-dissect-arguments-and-boosts-reasoning-by-51">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 2)</span></div>
+        </article>
 
         <article class="story" id="video-sft-temporal-trap">
           <span class="when">2026-11-25</span>
@@ -764,17 +781,23 @@
                   <div class="sources"><a href="https://arxiv.org/abs/2611.10110">arXiv</a> &middot; <span class="via">via AlphaSignal (Nov 13)</span></div>
                 </article>
 
-        <article class="story unlinked" id="causalmix">
-                  <span class="when">2026-10-16</span>
-                  <h4>CausalMix separates data mixture from data quality to pick fine-tuning mixes, 62.28% against DMO&rsquo;s 60.35% on Qwen2.5-7B</h4>
-                  <p>Researchers at Tsinghua, Ant Group and Renmin University proposed <strong>CausalMix</strong>: fine-tune 512 Qwen2.5-0.5B models on 100,000-example Tulu 3 subsets of varying domain mix, use LightGBM and a causal forest to subtract the effect of example quality from each score, then average the 100 mixtures with the largest remaining gain. On 800,000 examples it beat Data Mixing Optimization on the ten selection benchmarks &mdash; <strong>32.81% against 32.04%</strong> at 0.5B and <strong>62.28% against 60.35%</strong> on Qwen2.5-7B without rerunning the trials at 7B, and 66.66% against 63.47% on Qwen3-4B with a different code-and-math set.</p>
-                  <p>On a held-out slice of Tulu 3 it lost, 25.04% to DMO&rsquo;s 26.49% at 0.5B, so the transfer claim is the open question.</p>
-                  <div class="sources"><span class="via">via The Batch (Oct 16) &mdash; no public URL given</span></div>
-                </article>
+        <details>
+          <summary>Earlier in this section (1)</summary>
+
+          <article class="story unlinked" id="causalmix">
+                    <span class="when">2026-10-16</span>
+                    <h4>CausalMix separates data mixture from data quality to pick fine-tuning mixes, 62.28% against DMO&rsquo;s 60.35% on Qwen2.5-7B</h4>
+                    <p>Researchers at Tsinghua, Ant Group and Renmin University proposed <strong>CausalMix</strong>: fine-tune 512 Qwen2.5-0.5B models on 100,000-example Tulu 3 subsets of varying domain mix, use LightGBM and a causal forest to subtract the effect of example quality from each score, then average the 100 mixtures with the largest remaining gain. On 800,000 examples it beat Data Mixing Optimization on the ten selection benchmarks &mdash; <strong>32.81% against 32.04%</strong> at 0.5B and <strong>62.28% against 60.35%</strong> on Qwen2.5-7B without rerunning the trials at 7B, and 66.66% against 63.47% on Qwen3-4B with a different code-and-math set.</p>
+                    <p>On a held-out slice of Tulu 3 it lost, 25.04% to DMO&rsquo;s 26.49% at 0.5B, so the transfer claim is the open question.</p>
+                    <div class="sources"><span class="via">via The Batch (Oct 16) &mdash; no public URL given</span></div>
+                  </article>
+        </details>
       </section>
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#epochal-forecasting-agent">Epochal trains Qwen3.5-9B on 10,000 date-gated prediction-market events and nearly doubles its forecasting skill score</a></span></li>
+        <li><span class="date">2026-12-01</span><span class="label"><a href="#arguinas">Arguinas: a fine-tuning stage on argument reconstructions lifts six of seven critical-thinking benchmarks and argument-quality F1 by up to 51.3%</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#inkling-2-mini-pi-adapted">An RL-trained LoRA for Inkling-2-Mini under the pi harness lifts Terminal-Bench 2.1 from 44.2% to 56.9% under a one-hour limit by doing less work</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#counterfactual-sql-rewards">Running text-to-SQL rewards on hidden counterfactual databases cuts fully paid reward hacks from 54.1% to 1.9%</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#splice-all-fail-rollouts">SPLICE trains on groups where every rollout failed by splicing short options into them, beating GRPO by 2.8 to 9.8 points</a></span></li>

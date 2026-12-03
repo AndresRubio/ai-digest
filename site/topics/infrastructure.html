@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-02</div>
+      <div class="meta">Last updated: 2026-12-03</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 2 cycle prices three layers of the stack. <a href="#rightnow-mini">RightNow Mini</a> gets 2.83x single-stream throughput from unchanged Inkling 2 Mini weights by drafting tokens with a helper model, and a deep mode that votes over up to 32 attempts lifts SWE-bench Verified from 75 to 92 of 100. <a href="#doordash-search-grounding">DoorDash</a> took search grounding from $7.90 to $0.11 per 1,000 queries by moving search out of the model provider and caching it behind an MCP gateway, with accuracy slightly up. At the far end, Nvidia&rsquo;s <a href="#nvidia-kyber-galaxy">Kyber Galaxy</a> puts 72 Rubin GPUs in a box sized for a SpaceX launch next year, with no power or cost figures yet.</p>
         <p>The Dec 1 addition makes a deployment option concrete. Belfort&rsquo;s <a href="#belfort-bel-0">Bel-0</a> runs Llama 3.1 8B on data encrypted on the user&rsquo;s device, so neither Belfort nor the cloud provider can read prompt or answer, at two tokens per second, which Belfort says is over 20 times the best academic prototype. That is demo speed on an 8B model, but it moves the &ldquo;host that cannot read the request&rdquo; option in Enterprise deployment patterns from a contract promise to a property of the computation.</p>
         <p>The Nov 26 to 27 additions are a stability promise and a spending curve. <a href="#llama-cpp-1-0">llama.cpp and ggml reached 1.0.0</a>, which means a breaking change to the C API now costs a major version; for the apps built on the library that is the news, more than any feature in the release. <a href="#openrouter-jevons-elasticity">OpenRouter&rsquo;s usage data</a> shows token volume up 44&times; this year against spend up 7.6&times;, with price elasticity down from about 5.5 in the first half to 1.2 this quarter. Buyers are taking price cuts as more tokens on a flat budget. The measure has dipped to 1 twice before and recovered with new model launches.</p>
         <p>The Nov 26 addition is a draft model that stores nothing. Tencent&rsquo;s <a href="#dfly2">DFly2</a> is a 0.85B drafter that reads the target&rsquo;s own sparse KV cache and attends only to the positions the target&rsquo;s indexer already chose, so it adds no draft memory. Tencent reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K, and 1.73 times as many requests in the same memory at 32K. The weakest case is 3.9% over the DSpark baseline, and every figure is Tencent&rsquo;s own, measured on H20 GPUs.</p>
         <p>The Nov 24 additions are two serving packages for narrow jobs. vLLM-GR puts generative recommendation models on the vLLM stack and runs the whole beam search inside one request, sharing the cached user history across candidates, on NVIDIA GPUs and Ascend NPUs; the announcement gives no speed figure. Basalt packs Qwen3.8-Flash-Next and everything it needs into one file for Blackwell GPUs, keeps hot experts in VRAM and spills the rest, and reports 600 to 760 tokens per second on structured output on two consumer cards. That one is a single developer&rsquo;s release.</p>
-        <p>The Nov 24 addition is a claim to hold at arm&rsquo;s length. Architect Labs says its agents designed <a href="#frostbite-cpu">Frostbite</a>, a processor architecture averaging 4.59 times the performance per watt of a conventional core across 25 programs. It exists only in simulation and runs a new language instead of x86 or Arm software. It sits beside <a href="#openai-chip-design-models">OpenAI&rsquo;s chip-design work</a> as a second report of models designing silicon, and this one has not reached hardware.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 24 addition is a claim to hold at arm&rsquo;s length. Architect Labs says its agents designed <a href="#frostbite-cpu">Frostbite</a>, a processor architecture averaging 4.59 times the performance per watt of a conventional core across 25 programs. It exists only in simulation and runs a new language instead of x86 or Arm software. It sits beside <a href="#openai-chip-design-models">OpenAI&rsquo;s chip-design work</a> as a second report of models designing silicon, and this one has not reached hardware.</p>
           <p>The Nov 18&ndash;19 cycle is two ways around a limit. A proposed <a href="#transformers-experts-offload">experts_offload</a> option in Transformers streams a 180B MoE&rsquo;s experts from SSD so it runs on a 32GB Mac, within 6% of a specialised runtime by the author&rsquo;s measure, and Perplexity&rsquo;s <a href="#perplexity-orchestrator">Orchestrator</a> puts 45+ models behind one key and retries a failed provider on another host, still in private preview. <a href="#suncatcher">Suncatcher</a> now has a launch vehicle: Blue Origin&rsquo;s New Glenn, targeted for Q1 2029.</p>
           <p>The Nov 19 cycle points models at the hardware and at the router. OpenAI says its models <a href="#openai-chip-design-models">cut 10&ndash;13% of circuit area</a> on its own Jalape&ntilde;o chip and found up to 14% power, performance and area on an AMD GPU, with some changes already in a design sent to the fab; the figures are the two companies&rsquo; own. Edgee&rsquo;s <a href="#ski-rental-model-switching">ski-rental framing</a> adds a second routing decision to the one this page already tracks: not which model takes a request, but when a running agent session should pay to switch.</p>
           <p>The Nov 18 cycle splits work across hardware. <a href="#cerebras-disaggregated-inference">Cerebras</a> now runs prefill on GPUs and decode on its own systems for five times the tokens per megawatt, against an unstated baseline. NVIDIA&rsquo;s <a href="#nvidia-sparse-attention-codesign">sparse-attention post</a> shows where the cost of skipping keys went: the indexer and Top-k are 47% of a DeepSeek V3.2 prefill layer at 128K tokens, and its Top-k kernel is 2.1&ndash;2.4&times; faster than a radix select. The <a href="#hf-inference-providers-openrouter">Hugging Face&ndash;OpenRouter</a> entry gains its terms: automatic retries, and no more custom provider keys for language models.</p>
@@ -121,10 +122,10 @@
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">4</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">11</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">10</span></a></li>
-          <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">3</span></a></li>
-          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">34</span></a></li>
+          <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">4</span></a></li>
+          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">35</span></a></li>
           <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">12</span></a></li>
-          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">13</span></a></li>
+          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">14</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
           <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">26</span></a></li>
@@ -657,7 +658,15 @@
 
       <section class="topic-section" id="parallel-and-diffusion-decoding">
         <h3>Parallel &amp; diffusion decoding</h3>
-        <p class="lead">Autoregressive decode emits one token per step and is bound by memory bandwidth. All three entries emit more than one, shifting the bottleneck toward compute: a local runner by default, a block generator that corrects itself, a single-pass block drafter for speculative decoding. Output quality is what the block generator still owes.</p>
+        <p class="lead">Autoregressive decode emits one token per step and is bound by memory bandwidth. All four entries emit more than one, shifting the bottleneck toward compute: a local runner by default, a block generator that corrects itself, a single-pass block drafter, and an engine drafting ahead for an unchanged open model. Output quality is what the block generator still owes.</p>
+
+        <article class="story" id="rightnow-mini">
+          <span class="when">2026-12-01</span>
+          <h4><a href="https://huggingface.co/RightNowAI/RightNow-Mini">RightNow Mini serves unchanged Inkling 2 Mini weights 2.83x faster on one GPU and fixes 92 of 100 SWE-bench Verified tasks in deep mode</a></h4>
+          <p>RightNow AI&rsquo;s <strong>RightNow Mini</strong> wraps the original <a href="model-releases.html#inkling-2-mini">Inkling 2 Mini</a> weights in a one-script OpenAI-compatible server that drafts several tokens ahead with a small helper model and has Inkling check each one: 729.6 tokens per second on one stream against 257.7 for the stock setup, and 10,323 against 6,579 across 64 streams. A separate deep mode runs a coding task up to 32 times and keeps the patch most runs agree on, taking SWE-bench Verified from 75 to 92 of 100 tasks with no test suite or second model.</p>
+          <p>The single-attempt score is unchanged because the weights are. Everything is Apache-2.0 with the raw results, all measured by RightNow on 2026-12-01.</p>
+          <div class="sources"><a href="https://huggingface.co/RightNowAI/RightNow-Mini">Hugging Face (RightNowAI/RightNow-Mini)</a> &middot; <span class="via">via TLDR AI (Dec 2)</span></div>
+        </article>
 
         <article class="story" id="flashmap">
           <span class="when">2026-10-28</span>
@@ -675,18 +684,30 @@
           <div class="sources"><span class="via">via Ollama newsletter &mdash; no public URL given</span></div>
         </article>
 
-        <article class="story unlinked" id="diffusiongemma">
-          <span class="when">2026-06-13</span>
-          <h4>DiffusionGemma decodes 256-token blocks in parallel at 1,000+ tokens per second on an H100</h4>
-          <p>Google&rsquo;s experimental DiffusionGemma, a 26B MoE, generates 256-token blocks in parallel using bidirectional attention plus iterative self-correction, moving the decode bottleneck from memory bandwidth to compute. It reaches 1,000+ tok/s on an H100 and 700+ on a consumer RTX 5090 &mdash; up to 4&times; faster than autoregressive generation, that multiple being a ceiling rather than a typical case.</p>
-          <p>The trade-off today is output quality, which sits below standard Gemma 4, and it is an experimental release. At this throughput on consumer hardware it is a meaningful proof of concept; if quality closes, parallel decoding becomes a serious option for latency-sensitive serving. (Model detail on the <a href="model-releases.html">Model releases</a> page.)</p>
-          <div class="sources"><span class="via">via MarkTechPost AI Intelligence Brief &mdash; no public URL given</span></div>
-        </article>
+        <details>
+          <summary>Earlier in this section (1)</summary>
+
+          <article class="story unlinked" id="diffusiongemma">
+            <span class="when">2026-06-13</span>
+            <h4>DiffusionGemma decodes 256-token blocks in parallel at 1,000+ tokens per second on an H100</h4>
+            <p>Google&rsquo;s experimental DiffusionGemma, a 26B MoE, generates 256-token blocks in parallel using bidirectional attention plus iterative self-correction, moving the decode bottleneck from memory bandwidth to compute. It reaches 1,000+ tok/s on an H100 and 700+ on a consumer RTX 5090 &mdash; up to 4&times; faster than autoregressive generation, that multiple being a ceiling rather than a typical case.</p>
+            <p>The trade-off today is output quality, which sits below standard Gemma 4, and it is an experimental release. At this throughput on consumer hardware it is a meaningful proof of concept; if quality closes, parallel decoding becomes a serious option for latency-sensitive serving. (Model detail on the <a href="model-releases.html">Model releases</a> page.)</p>
+            <div class="sources"><span class="via">via MarkTechPost AI Intelligence Brief &mdash; no public URL given</span></div>
+          </article>
+        </details>
       </section>
 
       <section class="topic-section" id="compute-and-ai-factories">
         <h3>Compute &amp; AI factories</h3>
         <p class="lead">Compute is the easy part. What binds here is memory &mdash; on-chip, commodity, or absent from retail &mdash; then grid capacity, air-cooled floor space, and someone willing to carry the financing. At the far end sits the serving cost a crawled site pays for content it gave away. The constraint keeps moving off the die.</p>
+
+        <article class="story" id="nvidia-kyber-galaxy">
+          <span class="when">2026-12-01</span>
+          <h4><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">Nvidia&rsquo;s Kyber Galaxy packs 72 Rubin GPUs and 32 Vera CPUs into a third-size box for orbit, launching with SpaceX next year</a></h4>
+          <p>Nvidia says <strong>Kyber Galaxy</strong>, 72 Rubin GPUs and 32 Vera CPUs with redesigned thermal, mechanical and electrical systems, is about one-third the size of the equivalent Kyber rack on Earth so it fits a commercial launch payload. It goes to orbit with SpaceX next year, and Nvidia&rsquo;s Ian Buck pitched orbital data centers as extra inference capacity running on unlimited solar power.</p>
+          <p>The report carries no power, cost-per-GPU or link-latency figures.</p>
+          <div class="sources"><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">CNBC (news report)</a> &middot; <span class="via">via TLDR (Dec 2), Forward Future (Dec 2)</span></div>
+        </article>
 
         <article class="story" id="frostbite-cpu">
           <span class="when">2026-11-24</span>
@@ -704,15 +725,15 @@
           <div class="sources"><a href="https://openai.com/index/advancing-chip-design-with-our-models/">OpenAI</a> &middot; <span class="via">via TLDR AI (Nov 19), AlphaSignal (Nov 19)</span></div>
         </article>
 
-        <article class="story" id="vera-rubin-nvl72-mlperf-training">
-          <span class="when">2026-11-17</span>
-          <h4><a href="https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/">Vera Rubin NVL72 debuts in MLPerf Training v6.1 at up to 2&times; GB300 per GPU</a></h4>
-          <p>NVIDIA&rsquo;s <strong>Vera Rubin NVL72</strong> made its first MLPerf Training appearance in v6.1, where NVIDIA reports up to 2&times; the per-GPU performance of GB300 NVL72. DeepSeek-V3 training time fell from about 16 minutes to about 4 at 97% scaling efficiency. These are NVIDIA&rsquo;s submissions as relayed by MarkTechPost, which does not say which other vendors submitted.</p>
-          <div class="sources"><a href="https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/">NVIDIA</a> &middot; <span class="via">via MarkTechPost (Nov 17)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (31)</summary>
+          <summary>Earlier in this section (32)</summary>
+
+          <article class="story" id="vera-rubin-nvl72-mlperf-training">
+            <span class="when">2026-11-17</span>
+            <h4><a href="https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/">Vera Rubin NVL72 debuts in MLPerf Training v6.1 at up to 2&times; GB300 per GPU</a></h4>
+            <p>NVIDIA&rsquo;s <strong>Vera Rubin NVL72</strong> made its first MLPerf Training appearance in v6.1, where NVIDIA reports up to 2&times; the per-GPU performance of GB300 NVL72. DeepSeek-V3 training time fell from about 16 minutes to about 4 at 97% scaling efficiency. These are NVIDIA&rsquo;s submissions as relayed by MarkTechPost, which does not say which other vendors submitted.</p>
+            <div class="sources"><a href="https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/">NVIDIA</a> &middot; <span class="via">via MarkTechPost (Nov 17)</span></div>
+          </article>
 
           <article class="story" id="nvidia-rubin-hpc">
             <span class="when">2026-11-17</span>
@@ -1068,6 +1089,14 @@
         <h3>Cache &amp; context economics</h3>
         <p class="lead">For a long agent run the rate on the model card is nearly irrelevant: the bill is set by what gets re-read, at the cached rate or the fresh one. These entries make that visible, shrink it, route around it &mdash; and then point out that the hit is asserted by the party billing you.</p>
 
+        <article class="story" id="doordash-search-grounding">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash cut LLM search-grounding costs 98%, from $7.90 to $0.11 per 1,000 queries, by moving search behind an MCP gateway</a></h4>
+          <p>DoorDash&rsquo;s query-intent model had used its provider&rsquo;s built-in search grounding at $7.90 per 1,000 queries, with no choice of search provider, no reuse of results and no per-query cost view. The team moved search behind a shared MCP gateway with cheaper providers added by YAML and automatic fallback, an exact cache and then a semantic cache in front of every paid search, one cache for all agents, and six results per query where ten had been used.</p>
+          <p>Search now costs $0.11 per 1,000 queries and accuracy rose from 93.4% to 93.9%, per DoorDash. The engineering post sat behind a bot check for this run, so these figures are The Code&rsquo;s reading of it.</p>
+          <div class="sources"><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash Engineering</a> &middot; <span class="via">via The Code (Dec 2)</span></div>
+        </article>
+
         <article class="story" id="apify-toon-removal">
           <span class="when">2026-11-05</span>
           <h4><a href="https://aaif.io/blog/we-added-toon-to-our-mcp-server-then-removed-it">Apify added TOON to its MCP server and removed it after 30 days: its busiest payload cost 11.7% more tokens</a></h4>
@@ -1084,16 +1113,16 @@
           <div class="sources"><a href="https://minimaxir.com/2026/10/cheap-llms/">Max Woolf</a> &middot; <span class="via">via The Code (Nov 4)</span></div>
         </article>
 
-        <article class="story" id="claude-message-threads">
-          <span class="when">2026-11-03</span>
-          <h4><a href="https://claude.com/resources/articles/message-threads">Claude Message Threads cut long-context time to first token about 35% by keeping the conversation server-side</a></h4>
-          <p>The Messages API now has <strong>Message Threads</strong> in public beta: a client sends only new messages plus the previous response ID instead of the whole history. AlphaSignal reports a coding agent&rsquo;s roughly <strong>800 KB request dropping to 1.8 KB</strong>, and median time to first token falls about <strong>35%</strong> on requests of 500K to 1M tokens, with token usage and rates unchanged.</p>
-          <p>Threads are encrypted in memory, never written to disk, and expire 5 minutes after the last request, so a client still has to keep its own history as a backup. The gain is latency, and the bill stays where it was.</p>
-          <div class="sources"><a href="https://claude.com/resources/articles/message-threads">Anthropic</a> &middot; <span class="via">via TLDR AI (Nov 3), AlphaSignal (Nov 3)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (10)</summary>
+          <summary>Earlier in this section (11)</summary>
+
+          <article class="story" id="claude-message-threads">
+            <span class="when">2026-11-03</span>
+            <h4><a href="https://claude.com/resources/articles/message-threads">Claude Message Threads cut long-context time to first token about 35% by keeping the conversation server-side</a></h4>
+            <p>The Messages API now has <strong>Message Threads</strong> in public beta: a client sends only new messages plus the previous response ID instead of the whole history. AlphaSignal reports a coding agent&rsquo;s roughly <strong>800 KB request dropping to 1.8 KB</strong>, and median time to first token falls about <strong>35%</strong> on requests of 500K to 1M tokens, with token usage and rates unchanged.</p>
+            <p>Threads are encrypted in memory, never written to disk, and expire 5 minutes after the last request, so a client still has to keep its own history as a backup. The gain is latency, and the bill stays where it was.</p>
+            <div class="sources"><a href="https://claude.com/resources/articles/message-threads">Anthropic</a> &middot; <span class="via">via TLDR AI (Nov 3), AlphaSignal (Nov 3)</span></div>
+          </article>
 
           <article class="story" id="tsinghua-akv">
             <span class="when">2026-10-26</span>
@@ -1554,6 +1583,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#doordash-search-grounding">DoorDash cut LLM search-grounding costs 98%, from $7.90 to $0.11 per 1,000 queries, by moving search behind an MCP gateway</a></span></li>
+        <li><span class="date">2026-12-01</span><span class="label"><a href="#nvidia-kyber-galaxy">Nvidia&rsquo;s Kyber Galaxy packs 72 Rubin GPUs and 32 Vera CPUs into a third-size box for orbit, launching with SpaceX next year</a></span></li>
+        <li><span class="date">2026-12-01</span><span class="label"><a href="#rightnow-mini">RightNow Mini serves unchanged Inkling 2 Mini weights 2.83x faster on one GPU and fixes 92 of 100 SWE-bench Verified tasks in deep mode</a></span></li>
         <li><span class="date">2026-11-30</span><span class="label"><a href="#belfort-bel-0">Belfort&rsquo;s Bel-0 runs Llama 3.1 8B entirely on encrypted data, at two tokens per second</a></span></li>
         <li><span class="date">2026-11-27</span><span class="label"><a href="#llama-cpp-1-0">llama.cpp and ggml reach 1.0.0 and tie breaking C API changes to major versions</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#openrouter-jevons-elasticity">OpenRouter: token volume is up 44x in 2026 while spend is up 7.6x, and price elasticity has fallen to 1.2</a></span></li>
