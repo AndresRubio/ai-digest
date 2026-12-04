@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-03</div>
+      <div class="meta">Last updated: 2026-12-04</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 3 addition moves a closed frontier model into the customer&rsquo;s building. Through AWS AI Factories, <a href="#claude-on-premises-aws-ai-factories">Claude runs on-premises</a> for the first time: the customer provides space and power, AWS runs the hardware, requests go through the usual Bedrock API, and AWS says its Nitro v7 chip keeps Amazon and Anthropic staff away from the data. It takes a slot that open weights held alone for regulated buyers, at the price of a three-to-six-month install and per-site pricing.</p>
         <p>The Dec 2 cycle prices three layers of the stack. <a href="#rightnow-mini">RightNow Mini</a> gets 2.83x single-stream throughput from unchanged Inkling 2 Mini weights by drafting tokens with a helper model, and a deep mode that votes over up to 32 attempts lifts SWE-bench Verified from 75 to 92 of 100. <a href="#doordash-search-grounding">DoorDash</a> took search grounding from $7.90 to $0.11 per 1,000 queries by moving search out of the model provider and caching it behind an MCP gateway, with accuracy slightly up. At the far end, Nvidia&rsquo;s <a href="#nvidia-kyber-galaxy">Kyber Galaxy</a> puts 72 Rubin GPUs in a box sized for a SpaceX launch next year, with no power or cost figures yet.</p>
         <p>The Dec 1 addition makes a deployment option concrete. Belfort&rsquo;s <a href="#belfort-bel-0">Bel-0</a> runs Llama 3.1 8B on data encrypted on the user&rsquo;s device, so neither Belfort nor the cloud provider can read prompt or answer, at two tokens per second, which Belfort says is over 20 times the best academic prototype. That is demo speed on an 8B model, but it moves the &ldquo;host that cannot read the request&rdquo; option in Enterprise deployment patterns from a contract promise to a property of the computation.</p>
         <p>The Nov 26 to 27 additions are a stability promise and a spending curve. <a href="#llama-cpp-1-0">llama.cpp and ggml reached 1.0.0</a>, which means a breaking change to the C API now costs a major version; for the apps built on the library that is the news, more than any feature in the release. <a href="#openrouter-jevons-elasticity">OpenRouter&rsquo;s usage data</a> shows token volume up 44&times; this year against spend up 7.6&times;, with price elasticity down from about 5.5 in the first half to 1.2 this quarter. Buyers are taking price cuts as more tokens on a flat budget. The measure has dipped to 1 twice before and recovered with new model launches.</p>
         <p>The Nov 26 addition is a draft model that stores nothing. Tencent&rsquo;s <a href="#dfly2">DFly2</a> is a 0.85B drafter that reads the target&rsquo;s own sparse KV cache and attends only to the positions the target&rsquo;s indexer already chose, so it adds no draft memory. Tencent reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K, and 1.73 times as many requests in the same memory at 32K. The weakest case is 3.9% over the DSpark baseline, and every figure is Tencent&rsquo;s own, measured on H20 GPUs.</p>
-        <p>The Nov 24 additions are two serving packages for narrow jobs. vLLM-GR puts generative recommendation models on the vLLM stack and runs the whole beam search inside one request, sharing the cached user history across candidates, on NVIDIA GPUs and Ascend NPUs; the announcement gives no speed figure. Basalt packs Qwen3.8-Flash-Next and everything it needs into one file for Blackwell GPUs, keeps hot experts in VRAM and spills the rest, and reports 600 to 760 tokens per second on structured output on two consumer cards. That one is a single developer&rsquo;s release.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 24 additions are two serving packages for narrow jobs. vLLM-GR puts generative recommendation models on the vLLM stack and runs the whole beam search inside one request, sharing the cached user history across candidates, on NVIDIA GPUs and Ascend NPUs; the announcement gives no speed figure. Basalt packs Qwen3.8-Flash-Next and everything it needs into one file for Blackwell GPUs, keeps hot experts in VRAM and spills the rest, and reports 600 to 760 tokens per second on structured output on two consumer cards. That one is a single developer&rsquo;s release.</p>
           <p>The Nov 24 addition is a claim to hold at arm&rsquo;s length. Architect Labs says its agents designed <a href="#frostbite-cpu">Frostbite</a>, a processor architecture averaging 4.59 times the performance per watt of a conventional core across 25 programs. It exists only in simulation and runs a new language instead of x86 or Arm software. It sits beside <a href="#openai-chip-design-models">OpenAI&rsquo;s chip-design work</a> as a second report of models designing silicon, and this one has not reached hardware.</p>
           <p>The Nov 18&ndash;19 cycle is two ways around a limit. A proposed <a href="#transformers-experts-offload">experts_offload</a> option in Transformers streams a 180B MoE&rsquo;s experts from SSD so it runs on a 32GB Mac, within 6% of a specialised runtime by the author&rsquo;s measure, and Perplexity&rsquo;s <a href="#perplexity-orchestrator">Orchestrator</a> puts 45+ models behind one key and retries a failed provider on another host, still in private preview. <a href="#suncatcher">Suncatcher</a> now has a launch vehicle: Blue Origin&rsquo;s New Glenn, targeted for Q1 2029.</p>
           <p>The Nov 19 cycle points models at the hardware and at the router. OpenAI says its models <a href="#openai-chip-design-models">cut 10&ndash;13% of circuit area</a> on its own Jalape&ntilde;o chip and found up to 14% power, performance and area on an AMD GPU, with some changes already in a design sent to the fab; the figures are the two companies&rsquo; own. Edgee&rsquo;s <a href="#ski-rental-model-switching">ski-rental framing</a> adds a second routing decision to the one this page already tracks: not which model takes a request, but when a running agent session should pay to switch.</p>
@@ -128,7 +129,7 @@
           <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">14</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
-          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">26</span></a></li>
+          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">27</span></a></li>
           <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">7</span></a></li>
           <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">1</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
@@ -1287,6 +1288,14 @@
         <h3>Enterprise deployment patterns</h3>
         <p class="lead">An AI bill is engineered down rather than negotiated down. Routing, a gateway that can refuse, an hour-long cache and a cheaper tier appear here, beside agents that generate their own retries and quintuple an invoice. Under them sit the deployment choices (self-host, call, or call a host that cannot read the request) and what each hop costs in latency.</p>
 
+        <article class="story" id="claude-on-premises-aws-ai-factories">
+          <span class="when">2026-12-03</span>
+          <h4><a href="https://alphasignal.ai/news/anthropic-brings-claude-inside-corporate-data-centers-for-the-first-time">Claude runs inside customer data centres through AWS AI Factories, with Nitro v7 keeping Amazon and Anthropic out of the data</a></h4>
+          <p>AWS and Anthropic will put <strong>Claude</strong> Opus, Sonnet, Haiku and Fable inside customer-owned data centres through AWS AI Factories, the first time Claude runs outside AWS&rsquo;s cloud: the customer supplies the building and power, AWS installs and manages the hardware, and requests use the same Bedrock API without prompts or outputs leaving the site. AWS says its Nitro v7 chip enforces zero operator access, blocking both Amazon and Anthropic staff from customer data, and Claude Managed Agents for Bedrock entered public preview alongside it.</p>
+          <p>Deployment takes about three to six months after site handover, pricing is set per site, and Akbank, Forlex and Petrobras are named as early candidates.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/anthropic-brings-claude-inside-corporate-data-centers-for-the-first-time">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 3)</span></div>
+        </article>
+
         <article class="story" id="belfort-bel-0">
           <span class="when">2026-11-30</span>
           <h4><a href="https://belfortlabs.com/blog/bel-0">Belfort&rsquo;s Bel-0 runs Llama 3.1 8B entirely on encrypted data, at two tokens per second</a></h4>
@@ -1303,17 +1312,16 @@
           <div class="sources"><a href="https://openrouter.ai/blog/insights/is-jevons-paradox-holding/">OpenRouter</a> &middot; <span class="via">via TLDR (Nov 27)</span></div>
         </article>
 
-        <article class="story" id="perplexity-orchestrator">
-          <span class="when">2026-11-19</span>
-          <h4><a href="https://www.marktechpost.com/2026/11/19/perplexity-orchestrator-api-failover-model-routing/">Perplexity&rsquo;s Orchestrator puts 45+ models behind one API key and retries a failed provider elsewhere</a></h4>
-          <p>Perplexity launched <strong>Orchestrator</strong>, an API that fronts more than 45 models with one key and, when a provider goes down, retries the same model on another host, such as moving a Claude call from Anthropic to Bedrock. It accepts the OpenAI and Anthropic SDKs, so switching is a base-URL change.</p>
-          <p>It is in private preview, and automatic routing between models is itself still a preview feature.</p>
-          <div class="sources"><a href="https://www.marktechpost.com/2026/11/19/perplexity-orchestrator-api-failover-model-routing/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Nov 20)</span></div>
-        </article>
-
-
         <details>
-          <summary>Earlier in this section (23)</summary>
+          <summary>Earlier in this section (24)</summary>
+
+          <article class="story" id="perplexity-orchestrator">
+            <span class="when">2026-11-19</span>
+            <h4><a href="https://www.marktechpost.com/2026/11/19/perplexity-orchestrator-api-failover-model-routing/">Perplexity&rsquo;s Orchestrator puts 45+ models behind one API key and retries a failed provider elsewhere</a></h4>
+            <p>Perplexity launched <strong>Orchestrator</strong>, an API that fronts more than 45 models with one key and, when a provider goes down, retries the same model on another host, such as moving a Claude call from Anthropic to Bedrock. It accepts the OpenAI and Anthropic SDKs, so switching is a base-URL change.</p>
+            <p>It is in private preview, and automatic routing between models is itself still a preview feature.</p>
+            <div class="sources"><a href="https://www.marktechpost.com/2026/11/19/perplexity-orchestrator-api-failover-model-routing/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Nov 20)</span></div>
+          </article>
 
           <article class="story" id="ski-rental-model-switching">
             <span class="when">2026-11-18</span>
@@ -1583,6 +1591,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-03</span><span class="label"><a href="#claude-on-premises-aws-ai-factories">Claude runs inside customer data centres through AWS AI Factories, with Nitro v7 keeping Amazon and Anthropic out of the data</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#doordash-search-grounding">DoorDash cut LLM search-grounding costs 98%, from $7.90 to $0.11 per 1,000 queries, by moving search behind an MCP gateway</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#nvidia-kyber-galaxy">Nvidia&rsquo;s Kyber Galaxy packs 72 Rubin GPUs and 32 Vera CPUs into a third-size box for orbit, launching with SpaceX next year</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#rightnow-mini">RightNow Mini serves unchanged Inkling 2 Mini weights 2.83x faster on one GPU and fixes 92 of 100 SWE-bench Verified tasks in deep mode</a></span></li>

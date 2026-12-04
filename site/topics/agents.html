@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-02</div>
+      <div class="meta">Last updated: 2026-12-04</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 3 cycle makes the always-on agent cheap and the memory stack simpler. OpenAI moved <a href="#openai-dots-plus">Dots</a>, ChatGPT agents that keep working after the app closes, from the $200 Pro plan to $20 Plus worldwide; they log in through 1Password, pay through ChatGPT Wallet after approval and reach more than 10,000 plugins, with no API of their own. Hatchery&rsquo;s <a href="#hatchery-event-log-memory">event-log post</a> argues against most memory products: keep every event, let the agent query the log with SQL, and compress only when a question arrives. On Hatchery&rsquo;s own runs over five benchmarks that matched or beat dedicated memory systems, and it gives the section a fourth answer to where memory lives.</p>
+        <p>Two releases widen what an agent can reach. OpenAI&rsquo;s <a href="#mcpfs">mcpfs</a> mounts MCP servers as a read-only filesystem, so tools become shell commands and skills become directories, and OpenAI labels it a demo. Ai2&rsquo;s <a href="#molmoweb-2">MolmoWeb 2</a> publishes weights, data and code for visual web agents from 4B to 27B, and reinforcement learning took the 27B from 64.8% to 75.3% on Online-Mind2Web.</p>
         <p>The Dec 1 addition is a browser that ships its own agent interface. From Safari 27, macOS includes an <a href="#safari-mcp-server">MCP server inside safaridriver</a>, so Claude Code, Codex or Cursor can drive a real Safari with nothing to install; Flavio Copes found 17 tools, no resources or prompts, and tab tools that fail until a controlled window exists. It adds a sixth route to the browser section&rsquo;s list.</p>
         <p>The Nov 30 update adds a rank and no score. NVIDIA&rsquo;s <a href="#nvidia-auto-ontology">Auto Ontology</a>, the semantic layer that hands agents certified business definitions over MCP, CLI or API, now claims first place on the BIRD-Interact and BEAVER text-to-SQL leaderboards. When it shipped on Nov 1 its eval repo held a harness and no results, so this is the first outcome claim; the README shows the rank as badges, and the margin has to be read from the leaderboards.</p>
         <p>The Nov 29 addition says the memory stack matters less than where the memory lands in the prompt. <a href="#bridge-minimal-rag-memory">BRIDGE</a>, from Chicago and Berkeley, is notes, hybrid search and time-ordered rendering with nothing else, and it matches graph and reflection frameworks on three memory benchmarks at 17 to 154&times; fewer tokens than full history. The paper&rsquo;s probes then test whether the agent applies a remembered rule: BRIDGE found the rule every time and the model ignored it, until a pass that copies retrieved rules into a labelled header took rule application from 52.6% to 94.7%. It is the same split the <a href="#graph-rag-reasoning-bottleneck">KET-RAG audit</a> found three days earlier, retrieval succeeding and the answer still failing.</p>
-        <p>The Nov 26 addition is an audit of what happens after retrieval. A paper on the graph-RAG system <a href="#graph-rag-reasoning-bottleneck">KET-RAG</a> finds its retriever covers the gold answer in 77 to 91% of multi-hop questions while final accuracy is 35 to 78%, so most errors come from reasoning over context that was already there. Splitting the question into SPARQL-style triple patterns adds up to 14 points, and a graph-walk compression cuts context by about 60%, enough for an 8B model to match an unaugmented 70B at about a twelfth of the cost. The paper dates from March and was surfaced now by AlphaSignal.</p>
-        <p>The Nov 24 to 25 cycle widens the protocol and puts a number against the swarm. MCP now carries Skills in public beta, so a server ships its own instructions beside its tools, and Tasks and Elicitation are generally available for background jobs and mid-call approval. Paradigm 3 then tested the multi-agent pattern this page has been filling with: at equal token budgets, swarms finished about six times faster and scored about 7% lower than one agent, and a single agent allowed to restart with a fresh context beat them again. The authors read earlier swarm gains as one agent going stale.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 26 addition is an audit of what happens after retrieval. A paper on the graph-RAG system <a href="#graph-rag-reasoning-bottleneck">KET-RAG</a> finds its retriever covers the gold answer in 77 to 91% of multi-hop questions while final accuracy is 35 to 78%, so most errors come from reasoning over context that was already there. Splitting the question into SPARQL-style triple patterns adds up to 14 points, and a graph-walk compression cuts context by about 60%, enough for an 8B model to match an unaugmented 70B at about a twelfth of the cost. The paper dates from March and was surfaced now by AlphaSignal.</p>
+          <p>The Nov 24 to 25 cycle widens the protocol and puts a number against the swarm. MCP now carries Skills in public beta, so a server ships its own instructions beside its tools, and Tasks and Elicitation are generally available for background jobs and mid-call approval. Paradigm 3 then tested the multi-agent pattern this page has been filling with: at equal token budgets, swarms finished about six times faster and scored about 7% lower than one agent, and a single agent allowed to restart with a fresh context beat them again. The authors read earlier swarm gains as one agent going stale.</p>
           <p>The Nov 23 addition is a payment step moving into the call. <a href="#natural-voice">Natural Voice</a> lets a voice agent take card details without handing the caller to a link, with Natural carrying the PCI scope that otherwise covers the model, telephony, transcripts and logs. Its 40% to 80% conversion figure is anecdotal. It follows <a href="#chatgpt-wallet">ChatGPT Wallet</a> and <a href="#gemini-tasks-calls-purchases">Gemini tasks</a>, the other entries this month where an agent completes a purchase.</p>
           <p>The Nov 18&ndash;20 cycle is the board that lets a team of agents work. Replit&rsquo;s <a href="#replit-agent-swarms">optimization benchmark</a> found 32 Opus agents sped NumPy workloads up 18.9&times; in two hours against 3.7&times; for one, but only on separable work and only when they posted to a shared board; GPT-6-family swarms mostly did no better than a single agent. Vercel shipped that board as a product: <a href="#vercel-board">Board</a> lets agents from different harnesses claim tasks and post results, and Vercel says the v0 factory built on it merges over half its PRs.</p>
           <p>The rest is agents moving into places people already work. Google gave the Gemini Mac app <a href="#gemini-mac-computer-use">computer use</a> in an isolated background window, US-only and on paid plans, and put <a href="#gemini-api-tool-retrieval">Tool Retrieval</a> into the Gemini API so tool schemas load only when needed, with no token figures yet. Nous&rsquo;s <a href="#hermes-enterprise">Hermes Enterprise</a> lands in Teams and Azure sandboxes and lets a team share the skills one person&rsquo;s agent learned.</p>
@@ -128,14 +130,14 @@
       <nav class="section-index">
         <h2>On this page</h2>
         <ul>
-          <li><a href="#agent-memory">Agent memory <span class="n">16</span></a></li>
+          <li><a href="#agent-memory">Agent memory <span class="n">17</span></a></li>
           <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">30</span></a></li>
           <li><a href="#the-agentic-harness">The agentic harness <span class="n">41</span></a></li>
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">19</span></a></li>
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">13</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
-          <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">23</span></a></li>
-          <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">12</span></a></li>
+          <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">25</span></a></li>
+          <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">13</span></a></li>
           <li><a href="#on-device-and-local-agents">On-device &amp; local agents <span class="n">9</span></a></li>
           <li><a href="#agentic-retrieval">Agentic retrieval <span class="n">5</span></a></li>
           <li><a href="#multi-agent-orchestration">Multi-agent orchestration <span class="n">28</span></a></li>
@@ -145,7 +147,15 @@
 
       <section class="topic-section" id="agent-memory">
         <h3>Agent memory</h3>
-        <p class="lead">The axis that matters is what gets remembered &mdash; the user, or the work. Three answers to where it lives: a file you can read, a wiki the agent consolidates, or the offload decision pushed into the weights (<a href="model-releases.html">ContextPilot-14B</a>). Judge entries on whether a human can inspect and an administrator can restrict what is stored.</p>
+        <p class="lead">What matters is what gets remembered &mdash; the user, or the work. Four answers to where it lives: a readable file, a wiki the agent consolidates, a raw event log queried on demand, or the weights themselves (<a href="model-releases.html">ContextPilot-14B</a>). Judge entries on whether a human can inspect and an administrator can restrict what is stored.</p>
+
+        <article class="story" id="hatchery-event-log-memory">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">Hatchery: an agent querying its own event log with SQL beats or matches dedicated memory systems on five memory benchmarks</a></h4>
+          <p>Hatchery argues in <strong>The bitter lesson for agent memory</strong> that memory systems throw away task-relevant detail when they compress history, and that letting the agent run SQL and search over an immutable log of past events puts off compression until a question is asked. Across DolphinBench, LongMemEval V1 and V2, BEAM up to 10M tokens and Continual Learning Bench, that approach beat or matched specialised memory systems and improved with stronger models.</p>
+          <p>The results are Hatchery&rsquo;s own, and it tuned its prompts on BEAM-100K.</p>
+          <div class="sources"><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">Hatchery</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
+        </article>
 
         <article class="story unlinked" id="bridge-minimal-rag-memory">
           <span class="when">2026-11-29</span>
@@ -163,18 +173,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.18856">arXiv</a> &middot; <span class="via">via AlphaSignal (Nov 19)</span></div>
         </article>
 
-        <article class="story" id="anthropic-agent-memory-components">
-          <span class="when">2026-11-06</span>
-          <h4><a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic&rsquo;s agent-memory post: Fable 5 wrote 9 memory files to Sonnet 3.7&rsquo;s 413, and earned four badges to one</a></h4>
-          <p>Anthropic&rsquo;s engineering team describes how it gives Claude memory across sessions: notes written during a task, and <strong>dreaming</strong>, an offline pass that checks the notes against the session transcripts and rewrites them, after Letta and Berkeley&rsquo;s sleep-time compute. On a CL-Bench 1.0 database task run through Managed Agents with a persisted memory folder, Opus 5 was the first model to close the loop of recording a failure, testing a theory and writing a rule; Opus 5.5 and Sonnet 5.5 do the same. In Pok&eacute;mon Red, about 10,000 steps in, Sonnet 3.7 had written <strong>413 memory files across 225 folders</strong> and earned one badge, while Fable 5 wrote <strong>nine files in two folders</strong> plus a global.md dashboard and earned four.</p>
-          <p>The steering result is the practical part: telling a model what memory is for but not how to use it worked best for strong models, a &ldquo;record only failures&rdquo; rule cost Opus 5 and Opus 4.7 much of their gain, and prompting Sonnet 4.6 to read its notes first nearly doubled its score. Dreaming&rsquo;s one worked example is a wrong map note that sent Claude off a ledge three times until the pass caught it against the transcript. All of it is Anthropic&rsquo;s account of its own models on two tasks, and it lands beside <a href="#devin-memory-dreaming">Devin&rsquo;s Dreaming</a> as the second vendor to name the offline pass.</p>
-          <div class="sources"><a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a> &middot; <span class="via">via TLDR AI (Nov 9)</span></div>
-        </article>
+        <details>
+          <summary>Earlier in this section (14)</summary>
 
-
-
-<details>
-          <summary>Earlier in this section (13)</summary>
+          <article class="story" id="anthropic-agent-memory-components">
+            <span class="when">2026-11-06</span>
+            <h4><a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic&rsquo;s agent-memory post: Fable 5 wrote 9 memory files to Sonnet 3.7&rsquo;s 413, and earned four badges to one</a></h4>
+            <p>Anthropic&rsquo;s engineering team describes how it gives Claude memory across sessions: notes written during a task, and <strong>dreaming</strong>, an offline pass that checks the notes against the session transcripts and rewrites them, after Letta and Berkeley&rsquo;s sleep-time compute. On a CL-Bench 1.0 database task run through Managed Agents with a persisted memory folder, Opus 5 was the first model to close the loop of recording a failure, testing a theory and writing a rule; Opus 5.5 and Sonnet 5.5 do the same. In Pok&eacute;mon Red, about 10,000 steps in, Sonnet 3.7 had written <strong>413 memory files across 225 folders</strong> and earned one badge, while Fable 5 wrote <strong>nine files in two folders</strong> plus a global.md dashboard and earned four.</p>
+            <p>The steering result is the practical part: telling a model what memory is for but not how to use it worked best for strong models, a &ldquo;record only failures&rdquo; rule cost Opus 5 and Opus 4.7 much of their gain, and prompting Sonnet 4.6 to read its notes first nearly doubled its score. Dreaming&rsquo;s one worked example is a wrong map note that sent Claude off a ledge three times until the pass caught it against the transcript. All of it is Anthropic&rsquo;s account of its own models on two tasks, and it lands beside <a href="#devin-memory-dreaming">Devin&rsquo;s Dreaming</a> as the second vendor to name the offline pass.</p>
+            <div class="sources"><a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a> &middot; <span class="via">via TLDR AI (Nov 9)</span></div>
+          </article>
 
           <article class="story" id="memorytax">
             <span class="when">2026-10-25</span>
@@ -1151,6 +1159,21 @@
         <h3>Browser &amp; computer-use agents</h3>
         <p class="lead">Six ways an agent drives a browser: infer the page from pixels, call cooperating sites&rsquo; published actions, borrow a logged-in profile, compile the site into an API once, write code against the DevTools protocol, or use an MCP server the browser ships. Sites now answer back, some by publishing tools and some, like United, by refusing agents outright.</p>
 
+        <article class="story" id="molmoweb-2">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://huggingface.co/blog/allenai/molmoweb2">Ai2&rsquo;s MolmoWeb 2 web agents gain 10.5 points on Online-Mind2Web from RL, with 4B, 9B and 27B weights and data released</a></h4>
+          <p>Ai2 released <strong>MolmoWeb 2</strong>, visual web agents at 4B, 9B and 27B that work from the same pages and controls a person sees, with weights, training data and code under Apache 2.0. Reinforcement learning lifted the 27B from 64.8% to 75.3% on Online-Mind2Web, and Ai2 says it fully completes 46.0% of the long browsing tasks in Odysseys; its comparisons with proprietary agents rest on those vendors&rsquo; reported numbers.</p>
+          <div class="sources"><a href="https://huggingface.co/blog/allenai/molmoweb2">Ai2 on Hugging Face</a> &middot; <span class="via">via MarkTechPost (Dec 3)</span></div>
+        </article>
+
+        <article class="story" id="openai-dots-plus">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://alphasignal.ai/news/openai-drops-dots-persistent-ai-agents-to-20-chatgpt-plus-worldwide">OpenAI moves Dots, its always-running ChatGPT agents, from the $200 Pro plan to $20 Plus worldwide</a></h4>
+          <p><strong>Dots</strong>, ChatGPT agents that keep running in the cloud after the app is closed, now come with the $20 Plus plan worldwide instead of only the $200 Pro tier, and reach the EEA, UK and Switzerland on every paid tier. They watch for price changes or scheduling conflicts, log into sites through 1Password, check out through ChatGPT Wallet after the user approves (US only), connect to more than 10,000 plugins including Figma, HubSpot and Atlassian, and answer through ChatGPT, Slack, a phone call or text.</p>
+          <p>Plus users run mostly on GPT-6.2 Sol with temporarily raised daily work limits, Enterprise gets Dots on by default and free until January 13, 2027, and there is no separate API, so integration goes through plugins. Dots are created on desktop; the phone only checks on and steers work already running.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/openai-drops-dots-persistent-ai-agents-to-20-chatgpt-plus-worldwide">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 3)</span></div>
+        </article>
+
         <article class="story" id="safari-mcp-server">
           <span class="when">2026-12-01</span>
           <h4><a href="https://flaviocopes.com/safari-mcp/">Safari 27 ships an MCP server inside safaridriver, exposing 17 browser tools to coding agents with nothing to install</a></h4>
@@ -1159,23 +1182,23 @@
           <div class="sources"><a href="https://flaviocopes.com/safari-mcp/">Flavio Copes</a> &middot; <span class="via">via TLDR (Dec 1)</span></div>
         </article>
 
-        <article class="story" id="gemini-mac-computer-use">
-          <span class="when">2026-11-19</span>
-          <h4><a href="https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/">Gemini for Mac gets computer use in an isolated background window, US English and paid plans only</a></h4>
-          <p>Computer use in the Gemini app for Mac runs multi-step tasks across local files, desktop apps and the web inside an <strong>isolated background window</strong> with a live preview in the chat, so the user&rsquo;s own screen and cursor stay free. Users pick which apps it may touch, can pause it, and approve sensitive actions before they run.</p>
-          <p>It is rolling out in English in the US, needs an Apple Silicon Mac on macOS Sequoia 15 or later, and is limited to Google AI Plus, Pro and Ultra subscribers.</p>
-          <div class="sources"><a href="https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/">Google</a> &middot; <a href="https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Nov 20), The Code (Nov 20), Forward Future (Nov 20)</span></div>
-        </article>
-
-        <article class="story" id="kitesurf">
-          <span class="when">2026-11-17</span>
-          <h4><a href="https://github.com/cloudflare/kitesurf">Cloudflare&rsquo;s Kitesurf is an experimental browser engine that runs on Workers and speaks the DevTools protocol</a></h4>
-          <p>Cloudflare published <strong>Kitesurf</strong>, an experimental browser engine that runs entirely on Workers, so an agent can browse and render pages without starting Chrome or a browser container. It parses HTML and CSS, runs JavaScript, renders screenshots and exposes a Chrome DevTools Protocol endpoint that Puppeteer and other CDP clients can drive. The Code gives 2,100 GitHub stars and no figure for how much of the web it renders correctly.</p>
-          <div class="sources"><a href="https://github.com/cloudflare/kitesurf">GitHub</a> &middot; <span class="via">via The Code (Nov 17)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (20)</summary>
+          <summary>Earlier in this section (22)</summary>
+
+          <article class="story" id="gemini-mac-computer-use">
+            <span class="when">2026-11-19</span>
+            <h4><a href="https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/">Gemini for Mac gets computer use in an isolated background window, US English and paid plans only</a></h4>
+            <p>Computer use in the Gemini app for Mac runs multi-step tasks across local files, desktop apps and the web inside an <strong>isolated background window</strong> with a live preview in the chat, so the user&rsquo;s own screen and cursor stay free. Users pick which apps it may touch, can pause it, and approve sensitive actions before they run.</p>
+            <p>It is rolling out in English in the US, needs an Apple Silicon Mac on macOS Sequoia 15 or later, and is limited to Google AI Plus, Pro and Ultra subscribers.</p>
+            <div class="sources"><a href="https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/">Google</a> &middot; <a href="https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Nov 20), The Code (Nov 20), Forward Future (Nov 20)</span></div>
+          </article>
+
+          <article class="story" id="kitesurf">
+            <span class="when">2026-11-17</span>
+            <h4><a href="https://github.com/cloudflare/kitesurf">Cloudflare&rsquo;s Kitesurf is an experimental browser engine that runs on Workers and speaks the DevTools protocol</a></h4>
+            <p>Cloudflare published <strong>Kitesurf</strong>, an experimental browser engine that runs entirely on Workers, so an agent can browse and render pages without starting Chrome or a browser container. It parses HTML and CSS, runs JavaScript, renders screenshots and exposes a Chrome DevTools Protocol endpoint that Puppeteer and other CDP clients can drive. The Code gives 2,100 GitHub stars and no figure for how much of the web it renders correctly.</p>
+            <div class="sources"><a href="https://github.com/cloudflare/kitesurf">GitHub</a> &middot; <span class="via">via The Code (Nov 17)</span></div>
+          </article>
 
           <article class="story" id="hark-handoff-2">
             <span class="when">2026-11-16</span>
@@ -1339,6 +1362,14 @@
         <h3>Agent extension patterns</h3>
         <p class="lead">MCP server, CLI tool, agent skill, custom tool &mdash; no consensus on which to reach for, and the choice turns on whether the extension needs nuanced reasoning, deterministic execution or shared distribution. What did settle is packaging. Judge entries on the trust decision: portability with authentication unresolved, or a reviewed channel into one vendor&rsquo;s users.</p>
 
+        <article class="story" id="mcpfs">
+          <span class="when">2026-12-01</span>
+          <h4><a href="https://github.com/openai/mcpfs">OpenAI&rsquo;s mcpfs mounts MCP servers as a read-only filesystem, with each tool runnable as a shell command</a></h4>
+          <p>OpenAI published <strong>mcpfs</strong>, an Apache 2.0 Rust project that exposes one or more MCP servers as a read-only filesystem, mounted locally with Linux FUSE or served to a Linux guest VM over virtio-fs. Each resource becomes a file, each skill a directory and each tool a script that takes named options or JSON, so an agent can work an MCP server with ordinary Unix tools.</p>
+          <p>OpenAI calls it a developer demo that is not production ready, and mounting processes a server&rsquo;s whole catalog at once, so one slow server delays every other server on the same mount.</p>
+          <div class="sources"><a href="https://github.com/openai/mcpfs">GitHub (openai/mcpfs)</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
+        </article>
+
         <article class="story" id="gemini-api-tool-retrieval">
           <span class="when">2026-11-19</span>
           <h4><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/">Gemini API&rsquo;s Tool Retrieval loads tool schemas only when a task needs them</a></h4>
@@ -1355,15 +1386,15 @@
           <div class="sources"><a href="https://aaif.io/blog/how-to-give-an-agent-8-000-tools-without-loading-8-000-tools">AAIF blog</a> &middot; <span class="via">via AAIF newsletter (Nov 19)</span></div>
         </article>
 
-        <article class="story" id="adobe-creative-cloud-mcp">
-          <span class="when">2026-11-11</span>
-          <h4><a href="https://techcrunch.com/2026/11/10/adobe-adds-more-ai-to-its-products-and-launches-an-mcp/">Adobe launches an MCP server that lets ChatGPT, Claude and Gemini work in Photoshop, Illustrator and Premiere</a></h4>
-          <p>Adobe released an <strong>MCP server</strong> for Creative Cloud, so assistants including ChatGPT, Claude and Gemini can operate Photoshop, Illustrator and Premiere. The same day, Anthropic&rsquo;s <a href="applications.html#claude-sheets-whiteboards-data">interactive connectors</a> began opening Adobe apps inside Claude itself, a second route into the same tools.</p>
-          <div class="sources"><a href="https://techcrunch.com/2026/11/10/adobe-adds-more-ai-to-its-products-and-launches-an-mcp/">TechCrunch</a> &middot; <span class="via">via Forward Future (Nov 11)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (9)</summary>
+          <summary>Earlier in this section (10)</summary>
+
+          <article class="story" id="adobe-creative-cloud-mcp">
+            <span class="when">2026-11-11</span>
+            <h4><a href="https://techcrunch.com/2026/11/10/adobe-adds-more-ai-to-its-products-and-launches-an-mcp/">Adobe launches an MCP server that lets ChatGPT, Claude and Gemini work in Photoshop, Illustrator and Premiere</a></h4>
+            <p>Adobe released an <strong>MCP server</strong> for Creative Cloud, so assistants including ChatGPT, Claude and Gemini can operate Photoshop, Illustrator and Premiere. The same day, Anthropic&rsquo;s <a href="applications.html#claude-sheets-whiteboards-data">interactive connectors</a> began opening Adobe apps inside Claude itself, a second route into the same tools.</p>
+            <div class="sources"><a href="https://techcrunch.com/2026/11/10/adobe-adds-more-ai-to-its-products-and-launches-an-mcp/">TechCrunch</a> &middot; <span class="via">via Forward Future (Nov 11)</span></div>
+          </article>
 
           <article class="story" id="siri-ai-developer-preview">
             <span class="when">2026-11-04</span>
@@ -1937,6 +1968,10 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#hatchery-event-log-memory">Hatchery: an agent querying its own event log with SQL beats or matches dedicated memory systems on five memory benchmarks</a></span></li>
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#molmoweb-2">Ai2&rsquo;s MolmoWeb 2 web agents gain 10.5 points on Online-Mind2Web from RL, with 4B, 9B and 27B weights and data released</a></span></li>
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#openai-dots-plus">OpenAI moves Dots, its always-running ChatGPT agents, from the $200 Pro plan to $20 Plus worldwide</a></span></li>
+        <li><span class="date">2026-12-01</span><span class="label"><a href="#mcpfs">OpenAI&rsquo;s mcpfs mounts MCP servers as a read-only filesystem, with each tool runnable as a shell command</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#safari-mcp-server">Safari 27 ships an MCP server inside safaridriver, exposing 17 browser tools to coding agents with nothing to install</a></span></li>
         <li><span class="date">2026-11-29</span><span class="label"><a href="#bridge-minimal-rag-memory">BRIDGE, a minimal RAG memory, matches heavier agent-memory stacks, and one prompt change lifts rule-following from 52.6% to 94.7%</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#graph-rag-reasoning-bottleneck">An audit of KET-RAG finds retrieval surfaces the answer 77&ndash;91% of the time while reasoning gets 35&ndash;78% right</a></span></li>

@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-03</div>
+      <div class="meta">Last updated: 2026-12-04</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 3 cycle gives a coding agent hardware it used to have to borrow. <a href="#devin-gpu">Devin</a> now gets a whole NVIDIA T4 per cloud session through PCI passthrough, wiped between sessions, so it can run and watch graphics-heavy work such as a game mod instead of handing testing back to the customer&rsquo;s machine. The OpenAI cutoff hanging over <a href="#cursor-becomes-grok-build">Grok Build</a> is also gone: a December 2 agreement with SpaceX keeps the whole GPT-6 family in the tool, Astra and Sol 6.2 included.</p>
         <p>The Dec 2 cycle pushes on human review from two sides. <a href="#obvious-seal">Obvious</a> lets an agent give the final PR approval with no human review and has the insurer Corgi cover sealed code up to $1 million, without published defect figures or policy terms. GitHub Next&rsquo;s <a href="#github-next-projections">Projections</a> keeps the human reviewing but changes what they read, turning a change into structured, interactive views of the codebase; it is a local research prototype with no measure yet of what it catches.</p>
         <p>The Dec 1 cycle is review becoming a pipeline stage with more than one reviewer. Anthropic&rsquo;s <a href="#claude-security-github-action">Claude Security</a> now runs as a GitHub Action whose verifier agents confirm each finding and can block the merge, with patches never applied automatically and a token bill that grows with every re-check. GitHub rebuilt <a href="#copilot-code-review-ensemble">Copilot code review</a> on the arithmetic that two independent reviewers with a 60% catch rate find a bug 84% of the time, and added a Max tier. AWS&rsquo;s <a href="#aws-project-c2">Project C2</a> pairs the LLM with automated reasoning and reports over 800 bugs in 22 open-source projects. Every one of those figures is the vendor&rsquo;s own. Separately, <a href="#cursor-becomes-grok-build">Cursor is now Grok Build</a>, rewritten for a claimed 3 to 10&times; speedup, and users retag @Build from December 7.</p>
         <p>The Nov 28 addition is the strongest form yet of evidence constructed rather than diffs skimmed. <a href="#verified-garbage">Verified Garbage</a> is a cryptography library whose assembly, for six instruction sets and every algorithm pyca/cryptography uses, was written and optimised by LLMs and then proved in Lean to match its specification and run in constant time. Nobody reviews the assembly or the proofs; review moves to the specifications of the algorithms and the instruction sets, which LLMs also drafted and humans checked. That is the same move as <a href="#fast-anything">fast-anything</a>&rsquo;s replayed-call check, taken to the point where the check is a proof, and its weak point is plain: a wrong spec is proved faithfully.</p>
         <p>The Nov 27 update puts documentation behind <a href="#antigravity-orchestrator-settings">Antigravity&rsquo;s Orchestrator</a>, which until now rested on a product lead&rsquo;s posts. It is one agent in one context with the model swapped underneath: a larger model plans without touching the code, Hydrogen carries the plan out, and control returns to the planner after a check fails twice. Google says Carbon with Hydrogen came close to Carbon alone on Terminal-Bench, 19% faster and on 24% less quota, without publishing the scores.</p>
-        <p>The Nov 25 to 26 cycle is agents doing narrow engineering jobs under a check they cannot argue with. <a href="#fast-anything">fast-anything</a> profiles an app, has a coding agent port only the slowest function to Rust, and enables the port only once it matches every one of up to 500 recorded calls plus derived edge cases; its example port compared bytes instead of characters, and 148 calls caught it. Google&rsquo;s <a href="#gemma-4-tuning-hub">Gemma 4 fine-tuning hub</a> pairs 17 guides with a <code>gemma-trainer</code> skill so a coding agent can run jobs such as QLoRA, which fits the 31B in about 22GB, on a local machine.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 25 to 26 cycle is agents doing narrow engineering jobs under a check they cannot argue with. <a href="#fast-anything">fast-anything</a> profiles an app, has a coding agent port only the slowest function to Rust, and enables the port only once it matches every one of up to 500 recorded calls plus derived edge cases; its example port compared bytes instead of characters, and 148 calls caught it. Google&rsquo;s <a href="#gemma-4-tuning-hub">Gemma 4 fine-tuning hub</a> pairs 17 guides with a <code>gemma-trainer</code> skill so a coding agent can run jobs such as QLoRA, which fits the 31B in about 22GB, on a local machine.</p>
           <p>The Nov 23 to 24 cycle is tools leaving the chat window. Claude artifacts now install as Mac and Windows apps, in beta, with permissions that reset on every update and no review by Anthropic before install. Google Antigravity lets the user choose the planner and the executor models separately, and moved Gemini 4 Carbon down to paid Pro. Uber described 5,000 agent skills run a million times a month, with agent-reported failures turned into eval cases; that entry rests on a summary, since the article sits behind a login.</p>
           <p>The Nov 23 to 24 cycle is about what happens after the agent has written the code. <a href="#claude-ship">Claude Ship</a> adds two beta agents to Code Review: one keeps a pull request green and records how to undo each fix, the other approves routine changes against a policy file the team keeps in the repo. Branch rules still decide what merges, and the doubled merge count is Anthropic reporting on its own team. <a href="#ladybird-wpt-agents">Ladybird</a> shipped its first alpha after agents added roughly 60,000 web-platform-test passes in five days; the project does not name the models.</p>
           <p>The Nov 20 addition is a small one. Google Antigravity&rsquo;s <a href="#antigravity-btw-fork">/btw</a> now forks the session into a parallel thread with full context, which can be explored and promoted back while the main agent keeps working. It puts the parallel-session habit of that section inside a single agent, and the post gives no token cost for a fork.</p>
@@ -134,7 +135,7 @@
           <li><a href="#skills-vs-mcps-vs-custom-tools">Skills vs MCPs vs custom tools <span class="n">9</span></a></li>
           <li><a href="#token-economics-and-prompt-caching">Token economics &amp; prompt caching <span class="n">16</span></a></li>
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
-          <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">50</span></a></li>
+          <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">51</span></a></li>
           <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">19</span></a></li>
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">19</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
@@ -490,6 +491,13 @@
         <h3>Agent-native tooling</h3>
         <p class="lead">Developer tools shipped with agents as the primary reader, not only humans: a skill file instead of a README, a structured handle instead of a screenshot, a deterministic artifact instead of a reconstruction. Judge entries on whether the agent operates the real target, and on what limit the author publishes alongside the demo.</p>
 
+        <article class="story" id="devin-gpu">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://devin.ai/blog/devin-gets-a-gpu">Devin&rsquo;s cloud machines get a whole NVIDIA T4 per session through PCI passthrough</a></h4>
+          <p>Cognition added GPU support to <strong>Devin</strong>&rsquo;s cloud VMs: each GPU session gets an entire NVIDIA T4 through PCI passthrough rather than an emulated or shared card, wiped and verified before the next session, with Devin&rsquo;s desktop rendered on it and viewable from a browser. Until now graphics-heavy work such as game development had to be tested on the customer&rsquo;s own hardware through Devin Outposts, and Cognition&rsquo;s Minecraft mod demo shows motion that is jagged on a CPU and smooth on the T4.</p>
+          <div class="sources"><a href="https://devin.ai/blog/devin-gets-a-gpu">Cognition</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
+        </article>
+
         <article class="story" id="gemma-4-tuning-hub">
           <span class="when">2026-11-25</span>
           <h4><a href="https://github.com/google-gemma/gemma-skills">Google&rsquo;s Gemma 4 fine-tuning hub ships 17 guides and a gemma-trainer skill that lets coding agents run tuning jobs locally</a></h4>
@@ -499,23 +507,23 @@
         </article>
 
         <article class="story" id="claude-code-code-mode">
-                  <span class="when">2026-11-17</span>
-                  <h4><a href="https://code.claude.com/docs/en/code-mode">Claude Code&rsquo;s experimental Code Mode has Claude chain tool calls in one JavaScript program</a></h4>
-                  <p>Claude Code v2.1.323 added <strong>Code Mode</strong>, an opt-in experiment in which Claude writes a JavaScript program that chains Bash, Read and Edit calls, runs them in parallel where it can, and hands back only the output Claude needs. Code Claude waits on stops after <strong>10 minutes</strong>, background code can run for up to <strong>2 hours</strong> while the conversation continues, and it is switched on with <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>.</p>
-                  <p>It runs only in the terminal on the Anthropic API or a Claude subscription, not on Bedrock, Google Cloud or Foundry or in VS Code and the desktop app, and Anthropic publishes no token-saving figure for it.</p>
-                  <div class="sources"><a href="https://code.claude.com/docs/en/code-mode">Claude Code docs</a> &middot; <a href="https://www.marktechpost.com/2026/11/17/anthropic-claude-code-code-mode-javascript-tool-calls/">MarkTechPost</a> &middot; <span class="via">via AlphaSignal (Nov 18), MarkTechPost (Nov 18)</span></div>
-                </article>
-
-        <article class="story" id="claude-code-ios-simulator">
-                  <span class="when">2026-11-17</span>
-                  <h4><a href="https://code.claude.com/docs/en/desktop-ios-simulator">Claude Code drives the iOS Simulator beside the chat, folding and unfolding an iPhone Duo to check layouts</a></h4>
-                  <p>Claude Code can now run the iOS Simulator next to the chat and operate it, including folding, half-opening and unfolding the simulated <strong>iPhone Duo</strong> to check a layout in each posture. For an existing app it can install Apple&rsquo;s App Resizability skill, which scans the project for layout problems and proposes fixes that Claude applies after approval and then verifies in the simulator.</p>
-                  <p>It needs macOS with Xcode 27.1 or later and the <a href="#xcode-27">Xcode plugin</a>, which lets Claude build, run, render SwiftUI previews and search Apple&rsquo;s documentation. AlphaSignal describes simulator checks only.</p>
-                  <div class="sources"><a href="https://code.claude.com/docs/en/desktop-ios-simulator">Claude Code docs</a> &middot; <span class="via">via AlphaSignal (Nov 17)</span></div>
-                </article>
+          <span class="when">2026-11-17</span>
+          <h4><a href="https://code.claude.com/docs/en/code-mode">Claude Code&rsquo;s experimental Code Mode has Claude chain tool calls in one JavaScript program</a></h4>
+          <p>Claude Code v2.1.323 added <strong>Code Mode</strong>, an opt-in experiment in which Claude writes a JavaScript program that chains Bash, Read and Edit calls, runs them in parallel where it can, and hands back only the output Claude needs. Code Claude waits on stops after <strong>10 minutes</strong>, background code can run for up to <strong>2 hours</strong> while the conversation continues, and it is switched on with <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>.</p>
+          <p>It runs only in the terminal on the Anthropic API or a Claude subscription, not on Bedrock, Google Cloud or Foundry or in VS Code and the desktop app, and Anthropic publishes no token-saving figure for it.</p>
+          <div class="sources"><a href="https://code.claude.com/docs/en/code-mode">Claude Code docs</a> &middot; <a href="https://www.marktechpost.com/2026/11/17/anthropic-claude-code-code-mode-javascript-tool-calls/">MarkTechPost</a> &middot; <span class="via">via AlphaSignal (Nov 18), MarkTechPost (Nov 18)</span></div>
+        </article>
 
         <details>
-          <summary>Earlier in this section (47)</summary>
+          <summary>Earlier in this section (48)</summary>
+
+          <article class="story" id="claude-code-ios-simulator">
+            <span class="when">2026-11-17</span>
+            <h4><a href="https://code.claude.com/docs/en/desktop-ios-simulator">Claude Code drives the iOS Simulator beside the chat, folding and unfolding an iPhone Duo to check layouts</a></h4>
+            <p>Claude Code can now run the iOS Simulator next to the chat and operate it, including folding, half-opening and unfolding the simulated <strong>iPhone Duo</strong> to check a layout in each posture. For an existing app it can install Apple&rsquo;s App Resizability skill, which scans the project for layout problems and proposes fixes that Claude applies after approval and then verifies in the simulator.</p>
+            <p>It needs macOS with Xcode 27.1 or later and the <a href="#xcode-27">Xcode plugin</a>, which lets Claude build, run, render SwiftUI previews and search Apple&rsquo;s documentation. AlphaSignal describes simulator checks only.</p>
+            <div class="sources"><a href="https://code.claude.com/docs/en/desktop-ios-simulator">Claude Code docs</a> &middot; <span class="via">via AlphaSignal (Nov 17)</span></div>
+          </article>
 
           <article class="story" id="devin-apps">
                     <span class="when">2026-11-13</span>
@@ -1401,8 +1409,8 @@
           <span class="when">2026-11-30</span>
           <h4><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Cursor becomes Grok Build after a ground-up rewrite SpaceX says runs 3 to 10&times; faster</a></h4>
           <p>SpaceX renamed <strong>Cursor</strong>, which it acquired in August, to <strong>Grok Build</strong>, and says the app was rewritten from scratch to run 3 to 10&times; faster with less memory. SpaceX&rsquo;s own terminal tool keeps its interface but now runs Cursor&rsquo;s software to coordinate coding agents, and supports models from Anthropic, Google and some open-weight families.</p>
-          <p>Users must tag @Build instead of @Cursor in Slack and GitHub from December 7. OpenAI, which had planned to cut Cursor&rsquo;s access on November 12, is on a temporary extension with no end date.</p>
-          <div class="sources"><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Engadget</a> &middot; <a href="https://x.com/build/status/2127470300136964424">Grok Build on X</a> &middot; <span class="via">via TLDR AI (Dec 1), Forward Future (Dec 1)</span></div>
+          <p>Users must tag @Build instead of @Cursor in Slack and GitHub from December 7. OpenAI, which had planned to cut Cursor&rsquo;s access on November 12, ran on a temporary extension until a new agreement with SpaceX on December 2 kept the whole GPT-6 family in Grok Build, Astra and Sol 6.2 included, with stronger protections on how model outputs can be used.</p>
+          <div class="sources"><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Engadget</a> &middot; <a href="https://x.com/build/status/2127470300136964424">Grok Build on X</a> &middot; <a href="https://x.com/OpenAI/status/2128275305320399293">OpenAI on X</a> &middot; <a href="https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 1), Forward Future (Dec 1), TLDR (Dec 3), The Code (Dec 3)</span></div>
         </article>
 
         <article class="story" id="cursor-live-apps">
@@ -2122,6 +2130,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#devin-gpu">Devin&rsquo;s cloud machines get a whole NVIDIA T4 per session through PCI passthrough</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#github-next-projections">GitHub Next&rsquo;s Projections renders a code change as interactive views of the codebase&rsquo;s structure, for review without reading every line</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#obvious-seal">Obvious launches agent software factories and the Obvious Seal: autonomous PR approval backed by up to $1M in liability cover</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#copilot-code-review-ensemble">GitHub rebuilds Copilot code review around several independent reviewers on complementary models, and adds a Max tier</a></span></li>

@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-11-30</div>
+      <div class="meta">Last updated: 2026-12-04</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 3 cycle asks whether agents can do research work, and finds they mostly cannot yet. Scale&rsquo;s <a href="#rsi-bench">RSI Bench</a> gives agents 45 AI-development tasks with a working baseline and scores the share of the remaining gap they close on a hidden test: GPT-6.2 Astra leads at 29.7%, and no model averages above 6.2% on pre-training tasks. Berkeley&rsquo;s <a href="#frontiercs-2">FrontierCS 2</a> deletes the key contribution from 48 papers&rsquo; repositories and counts a pass only when the agent&rsquo;s patch beats the authors&rsquo; code on every metric and workload; Opus 5.5 manages 28.</p>
+        <p><a href="#rho-bench">&rho;-bench</a> measures a different gap: whether an agent decides what is worth doing at all. Opus 5.5 leads unprompted role fulfilment at 45.1%, the ranking shifts once objectives are spelled out, and even with context and an explicit request all three attempts succeed for only 10.7% of model-family pairs. All three instruments are scored by the people who built them.</p>
         <p>The Nov 26 to 27 additions both measure cost from outside the vendor. <a href="#clear-tokenizer-tax">CLEAR&rsquo;s tokenizer study</a> counts tokens for the same sentences across about 200 languages and finds the worst-served language paying up to 17&times; the best, with Google&rsquo;s tokenizers at 5.1&times; the only general-purpose family to earn a B. An <a href="#openai-6-2-cost-tuning">independent leaderboard</a> finds OpenAI&rsquo;s Astra 6.2 and Sol 6.2 spending fewer reasoning and output tokens per task than the models they replace, and reads that as tuning for cost. The first is a count anyone can rerun; the second is one site&rsquo;s data and an inference about intent.</p>
         <p>The Nov 20 to 23 cycle is OpenAI proposing two instruments of its own. Its <a href="#openai-perplexity-and-intelligence">perplexity post</a> asks labs to report held-out loss as a common scale and places GPT-3.5 at about 0.99, GPT-4 at about 0.91 and current models below 0.8, all measured on OpenAI&rsquo;s own evaluation dataset. <a href="#medchembench">MedChemBench</a> gives GPT-6.2 Astra 84.5% of the credit on 99 medicinal-chemistry problems, with structure reading at 95.4% and compound selection near half, and OpenAI says the score does not show that a model can find a drug.</p>
         <p><a href="#metr-q4-2026-capability-update">METR&rsquo;s Q4 update</a> comes from the evaluator&rsquo;s side: task length doubling roughly every 3.6 months, human baseliners who typically cannot beat the frontier models, and a statement that public evidence cannot rule out a sharp speed-up in AI research. METR adds that its tasks are artificially unfriendly to humans, which is the caveat to read first.</p>
-        <p>The Nov 20 cycle is two companies grading agents on their own ground. Stripe&rsquo;s <a href="#stripe-integration-evals">integration evals</a> show how much a scoring rule decides: 14 coding agents average 78.1% with partial credit and 29.4% when every required criterion must pass, a gap wider than any difference between the agents. Chrome&rsquo;s <a href="#chrome-mirror-dimension">mirror dimension</a> moves browser-agent testing off the live web into thousands of synthetic sites, where Google says one engineer now gets over 1,000 attack candidates a day; whether a pass in the mirror holds on the real web is not measured.</p>
-        <p>The Nov 19 addition measures time rather than pass rate. On Kernel&rsquo;s private bug-fix benchmark, <a href="#gemini-4-carbon-step-count">Gemini 4 Carbon</a> took close to an hour where Opus 5.5 and GPT-6 Astra took minutes, using about seven times Astra&rsquo;s steps, half of them unnecessary by Kernel&rsquo;s count. The benchmark cannot be rerun from outside, but step count is exactly what a headline score hides and what an agent bill is made of.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 20 cycle is two companies grading agents on their own ground. Stripe&rsquo;s <a href="#stripe-integration-evals">integration evals</a> show how much a scoring rule decides: 14 coding agents average 78.1% with partial credit and 29.4% when every required criterion must pass, a gap wider than any difference between the agents. Chrome&rsquo;s <a href="#chrome-mirror-dimension">mirror dimension</a> moves browser-agent testing off the live web into thousands of synthetic sites, where Google says one engineer now gets over 1,000 attack candidates a day; whether a pass in the mirror holds on the real web is not measured.</p>
+          <p>The Nov 19 addition measures time rather than pass rate. On Kernel&rsquo;s private bug-fix benchmark, <a href="#gemini-4-carbon-step-count">Gemini 4 Carbon</a> took close to an hour where Opus 5.5 and GPT-6 Astra took minutes, using about seven times Astra&rsquo;s steps, half of them unnecessary by Kernel&rsquo;s count. The benchmark cannot be rerun from outside, but step count is exactly what a headline score hides and what an agent bill is made of.</p>
           <p>The Nov 18 cycle adds one harness study that makes the section&rsquo;s argument at scale. <a href="#frontierharness-eval-v1-1">FrontierHarness Eval v1.1</a> ran 22 harness configurations against five models over 27,280 runs: ranked by cost per task the median harness moved 11 of 22 places, and Codex CLI fell from first with GLM-5.3 to 16th with Kimi-K3. A harness score without its model is now visibly incomplete.</p>
           <p>The Nov 17 cycle is three instruments that say more about the test than about the model. METR&rsquo;s <a href="#metr-eval-tells">eval-tells study</a> finds Opus 5.5 agents separating 19 alignment evals from 36 capability evals at AUC 1.00, and makes no claim about whether that changes behaviour. <a href="#dominobench">DominoBench</a> has frontier models at 34% or less on falling-domino pairs unaided and at 82&ndash;92% once told which calculation to run. <a href="#inclusionmed">InclusionMed</a> merges four clinical benchmarks and scores frontier models between 17.5 and 49.1 out of 100.</p>
           <p>The Nov 16 cycle is a lab writing down its own eval practice. Anthropic&rsquo;s <a href="#anthropic-safety-eval-practice">safety-eval post</a> sets floors of 100 items for a multi-turn eval and 1,000 for a single-turn one, warns that multi-turn API intervals can exceed &plusmn;10 points, and shows the product surface changing a result: a romance-scam eval on claude.ai split Opus 5 and Opus 5.5 at 98% and 94%. Its single-turn suites, 16 policy areas in seven languages, put every recent model between 94% and 98% harmless, so the spread that remains is in multi-turn work.</p>
@@ -105,7 +107,7 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#document-ocr-vlm-parsing">Document OCR &amp; VLM parsing <span class="n">3</span></a></li>
-          <li><a href="#coding-benchmarks-swe-bench">Coding benchmarks (SWE-bench) <span class="n">8</span></a></li>
+          <li><a href="#coding-benchmarks-swe-bench">Coding benchmarks (SWE-bench) <span class="n">9</span></a></li>
           <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">11</span></a></li>
           <li><a href="#active-parameter-efficiency-benchmarks">Active-parameter efficiency benchmarks <span class="n">1</span></a></li>
           <li><a href="#post-eval-failure-modes">Post-eval failure modes <span class="n">3</span></a></li>
@@ -114,7 +116,7 @@
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
           <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">35</span></a></li>
           <li><a href="#harness-versus-model">Harness versus model <span class="n">6</span></a></li>
-          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">16</span></a></li>
+          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">18</span></a></li>
           <li><a href="#security-benchmarks">Security benchmarks <span class="n">4</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
           <li><a href="#infrastructure-scale-benchmarks">Infrastructure-scale benchmarks <span class="n">1</span></a></li>
@@ -154,6 +156,13 @@
         <h3>Coding benchmarks (SWE-bench)</h3>
         <p class="lead">SWE-bench Verified and the harder SWE-bench Pro are the public coding scoreboards, now joined by a lab-built test for languages they never covered. Each entry here turns on what a score leaves out: who reported it, how much it moves between runs, and the task errors a revision had to fix. Cost per task and consistency are the discriminators left.</p>
 
+        <article class="story" id="frontiercs-2">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/">FrontierCS 2 deletes the contribution from 48 papers&rsquo; repositories; Opus 5.5 beats the authors&rsquo; code on 28</a></h4>
+          <p>Berkeley&rsquo;s <strong>FrontierCS 2</strong> takes 48 published papers across 13 computer-science domains, removes each one&rsquo;s key contribution from its own repository, and gives an agent five hours to write it back. A task passes only if the final patch beats the authors&rsquo; code on every metric and every held-out workload. Across 20 models, Claude Opus 5.5 passes 28 (58%), Gemini 4 Carbon and Gemini 4 Argon 26 each, and Claude Sonnet 5.5 24.</p>
+          <div class="sources"><a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/">BAIR</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
+        </article>
+
         <article class="story" id="gemini-4-carbon-step-count">
           <span class="when">2026-11-18</span>
           <h4><a href="https://kernel.dev/blog/why-is-gemini-4-carbon-taking-so-long/">Gemini 4 Carbon takes about seven times GPT-6 Astra&rsquo;s steps on a private bug-fix benchmark</a></h4>
@@ -169,16 +178,15 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.03575">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 3)</span></div>
         </article>
 
-        <article class="story" id="featureloop">
-          <span class="when">2026-10-30</span>
-          <h4><a href="https://arxiv.org/abs/2610.35488">FeatureLoop: the best of 12 frontier models completes 72.1% of 61 coding tasks whose spec changes mid-way</a></h4>
-          <p><strong>FeatureLoop</strong> holds <strong>61 human-reviewed tasks from 34 repositories</strong> in which the specification changes partway through, and scores new behaviour, repairs and preserved features separately. The best of <strong>12 frontier models</strong> completes <strong>72.1%</strong>, so even the leader breaks or drops something on more than a quarter of tasks.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2610.35488">arXiv</a> &middot; <span class="via">via MarkTechPost (Oct 30)</span></div>
-        </article>
-
-
         <details>
-          <summary>Earlier in this section (5)</summary>
+          <summary>Earlier in this section (6)</summary>
+
+          <article class="story" id="featureloop">
+            <span class="when">2026-10-30</span>
+            <h4><a href="https://arxiv.org/abs/2610.35488">FeatureLoop: the best of 12 frontier models completes 72.1% of 61 coding tasks whose spec changes mid-way</a></h4>
+            <p><strong>FeatureLoop</strong> holds <strong>61 human-reviewed tasks from 34 repositories</strong> in which the specification changes partway through, and scores new behaviour, repairs and preserved features separately. The best of <strong>12 frontier models</strong> completes <strong>72.1%</strong>, so even the leader breaks or drops something on more than a quarter of tasks.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2610.35488">arXiv</a> &middot; <span class="via">via MarkTechPost (Oct 30)</span></div>
+          </article>
 
           <article class="story" id="frontier-code-2-0">
             <span class="when">2026-10-28</span>
@@ -863,6 +871,21 @@
         <h3>Automated &amp; agentic eval systems</h3>
         <p class="lead">Two families that keep converging: agents that read your traces and report what failed, and benchmarks that put an agent in a real environment and score what it does there. Both replace a curated task list with something messier, and both are still checked against human judgment rather than replacing it.</p>
 
+        <article class="story" id="rho-bench">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://arxiv.org/abs/2612.03181">&rho;-bench tests whether role-based agents decide what is worth doing; Opus 5.5 leads at 45.1%</a></h4>
+          <p><strong>&rho;-bench</strong> measures goal-directed initiative across 150 task families in three business domains, varying how much information an agent has, how explicit its objective is and whether it has permission to proceed. Of seven models, Claude Opus 5.5 leads unprompted role fulfilment at 45.1% and DeepSeek 4.1 Flash follows at 37.8%, but the ranking shifts once objectives are spelled out. Supplying context and an explicit request lifts goal quality from 36.5% to 70.1%, yet all three attempts succeed for only 10.7% of model-family pairs.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.03181">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 3)</span></div>
+        </article>
+
+        <article class="story" id="rsi-bench">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://labs.scale.com/blog/rsi-bench">Scale&rsquo;s RSI Bench: the best of 13 frontier models closes 29.7% of the gap on 45 AI research tasks</a></h4>
+          <p>Scale Labs released <strong>RSI Bench</strong>: 45 tasks from about 60 AI researchers across 10 areas of AI development, from choosing training data to building evaluators, each starting from a working baseline and scored on a hidden test by how much of the gap to the best possible score an agent closes. GPT-6.2 Astra leads at 29.7%, Claude Fable 5.2 follows at 27.4%, and Opus 5.5, Sonnet 5.5 and GPT-6 Astra sit at 25 to 26%; no model averages above 6.2% on the pre-training tasks.</p>
+          <p>Scale reads this as recursive self-improvement not having arrived yet, on the premise that being good at these tasks is a precondition for it.</p>
+          <div class="sources"><a href="https://labs.scale.com/blog/rsi-bench">Scale Labs</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
+        </article>
+
         <article class="story" id="chrome-mirror-dimension">
           <span class="when">2026-11-20</span>
           <h4><a href="https://blog.google/security/mirror-dimension-for-agents/">Chrome&rsquo;s &ldquo;mirror dimension&rdquo; tests browser agents on thousands of synthetic sites, over 1,000 attack candidates a day per engineer</a></h4>
@@ -871,24 +894,24 @@
           <div class="sources"><a href="https://blog.google/security/mirror-dimension-for-agents/">Google</a> &middot; <span class="via">via TLDR AI (Nov 20)</span></div>
         </article>
 
-        <article class="story" id="biobasicsbench">
-          <span class="when">2026-11-06</span>
-          <h4><a href="https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/">BioBasicsBench scores agents on the raw data of 100 routine wet-lab tasks</a></h4>
-          <p>OpenAI introduced <strong>BioBasicsBench</strong>, built with the enzyme-design company Ligo: <strong>100 routine wet-lab science tasks</strong> in which an agent has to interpret raw experimental data, failed runs, ambiguous images and contradictory observations included, rather than the cleaned-up figures of a paper. The TLDR AI item gives no scores, so the ranking has to be read from the post.</p>
-          <p>It belongs beside the agentic benchmarks because the input is the instrument&rsquo;s output, and it makes OpenAI the second lab after <a href="applications.html#anthropic-wet-lab">Anthropic&rsquo;s wet lab</a> to put bench work, rather than discovery, in front of a model.</p>
-          <div class="sources"><a href="https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/">OpenAI</a> &middot; <span class="via">via TLDR AI (Nov 9)</span></div>
-        </article>
-
-        <article class="story" id="clocktower-benchmark">
-          <span class="when">2026-11-05</span>
-          <h4><a href="https://www.dwarkesh.com/p/clocktower">Dwarkesh Patel spent $20,000 in API credits making models play Blood on the Clocktower, a benchmark where a model has to lie to win</a></h4>
-          <p><strong>Blood on the Clocktower</strong> is a social deception game in the Mafia and Werewolf family, and Dwarkesh Patel ran frontier models against each other in it for about <strong>$20,000</strong> of API credits. The post argues the game shows capabilities no other benchmark makes visible: carrying a scheme across many turns, bluffing on the spot, and reasoning about what the other players collectively believe.</p>
-          <p>Neither issue that carried it gives the ranking, which has to be read from the post. A high score here is a capability as much as an achievement, since the skill being measured is persuading other agents of something false.</p>
-          <div class="sources"><a href="https://www.dwarkesh.com/p/clocktower">Dwarkesh Patel</a> &middot; <a href="https://x.com/dwarkesh_sp/status/2118449808402681911">X thread</a> &middot; <span class="via">via TLDR AI (Nov 6), The Code (Nov 6)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (13)</summary>
+          <summary>Earlier in this section (15)</summary>
+
+          <article class="story" id="biobasicsbench">
+            <span class="when">2026-11-06</span>
+            <h4><a href="https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/">BioBasicsBench scores agents on the raw data of 100 routine wet-lab tasks</a></h4>
+            <p>OpenAI introduced <strong>BioBasicsBench</strong>, built with the enzyme-design company Ligo: <strong>100 routine wet-lab science tasks</strong> in which an agent has to interpret raw experimental data, failed runs, ambiguous images and contradictory observations included, rather than the cleaned-up figures of a paper. The TLDR AI item gives no scores, so the ranking has to be read from the post.</p>
+            <p>It belongs beside the agentic benchmarks because the input is the instrument&rsquo;s output, and it makes OpenAI the second lab after <a href="applications.html#anthropic-wet-lab">Anthropic&rsquo;s wet lab</a> to put bench work, rather than discovery, in front of a model.</p>
+            <div class="sources"><a href="https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/">OpenAI</a> &middot; <span class="via">via TLDR AI (Nov 9)</span></div>
+          </article>
+
+          <article class="story" id="clocktower-benchmark">
+            <span class="when">2026-11-05</span>
+            <h4><a href="https://www.dwarkesh.com/p/clocktower">Dwarkesh Patel spent $20,000 in API credits making models play Blood on the Clocktower, a benchmark where a model has to lie to win</a></h4>
+            <p><strong>Blood on the Clocktower</strong> is a social deception game in the Mafia and Werewolf family, and Dwarkesh Patel ran frontier models against each other in it for about <strong>$20,000</strong> of API credits. The post argues the game shows capabilities no other benchmark makes visible: carrying a scheme across many turns, bluffing on the spot, and reasoning about what the other players collectively believe.</p>
+            <p>Neither issue that carried it gives the ranking, which has to be read from the post. A high score here is a capability as much as an achievement, since the skill being measured is persuading other agents of something false.</p>
+            <div class="sources"><a href="https://www.dwarkesh.com/p/clocktower">Dwarkesh Patel</a> &middot; <a href="https://x.com/dwarkesh_sp/status/2118449808402681911">X thread</a> &middot; <span class="via">via TLDR AI (Nov 6), The Code (Nov 6)</span></div>
+          </article>
 
           <article class="story" id="openai-lifeval">
             <span class="when">2026-11-03</span>
@@ -1078,6 +1101,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#frontiercs-2">FrontierCS 2 deletes the contribution from 48 papers&rsquo; repositories; Opus 5.5 beats the authors&rsquo; code on 28</a></span></li>
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#rho-bench">&rho;-bench tests whether role-based agents decide what is worth doing; Opus 5.5 leads at 45.1%</a></span></li>
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#rsi-bench">Scale&rsquo;s RSI Bench: the best of 13 frontier models closes 29.7% of the gap on 45 AI research tasks</a></span></li>
         <li><span class="date">2026-11-27</span><span class="label"><a href="#clear-tokenizer-tax">CLEAR grades tokenizers on FLORES-200: the same content costs up to 17x more tokens in the worst-served language</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#openai-6-2-cost-tuning">An outside leaderboard finds Astra 6.2 and Sol 6.2 reason and write less per task than their predecessors</a></span></li>
         <li><span class="date">2026-11-23</span><span class="label"><a href="#openai-perplexity-and-intelligence">OpenAI proposes log-perplexity as a shared progress metric and places GPT-3.5 at about 0.99 and GPT-4 at about 0.91</a></span></li>
