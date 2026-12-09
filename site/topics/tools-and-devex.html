@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-04</div>
+      <div class="meta">Last updated: 2026-12-09</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 4 to 9 cycle puts more agents on review and records what they do. <a href="#devin-red-teaming">Devin Red Teaming</a> attacks your own live system and proves each flaw on video, Grafana&rsquo;s <a href="#agento11y">agento11y</a> keeps one local log across Claude Code, Cursor and Codex, and <a href="#grok-build-multiplayer">Grok Build</a> lets a whole team steer an agent from Slack under a shared account.</p>
+        <p><a href="#github-copilot-fusion">Copilot Fusion</a> now claims first place on the Artificial Analysis coding index at about a third of the cost of Claude Code with Opus 5.5, by choosing models turn by turn. Anthropic&rsquo;s <a href="#anthropic-terraform-provider">Terraform provider</a> lets teams manage Claude agents through pull requests, and <a href="#fastsh">fastsh</a> removes shell startup delays on Windows.</p>
         <p>The Dec 3 cycle gives a coding agent hardware it used to have to borrow. <a href="#devin-gpu">Devin</a> now gets a whole NVIDIA T4 per cloud session through PCI passthrough, wiped between sessions, so it can run and watch graphics-heavy work such as a game mod instead of handing testing back to the customer&rsquo;s machine. The OpenAI cutoff hanging over <a href="#cursor-becomes-grok-build">Grok Build</a> is also gone: a December 2 agreement with SpaceX keeps the whole GPT-6 family in the tool, Astra and Sol 6.2 included.</p>
         <p>The Dec 2 cycle pushes on human review from two sides. <a href="#obvious-seal">Obvious</a> lets an agent give the final PR approval with no human review and has the insurer Corgi cover sealed code up to $1 million, without published defect figures or policy terms. GitHub Next&rsquo;s <a href="#github-next-projections">Projections</a> keeps the human reviewing but changes what they read, turning a change into structured, interactive views of the codebase; it is a local research prototype with no measure yet of what it catches.</p>
         <p>The Dec 1 cycle is review becoming a pipeline stage with more than one reviewer. Anthropic&rsquo;s <a href="#claude-security-github-action">Claude Security</a> now runs as a GitHub Action whose verifier agents confirm each finding and can block the merge, with patches never applied automatically and a token bill that grows with every re-check. GitHub rebuilt <a href="#copilot-code-review-ensemble">Copilot code review</a> on the arithmetic that two independent reviewers with a 60% catch rate find a bug 84% of the time, and added a Max tier. AWS&rsquo;s <a href="#aws-project-c2">Project C2</a> pairs the LLM with automated reasoning and reports over 800 bugs in 22 open-source projects. Every one of those figures is the vendor&rsquo;s own. Separately, <a href="#cursor-becomes-grok-build">Cursor is now Grok Build</a>, rewritten for a claimed 3 to 10&times; speedup, and users retag @Build from December 7.</p>
-        <p>The Nov 28 addition is the strongest form yet of evidence constructed rather than diffs skimmed. <a href="#verified-garbage">Verified Garbage</a> is a cryptography library whose assembly, for six instruction sets and every algorithm pyca/cryptography uses, was written and optimised by LLMs and then proved in Lean to match its specification and run in constant time. Nobody reviews the assembly or the proofs; review moves to the specifications of the algorithms and the instruction sets, which LLMs also drafted and humans checked. That is the same move as <a href="#fast-anything">fast-anything</a>&rsquo;s replayed-call check, taken to the point where the check is a proof, and its weak point is plain: a wrong spec is proved faithfully.</p>
-        <p>The Nov 27 update puts documentation behind <a href="#antigravity-orchestrator-settings">Antigravity&rsquo;s Orchestrator</a>, which until now rested on a product lead&rsquo;s posts. It is one agent in one context with the model swapped underneath: a larger model plans without touching the code, Hydrogen carries the plan out, and control returns to the planner after a check fails twice. Google says Carbon with Hydrogen came close to Carbon alone on Terminal-Bench, 19% faster and on 24% less quota, without publishing the scores.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 28 addition is the strongest form yet of evidence constructed rather than diffs skimmed. <a href="#verified-garbage">Verified Garbage</a> is a cryptography library whose assembly, for six instruction sets and every algorithm pyca/cryptography uses, was written and optimised by LLMs and then proved in Lean to match its specification and run in constant time. Nobody reviews the assembly or the proofs; review moves to the specifications of the algorithms and the instruction sets, which LLMs also drafted and humans checked. That is the same move as <a href="#fast-anything">fast-anything</a>&rsquo;s replayed-call check, taken to the point where the check is a proof, and its weak point is plain: a wrong spec is proved faithfully.</p>
+          <p>The Nov 27 update puts documentation behind <a href="#antigravity-orchestrator-settings">Antigravity&rsquo;s Orchestrator</a>, which until now rested on a product lead&rsquo;s posts. It is one agent in one context with the model swapped underneath: a larger model plans without touching the code, Hydrogen carries the plan out, and control returns to the planner after a check fails twice. Google says Carbon with Hydrogen came close to Carbon alone on Terminal-Bench, 19% faster and on 24% less quota, without publishing the scores.</p>
           <p>The Nov 25 to 26 cycle is agents doing narrow engineering jobs under a check they cannot argue with. <a href="#fast-anything">fast-anything</a> profiles an app, has a coding agent port only the slowest function to Rust, and enables the port only once it matches every one of up to 500 recorded calls plus derived edge cases; its example port compared bytes instead of characters, and 148 calls caught it. Google&rsquo;s <a href="#gemma-4-tuning-hub">Gemma 4 fine-tuning hub</a> pairs 17 guides with a <code>gemma-trainer</code> skill so a coding agent can run jobs such as QLoRA, which fits the 31B in about 22GB, on a local machine.</p>
           <p>The Nov 23 to 24 cycle is tools leaving the chat window. Claude artifacts now install as Mac and Windows apps, in beta, with permissions that reset on every update and no review by Anthropic before install. Google Antigravity lets the user choose the planner and the executor models separately, and moved Gemini 4 Carbon down to paid Pro. Uber described 5,000 agent skills run a million times a month, with agent-reported failures turned into eval cases; that entry rests on a summary, since the article sits behind a login.</p>
           <p>The Nov 23 to 24 cycle is about what happens after the agent has written the code. <a href="#claude-ship">Claude Ship</a> adds two beta agents to Code Review: one keeps a pull request green and records how to undo each fix, the other approves routine changes against a policy file the team keeps in the repo. Branch rules still decide what merges, and the doubled merge count is Anthropic reporting on its own team. <a href="#ladybird-wpt-agents">Ladybird</a> shipped its first alpha after agents added roughly 60,000 web-platform-test passes in five days; the project does not name the models.</p>
@@ -135,14 +137,14 @@
           <li><a href="#skills-vs-mcps-vs-custom-tools">Skills vs MCPs vs custom tools <span class="n">9</span></a></li>
           <li><a href="#token-economics-and-prompt-caching">Token economics &amp; prompt caching <span class="n">16</span></a></li>
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
-          <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">51</span></a></li>
+          <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">53</span></a></li>
           <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">19</span></a></li>
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">19</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
-          <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">19</span></a></li>
+          <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">21</span></a></li>
           <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">22</span></a></li>
           <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">56</span></a></li>
-          <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">11</span></a></li>
+          <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">12</span></a></li>
         </ul>
       </nav>
 
@@ -491,6 +493,21 @@
         <h3>Agent-native tooling</h3>
         <p class="lead">Developer tools shipped with agents as the primary reader, not only humans: a skill file instead of a README, a structured handle instead of a screenshot, a deterministic artifact instead of a reconstruction. Judge entries on whether the agent operates the real target, and on what limit the author publishes alongside the demo.</p>
 
+        <article class="story" id="devin-red-teaming">
+          <span class="when">2026-12-07</span>
+          <h4><a href="https://devin.ai/blog/red-teaming">Devin Red Teaming has agents attack your live system, prove each finding on video and open a fix</a></h4>
+          <p>Cognition&rsquo;s <strong>Devin Red Teaming</strong> sends a swarm of agents, running on cyber models such as Claude Mythos and SWE-2.1 Cyber, at systems you own. Each flaw comes with a video and reproduction steps, and Devin traces it to the repository, opens a pull request and retests the live target.</p>
+          <p>Every organization gets one free test through January 2027. The zero-false-positive claim is a customer quote in the announcement.</p>
+          <div class="sources"><a href="https://devin.ai/blog/red-teaming">Cognition</a> &middot; <span class="via">via The Code (Dec 8)</span></div>
+        </article>
+
+        <article class="story" id="anthropic-terraform-provider">
+          <span class="when">2026-12-03</span>
+          <h4><a href="https://alphasignal.ai/news/anthropic-drops-a-terraform-provider-to-manage-claude-agents-like-infrastructure">Anthropic&rsquo;s Terraform provider manages Claude agents, workspaces and keys as code, in public beta</a></h4>
+          <p>The official <strong>Terraform provider</strong> declares Claude Managed Agents, environments, vaults, skills and memory stores, plus workspaces and service accounts, so changes go through pull requests and <code>terraform plan</code>. It also covers Managed Agents on Amazon Bedrock. It needs Terraform 1.11 or later, and the schema may change during the beta.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/anthropic-drops-a-terraform-provider-to-manage-claude-agents-like-infrastructure">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 4)</span></div>
+        </article>
+
         <article class="story" id="devin-gpu">
           <span class="when">2026-12-02</span>
           <h4><a href="https://devin.ai/blog/devin-gets-a-gpu">Devin&rsquo;s cloud machines get a whole NVIDIA T4 per session through PCI passthrough</a></h4>
@@ -498,24 +515,24 @@
           <div class="sources"><a href="https://devin.ai/blog/devin-gets-a-gpu">Cognition</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
         </article>
 
-        <article class="story" id="gemma-4-tuning-hub">
-          <span class="when">2026-11-25</span>
-          <h4><a href="https://github.com/google-gemma/gemma-skills">Google&rsquo;s Gemma 4 fine-tuning hub ships 17 guides and a gemma-trainer skill that lets coding agents run tuning jobs locally</a></h4>
-          <p>Google published a fine-tuning hub for <strong>Gemma 4</strong> with 17 guides covering continued pretraining, (Q)LoRA, full fine-tuning, MoE adaptation, DPO, GRPO, and vision and audio recipes. Its VRAM tables put QLoRA on the 31B at about <strong>22GB</strong> against about 200GB for full fine-tuning, and the MoE guide adapts all 128 experts of the 26B A4B with the router frozen.</p>
-          <p>The new <code>gemma-trainer</code> skill in the gemma-skills repository lets a coding agent configure and run those jobs on a local machine.</p>
-          <div class="sources"><a href="https://github.com/google-gemma/gemma-skills">GitHub</a> &middot; <a href="https://alphasignal.ai/news/google-builds-a-single-gemma-4-fine-tuning-hub-with-17-guides">AlphaSignal</a> (write-up) &middot; <span class="via">via AlphaSignal (Nov 26)</span></div>
-        </article>
-
-        <article class="story" id="claude-code-code-mode">
-          <span class="when">2026-11-17</span>
-          <h4><a href="https://code.claude.com/docs/en/code-mode">Claude Code&rsquo;s experimental Code Mode has Claude chain tool calls in one JavaScript program</a></h4>
-          <p>Claude Code v2.1.323 added <strong>Code Mode</strong>, an opt-in experiment in which Claude writes a JavaScript program that chains Bash, Read and Edit calls, runs them in parallel where it can, and hands back only the output Claude needs. Code Claude waits on stops after <strong>10 minutes</strong>, background code can run for up to <strong>2 hours</strong> while the conversation continues, and it is switched on with <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>.</p>
-          <p>It runs only in the terminal on the Anthropic API or a Claude subscription, not on Bedrock, Google Cloud or Foundry or in VS Code and the desktop app, and Anthropic publishes no token-saving figure for it.</p>
-          <div class="sources"><a href="https://code.claude.com/docs/en/code-mode">Claude Code docs</a> &middot; <a href="https://www.marktechpost.com/2026/11/17/anthropic-claude-code-code-mode-javascript-tool-calls/">MarkTechPost</a> &middot; <span class="via">via AlphaSignal (Nov 18), MarkTechPost (Nov 18)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (48)</summary>
+          <summary>Earlier in this section (50)</summary>
+
+          <article class="story" id="gemma-4-tuning-hub">
+            <span class="when">2026-11-25</span>
+            <h4><a href="https://github.com/google-gemma/gemma-skills">Google&rsquo;s Gemma 4 fine-tuning hub ships 17 guides and a gemma-trainer skill that lets coding agents run tuning jobs locally</a></h4>
+            <p>Google published a fine-tuning hub for <strong>Gemma 4</strong> with 17 guides covering continued pretraining, (Q)LoRA, full fine-tuning, MoE adaptation, DPO, GRPO, and vision and audio recipes. Its VRAM tables put QLoRA on the 31B at about <strong>22GB</strong> against about 200GB for full fine-tuning, and the MoE guide adapts all 128 experts of the 26B A4B with the router frozen.</p>
+            <p>The new <code>gemma-trainer</code> skill in the gemma-skills repository lets a coding agent configure and run those jobs on a local machine.</p>
+            <div class="sources"><a href="https://github.com/google-gemma/gemma-skills">GitHub</a> &middot; <a href="https://alphasignal.ai/news/google-builds-a-single-gemma-4-fine-tuning-hub-with-17-guides">AlphaSignal</a> (write-up) &middot; <span class="via">via AlphaSignal (Nov 26)</span></div>
+          </article>
+
+          <article class="story" id="claude-code-code-mode">
+            <span class="when">2026-11-17</span>
+            <h4><a href="https://code.claude.com/docs/en/code-mode">Claude Code&rsquo;s experimental Code Mode has Claude chain tool calls in one JavaScript program</a></h4>
+            <p>Claude Code v2.1.323 added <strong>Code Mode</strong>, an opt-in experiment in which Claude writes a JavaScript program that chains Bash, Read and Edit calls, runs them in parallel where it can, and hands back only the output Claude needs. Code Claude waits on stops after <strong>10 minutes</strong>, background code can run for up to <strong>2 hours</strong> while the conversation continues, and it is switched on with <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>.</p>
+            <p>It runs only in the terminal on the Anthropic API or a Claude subscription, not on Bedrock, Google Cloud or Foundry or in VS Code and the desktop app, and Anthropic publishes no token-saving figure for it.</p>
+            <div class="sources"><a href="https://code.claude.com/docs/en/code-mode">Claude Code docs</a> &middot; <a href="https://www.marktechpost.com/2026/11/17/anthropic-claude-code-code-mode-javascript-tool-calls/">MarkTechPost</a> &middot; <span class="via">via AlphaSignal (Nov 18), MarkTechPost (Nov 18)</span></div>
+          </article>
 
           <article class="story" id="claude-code-ios-simulator">
             <span class="when">2026-11-17</span>
@@ -1067,8 +1084,9 @@
           <span class="when">2026-10-28</span>
           <h4><a href="https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/">GitHub Copilot Fusion routes each task across models; Artificial Analysis puts it within two points of Claude Code at half the cost</a></h4>
           <p><strong>Copilot Fusion</strong> chooses and combines models per task according to the effort level the user picks, building on Project HydraFusion&rsquo;s multi-model orchestration and Copilot&rsquo;s auto model selection; administrators decide which models it may use and whether it is the default. GitHub claims frontier-level results <strong>40% faster at up to 77% lower cost</strong>, and Artificial Analysis found its top configuration, mixing Anthropic and OpenAI models, within two points of Claude Code on Opus 5.5 Max at roughly <strong>half the cost per task</strong>.</p>
+          <p><em>Updated Dec 8:</em> GitHub now reports Fusion Max <strong>first on the Artificial Analysis Coding Agent Index</strong>, at about a third of the cost per task of Claude Code with Opus 5.5, and 71.2% on Terminal-Bench 4.1, 5.4 points ahead of Opus 5.5 and Fable 5.2.</p>
           <p>It shipped at GitHub Universe beside Copilot projects, which run agents across several repositories from one place, and Copilot Automations that adjust themselves from real outcomes.</p>
-          <div class="sources"><a href="https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/">GitHub changelog</a> &middot; <a href="https://artificialanalysis.ai/articles/github-copilot-fusion-orchestrates-anthropic-and-openai-models-to-balance-performance-and-cost">Artificial Analysis</a> &middot; <a href="https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/">GitHub Universe</a> &middot; <span class="via">via TLDR AI (Oct 29), The Code (Oct 29), Forward Future (Oct 29)</span></div>
+          <div class="sources"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub blog</a> &middot; <a href="https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/">GitHub changelog</a> &middot; <a href="https://artificialanalysis.ai/articles/github-copilot-fusion-orchestrates-anthropic-and-openai-models-to-balance-performance-and-cost">Artificial Analysis</a> &middot; <a href="https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/">GitHub Universe</a> &middot; <span class="via">via TLDR AI (Oct 29, Dec 8), The Code (Oct 29), Forward Future (Oct 29), TLDR (Dec 8)</span></div>
         </article>
 
         <article class="story" id="spending-your-effort">
@@ -1251,6 +1269,20 @@
         <h3>Open-source agent infrastructure</h3>
         <p class="lead">Open-source projects filling in the stack around agents rather than the agents themselves &mdash; security, source hosting, data, UI, a desktop to act in, onboarding, release engineering. Judge entries on what limit the project states about itself; the ones worth recording here publish the case their own design does not cover.</p>
 
+        <article class="story" id="fastsh">
+          <span class="when">2026-12-08</span>
+          <h4><a href="https://alphasignal.ai/repo/fastsh-cuts-windows-ai-agent-wait-times-by-66-in-one-executable">fastsh replaces PowerShell for coding agents on Windows, cutting 150 ms of startup from every command</a></h4>
+          <p><strong>fastsh</strong> is a single MIT-licensed Rust executable that runs an agent&rsquo;s commands over MCP, with 50 built-in tools. It targets two Windows delays: about 150 ms to start a shell for each call, and 25 to 60 second hangs when a background process keeps a pipe open. It works with Claude Code, Cursor and Codex CLI.</p>
+          <div class="sources"><a href="https://alphasignal.ai/repo/fastsh-cuts-windows-ai-agent-wait-times-by-66-in-one-executable">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 9)</span></div>
+        </article>
+
+        <article class="story" id="agento11y">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/">Grafana&rsquo;s agento11y records what Claude Code, Cursor and Codex do on your machine and blocks risky actions</a></h4>
+          <p><strong>agento11y</strong> is an open-source command-line tool that plugs into several coding agents and keeps one local record of their sessions, with cost, tokens, tools, skills and MCP servers used. Guardrails catch risky actions before they run, and nothing leaves the machine unless the user sends it.</p>
+          <div class="sources"><a href="https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/">Grafana Labs</a> &middot; <span class="via">via The Code (Dec 4)</span></div>
+        </article>
+
         <article class="story" id="firecrawl-local">
           <span class="when">2026-11-20</span>
           <h4><a href="https://github.com/firecrawl/firecrawl">Firecrawl Local runs the scraper as one binary and an MCP server on localhost</a></h4>
@@ -1259,23 +1291,23 @@
           <div class="sources"><a href="https://github.com/firecrawl/firecrawl">GitHub</a> &middot; <span class="via">via AlphaSignal (Nov 20)</span></div>
         </article>
 
-        <article class="story" id="terminal-mac">
-          <span class="when">2026-11-04</span>
-          <h4><a href="https://github.com/govijr/terminal-mac">terminal-mac gives coding agents a separate macOS VM to drive over MCP</a></h4>
-          <p><strong>terminal-mac</strong> boots a real macOS virtual machine with its own apps, files and accounts and shows it in the terminal, so Claude Code, Codex, Cursor and other MCP clients can take screenshots, click, drag, scroll and type without touching the host desktop. It downloads a restore image from Apple on first run and gives the VM a 64 GiB disk by default.</p>
-          <p>The repository calls it an early release candidate for Apple silicon, and its releases are self-signed with no Apple notarization.</p>
-          <div class="sources"><a href="https://github.com/govijr/terminal-mac">GitHub</a> &middot; <span class="via">via The Code (Nov 4)</span></div>
-        </article>
-
-        <article class="story" id="nanoui">
-          <span class="when">2026-11-03</span>
-          <h4><a href="https://github.com/justrach/nanoui">NanoUI builds single-binary Zig desktop apps that coding agents can test headlessly</a></h4>
-          <p><strong>NanoUI</strong> builds cross-platform desktop apps in Zig, with native GPU-drawn UI or a web frontend, on macOS, Windows and Linux as a single binary. Headless testing and screenshots let coding agents build and verify an interface without opening a window.</p>
-          <div class="sources"><a href="https://github.com/justrach/nanoui">GitHub</a> &middot; <span class="via">via The Code (Nov 3)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (16)</summary>
+          <summary>Earlier in this section (18)</summary>
+
+          <article class="story" id="terminal-mac">
+            <span class="when">2026-11-04</span>
+            <h4><a href="https://github.com/govijr/terminal-mac">terminal-mac gives coding agents a separate macOS VM to drive over MCP</a></h4>
+            <p><strong>terminal-mac</strong> boots a real macOS virtual machine with its own apps, files and accounts and shows it in the terminal, so Claude Code, Codex, Cursor and other MCP clients can take screenshots, click, drag, scroll and type without touching the host desktop. It downloads a restore image from Apple on first run and gives the VM a 64 GiB disk by default.</p>
+            <p>The repository calls it an early release candidate for Apple silicon, and its releases are self-signed with no Apple notarization.</p>
+            <div class="sources"><a href="https://github.com/govijr/terminal-mac">GitHub</a> &middot; <span class="via">via The Code (Nov 4)</span></div>
+          </article>
+
+          <article class="story" id="nanoui">
+            <span class="when">2026-11-03</span>
+            <h4><a href="https://github.com/justrach/nanoui">NanoUI builds single-binary Zig desktop apps that coding agents can test headlessly</a></h4>
+            <p><strong>NanoUI</strong> builds cross-platform desktop apps in Zig, with native GPU-drawn UI or a web frontend, on macOS, Windows and Linux as a single binary. Headless testing and screenshots let coding agents build and verify an interface without opening a window.</p>
+            <div class="sources"><a href="https://github.com/justrach/nanoui">GitHub</a> &middot; <span class="via">via The Code (Nov 3)</span></div>
+          </article>
 
           <article class="story" id="llm-0-37">
             <span class="when">2026-11-01</span>
@@ -2035,6 +2067,13 @@
         <h3>Multi-session and parallel work</h3>
         <p class="lead">Running 3&ndash;6 sessions in parallel via tmux and git worktrees is the practitioner default, and the bottleneck moved from execution to writing clear specs and reviewing output. Every coordinator here is itself an agent whose output someone still has to check.</p>
 
+        <article class="story" id="grok-build-multiplayer">
+          <span class="when">2026-12-07</span>
+          <h4><a href="https://cursor.com/changelog/multiplayer-slack">Grok Build&rsquo;s cloud agents become multiplayer by default, steered by a team from Slack, Teams or GitHub</a></h4>
+          <p>Teammates can now add context to a running <a href="#cursor-becomes-grok-build">Grok Build</a> agent in its thread instead of interrupting it. Agents run under a <strong>team-owned service account</strong>, so one person&rsquo;s secrets never reach the shared machine, while permission requests and billing go to the individual who asked.</p>
+          <div class="sources"><a href="https://cursor.com/changelog/multiplayer-slack">Cursor changelog</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
+        </article>
+
         <article class="story" id="antigravity-btw-fork">
           <span class="when">2026-11-20</span>
           <h4><a href="https://x.com/antigravity/status/2123921833883840650">Google Antigravity&rsquo;s /btw now forks a side thread with full context while the main agent keeps working</a></h4>
@@ -2051,16 +2090,16 @@
           <div class="sources"><a href="https://antigravity.google/docs/swarm/">Antigravity docs</a> &middot; <span class="via">via TLDR AI (Nov 11)</span></div>
         </article>
 
-        <article class="story" id="ace-github-next">
-          <span class="when">2026-11-09</span>
-          <h4><a href="https://ace.githubnext.com/">Ace, from GitHub Next, runs team and agent chats on your own Mac, with agents holding your shell</a></h4>
-          <p>GitHub Next published <strong>Ace</strong>, an open-source, MIT-licensed experiment for building software with agents and teammates from a local machine. Work is organised into channels that run as one worker on a host, chats inside them, and <strong>lanes</strong>, copy-on-write git worktrees in which at most one chat writes at a time and which land as pull requests; the team is whoever is on the same Tailscale network, and a directory in the team&rsquo;s own account records projects and hosts without holding chat content. Agents run as the user with a shell on the machine and can change files beyond the project, which Ace&rsquo;s own page tells you to read first.</p>
-          <p>Nothing is exposed to the public internet, and an optional cloud channel in beta keeps a container working while laptops are closed. TLDR calls it GitHub&rsquo;s multiplayer harness; the page says to expect rough edges, and there are no figures. The Code (Nov 12) adds that teammates can steer each other&rsquo;s agents, which reach the host over Tailscale.</p>
-          <div class="sources"><a href="https://ace.githubnext.com/">GitHub Next</a> &middot; <span class="via">via TLDR AI (Nov 9), The Code (Nov 12)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="ace-github-next">
+            <span class="when">2026-11-09</span>
+            <h4><a href="https://ace.githubnext.com/">Ace, from GitHub Next, runs team and agent chats on your own Mac, with agents holding your shell</a></h4>
+            <p>GitHub Next published <strong>Ace</strong>, an open-source, MIT-licensed experiment for building software with agents and teammates from a local machine. Work is organised into channels that run as one worker on a host, chats inside them, and <strong>lanes</strong>, copy-on-write git worktrees in which at most one chat writes at a time and which land as pull requests; the team is whoever is on the same Tailscale network, and a directory in the team&rsquo;s own account records projects and hosts without holding chat content. Agents run as the user with a shell on the machine and can change files beyond the project, which Ace&rsquo;s own page tells you to read first.</p>
+            <p>Nothing is exposed to the public internet, and an optional cloud channel in beta keeps a container working while laptops are closed. TLDR calls it GitHub&rsquo;s multiplayer harness; the page says to expect rough edges, and there are no figures. The Code (Nov 12) adds that teammates can steer each other&rsquo;s agents, which reach the host over Tailscale.</p>
+            <div class="sources"><a href="https://ace.githubnext.com/">GitHub Next</a> &middot; <span class="via">via TLDR AI (Nov 9), The Code (Nov 12)</span></div>
+          </article>
 
           <article class="story" id="humanlayer">
             <span class="when">2026-10-26</span>
@@ -2130,6 +2169,11 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-08</span><span class="label"><a href="#fastsh">fastsh replaces PowerShell for coding agents on Windows, cutting 150 ms of startup from every command</a></span></li>
+        <li><span class="date">2026-12-07</span><span class="label"><a href="#grok-build-multiplayer">Grok Build&rsquo;s cloud agents become multiplayer by default, steered by a team from Slack, Teams or GitHub</a></span></li>
+        <li><span class="date">2026-12-07</span><span class="label"><a href="#devin-red-teaming">Devin Red Teaming has agents attack your live system, prove each finding on video and open a fix</a></span></li>
+        <li><span class="date">2026-12-03</span><span class="label"><a href="#anthropic-terraform-provider">Anthropic&rsquo;s Terraform provider manages Claude agents, workspaces and keys as code, in public beta</a></span></li>
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#agento11y">Grafana&rsquo;s agento11y records what Claude Code, Cursor and Codex do on your machine and blocks risky actions</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#devin-gpu">Devin&rsquo;s cloud machines get a whole NVIDIA T4 per session through PCI passthrough</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#github-next-projections">GitHub Next&rsquo;s Projections renders a code change as interactive views of the codebase&rsquo;s structure, for review without reading every line</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#obvious-seal">Obvious launches agent software factories and the Obvious Seal: autonomous PR approval backed by up to $1M in liability cover</a></span></li>

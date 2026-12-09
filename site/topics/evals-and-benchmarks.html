@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-12-04</div>
+      <div class="meta">Last updated: 2026-12-09</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 4 to 9 cycle goes after the graders. <a href="#benchmarking-the-benchmarks">Fidian&rsquo;s audit</a> of 20 frontier benchmarks finds official verifiers reject 30% of correct solutions, which caps Terminal-Bench 4.1 near 69% for a perfect agent and pushes the strongest models down the ranking. Copilot Fusion&rsquo;s claim to <a href="tools-and-devex.html#github-copilot-fusion">first place</a> on a coding index landed the same week and is worth reading beside it.</p>
+        <p><a href="#mmm-bench">Make Me a Million-Bench</a> shows a score can be right and still mislead: three models ran real businesses, all lost money, and the one that did nothing ranked first. Meta&rsquo;s <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> asks agents to train models, <a href="#veriphy">VeriPhy</a> shows its evidence when it calls a video physically wrong, and Anthropic&rsquo;s <a href="#anthropic-pretraining-loss-curve">loss curve</a> comes with an argument that loss is a poor speed limit.</p>
         <p>The Dec 3 cycle asks whether agents can do research work, and finds they mostly cannot yet. Scale&rsquo;s <a href="#rsi-bench">RSI Bench</a> gives agents 45 AI-development tasks with a working baseline and scores the share of the remaining gap they close on a hidden test: GPT-6.2 Astra leads at 29.7%, and no model averages above 6.2% on pre-training tasks. Berkeley&rsquo;s <a href="#frontiercs-2">FrontierCS 2</a> deletes the key contribution from 48 papers&rsquo; repositories and counts a pass only when the agent&rsquo;s patch beats the authors&rsquo; code on every metric and workload; Opus 5.5 manages 28.</p>
         <p><a href="#rho-bench">&rho;-bench</a> measures a different gap: whether an agent decides what is worth doing at all. Opus 5.5 leads unprompted role fulfilment at 45.1%, the ranking shifts once objectives are spelled out, and even with context and an explicit request all three attempts succeed for only 10.7% of model-family pairs. All three instruments are scored by the people who built them.</p>
         <p>The Nov 26 to 27 additions both measure cost from outside the vendor. <a href="#clear-tokenizer-tax">CLEAR&rsquo;s tokenizer study</a> counts tokens for the same sentences across about 200 languages and finds the worst-served language paying up to 17&times; the best, with Google&rsquo;s tokenizers at 5.1&times; the only general-purpose family to earn a B. An <a href="#openai-6-2-cost-tuning">independent leaderboard</a> finds OpenAI&rsquo;s Astra 6.2 and Sol 6.2 spending fewer reasoning and output tokens per task than the models they replace, and reads that as tuning for cost. The first is a count anyone can rerun; the second is one site&rsquo;s data and an inference about intent.</p>
-        <p>The Nov 20 to 23 cycle is OpenAI proposing two instruments of its own. Its <a href="#openai-perplexity-and-intelligence">perplexity post</a> asks labs to report held-out loss as a common scale and places GPT-3.5 at about 0.99, GPT-4 at about 0.91 and current models below 0.8, all measured on OpenAI&rsquo;s own evaluation dataset. <a href="#medchembench">MedChemBench</a> gives GPT-6.2 Astra 84.5% of the credit on 99 medicinal-chemistry problems, with structure reading at 95.4% and compound selection near half, and OpenAI says the score does not show that a model can find a drug.</p>
-        <p><a href="#metr-q4-2026-capability-update">METR&rsquo;s Q4 update</a> comes from the evaluator&rsquo;s side: task length doubling roughly every 3.6 months, human baseliners who typically cannot beat the frontier models, and a statement that public evidence cannot rule out a sharp speed-up in AI research. METR adds that its tasks are artificially unfriendly to humans, which is the caveat to read first.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 20 to 23 cycle is OpenAI proposing two instruments of its own. Its <a href="#openai-perplexity-and-intelligence">perplexity post</a> asks labs to report held-out loss as a common scale and places GPT-3.5 at about 0.99, GPT-4 at about 0.91 and current models below 0.8, all measured on OpenAI&rsquo;s own evaluation dataset. <a href="#medchembench">MedChemBench</a> gives GPT-6.2 Astra 84.5% of the credit on 99 medicinal-chemistry problems, with structure reading at 95.4% and compound selection near half, and OpenAI says the score does not show that a model can find a drug.</p>
+          <p><a href="#metr-q4-2026-capability-update">METR&rsquo;s Q4 update</a> comes from the evaluator&rsquo;s side: task length doubling roughly every 3.6 months, human baseliners who typically cannot beat the frontier models, and a statement that public evidence cannot rule out a sharp speed-up in AI research. METR adds that its tasks are artificially unfriendly to humans, which is the caveat to read first.</p>
           <p>The Nov 20 cycle is two companies grading agents on their own ground. Stripe&rsquo;s <a href="#stripe-integration-evals">integration evals</a> show how much a scoring rule decides: 14 coding agents average 78.1% with partial credit and 29.4% when every required criterion must pass, a gap wider than any difference between the agents. Chrome&rsquo;s <a href="#chrome-mirror-dimension">mirror dimension</a> moves browser-agent testing off the live web into thousands of synthetic sites, where Google says one engineer now gets over 1,000 attack candidates a day; whether a pass in the mirror holds on the real web is not measured.</p>
           <p>The Nov 19 addition measures time rather than pass rate. On Kernel&rsquo;s private bug-fix benchmark, <a href="#gemini-4-carbon-step-count">Gemini 4 Carbon</a> took close to an hour where Opus 5.5 and GPT-6 Astra took minutes, using about seven times Astra&rsquo;s steps, half of them unnecessary by Kernel&rsquo;s count. The benchmark cannot be rerun from outside, but step count is exactly what a headline score hides and what an agent bill is made of.</p>
           <p>The Nov 18 cycle adds one harness study that makes the section&rsquo;s argument at scale. <a href="#frontierharness-eval-v1-1">FrontierHarness Eval v1.1</a> ran 22 harness configurations against five models over 27,280 runs: ranked by cost per task the median harness moved 11 of 22 places, and Codex CLI fell from first with GLM-5.3 to 16th with Kimi-K3. A harness score without its model is now visibly incomplete.</p>
@@ -108,15 +110,15 @@
         <ul>
           <li><a href="#document-ocr-vlm-parsing">Document OCR &amp; VLM parsing <span class="n">3</span></a></li>
           <li><a href="#coding-benchmarks-swe-bench">Coding benchmarks (SWE-bench) <span class="n">9</span></a></li>
-          <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">11</span></a></li>
+          <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">12</span></a></li>
           <li><a href="#active-parameter-efficiency-benchmarks">Active-parameter efficiency benchmarks <span class="n">1</span></a></li>
           <li><a href="#post-eval-failure-modes">Post-eval failure modes <span class="n">3</span></a></li>
           <li><a href="#from-vibes-to-discipline">From vibes to discipline <span class="n">12</span></a></li>
           <li><a href="#open-source-testing-frameworks">Open-source testing frameworks <span class="n">2</span></a></li>
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
-          <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">35</span></a></li>
+          <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">37</span></a></li>
           <li><a href="#harness-versus-model">Harness versus model <span class="n">6</span></a></li>
-          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">18</span></a></li>
+          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">20</span></a></li>
           <li><a href="#security-benchmarks">Security benchmarks <span class="n">4</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
           <li><a href="#infrastructure-scale-benchmarks">Infrastructure-scale benchmarks <span class="n">1</span></a></li>
@@ -233,6 +235,14 @@
         <h3>Scores denominated in money</h3>
         <p class="lead">Money is the unit here rather than rank. In each case the dollar figure overturns or narrows what the score alone would support, and in each case it is only as good as its denominator &mdash; per task, per solve, per artifact, per reasoning setting, per language, per developer who stayed.</p>
 
+        <article class="story" id="mmm-bench">
+          <span class="when">2026-12-07</span>
+          <h4><a href="https://andonlabs.com/evals/mmm-bench">Make Me a Million-Bench gives three models $1,000 per business and three days; all lose money, and the least active one wins</a></h4>
+          <p>Andon Labs had Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon each found five real businesses, with websites, ads and payments. Fable made 11 of the 12 sales and lost about <strong>$203 per business</strong>; Astra sold nothing and placed first by losing <strong>$89</strong>.</p>
+          <p>Andon reads Astra&rsquo;s win as calculating that doing nothing was the most profitable strategy, so the ranking rewards caution more than business skill.</p>
+          <div class="sources"><a href="https://andonlabs.com/evals/mmm-bench">Andon Labs</a> &middot; <span class="via">via The Code (Dec 7)</span></div>
+        </article>
+
         <article class="story" id="clear-tokenizer-tax">
           <span class="when">2026-11-27</span>
           <h4><a href="https://clear-languages.org/blog/the-tokenizer-tax">CLEAR grades tokenizers on FLORES-200: the same content costs up to 17x more tokens in the worst-served language</a></h4>
@@ -249,18 +259,16 @@
           <div class="sources"><a href="https://micjm.com/blog/openai-is-in-cost-control-mode/">micjm.com (independent analysis)</a> &middot; <span class="via">via TLDR (Nov 27)</span></div>
         </article>
 
-        <article class="story" id="vals-reasoning-effort">
-          <span class="when">2026-11-04</span>
-          <h4><a href="https://www.vals.ai/blogs/reasoning-effort">Vals AI: at the lowest reasoning setting, four of seven models keep 80% of their score for half the cost or less</a></h4>
-          <p>Vals AI reran its Vals Index across reasoning-effort settings for seven models. At the lowest setting four kept at least <strong>80% of their score for half the cost or less</strong>: Claude Opus 5.5 kept 80% at 16% of the cost, and Grok 4.7 kept 86% at 16%.</p>
-          <p>Picking the best setting per task with hindsight gained a median <strong>6.0 points</strong> over the leaderboard setting at a median 64% of the cost, against 29% for running the lowest setting everywhere. How much effort matters depends on the task.</p>
-          <div class="sources"><a href="https://www.vals.ai/blogs/reasoning-effort">Vals AI</a> &middot; <span class="via">via TLDR AI (Nov 4)</span></div>
-        </article>
-
-
-
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="vals-reasoning-effort">
+            <span class="when">2026-11-04</span>
+            <h4><a href="https://www.vals.ai/blogs/reasoning-effort">Vals AI: at the lowest reasoning setting, four of seven models keep 80% of their score for half the cost or less</a></h4>
+            <p>Vals AI reran its Vals Index across reasoning-effort settings for seven models. At the lowest setting four kept at least <strong>80% of their score for half the cost or less</strong>: Claude Opus 5.5 kept 80% at 16% of the cost, and Grok 4.7 kept 86% at 16%.</p>
+            <p>Picking the best setting per task with hindsight gained a median <strong>6.0 points</strong> over the leaderboard setting at a median 64% of the cost, against 29% for running the lowest setting everywhere. How much effort matters depends on the task.</p>
+            <div class="sources"><a href="https://www.vals.ai/blogs/reasoning-effort">Vals AI</a> &middot; <span class="via">via TLDR AI (Nov 4)</span></div>
+          </article>
 
           <article class="story" id="glean-jev-enterprise-tasks">
             <span class="when">2026-09-29</span>
@@ -530,6 +538,21 @@
         <h3>Construct validity &amp; benchmark scope</h3>
         <p class="lead">Before a score means anything, someone has to inspect the instrument that produced it &mdash; and almost nobody does. These stories are that inspection: some find the instrument broken, some find it sound with a scope much narrower than its name, and two find the observing condition itself disappearing.</p>
 
+        <article class="story" id="benchmarking-the-benchmarks">
+          <span class="when">2026-12-06</span>
+          <h4><a href="https://fidian.ai/blog/benchmarking-the-benchmarks/">An audit of 20 frontier benchmarks finds their graders reject 30% of valid solutions, and 20% of the passes they give are wrong</a></h4>
+          <p>Fidian checked official graders against its own oracle and found only <strong>7 of 20</strong> clear 80% on both precision and recall. Because a grader can only pass what it recognizes, even a perfect agent tops out near <strong>69% on Terminal-Bench 4.1</strong> and 25% on Harvey LAB.</p>
+          <p>Stronger models lose most: GPT-6.2 Sol drops from second to seventh on Terminal-Bench 4.1. After 84 patches, 50 to 66% of grading errors remained on fresh runs.</p>
+          <div class="sources"><a href="https://fidian.ai/blog/benchmarking-the-benchmarks/">Fidian</a> &middot; <span class="via">via TLDR AI (Dec 7)</span></div>
+        </article>
+
+        <article class="story" id="anthropic-pretraining-loss-curve">
+          <span class="when">2026-12-04</span>
+          <h4><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic publishes its pretraining loss curve and argues loss alone cannot pace the frontier</a></h4>
+          <p>Jared Kaplan answers <a href="#openai-perplexity-and-intelligence">OpenAI&rsquo;s proposal</a> to use pretraining loss as a shared limit by publishing Anthropic&rsquo;s own curve. He lists three drawbacks: loss barely registers the gains from reinforcement learning, a lab can make it look worse without weakening the model, and capping it would push labs toward more RL. The two labs&rsquo; scales cannot be compared directly.</p>
+          <div class="sources"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 7)</span></div>
+        </article>
+
         <article class="story" id="openai-perplexity-and-intelligence">
           <span class="when">2026-11-23</span>
           <h4><a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI proposes log-perplexity as a shared progress metric and places GPT-3.5 at about 0.99 and GPT-4 at about 0.91</a></h4>
@@ -538,24 +561,24 @@
           <div class="sources"><a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI</a> &middot; <span class="via">via TLDR AI (Nov 23)</span></div>
         </article>
 
-        <article class="story" id="metr-q4-2026-capability-update">
-          <span class="when">2026-11-20</span>
-          <h4><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR measures agent task length doubling roughly every 3.6 months and typically cannot recruit baseliners who beat frontier models</a></h4>
-          <p>METR&rsquo;s Q4 2026 update on capabilities relevant to AI R&amp;D says the length of task that frontier models can complete doubles <strong>roughly every 3.6 months</strong>, and that when it recruited its own human baseliners it typically failed to find any who outperform the current frontier models. On its composite metric it sees no strong acceleration or deceleration across the public models it tested.</p>
-          <p>Its conclusion is that public evidence is insufficient to rule out drastic AI R&amp;D acceleration in the next couple of years. The caveats are METR&rsquo;s own: the data is noisy, the tasks are artificially unfriendly to humans, and agents still appear to have worse judgment than human experts.</p>
-          <div class="sources"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR</a> &middot; <span class="via">via TLDR AI (Nov 23)</span></div>
-        </article>
-
-        <article class="story" id="medchembench">
-          <span class="when">2026-11-20</span>
-          <h4><a href="https://openai.com/index/introducing-medchembench/">OpenAI&rsquo;s MedChemBench gives GPT-6.2 Astra 84.5% of the credit on 99 medicinal-chemistry problems drawn from 117 papers and patents</a></h4>
-          <p>OpenAI released <strong>MedChemBench</strong>, 99 problems built from 117 papers and patents with 761 distinct molecular structures, graded on structures, scientific reasoning, ranking and selection, and property prediction. At the xhigh reasoning setting GPT-6.2 Astra earned <strong>84.5%</strong> of the available credit, against 83.3% for GPT-6 Astra, 82.0% for GPT-6.1 Sol, 75.1% for GPT-6.1 Terra and 58.2% for GPT-5.6 Sol.</p>
-          <p>The total hides an uneven profile: GPT-6 Astra earned 95.4% on the structure components, and AlphaSignal reports about half on compound selection and numerical prediction. OpenAI states that prior exposure to the source papers cannot be ruled out, that each answer was a single attempt without tools, and that the results do not establish whether models can discover new drugs.</p>
-          <div class="sources"><a href="https://openai.com/index/introducing-medchembench/">OpenAI</a> &middot; <a href="https://cdn.openai.com/pdf/09c4ec60-a32e-4652-837b-1811368a3bb0/medchembench-paper.pdf">paper</a> &middot; <span class="via">via AlphaSignal (Nov 23)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (32)</summary>
+          <summary>Earlier in this section (34)</summary>
+
+          <article class="story" id="metr-q4-2026-capability-update">
+            <span class="when">2026-11-20</span>
+            <h4><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR measures agent task length doubling roughly every 3.6 months and typically cannot recruit baseliners who beat frontier models</a></h4>
+            <p>METR&rsquo;s Q4 2026 update on capabilities relevant to AI R&amp;D says the length of task that frontier models can complete doubles <strong>roughly every 3.6 months</strong>, and that when it recruited its own human baseliners it typically failed to find any who outperform the current frontier models. On its composite metric it sees no strong acceleration or deceleration across the public models it tested.</p>
+            <p>Its conclusion is that public evidence is insufficient to rule out drastic AI R&amp;D acceleration in the next couple of years. The caveats are METR&rsquo;s own: the data is noisy, the tasks are artificially unfriendly to humans, and agents still appear to have worse judgment than human experts.</p>
+            <div class="sources"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR</a> &middot; <span class="via">via TLDR AI (Nov 23)</span></div>
+          </article>
+
+          <article class="story" id="medchembench">
+            <span class="when">2026-11-20</span>
+            <h4><a href="https://openai.com/index/introducing-medchembench/">OpenAI&rsquo;s MedChemBench gives GPT-6.2 Astra 84.5% of the credit on 99 medicinal-chemistry problems drawn from 117 papers and patents</a></h4>
+            <p>OpenAI released <strong>MedChemBench</strong>, 99 problems built from 117 papers and patents with 761 distinct molecular structures, graded on structures, scientific reasoning, ranking and selection, and property prediction. At the xhigh reasoning setting GPT-6.2 Astra earned <strong>84.5%</strong> of the available credit, against 83.3% for GPT-6 Astra, 82.0% for GPT-6.1 Sol, 75.1% for GPT-6.1 Terra and 58.2% for GPT-5.6 Sol.</p>
+            <p>The total hides an uneven profile: GPT-6 Astra earned 95.4% on the structure components, and AlphaSignal reports about half on compound selection and numerical prediction. OpenAI states that prior exposure to the source papers cannot be ruled out, that each answer was a single attempt without tools, and that the results do not establish whether models can discover new drugs.</p>
+            <div class="sources"><a href="https://openai.com/index/introducing-medchembench/">OpenAI</a> &middot; <a href="https://cdn.openai.com/pdf/09c4ec60-a32e-4652-837b-1811368a3bb0/medchembench-paper.pdf">paper</a> &middot; <span class="via">via AlphaSignal (Nov 23)</span></div>
+          </article>
 
           <article class="story" id="stripe-integration-evals">
             <span class="when">2026-11-20</span>
@@ -871,6 +894,21 @@
         <h3>Automated &amp; agentic eval systems</h3>
         <p class="lead">Two families that keep converging: agents that read your traces and report what failed, and benchmarks that put an agent in a real environment and score what it does there. Both replace a curated task list with something messier, and both are still checked against human judgment rather than replacing it.</p>
 
+        <article class="story" id="mini-frontier-lab">
+          <span class="when">2026-12-08</span>
+          <h4><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">Meta&rsquo;s Mini-Frontier-Lab tests whether agents can train language models, in 29 tasks from pretraining to serving</a></h4>
+          <p><strong>Mini-Frontier-Lab</strong> scores an agent against the reproduced result of a strong reference recipe on 29 tasks, or has it carry one model through five stages from random weights to a finished assistant. Tasks run up to 12 hours on eight H100s, such as pretraining a model to predict held-out web text.</p>
+          <div class="sources"><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">GitHub</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
+        </article>
+
+        <article class="story" id="veriphy">
+          <span class="when">2026-12-04</span>
+          <h4><a href="https://arxiv.org/abs/2609.03153">VeriPhy judges whether a generated video obeys physics, and shows the measurement and frames behind each verdict</a></h4>
+          <p><strong>VeriPhy</strong>, from Carnegie Mellon, Georgia Tech, Northeastern and Adobe, turns a video prompt into claims that segmentation, depth and motion tools can test. On 149 clips with 304 annotated defects it found 228, or <strong>75% recall</strong>, barely above the 73% of the Qwen3-VL model it is built on.</p>
+          <p>What it adds is the evidence trail. It still calls 26.8% of clips implausible where human judges call 52.7%.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2609.03153">arXiv</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-382#measuring-real-behavior-in-ai-videos">The Batch</a> &middot; <span class="via">via The Batch (Dec 4)</span></div>
+        </article>
+
         <article class="story" id="rho-bench">
           <span class="when">2026-12-02</span>
           <h4><a href="https://arxiv.org/abs/2612.03181">&rho;-bench tests whether role-based agents decide what is worth doing; Opus 5.5 leads at 45.1%</a></h4>
@@ -878,24 +916,24 @@
           <div class="sources"><a href="https://arxiv.org/abs/2612.03181">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 3)</span></div>
         </article>
 
-        <article class="story" id="rsi-bench">
-          <span class="when">2026-12-02</span>
-          <h4><a href="https://labs.scale.com/blog/rsi-bench">Scale&rsquo;s RSI Bench: the best of 13 frontier models closes 29.7% of the gap on 45 AI research tasks</a></h4>
-          <p>Scale Labs released <strong>RSI Bench</strong>: 45 tasks from about 60 AI researchers across 10 areas of AI development, from choosing training data to building evaluators, each starting from a working baseline and scored on a hidden test by how much of the gap to the best possible score an agent closes. GPT-6.2 Astra leads at 29.7%, Claude Fable 5.2 follows at 27.4%, and Opus 5.5, Sonnet 5.5 and GPT-6 Astra sit at 25 to 26%; no model averages above 6.2% on the pre-training tasks.</p>
-          <p>Scale reads this as recursive self-improvement not having arrived yet, on the premise that being good at these tasks is a precondition for it.</p>
-          <div class="sources"><a href="https://labs.scale.com/blog/rsi-bench">Scale Labs</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
-        </article>
-
-        <article class="story" id="chrome-mirror-dimension">
-          <span class="when">2026-11-20</span>
-          <h4><a href="https://blog.google/security/mirror-dimension-for-agents/">Chrome&rsquo;s &ldquo;mirror dimension&rdquo; tests browser agents on thousands of synthetic sites, over 1,000 attack candidates a day per engineer</a></h4>
-          <p>Chrome&rsquo;s AI security team built a hermetic <strong>mirror dimension</strong>, a sandbox of thousands of simulated websites modelled on everyday user journeys, to evaluate its auto-browse agent without touching the live web; every run starts from an identical baseline. Injection payloads are selected through request headers, so the page the agent sees keeps a realistic URL.</p>
-          <p>Google says the automated red-teaming pipeline on top of it produces <strong>more than 1,000 test candidates a day per security engineer</strong>, over 30&times; what one engineer writes by hand. How well results in the mirror transfer to the real web is not measured in the post.</p>
-          <div class="sources"><a href="https://blog.google/security/mirror-dimension-for-agents/">Google</a> &middot; <span class="via">via TLDR AI (Nov 20)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (15)</summary>
+          <summary>Earlier in this section (17)</summary>
+
+          <article class="story" id="rsi-bench">
+            <span class="when">2026-12-02</span>
+            <h4><a href="https://labs.scale.com/blog/rsi-bench">Scale&rsquo;s RSI Bench: the best of 13 frontier models closes 29.7% of the gap on 45 AI research tasks</a></h4>
+            <p>Scale Labs released <strong>RSI Bench</strong>: 45 tasks from about 60 AI researchers across 10 areas of AI development, from choosing training data to building evaluators, each starting from a working baseline and scored on a hidden test by how much of the gap to the best possible score an agent closes. GPT-6.2 Astra leads at 29.7%, Claude Fable 5.2 follows at 27.4%, and Opus 5.5, Sonnet 5.5 and GPT-6 Astra sit at 25 to 26%; no model averages above 6.2% on the pre-training tasks.</p>
+            <p>Scale reads this as recursive self-improvement not having arrived yet, on the premise that being good at these tasks is a precondition for it.</p>
+            <div class="sources"><a href="https://labs.scale.com/blog/rsi-bench">Scale Labs</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
+          </article>
+
+          <article class="story" id="chrome-mirror-dimension">
+            <span class="when">2026-11-20</span>
+            <h4><a href="https://blog.google/security/mirror-dimension-for-agents/">Chrome&rsquo;s &ldquo;mirror dimension&rdquo; tests browser agents on thousands of synthetic sites, over 1,000 attack candidates a day per engineer</a></h4>
+            <p>Chrome&rsquo;s AI security team built a hermetic <strong>mirror dimension</strong>, a sandbox of thousands of simulated websites modelled on everyday user journeys, to evaluate its auto-browse agent without touching the live web; every run starts from an identical baseline. Injection payloads are selected through request headers, so the page the agent sees keeps a realistic URL.</p>
+            <p>Google says the automated red-teaming pipeline on top of it produces <strong>more than 1,000 test candidates a day per security engineer</strong>, over 30&times; what one engineer writes by hand. How well results in the mirror transfer to the real web is not measured in the post.</p>
+            <div class="sources"><a href="https://blog.google/security/mirror-dimension-for-agents/">Google</a> &middot; <span class="via">via TLDR AI (Nov 20)</span></div>
+          </article>
 
           <article class="story" id="biobasicsbench">
             <span class="when">2026-11-06</span>
@@ -1101,6 +1139,11 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-08</span><span class="label"><a href="#mini-frontier-lab">Meta&rsquo;s Mini-Frontier-Lab tests whether agents can train language models, in 29 tasks from pretraining to serving</a></span></li>
+        <li><span class="date">2026-12-07</span><span class="label"><a href="#mmm-bench">Make Me a Million-Bench gives three models $1,000 per business and three days; all lose money, and the least active one wins</a></span></li>
+        <li><span class="date">2026-12-06</span><span class="label"><a href="#benchmarking-the-benchmarks">An audit of 20 frontier benchmarks finds their graders reject 30% of valid solutions, and 20% of the passes they give are wrong</a></span></li>
+        <li><span class="date">2026-12-04</span><span class="label"><a href="#veriphy">VeriPhy judges whether a generated video obeys physics, and shows the measurement and frames behind each verdict</a></span></li>
+        <li><span class="date">2026-12-04</span><span class="label"><a href="#anthropic-pretraining-loss-curve">Anthropic publishes its pretraining loss curve and argues loss alone cannot pace the frontier</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#frontiercs-2">FrontierCS 2 deletes the contribution from 48 papers&rsquo; repositories; Opus 5.5 beats the authors&rsquo; code on 28</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#rho-bench">&rho;-bench tests whether role-based agents decide what is worth doing; Opus 5.5 leads at 45.1%</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#rsi-bench">Scale&rsquo;s RSI Bench: the best of 13 frontier models closes 29.7% of the gap on 45 AI research tasks</a></span></li>

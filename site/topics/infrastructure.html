@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-04</div>
+      <div class="meta">Last updated: 2026-12-09</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
+        <p>Two entries are about trust in the serving layer. <a href="#qwen4-nondeterminism">Qwen4 at temperature 0</a> stops repeating itself past token 2,052 on vLLM, which undercuts any eval that assumes it does, and a <a href="#verified-zdr-inference">proposal for verified zero retention</a> answers November&rsquo;s providers caught keeping prompts. The <a href="#gemini-mid-conversation-instructions">Gemini API</a> now takes new instructions mid-session without dropping the cache.</p>
         <p>The Dec 3 addition moves a closed frontier model into the customer&rsquo;s building. Through AWS AI Factories, <a href="#claude-on-premises-aws-ai-factories">Claude runs on-premises</a> for the first time: the customer provides space and power, AWS runs the hardware, requests go through the usual Bedrock API, and AWS says its Nitro v7 chip keeps Amazon and Anthropic staff away from the data. It takes a slot that open weights held alone for regulated buyers, at the price of a three-to-six-month install and per-site pricing.</p>
         <p>The Dec 2 cycle prices three layers of the stack. <a href="#rightnow-mini">RightNow Mini</a> gets 2.83x single-stream throughput from unchanged Inkling 2 Mini weights by drafting tokens with a helper model, and a deep mode that votes over up to 32 attempts lifts SWE-bench Verified from 75 to 92 of 100. <a href="#doordash-search-grounding">DoorDash</a> took search grounding from $7.90 to $0.11 per 1,000 queries by moving search out of the model provider and caching it behind an MCP gateway, with accuracy slightly up. At the far end, Nvidia&rsquo;s <a href="#nvidia-kyber-galaxy">Kyber Galaxy</a> puts 72 Rubin GPUs in a box sized for a SpaceX launch next year, with no power or cost figures yet.</p>
         <p>The Dec 1 addition makes a deployment option concrete. Belfort&rsquo;s <a href="#belfort-bel-0">Bel-0</a> runs Llama 3.1 8B on data encrypted on the user&rsquo;s device, so neither Belfort nor the cloud provider can read prompt or answer, at two tokens per second, which Belfort says is over 20 times the best academic prototype. That is demo speed on an 8B model, but it moves the &ldquo;host that cannot read the request&rdquo; option in Enterprise deployment patterns from a contract promise to a property of the computation.</p>
-        <p>The Nov 26 to 27 additions are a stability promise and a spending curve. <a href="#llama-cpp-1-0">llama.cpp and ggml reached 1.0.0</a>, which means a breaking change to the C API now costs a major version; for the apps built on the library that is the news, more than any feature in the release. <a href="#openrouter-jevons-elasticity">OpenRouter&rsquo;s usage data</a> shows token volume up 44&times; this year against spend up 7.6&times;, with price elasticity down from about 5.5 in the first half to 1.2 this quarter. Buyers are taking price cuts as more tokens on a flat budget. The measure has dipped to 1 twice before and recovered with new model launches.</p>
-        <p>The Nov 26 addition is a draft model that stores nothing. Tencent&rsquo;s <a href="#dfly2">DFly2</a> is a 0.85B drafter that reads the target&rsquo;s own sparse KV cache and attends only to the positions the target&rsquo;s indexer already chose, so it adds no draft memory. Tencent reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K, and 1.73 times as many requests in the same memory at 32K. The weakest case is 3.9% over the DSpark baseline, and every figure is Tencent&rsquo;s own, measured on H20 GPUs.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 26 to 27 additions are a stability promise and a spending curve. <a href="#llama-cpp-1-0">llama.cpp and ggml reached 1.0.0</a>, which means a breaking change to the C API now costs a major version; for the apps built on the library that is the news, more than any feature in the release. <a href="#openrouter-jevons-elasticity">OpenRouter&rsquo;s usage data</a> shows token volume up 44&times; this year against spend up 7.6&times;, with price elasticity down from about 5.5 in the first half to 1.2 this quarter. Buyers are taking price cuts as more tokens on a flat budget. The measure has dipped to 1 twice before and recovered with new model launches.</p>
+          <p>The Nov 26 addition is a draft model that stores nothing. Tencent&rsquo;s <a href="#dfly2">DFly2</a> is a 0.85B drafter that reads the target&rsquo;s own sparse KV cache and attends only to the positions the target&rsquo;s indexer already chose, so it adds no draft memory. Tencent reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K, and 1.73 times as many requests in the same memory at 32K. The weakest case is 3.9% over the DSpark baseline, and every figure is Tencent&rsquo;s own, measured on H20 GPUs.</p>
           <p>The Nov 24 additions are two serving packages for narrow jobs. vLLM-GR puts generative recommendation models on the vLLM stack and runs the whole beam search inside one request, sharing the cached user history across candidates, on NVIDIA GPUs and Ascend NPUs; the announcement gives no speed figure. Basalt packs Qwen3.8-Flash-Next and everything it needs into one file for Blackwell GPUs, keeps hot experts in VRAM and spills the rest, and reports 600 to 760 tokens per second on structured output on two consumer cards. That one is a single developer&rsquo;s release.</p>
           <p>The Nov 24 addition is a claim to hold at arm&rsquo;s length. Architect Labs says its agents designed <a href="#frostbite-cpu">Frostbite</a>, a processor architecture averaging 4.59 times the performance per watt of a conventional core across 25 programs. It exists only in simulation and runs a new language instead of x86 or Arm software. It sits beside <a href="#openai-chip-design-models">OpenAI&rsquo;s chip-design work</a> as a second report of models designing silicon, and this one has not reached hardware.</p>
           <p>The Nov 18&ndash;19 cycle is two ways around a limit. A proposed <a href="#transformers-experts-offload">experts_offload</a> option in Transformers streams a 180B MoE&rsquo;s experts from SSD so it runs on a 32GB Mac, within 6% of a specialised runtime by the author&rsquo;s measure, and Perplexity&rsquo;s <a href="#perplexity-orchestrator">Orchestrator</a> puts 45+ models behind one key and retries a failed provider on another host, still in private preview. <a href="#suncatcher">Suncatcher</a> now has a launch vehicle: Blue Origin&rsquo;s New Glenn, targeted for Q1 2029.</p>
@@ -119,18 +121,18 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#long-context-serving">Long-context serving <span class="n">11</span></a></li>
-          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">24</span></a></li>
+          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">26</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">4</span></a></li>
-          <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">11</span></a></li>
+          <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">10</span></a></li>
           <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">4</span></a></li>
-          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">35</span></a></li>
-          <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">12</span></a></li>
-          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">14</span></a></li>
+          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">36</span></a></li>
+          <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">13</span></a></li>
+          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">15</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
-          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">27</span></a></li>
-          <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">7</span></a></li>
+          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">28</span></a></li>
+          <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">8</span></a></li>
           <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">1</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
         </ul>
@@ -235,6 +237,21 @@
         <h3>Quantization &amp; on-device inference</h3>
         <p class="lead">Local inference is a memory-residency problem before it is a compute one. These entries move the same constraint three ways &mdash; fewer bits per value, fewer weights resident at once, more memory in the machine &mdash; and each is paid for in tokens per second. Note which hardware every rate was measured on.</p>
 
+        <article class="story" id="nariq">
+          <span class="when">2026-12-06</span>
+          <h4><a href="https://arxiv.org/abs/2611.26157">NariQ shrinks Qwen3.8-27B to 8.4 GB and keeps its coding-agent score by calibrating on agent traces</a></h4>
+          <p>Below 4 bits, small errors compound over the 150 tool calls of a typical coding task. Nari Labs&rsquo; <strong>NariQ</strong> calibrates on coding-agent traces instead of web text and counts only the tokens the model wrote. At <strong>2.5 bits per weight</strong> it solves 46 DeepSWE tasks against 44 at full precision, within noise. Figures are from AlphaSignal&rsquo;s write-up.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2611.26157">arXiv</a> &middot; <span class="via">via AlphaSignal (Dec 6)</span></div>
+        </article>
+
+        <article class="story" id="sglang-paged-experts">
+          <span class="when">2026-12-02</span>
+          <h4><a href="https://alphasignal.ai/news/sglang-runs-a-167gb-deepseek-model-on-a-16gb-consumer-gpu">SGLang&rsquo;s Paged Experts runs a 167GB DeepSeek model on a 16GB consumer GPU at 13 tokens per second</a></h4>
+          <p><strong>Paged Experts</strong> treats GPU memory as a cache for a mixture-of-experts model, keeping busy experts on the card and fetching the rest from RAM or SSD. DeepSeek-V4-Flash, 167GB, reaches <strong>13 tokens per second on a 16GB RTX 5070 Ti</strong> with 62GB of RAM; Qwen3-Next-80B reaches 116.</p>
+          <p>It works because few experts are used at a time: only 0.8% of expert lookups miss a well-sized cache. It ships in SGLang v1.0.0 behind <code>--enable-paged-experts</code>, for one GPU.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/sglang-runs-a-167gb-deepseek-model-on-a-16gb-consumer-gpu">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 4)</span></div>
+        </article>
+
         <article class="story" id="llama-cpp-1-0">
           <span class="when">2026-11-27</span>
           <h4><a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">llama.cpp and ggml reach 1.0.0 and tie breaking C API changes to major versions</a></h4>
@@ -243,25 +260,24 @@
           <div class="sources"><a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">Hugging Face blog</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#llamacpp-makes-it-official">The Batch write-up</a> &middot; <span class="via">via The Batch (Nov 27)</span></div>
         </article>
 
-        <article class="story" id="qwen3-8-flash-next-basalt">
-          <span class="when">2026-11-24</span>
-          <h4><a href="https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt">Basalt packs Qwen3.8-Flash-Next into one file for Blackwell GPUs: 600 to 760 tokens per second on structured output</a></h4>
-          <p><strong>Qwen3.8-Flash-Next-Basalt</strong> bundles the MoE model&rsquo;s weights, tokenizer, speculative drafter and vision projector into one <code>.basalt</code> file for local inference on NVIDIA Blackwell GPUs. Frequently used experts stay in VRAM and the rest spill to system RAM or a second GPU. The low-bit packs reach <strong>300 to 400 tokens per second on prose and 600 to 760 on structured output</strong> on a 5090 plus a 5060 Ti.</p>
-          <p>Quantizations run from IQ1 to Q8_0 plus NVFP4, each published with measured KL divergence and top-1 agreement. The engine is an MIT-licensed, Linux-only fork of Strata with OpenAI- and Anthropic-compatible APIs, while the weights keep the Qwen Community License. It is one developer&rsquo;s release, and the speeds are that developer&rsquo;s.</p>
-          <div class="sources"><a href="https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt">Hugging Face</a> &middot; <a href="https://github.com/jesdga95/basalt">GitHub</a> &middot; <span class="via">via AlphaSignal (Nov 25)</span></div>
-        </article>
-
-        <article class="story" id="transformers-experts-offload">
-          <span class="when">2026-11-18</span>
-          <h4><a href="https://huggingface.co/blog/moe-expert-streaming">A proposed experts_offload in Transformers streams a 180B MoE&rsquo;s experts from SSD on a 32GB Mac</a></h4>
-          <p>A Hugging Face post describes <code>experts_offload</code>, a proposed Transformers option that keeps a MoE&rsquo;s experts (90%+ of its weights) on SSD and streams them in as tokens route to them, running a 180B model, Qwen3.8-Flash-Next, on a <strong>32GB Mac</strong>. The author reports token generation within 6% of the specialised Strata runtime, and MarkTechPost puts the rate at 13.9 tokens a second.</p>
-          <p>The pull request is still under review, and all of the code was written with AI, the author says.</p>
-          <div class="sources"><a href="https://huggingface.co/blog/moe-expert-streaming">Hugging Face</a> &middot; <span class="via">via MarkTechPost (Nov 21)</span></div>
-        </article>
-
-
         <details>
-          <summary>Earlier in this section (21)</summary>
+          <summary>Earlier in this section (23)</summary>
+
+          <article class="story" id="qwen3-8-flash-next-basalt">
+            <span class="when">2026-11-24</span>
+            <h4><a href="https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt">Basalt packs Qwen3.8-Flash-Next into one file for Blackwell GPUs: 600 to 760 tokens per second on structured output</a></h4>
+            <p><strong>Qwen3.8-Flash-Next-Basalt</strong> bundles the MoE model&rsquo;s weights, tokenizer, speculative drafter and vision projector into one <code>.basalt</code> file for local inference on NVIDIA Blackwell GPUs. Frequently used experts stay in VRAM and the rest spill to system RAM or a second GPU. The low-bit packs reach <strong>300 to 400 tokens per second on prose and 600 to 760 on structured output</strong> on a 5090 plus a 5060 Ti.</p>
+            <p>Quantizations run from IQ1 to Q8_0 plus NVFP4, each published with measured KL divergence and top-1 agreement. The engine is an MIT-licensed, Linux-only fork of Strata with OpenAI- and Anthropic-compatible APIs, while the weights keep the Qwen Community License. It is one developer&rsquo;s release, and the speeds are that developer&rsquo;s.</p>
+            <div class="sources"><a href="https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt">Hugging Face</a> &middot; <a href="https://github.com/jesdga95/basalt">GitHub</a> &middot; <span class="via">via AlphaSignal (Nov 25)</span></div>
+          </article>
+
+          <article class="story" id="transformers-experts-offload">
+            <span class="when">2026-11-18</span>
+            <h4><a href="https://huggingface.co/blog/moe-expert-streaming">A proposed experts_offload in Transformers streams a 180B MoE&rsquo;s experts from SSD on a 32GB Mac</a></h4>
+            <p>A Hugging Face post describes <code>experts_offload</code>, a proposed Transformers option that keeps a MoE&rsquo;s experts (90%+ of its weights) on SSD and streams them in as tokens route to them, running a 180B model, Qwen3.8-Flash-Next, on a <strong>32GB Mac</strong>. The author reports token generation within 6% of the specialised Strata runtime, and MarkTechPost puts the rate at 13.9 tokens a second.</p>
+            <p>The pull request is still under review, and all of the code was written with AI, the author says.</p>
+            <div class="sources"><a href="https://huggingface.co/blog/moe-expert-streaming">Hugging Face</a> &middot; <span class="via">via MarkTechPost (Nov 21)</span></div>
+          </article>
 
           <article class="story" id="detllm">
             <span class="when">2026-11-13</span>
@@ -477,6 +493,14 @@
         <h3>High-throughput serving of large MoEs</h3>
         <p class="lead">Sparse activation breaks the link between parameter count and per-token serving cost, and the rest is collected below the model: a fused kernel, a runtime that re-places experts, a narrower number format, prefill split from decode, a model split across wafers, an engine agents recompile. None shrinks a model. Every rate is only as meaningful as the hardware beside it.</p>
 
+        <article class="story" id="qwen4-nondeterminism">
+          <span class="when">2026-12-08</span>
+          <h4><a href="https://siddhantkhare.com/writing/nine-strange-things-qwen4-did">Qwen4 at temperature 0 gives different answers past token 2,052 under vLLM, traced to the order its sparse attention picks blocks</a></h4>
+          <p>Siddhant Khare sent <a href="model-releases.html#qwen4-35b-a3b">Qwen4-35B-A3B</a> the same 131K-token prompt five times and got five answers. Output is bit-identical through position 2,051 and drifts from 2,052, the first point where the sparse-attention indexer must drop a block: it picks the same blocks in a <strong>different order</strong>, and floating-point sums change.</p>
+          <p>vLLM&rsquo;s batch-invariant mode refuses to start on this model. The finding is for one vLLM build on one Blackwell card, and it matters to any eval or bug report that assumes temperature 0 repeats.</p>
+          <div class="sources"><a href="https://siddhantkhare.com/writing/nine-strange-things-qwen4-did">Siddhant Khare</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
+        </article>
+
         <article class="story" id="together-compiler">
           <span class="when">2026-11-04</span>
           <h4><a href="https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference">Together Compiler has agents re-optimize the inference engine as traffic drifts, reaching up to 2.6&times; higher throughput in under a day</a></h4>
@@ -493,16 +517,16 @@
           <div class="sources"><a href="https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras">Cerebras</a> &middot; <span class="via">via TLDR AI (Oct 23)</span></div>
         </article>
 
-        <article class="story" id="deepinfer">
-          <span class="when">2026-10-20</span>
-          <h4><a href="https://github.com/deepseek-ai/DeepInfer">DeepSeek open-sources DeepInfer, the engine behind its API, with 155 trillion tokens a day and $38 per GPU-hour attached</a></h4>
-          <p>DeepSeek released <strong>DeepInfer</strong>, the inference framework behind its production API, under Apache 2.0: built on vLLM with ideas from SGLang and TensorRT-LLM, serving one model, <strong>DeepSeek-V4.1-Flash</strong>, on NVIDIA SM100 GPUs or Huawei Ascend 950 NPUs, offline inference only. DeepSeek says one cluster processes <strong>155 trillion tokens a day</strong> and earns <strong>$38 per GPU-hour</strong> at valley pricing, and that decode at EP64 with three-token speculation exceeds 25,000 tokens a second per GPU at 256 requests per rank, about 100 tokens a second per user.</p>
-          <p>The parts that make the money are kept back: a KV cache system, prefill/decode disaggregation and load balancing across data-parallel replicas are still needed for a complete service. What shipped is the engine, with rates that are DeepSeek&rsquo;s own and measured on its own fleet.</p>
-          <div class="sources"><a href="https://github.com/deepseek-ai/DeepInfer">GitHub</a> &middot; <a href="https://zhuanlan.zhihu.com/p/2095560295930508953">DeepSeek deployment write-up (Zhihu)</a> &middot; <a href="https://www.marktechpost.com/2026/10/20/deepseek-deepinfer-open-source-inference-framework/">MarkTechPost</a> &middot; <span class="via">via TLDR AI (Oct 21), MarkTechPost (Oct 21), The Code (Oct 21)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="deepinfer">
+            <span class="when">2026-10-20</span>
+            <h4><a href="https://github.com/deepseek-ai/DeepInfer">DeepSeek open-sources DeepInfer, the engine behind its API, with 155 trillion tokens a day and $38 per GPU-hour attached</a></h4>
+            <p>DeepSeek released <strong>DeepInfer</strong>, the inference framework behind its production API, under Apache 2.0: built on vLLM with ideas from SGLang and TensorRT-LLM, serving one model, <strong>DeepSeek-V4.1-Flash</strong>, on NVIDIA SM100 GPUs or Huawei Ascend 950 NPUs, offline inference only. DeepSeek says one cluster processes <strong>155 trillion tokens a day</strong> and earns <strong>$38 per GPU-hour</strong> at valley pricing, and that decode at EP64 with three-token speculation exceeds 25,000 tokens a second per GPU at 256 requests per rank, about 100 tokens a second per user.</p>
+            <p>The parts that make the money are kept back: a KV cache system, prefill/decode disaggregation and load balancing across data-parallel replicas are still needed for a complete service. What shipped is the engine, with rates that are DeepSeek&rsquo;s own and measured on its own fleet.</p>
+            <div class="sources"><a href="https://github.com/deepseek-ai/DeepInfer">GitHub</a> &middot; <a href="https://zhuanlan.zhihu.com/p/2095560295930508953">DeepSeek deployment write-up (Zhihu)</a> &middot; <a href="https://www.marktechpost.com/2026/10/20/deepseek-deepinfer-open-source-inference-framework/">MarkTechPost</a> &middot; <span class="via">via TLDR AI (Oct 21), MarkTechPost (Oct 21), The Code (Oct 21)</span></div>
+          </article>
 
           <article class="story" id="vllm-nixl-push-connector">
             <span class="when">2026-10-14</span>
@@ -702,6 +726,13 @@
         <h3>Compute &amp; AI factories</h3>
         <p class="lead">Compute is the easy part. What binds here is memory &mdash; on-chip, commodity, or absent from retail &mdash; then grid capacity, air-cooled floor space, and someone willing to carry the financing. At the far end sits the serving cost a crawled site pays for content it gave away. The constraint keeps moving off the die.</p>
 
+        <article class="story" id="moore-threads-20000-gpus">
+          <span class="when">2026-12-07</span>
+          <h4><a href="https://wccftech.com/china-moore-threads-delivers-20000-mtt-s5000-gpus-single-ai-cluster/">Moore Threads says it delivered 20,000 of its MTT S5000 GPUs to a single Chinese AI cluster</a></h4>
+          <p>Beijing&rsquo;s <strong>Moore Threads</strong> reports its largest shipment yet, 20,000 MTT S5000 GPUs installed and running in one customer&rsquo;s cluster, built mainly to train large models. The filing names no customer and gives no contract value or training benchmark. Wccftech refused the fetch, so this follows Forward Future.</p>
+          <div class="sources"><a href="https://wccftech.com/china-moore-threads-delivers-20000-mtt-s5000-gpus-single-ai-cluster/">Wccftech</a> &middot; <span class="via">via Forward Future (Dec 7)</span></div>
+        </article>
+
         <article class="story" id="nvidia-kyber-galaxy">
           <span class="when">2026-12-01</span>
           <h4><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">Nvidia&rsquo;s Kyber Galaxy packs 72 Rubin GPUs and 32 Vera CPUs into a third-size box for orbit, launching with SpaceX next year</a></h4>
@@ -718,16 +749,16 @@
           <div class="sources"><a href="https://www.techspot.com/news/114661-ai-agents-design-new-cpu-architecture-over-4x.html">TechSpot</a> (news report) &middot; <span class="via">via Forward Future (Nov 24)</span></div>
         </article>
 
-        <article class="story" id="openai-chip-design-models">
-          <span class="when">2026-11-18</span>
-          <h4><a href="https://openai.com/index/advancing-chip-design-with-our-models/">OpenAI&rsquo;s models cut 10&ndash;13% of circuit area on Jalape&ntilde;o and found up to 14% PPA on an AMD GPU</a></h4>
-          <p>OpenAI reports that design changes proposed by its models reduced the circuit area of key blocks in its <a href="#openai-jalapeno">Jalape&ntilde;o</a> inference chip by an estimated <strong>10% to 13%</strong>, with gains confirmed on silicon. Working with AMD, the same approach found up to <strong>14% improvement in power, performance and area</strong> on AMD&rsquo;s flagship GPU design in under five months, and AMD has put some of the changes into a design already sent for manufacturing.</p>
-          <p>OpenAI also describes <strong>GPT-Synopsys</strong>, a model trained to drive Synopsys EDA tools the way a chip designer does. The figures are OpenAI&rsquo;s and AMD&rsquo;s own, on designs nobody outside can inspect.</p>
-          <div class="sources"><a href="https://openai.com/index/advancing-chip-design-with-our-models/">OpenAI</a> &middot; <span class="via">via TLDR AI (Nov 19), AlphaSignal (Nov 19)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (32)</summary>
+          <summary>Earlier in this section (33)</summary>
+
+          <article class="story" id="openai-chip-design-models">
+            <span class="when">2026-11-18</span>
+            <h4><a href="https://openai.com/index/advancing-chip-design-with-our-models/">OpenAI&rsquo;s models cut 10&ndash;13% of circuit area on Jalape&ntilde;o and found up to 14% PPA on an AMD GPU</a></h4>
+            <p>OpenAI reports that design changes proposed by its models reduced the circuit area of key blocks in its <a href="#openai-jalapeno">Jalape&ntilde;o</a> inference chip by an estimated <strong>10% to 13%</strong>, with gains confirmed on silicon. Working with AMD, the same approach found up to <strong>14% improvement in power, performance and area</strong> on AMD&rsquo;s flagship GPU design in under five months, and AMD has put some of the changes into a design already sent for manufacturing.</p>
+            <p>OpenAI also describes <strong>GPT-Synopsys</strong>, a model trained to drive Synopsys EDA tools the way a chip designer does. The figures are OpenAI&rsquo;s and AMD&rsquo;s own, on designs nobody outside can inspect.</p>
+            <div class="sources"><a href="https://openai.com/index/advancing-chip-design-with-our-models/">OpenAI</a> &middot; <span class="via">via TLDR AI (Nov 19), AlphaSignal (Nov 19)</span></div>
+          </article>
 
           <article class="story" id="vera-rubin-nvl72-mlperf-training">
             <span class="when">2026-11-17</span>
@@ -986,6 +1017,13 @@
         <h3>Vector-index &amp; RAG-pipeline economics</h3>
         <p class="lead">Each entry removes or re-prices a piece of the retrieval stack once treated as fixed: the keyword engine beside the vector store, the forked engine serving it, the data store under it, the index structure and the clustering that builds it, the ceiling you sharded around, the reranker returning whole documents, row-at-a-time execution, and flat read pricing.</p>
 
+        <article class="story" id="usearch-v3">
+          <span class="when">2026-12-01</span>
+          <h4><a href="https://www.unum.cloud/blog/usearch-v3-for-cpus-gpus-ssds">USearch v3 takes vector search to GPUs and SSDs, with a stated ceiling of a trillion vectors on one machine</a></h4>
+          <p><strong>USearch</strong>, the search engine embedded in ClickHouse and DuckDB, now runs on GPUs and spills onto SSD pools beside RAM, claiming up to <strong>a trillion vectors on one machine</strong>. Unum&rsquo;s argument is that on an eight-GPU B300 server about 99% of memory bandwidth sits on the GPUs and 88% of capacity on the SSDs. All figures are Unum&rsquo;s.</p>
+          <div class="sources"><a href="https://www.unum.cloud/blog/usearch-v3-for-cpus-gpus-ssds">Unum</a> &middot; <span class="via">via TLDR (Dec 4)</span></div>
+        </article>
+
         <article class="story" id="pg-pinecone">
           <span class="when">2026-10-28</span>
           <h4><a href="https://www.pinecone.io/blog/introducing-pg-pinecone/">pg_pinecone puts Pinecone&rsquo;s index in a Postgres extension: 136 MB where pgvector&rsquo;s HNSW takes 2.0 GB</a></h4>
@@ -1001,16 +1039,16 @@
           <div class="sources"><a href="https://turbopuffer.com/blog/fully-vectorized-search-engine">turbopuffer</a> &middot; <span class="via">via TLDR (Oct 27)</span></div>
         </article>
 
-        <article class="story" id="cohere-rerank-5">
-          <span class="when">2026-10-22</span>
-          <h4><a href="https://www.marktechpost.com/2026/10/22/cohere-rerank-5-context-focus/">Cohere Rerank 5&rsquo;s Context Focus returns passages instead of whole documents, cutting a search agent&rsquo;s tokens 35%</a></h4>
-          <p>Cohere released <strong>Rerank 5</strong> in Pro ($0.05 per million tokens) and Fast ($0.02) tiers with a 32K context and 100+ languages. A new <strong>Context Focus</strong> feature returns the relevant passages inside each document; in Cohere&rsquo;s search-agent test that cut tokens <strong>35%</strong> against BM25 alone and lifted accuracy from 46% to 58%, and scores are calibrated so that 0.7 means a 70% chance the document is useful.</p>
-          <p>Every figure is self-reported, and Pro&rsquo;s median latency of 11.7 seconds per 96-document request keeps it off an interactive path.</p>
-          <div class="sources"><a href="https://www.marktechpost.com/2026/10/22/cohere-rerank-5-context-focus/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Oct 23)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (9)</summary>
+          <summary>Earlier in this section (10)</summary>
+
+          <article class="story" id="cohere-rerank-5">
+            <span class="when">2026-10-22</span>
+            <h4><a href="https://www.marktechpost.com/2026/10/22/cohere-rerank-5-context-focus/">Cohere Rerank 5&rsquo;s Context Focus returns passages instead of whole documents, cutting a search agent&rsquo;s tokens 35%</a></h4>
+            <p>Cohere released <strong>Rerank 5</strong> in Pro ($0.05 per million tokens) and Fast ($0.02) tiers with a 32K context and 100+ languages. A new <strong>Context Focus</strong> feature returns the relevant passages inside each document; in Cohere&rsquo;s search-agent test that cut tokens <strong>35%</strong> against BM25 alone and lifted accuracy from 46% to 58%, and scores are calibrated so that 0.7 means a 70% chance the document is useful.</p>
+            <p>Every figure is self-reported, and Pro&rsquo;s median latency of 11.7 seconds per 96-document request keeps it off an interactive path.</p>
+            <div class="sources"><a href="https://www.marktechpost.com/2026/10/22/cohere-rerank-5-context-focus/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Oct 23)</span></div>
+          </article>
 
           <article class="story" id="perplexity-photon">
             <span class="when">2026-09-30</span>
@@ -1019,6 +1057,7 @@
             <p>The trade is stated: DCG on long-tail queries drops from 2.45 to 2.21, and Photon is not open source.</p>
             <div class="sources"><a href="https://www.perplexity.ai/hub/blog/photon">Perplexity</a> &middot; <span class="via">via MarkTechPost (Sep 30)</span></div>
           </article>
+
           <article class="story" id="planetscale-tin">
             <span class="when">2026-09-16</span>
             <h4><a href="https://planetscale.com/blog/introducing-tin">PlanetScale&rsquo;s TIN puts BM25 full-text search inside Postgres at 25&times; ParadeDB&rsquo;s QPS on mixed ranked queries</a></h4>
@@ -1090,6 +1129,13 @@
         <h3>Cache &amp; context economics</h3>
         <p class="lead">For a long agent run the rate on the model card is nearly irrelevant: the bill is set by what gets re-read, at the cached rate or the fresh one. These entries make that visible, shrink it, route around it &mdash; and then point out that the hit is asserted by the party billing you.</p>
 
+        <article class="story" id="gemini-mid-conversation-instructions">
+          <span class="when">2026-12-03</span>
+          <h4><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Gemini API lets developers change system instructions or tools mid-conversation without losing the prompt cache</a></h4>
+          <p>A new <code>system_input</code> step in the Interactions API carries new instructions or tools at any turn, with the same authority as the original system prompt, while earlier turns stay cached. Until now developers either rewrote the prompt and paid to reprocess everything, or put the rule in a user message that users could imitate. It is in preview.</p>
+          <div class="sources"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Google</a> &middot; <span class="via">via TLDR AI (Dec 4)</span></div>
+        </article>
+
         <article class="story" id="doordash-search-grounding">
           <span class="when">2026-12-02</span>
           <h4><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash cut LLM search-grounding costs 98%, from $7.90 to $0.11 per 1,000 queries, by moving search behind an MCP gateway</a></h4>
@@ -1106,16 +1152,16 @@
           <div class="sources"><a href="https://aaif.io/blog/we-added-toon-to-our-mcp-server-then-removed-it">AAIF blog</a> &middot; <span class="via">via AAIF newsletter (Nov 5)</span></div>
         </article>
 
-        <article class="story" id="max-woolf-llm-price-cuts">
-          <span class="when">2026-11-04</span>
-          <h4><a href="https://minimaxir.com/2026/10/cheap-llms/">Max Woolf: cache reads are 96&ndash;99% of agentic coding spend, so a 75% cache-read cut moves the whole bill</a></h4>
-          <p>Max Woolf traces this year&rsquo;s price cuts. OpenAI dropped GPT-5.6 Luna by <strong>80%</strong>, to $0.20 input and $1.20 output per million tokens, and Fable 5.1 kept Fable 5&rsquo;s $10 and $50 list prices while cutting the cache-read rate by 75%. Because coding agents resend the conversation every turn, he puts cache reads at <strong>96% to 99%</strong> of token spend, so that one change lowers the cost of using the model by 70% to 75%.</p>
-          <p>He credits open-weight competition, DeepSeek V4 in particular, for the Luna cut. The Code adds that DeepSeek&rsquo;s latest Flash model is served by 29 providers on OpenRouter.</p>
-          <div class="sources"><a href="https://minimaxir.com/2026/10/cheap-llms/">Max Woolf</a> &middot; <span class="via">via The Code (Nov 4)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (11)</summary>
+          <summary>Earlier in this section (12)</summary>
+
+          <article class="story" id="max-woolf-llm-price-cuts">
+            <span class="when">2026-11-04</span>
+            <h4><a href="https://minimaxir.com/2026/10/cheap-llms/">Max Woolf: cache reads are 96&ndash;99% of agentic coding spend, so a 75% cache-read cut moves the whole bill</a></h4>
+            <p>Max Woolf traces this year&rsquo;s price cuts. OpenAI dropped GPT-5.6 Luna by <strong>80%</strong>, to $0.20 input and $1.20 output per million tokens, and Fable 5.1 kept Fable 5&rsquo;s $10 and $50 list prices while cutting the cache-read rate by 75%. Because coding agents resend the conversation every turn, he puts cache reads at <strong>96% to 99%</strong> of token spend, so that one change lowers the cost of using the model by 70% to 75%.</p>
+            <p>He credits open-weight competition, DeepSeek V4 in particular, for the Luna cut. The Code adds that DeepSeek&rsquo;s latest Flash model is served by 29 providers on OpenRouter.</p>
+            <div class="sources"><a href="https://minimaxir.com/2026/10/cheap-llms/">Max Woolf</a> &middot; <span class="via">via The Code (Nov 4)</span></div>
+          </article>
 
           <article class="story" id="claude-message-threads">
             <span class="when">2026-11-03</span>
@@ -1288,6 +1334,14 @@
         <h3>Enterprise deployment patterns</h3>
         <p class="lead">An AI bill is engineered down rather than negotiated down. Routing, a gateway that can refuse, an hour-long cache and a cheaper tier appear here, beside agents that generate their own retries and quintuple an invoice. Under them sit the deployment choices (self-host, call, or call a host that cannot read the request) and what each hop costs in latency.</p>
 
+        <article class="story" id="verified-zdr-inference">
+          <span class="when">2026-12-07</span>
+          <h4><a href="https://ddkang.substack.com/p/formally-verified-zdr-ai-inference">A proposal for formally verified zero-data-retention inference, after several providers were found keeping prompts</a></h4>
+          <p>Daniel Kang argues that <strong>zero data retention</strong> is a contract nobody can check, and that secure hardware proves which program ran without proving the program keeps nothing. He proposes formally verifying the serving software itself.</p>
+          <p>The case rests on November&rsquo;s failures: Kang says OpenRouter removed 125 endpoints from its zero-retention list, and that Notion disclosed Fireworks had kept data despite its contract.</p>
+          <div class="sources"><a href="https://ddkang.substack.com/p/formally-verified-zdr-ai-inference">Daniel Kang</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
+        </article>
+
         <article class="story" id="claude-on-premises-aws-ai-factories">
           <span class="when">2026-12-03</span>
           <h4><a href="https://alphasignal.ai/news/anthropic-brings-claude-inside-corporate-data-centers-for-the-first-time">Claude runs inside customer data centres through AWS AI Factories, with Nitro v7 keeping Amazon and Anthropic out of the data</a></h4>
@@ -1304,16 +1358,16 @@
           <div class="sources"><a href="https://belfortlabs.com/blog/bel-0">Belfort</a> &middot; <span class="via">via TLDR AI (Dec 1)</span></div>
         </article>
 
-        <article class="story" id="openrouter-jevons-elasticity">
-          <span class="when">2026-11-26</span>
-          <h4><a href="https://openrouter.ai/blog/insights/is-jevons-paradox-holding/">OpenRouter: token volume is up 44x in 2026 while spend is up 7.6x, and price elasticity has fallen to 1.2</a></h4>
-          <p>OpenRouter reports that paid token volume on its platform is up <strong>44&times;</strong> so far in 2026 while total spend is up <strong>7.6&times;</strong>. Its elasticity measure, the percent rise in tokens for each 1% fall in price per token, held at 5.4 and 5.5 in the first two quarters, then dropped to <strong>1.6 in Q3 and 1.2 so far in Q4</strong>; at 1, cheaper tokens stop raising the bill.</p>
-          <p>Tokens still grow about 39% a month, and enterprises take more of each price cut as savings than AI-native companies do. The same measure fell to about 1 in December 2024 and November 2025 and recovered with the next model launches, and the charts exclude free models, bring-your-own-key traffic and resellers.</p>
-          <div class="sources"><a href="https://openrouter.ai/blog/insights/is-jevons-paradox-holding/">OpenRouter</a> &middot; <span class="via">via TLDR (Nov 27)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (24)</summary>
+          <summary>Earlier in this section (25)</summary>
+
+          <article class="story" id="openrouter-jevons-elasticity">
+            <span class="when">2026-11-26</span>
+            <h4><a href="https://openrouter.ai/blog/insights/is-jevons-paradox-holding/">OpenRouter: token volume is up 44x in 2026 while spend is up 7.6x, and price elasticity has fallen to 1.2</a></h4>
+            <p>OpenRouter reports that paid token volume on its platform is up <strong>44&times;</strong> so far in 2026 while total spend is up <strong>7.6&times;</strong>. Its elasticity measure, the percent rise in tokens for each 1% fall in price per token, held at 5.4 and 5.5 in the first two quarters, then dropped to <strong>1.6 in Q3 and 1.2 so far in Q4</strong>; at 1, cheaper tokens stop raising the bill.</p>
+            <p>Tokens still grow about 39% a month, and enterprises take more of each price cut as savings than AI-native companies do. The same measure fell to about 1 in December 2024 and November 2025 and recovered with the next model launches, and the charts exclude free models, bring-your-own-key traffic and resellers.</p>
+            <div class="sources"><a href="https://openrouter.ai/blog/insights/is-jevons-paradox-holding/">OpenRouter</a> &middot; <span class="via">via TLDR (Nov 27)</span></div>
+          </article>
 
           <article class="story" id="perplexity-orchestrator">
             <span class="when">2026-11-19</span>
@@ -1506,6 +1560,14 @@
         <h3>MoE training infrastructure</h3>
         <p class="lead">Training-side throughput, beside inference economics. An expert-parallel collective runs at its slowest rank&rsquo;s speed; a lower-precision GEMM attacks the step; scheduling bounds its memory; an open framework targets the trillion-parameter run; a fused inference kernel gains a backward pass; faster weight sync shortens an RL pause; a handbook documents the whole stack. Each gain is quoted by its authors.</p>
 
+        <article class="story" id="vllm-sleep-3-mib">
+          <span class="when">2026-12-07</span>
+          <h4><a href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu">vLLM&rsquo;s sleep mode now leaves 3 MiB on the GPU, down from 16.7 GB, so a trainer sharing the card gets nearly all of it</a></h4>
+          <p>In reinforcement learning on shared GPUs, vLLM sleeps between rollouts. With NVIDIA and Alibaba Cloud, the team cut what it holds while asleep from <strong>16,730 MiB to 3 MiB</strong> for DeepSeek-V4.1-Flash, waking in 4 to 7 seconds where a restart takes several minutes.</p>
+          <p>The speed gain is modest: 6 to 7% training throughput once the first few gigabytes are freed, under 1% after. Several of the patches are not merged yet.</p>
+          <div class="sources"><a href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu">vLLM</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
+        </article>
+
         <article class="story" id="moe-training-handbook">
           <span class="when">2026-11-06</span>
           <h4><a href="https://huggingface.co/spaces/huggingface/moe-blogpost">Hugging Face publishes &ldquo;The Ultimate MoE Training Handbook&rdquo; as a Space</a></h4>
@@ -1521,15 +1583,15 @@
           <div class="sources"><a href="https://humansand.ai/blog/gpu-accelerated-weight-teleportation">humansand.ai</a> &middot; <span class="via">via TLDR AI (Nov 3)</span></div>
         </article>
 
-        <article class="story" id="prime-mega-moe-backward">
-          <span class="when">2026-10-29</span>
-          <h4><a href="https://www.marktechpost.com/2026/10/29/prime-intellect-prime-mega-moe-fused-moe-kernel-training/">Prime Intellect adds a backward pass to DeepSeek&rsquo;s Mega MoE kernel: Qwen3 MoE training up to 34% faster</a></h4>
-          <p>Prime Intellect added a backward pass to DeepSeek&rsquo;s fused <strong>Mega MoE</strong> kernel so it can be used for training as well as inference. Qwen3 MoE training steps in prime-rl run up to <strong>34% faster</strong>, and <strong>55% faster</strong> than TorchTitan, by Prime Intellect&rsquo;s own measurements.</p>
-          <div class="sources"><a href="https://www.marktechpost.com/2026/10/29/prime-intellect-prime-mega-moe-fused-moe-kernel-training/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Oct 30)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (4)</summary>
+          <summary>Earlier in this section (5)</summary>
+
+          <article class="story" id="prime-mega-moe-backward">
+            <span class="when">2026-10-29</span>
+            <h4><a href="https://www.marktechpost.com/2026/10/29/prime-intellect-prime-mega-moe-fused-moe-kernel-training/">Prime Intellect adds a backward pass to DeepSeek&rsquo;s Mega MoE kernel: Qwen3 MoE training up to 34% faster</a></h4>
+            <p>Prime Intellect added a backward pass to DeepSeek&rsquo;s fused <strong>Mega MoE</strong> kernel so it can be used for training as well as inference. Qwen3 MoE training steps in prime-rl run up to <strong>34% faster</strong>, and <strong>55% faster</strong> than TorchTitan, by Prime Intellect&rsquo;s own measurements.</p>
+            <div class="sources"><a href="https://www.marktechpost.com/2026/10/29/prime-intellect-prime-mega-moe-fused-moe-kernel-training/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Oct 30)</span></div>
+          </article>
 
           <article class="story" id="olmo-core-3">
             <span class="when">2026-10-02</span>
@@ -1591,8 +1653,16 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-08</span><span class="label"><a href="#qwen4-nondeterminism">Qwen4 at temperature 0 gives different answers past token 2,052 under vLLM, traced to the order its sparse attention picks blocks</a></span></li>
+        <li><span class="date">2026-12-07</span><span class="label"><a href="#moore-threads-20000-gpus">Moore Threads says it delivered 20,000 of its MTT S5000 GPUs to a single Chinese AI cluster</a></span></li>
+        <li><span class="date">2026-12-07</span><span class="label"><a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode now leaves 3 MiB on the GPU, down from 16.7 GB, so a trainer sharing the card gets nearly all of it</a></span></li>
+        <li><span class="date">2026-12-07</span><span class="label"><a href="#verified-zdr-inference">A proposal for formally verified zero-data-retention inference, after several providers were found keeping prompts</a></span></li>
+        <li><span class="date">2026-12-06</span><span class="label"><a href="#nariq">NariQ shrinks Qwen3.8-27B to 8.4 GB and keeps its coding-agent score by calibrating on agent traces</a></span></li>
+        <li><span class="date">2026-12-03</span><span class="label"><a href="#gemini-mid-conversation-instructions">Gemini API lets developers change system instructions or tools mid-conversation without losing the prompt cache</a></span></li>
         <li><span class="date">2026-12-03</span><span class="label"><a href="#claude-on-premises-aws-ai-factories">Claude runs inside customer data centres through AWS AI Factories, with Nitro v7 keeping Amazon and Anthropic out of the data</a></span></li>
+        <li><span class="date">2026-12-02</span><span class="label"><a href="#sglang-paged-experts">SGLang&rsquo;s Paged Experts runs a 167GB DeepSeek model on a 16GB consumer GPU at 13 tokens per second</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#doordash-search-grounding">DoorDash cut LLM search-grounding costs 98%, from $7.90 to $0.11 per 1,000 queries, by moving search behind an MCP gateway</a></span></li>
+        <li><span class="date">2026-12-01</span><span class="label"><a href="#usearch-v3">USearch v3 takes vector search to GPUs and SSDs, with a stated ceiling of a trillion vectors on one machine</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#nvidia-kyber-galaxy">Nvidia&rsquo;s Kyber Galaxy packs 72 Rubin GPUs and 32 Vera CPUs into a third-size box for orbit, launching with SpaceX next year</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#rightnow-mini">RightNow Mini serves unchanged Inkling 2 Mini weights 2.83x faster on one GPU and fixes 92 of 100 SWE-bench Verified tasks in deep mode</a></span></li>
         <li><span class="date">2026-11-30</span><span class="label"><a href="#belfort-bel-0">Belfort&rsquo;s Bel-0 runs Llama 3.1 8B entirely on encrypted data, at two tokens per second</a></span></li>

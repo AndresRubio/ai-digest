@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-04</div>
+      <div class="meta">Last updated: 2026-12-09</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 4 to 9 cycle argues for smaller harnesses. Microsoft&rsquo;s <a href="#freehand">Freehand</a> gives a frontier model one shell and 200 words of instruction and beats Codex, Claude Code and Gemini CLI by 5.1 points at 45% lower cost; with weaker models the labs&rsquo; harnesses win again. Anthropic makes the same case from inside: one <a href="#unhobbling-agent-harnesses">double-check instruction</a> added 23% in cost to Opus 5.5 and no accuracy.</p>
+        <p>The plumbing gets identities and addresses. <a href="#workload-authorization-grant">Workload Authorization Grant</a> gives each agent its own short-lived credential, in a draft standard signed by Anthropic and OpenAI engineers. Cloudflare&rsquo;s <a href="#cloudflare-search-for-agents">Search for Agents</a> gives any site an endpoint agents can query. Decagon&rsquo;s <a href="#decagon-arcus">Arcus</a> is a model trained for one job, following support procedures exactly.</p>
         <p>The Dec 3 cycle makes the always-on agent cheap and the memory stack simpler. OpenAI moved <a href="#openai-dots-plus">Dots</a>, ChatGPT agents that keep working after the app closes, from the $200 Pro plan to $20 Plus worldwide; they log in through 1Password, pay through ChatGPT Wallet after approval and reach more than 10,000 plugins, with no API of their own. Hatchery&rsquo;s <a href="#hatchery-event-log-memory">event-log post</a> argues against most memory products: keep every event, let the agent query the log with SQL, and compress only when a question arrives. On Hatchery&rsquo;s own runs over five benchmarks that matched or beat dedicated memory systems, and it gives the section a fourth answer to where memory lives.</p>
         <p>Two releases widen what an agent can reach. OpenAI&rsquo;s <a href="#mcpfs">mcpfs</a> mounts MCP servers as a read-only filesystem, so tools become shell commands and skills become directories, and OpenAI labels it a demo. Ai2&rsquo;s <a href="#molmoweb-2">MolmoWeb 2</a> publishes weights, data and code for visual web agents from 4B to 27B, and reinforcement learning took the 27B from 64.8% to 75.3% on Online-Mind2Web.</p>
         <p>The Dec 1 addition is a browser that ships its own agent interface. From Safari 27, macOS includes an <a href="#safari-mcp-server">MCP server inside safaridriver</a>, so Claude Code, Codex or Cursor can drive a real Safari with nothing to install; Flavio Copes found 17 tools, no resources or prompts, and tab tools that fail until a controlled window exists. It adds a sixth route to the browser section&rsquo;s list.</p>
-        <p>The Nov 30 update adds a rank and no score. NVIDIA&rsquo;s <a href="#nvidia-auto-ontology">Auto Ontology</a>, the semantic layer that hands agents certified business definitions over MCP, CLI or API, now claims first place on the BIRD-Interact and BEAVER text-to-SQL leaderboards. When it shipped on Nov 1 its eval repo held a harness and no results, so this is the first outcome claim; the README shows the rank as badges, and the margin has to be read from the leaderboards.</p>
-        <p>The Nov 29 addition says the memory stack matters less than where the memory lands in the prompt. <a href="#bridge-minimal-rag-memory">BRIDGE</a>, from Chicago and Berkeley, is notes, hybrid search and time-ordered rendering with nothing else, and it matches graph and reflection frameworks on three memory benchmarks at 17 to 154&times; fewer tokens than full history. The paper&rsquo;s probes then test whether the agent applies a remembered rule: BRIDGE found the rule every time and the model ignored it, until a pass that copies retrieved rules into a labelled header took rule application from 52.6% to 94.7%. It is the same split the <a href="#graph-rag-reasoning-bottleneck">KET-RAG audit</a> found three days earlier, retrieval succeeding and the answer still failing.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 30 update adds a rank and no score. NVIDIA&rsquo;s <a href="#nvidia-auto-ontology">Auto Ontology</a>, the semantic layer that hands agents certified business definitions over MCP, CLI or API, now claims first place on the BIRD-Interact and BEAVER text-to-SQL leaderboards. When it shipped on Nov 1 its eval repo held a harness and no results, so this is the first outcome claim; the README shows the rank as badges, and the margin has to be read from the leaderboards.</p>
+          <p>The Nov 29 addition says the memory stack matters less than where the memory lands in the prompt. <a href="#bridge-minimal-rag-memory">BRIDGE</a>, from Chicago and Berkeley, is notes, hybrid search and time-ordered rendering with nothing else, and it matches graph and reflection frameworks on three memory benchmarks at 17 to 154&times; fewer tokens than full history. The paper&rsquo;s probes then test whether the agent applies a remembered rule: BRIDGE found the rule every time and the model ignored it, until a pass that copies retrieved rules into a labelled header took rule application from 52.6% to 94.7%. It is the same split the <a href="#graph-rag-reasoning-bottleneck">KET-RAG audit</a> found three days earlier, retrieval succeeding and the answer still failing.</p>
           <p>The Nov 26 addition is an audit of what happens after retrieval. A paper on the graph-RAG system <a href="#graph-rag-reasoning-bottleneck">KET-RAG</a> finds its retriever covers the gold answer in 77 to 91% of multi-hop questions while final accuracy is 35 to 78%, so most errors come from reasoning over context that was already there. Splitting the question into SPARQL-style triple patterns adds up to 14 points, and a graph-walk compression cuts context by about 60%, enough for an 8B model to match an unaugmented 70B at about a twelfth of the cost. The paper dates from March and was surfaced now by AlphaSignal.</p>
           <p>The Nov 24 to 25 cycle widens the protocol and puts a number against the swarm. MCP now carries Skills in public beta, so a server ships its own instructions beside its tools, and Tasks and Elicitation are generally available for background jobs and mid-call approval. Paradigm 3 then tested the multi-agent pattern this page has been filling with: at equal token budgets, swarms finished about six times faster and scored about 7% lower than one agent, and a single agent allowed to restart with a fresh context beat them again. The authors read earlier swarm gains as one agent going stale.</p>
           <p>The Nov 23 addition is a payment step moving into the call. <a href="#natural-voice">Natural Voice</a> lets a voice agent take card details without handing the caller to a link, with Natural carrying the PCI scope that otherwise covers the model, telephony, transcripts and logs. Its 40% to 80% conversion figure is anecdotal. It follows <a href="#chatgpt-wallet">ChatGPT Wallet</a> and <a href="#gemini-tasks-calls-purchases">Gemini tasks</a>, the other entries this month where an agent completes a purchase.</p>
@@ -131,8 +133,8 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#agent-memory">Agent memory <span class="n">17</span></a></li>
-          <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">30</span></a></li>
-          <li><a href="#the-agentic-harness">The agentic harness <span class="n">41</span></a></li>
+          <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">32</span></a></li>
+          <li><a href="#the-agentic-harness">The agentic harness <span class="n">43</span></a></li>
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">19</span></a></li>
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">13</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
@@ -141,7 +143,7 @@
           <li><a href="#on-device-and-local-agents">On-device &amp; local agents <span class="n">9</span></a></li>
           <li><a href="#agentic-retrieval">Agentic retrieval <span class="n">5</span></a></li>
           <li><a href="#multi-agent-orchestration">Multi-agent orchestration <span class="n">28</span></a></li>
-          <li><a href="#agentic-domain-applications">Agentic domain applications <span class="n">19</span></a></li>
+          <li><a href="#agentic-domain-applications">Agentic domain applications <span class="n">20</span></a></li>
         </ul>
       </nav>
 
@@ -287,6 +289,21 @@
         <h3>Frameworks &amp; infrastructure</h3>
         <p class="lead">MCP is the connective tissue, and the interesting servers are no longer wrappers somebody wrote but the canonical interface a platform or an artifact ships. Judge entries on where the dependency lands: aggregating across vendors is substitutable, a vendor aggregating its own catalogue makes the protocol the integration point and itself the only thing behind it.</p>
 
+        <article class="story" id="workload-authorization-grant">
+          <span class="when">2026-12-08</span>
+          <h4><a href="https://claude.com/resources/articles/workload-authorization-grant">Workload Authorization Grant gives each agent its own short-lived credential, in an IETF draft from Anthropic, OpenAI, Okta and others</a></h4>
+          <p><strong>Workload Authorization Grant</strong> extends OAuth so that an agent presents its own identity to a system and gets back a scoped token, replacing the shared API key. Access can be traced and revoked per agent. It is a proposed IETF standard co-authored by Anthropic, Defakto, Okta, OpenAI and Ping Identity.</p>
+          <p>Claude Tag supports it in public beta and Claude Managed Agents in private beta; Datadog and PostHog accept it in their MCP servers.</p>
+          <div class="sources"><a href="https://claude.com/resources/articles/workload-authorization-grant">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 9)</span></div>
+        </article>
+
+        <article class="story" id="cloudflare-search-for-agents">
+          <span class="when">2026-11-25</span>
+          <h4><a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare&rsquo;s Search for Agents gives any site a search endpoint that visiting agents can find, behind one toggle</a></h4>
+          <p><strong>Search for Agents</strong> crawls and indexes a site, then serves ranked Markdown excerpts from <code>/.well-known/search</code> on its own domain and advertises the endpoint on every page. An agent can query the site instead of reading it page by page. It is open to every Cloudflare plan, with limits on Free.</p>
+          <div class="sources"><a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare</a> &middot; <span class="via">via Unwind AI (Dec 7)</span></div>
+        </article>
+
         <article class="story" id="mcp-skills-tasks-elicitation">
           <span class="when">2026-11-24</span>
           <h4><a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">MCP gains Skills in public beta, with Tasks and Elicitation generally available and File Uploads to follow</a></h4>
@@ -295,23 +312,23 @@
           <div class="sources"><a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Claude</a> &middot; <span class="via">via AlphaSignal (Nov 25)</span></div>
         </article>
 
-        <article class="story" id="vercel-eve-1-0">
-          <span class="when">2026-11-17</span>
-          <h4><a href="https://vercel.com/blog/eve-is-now-generally-available">Vercel&rsquo;s open-source agent framework eve reaches 1.0 after 230+ releases since June</a></h4>
-          <p>Vercel made <strong>eve 1.0</strong> generally available, its open-source framework for production agents: it runs the loop that calls models and tools and handles memory, approvals and monitoring. Since the June public preview the team has shipped <strong>230+ releases</strong>, and TLDR&rsquo;s general edition describes agents built on it turning requests into tested pull requests and answering from business data. Neither summary gives a licence or a benchmark.</p>
-          <div class="sources"><a href="https://vercel.com/blog/eve-is-now-generally-available">Vercel</a> &middot; <span class="via">via TLDR AI (Nov 18), TLDR (Nov 18)</span></div>
-        </article>
-
-        <article class="story" id="self-hosted-claude-managed-agents">
-          <span class="when">2026-11-13</span>
-          <h4><a href="https://claude.com/resources/articles/self-hosted-claude-managed-agents">Claude Managed Agents can now run inside a company&rsquo;s own cloud, in private beta</a></h4>
-          <p>Anthropic opened a private beta of self-hosted Claude Managed Agents, in which the agent server, database, sandboxes, credentials and session history all run in the customer&rsquo;s own infrastructure. The model provider can be Anthropic, Amazon Bedrock, Google or an internal gateway, and the setup is pitched at zero-data-retention requirements.</p>
-          <p>Access goes through an Anthropic account team, so for now it is a deployment option for eligible enterprises rather than something a developer can try.</p>
-          <div class="sources"><a href="https://claude.com/resources/articles/self-hosted-claude-managed-agents">Claude</a> &middot; <span class="via">via TLDR AI (Nov 13), AlphaSignal (Nov 13)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (27)</summary>
+          <summary>Earlier in this section (29)</summary>
+
+          <article class="story" id="vercel-eve-1-0">
+            <span class="when">2026-11-17</span>
+            <h4><a href="https://vercel.com/blog/eve-is-now-generally-available">Vercel&rsquo;s open-source agent framework eve reaches 1.0 after 230+ releases since June</a></h4>
+            <p>Vercel made <strong>eve 1.0</strong> generally available, its open-source framework for production agents: it runs the loop that calls models and tools and handles memory, approvals and monitoring. Since the June public preview the team has shipped <strong>230+ releases</strong>, and TLDR&rsquo;s general edition describes agents built on it turning requests into tested pull requests and answering from business data. Neither summary gives a licence or a benchmark.</p>
+            <div class="sources"><a href="https://vercel.com/blog/eve-is-now-generally-available">Vercel</a> &middot; <span class="via">via TLDR AI (Nov 18), TLDR (Nov 18)</span></div>
+          </article>
+
+          <article class="story" id="self-hosted-claude-managed-agents">
+            <span class="when">2026-11-13</span>
+            <h4><a href="https://claude.com/resources/articles/self-hosted-claude-managed-agents">Claude Managed Agents can now run inside a company&rsquo;s own cloud, in private beta</a></h4>
+            <p>Anthropic opened a private beta of self-hosted Claude Managed Agents, in which the agent server, database, sandboxes, credentials and session history all run in the customer&rsquo;s own infrastructure. The model provider can be Anthropic, Amazon Bedrock, Google or an internal gateway, and the setup is pitched at zero-data-retention requirements.</p>
+            <p>Access goes through an Anthropic account team, so for now it is a deployment option for eligible enterprises rather than something a developer can try.</p>
+            <div class="sources"><a href="https://claude.com/resources/articles/self-hosted-claude-managed-agents">Claude</a> &middot; <span class="via">via TLDR AI (Nov 13), AlphaSignal (Nov 13)</span></div>
+          </article>
 
           <article class="story" id="openai-mcp-extensions">
             <span class="when">2026-11-12</span>
@@ -523,6 +540,22 @@
         <h3>The agentic harness</h3>
         <p class="lead">The scaffolding around the model &mdash; tools, skills, memory, sandbox, permissions &mdash; treated as a standardizable layer rather than bespoke glue. The open argument is how much of it to build: a lab will now give its production harness away, and the same model in two harnesses differs fourfold in cost. Judge entries on what is actually owned.</p>
 
+        <article class="story" id="unhobbling-agent-harnesses">
+          <span class="when">2026-12-08</span>
+          <h4><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic: telling Opus 5.5 to double-check its work raised cost 23% on a support benchmark with no gain</a></h4>
+          <p>Anthropic&rsquo;s Lance Martin lists harness patterns that newer Claude models have outgrown, such as verification rituals and redundant review steps. On a toy 44-ticket support benchmark, one instruction to look up the order again after every refund added <strong>about 23% in cost</strong> and no performance.</p>
+          <p>Two new commands in the claude-api skill, <code>harness-audit</code> and <code>prompt-audit</code>, look for these patterns.</p>
+          <div class="sources"><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 9)</span></div>
+        </article>
+
+        <article class="story" id="freehand">
+          <span class="when">2026-12-04</span>
+          <h4><a href="https://microsoft.github.io/FreeHand/">Microsoft&rsquo;s Freehand gives a model one shell and a 200-word prompt, and beats the labs&rsquo; own harnesses in all 11 settings</a></h4>
+          <p><strong>Freehand</strong> is an open-source harness with a single bash tool, a roughly 200-word prompt and a conversation history the model edits itself. With frontier models it outscored Codex, Claude Code and Gemini CLI by <strong>5.1 points on average at 45% lower cost</strong>, in Microsoft&rsquo;s own tests.</p>
+          <p>With lower-tier models the order reverses and the labs&rsquo; harnesses lead by 5.1 to 6.7 points on Terminal-Bench 4. The Code notes it has no sandbox, so it belongs in a container.</p>
+          <div class="sources"><a href="https://microsoft.github.io/FreeHand/">Microsoft Research</a> &middot; <a href="https://github.com/microsoft/FreeHand">GitHub</a> &middot; <span class="via">via AlphaSignal (Dec 4), TLDR AI (Dec 7), The Code (Dec 7)</span></div>
+        </article>
+
         <article class="story" id="hermes-enterprise">
           <span class="when">2026-11-18</span>
           <h4><a href="https://nousresearch.com/hermes-enterprise-in-microsoft-teams">Hermes Enterprise puts Nous&rsquo;s MIT-licensed agent in Teams and Azure sandboxes, with team-shared skills</a></h4>
@@ -531,24 +564,24 @@
           <div class="sources"><a href="https://nousresearch.com/hermes-enterprise-in-microsoft-teams">Nous Research</a> &middot; <span class="via">via AlphaSignal (Nov 20)</span></div>
         </article>
 
-        <article class="story" id="kagent-1-0">
-          <span class="when">2026-11-18</span>
-          <h4><a href="https://www.solo.io/blog/announcing-kagent-1-0-ga">kagent 1.0 runs each Kubernetes agent in a gVisor or microVM sandbox that holds no secrets</a></h4>
-          <p>Solo.io&rsquo;s <strong>kagent 1.0</strong> runs each agent as an actor inside a gVisor or microVM sandbox, suspends idle agents between turns, and injects credentials at the gateway so the sandbox itself never holds a secret.</p>
-          <p>Keeping credentials at the gateway is the same boundary the agent-security entries keep landing on; the release gives no density or resume-latency figures.</p>
-          <div class="sources"><a href="https://www.solo.io/blog/announcing-kagent-1-0-ga">Solo.io</a> &middot; <span class="via">via AAIF newsletter (Nov 19)</span></div>
-        </article>
-
-        <article class="story" id="external-sandboxes">
-          <span class="when">2026-11-17</span>
-          <h4><a href="https://blog.primeradiant.com/external-sandboxes-for-coding-agents/">Prime Radiant and Simon Willison&rsquo;s external sandbox pattern keeps the agent outside the box its code runs in</a></h4>
-          <p>Simon Willison and Prime Radiant described the <strong>external sandbox</strong> pattern, in which code an agent executes runs inside a dedicated sandbox while the agent itself stays outside it. They released three servers with the same localhost API: one runs Alpine Linux in WebAssembly through v86, one in an Apple Containers instance, and one through Microsoft&rsquo;s <a href="#quicksand">Quicksand</a>. Pi, Claude Code or Codex can be pointed at any of them.</p>
-          <p>Each has an optional HTTP/HTTPS allow-list proxy that can be reconfigured while the sandbox runs, and a credential-replacement mechanism that makes authenticated calls without handing the agent the secret. No measurements accompany the release.</p>
-          <div class="sources"><a href="https://blog.primeradiant.com/external-sandboxes-for-coding-agents/">Prime Radiant</a> &middot; <a href="https://github.com/prime-radiant-inc/external-sandbox-v86">v86 server</a> &middot; <a href="https://github.com/prime-radiant-inc/external-sandbox-container">container server</a> &middot; <a href="https://github.com/prime-radiant-inc/external-sandbox-quicksand">Quicksand server</a> &middot; <span class="via">via Simon Willison (Nov 17)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (38)</summary>
+          <summary>Earlier in this section (40)</summary>
+
+          <article class="story" id="kagent-1-0">
+            <span class="when">2026-11-18</span>
+            <h4><a href="https://www.solo.io/blog/announcing-kagent-1-0-ga">kagent 1.0 runs each Kubernetes agent in a gVisor or microVM sandbox that holds no secrets</a></h4>
+            <p>Solo.io&rsquo;s <strong>kagent 1.0</strong> runs each agent as an actor inside a gVisor or microVM sandbox, suspends idle agents between turns, and injects credentials at the gateway so the sandbox itself never holds a secret.</p>
+            <p>Keeping credentials at the gateway is the same boundary the agent-security entries keep landing on; the release gives no density or resume-latency figures.</p>
+            <div class="sources"><a href="https://www.solo.io/blog/announcing-kagent-1-0-ga">Solo.io</a> &middot; <span class="via">via AAIF newsletter (Nov 19)</span></div>
+          </article>
+
+          <article class="story" id="external-sandboxes">
+            <span class="when">2026-11-17</span>
+            <h4><a href="https://blog.primeradiant.com/external-sandboxes-for-coding-agents/">Prime Radiant and Simon Willison&rsquo;s external sandbox pattern keeps the agent outside the box its code runs in</a></h4>
+            <p>Simon Willison and Prime Radiant described the <strong>external sandbox</strong> pattern, in which code an agent executes runs inside a dedicated sandbox while the agent itself stays outside it. They released three servers with the same localhost API: one runs Alpine Linux in WebAssembly through v86, one in an Apple Containers instance, and one through Microsoft&rsquo;s <a href="#quicksand">Quicksand</a>. Pi, Claude Code or Codex can be pointed at any of them.</p>
+            <p>Each has an optional HTTP/HTTPS allow-list proxy that can be reconfigured while the sandbox runs, and a credential-replacement mechanism that makes authenticated calls without handing the agent the secret. No measurements accompany the release.</p>
+            <div class="sources"><a href="https://blog.primeradiant.com/external-sandboxes-for-coding-agents/">Prime Radiant</a> &middot; <a href="https://github.com/prime-radiant-inc/external-sandbox-v86">v86 server</a> &middot; <a href="https://github.com/prime-radiant-inc/external-sandbox-container">container server</a> &middot; <a href="https://github.com/prime-radiant-inc/external-sandbox-quicksand">Quicksand server</a> &middot; <span class="via">via Simon Willison (Nov 17)</span></div>
+          </article>
 
           <article class="story" id="openworker-harness-sdk">
             <span class="when">2026-11-13</span>
@@ -1818,6 +1851,13 @@
         <h3>Agentic domain applications</h3>
         <p class="lead">Agentic X as a domain reframing rather than a tooling story: a loop with its own verification and observability, built for one field, instead of a generic coding agent pointed at it. Judge entries on the governor &mdash; a compute budget the agent is held to, or a permission boundary the account enforces.</p>
 
+        <article class="story" id="decagon-arcus">
+          <span class="when">2026-12-03</span>
+          <h4><a href="https://decagon.ai/blog/arcus-and-adherence-bench">Decagon&rsquo;s Arcus follows customer-service procedures as reliably as GPT-6.2 Sol and answers two to three times faster</a></h4>
+          <p><strong>Arcus</strong> is Decagon&rsquo;s own model for support conversations, where skipping a step can break a rule. On adherence-bench, the open benchmark Decagon released with it, Arcus passes <strong>76%</strong> of tasks against 74% for GPT-6.2 Sol and 69% for Opus 5.5 at high effort, with a median response of 1.5 seconds. Model and benchmark come from the same vendor.</p>
+          <div class="sources"><a href="https://decagon.ai/blog/arcus-and-adherence-bench">Decagon</a> &middot; <span class="via">via TLDR AI (Dec 4)</span></div>
+        </article>
+
         <article class="story" id="natural-voice">
           <span class="when">2026-11-23</span>
           <h4><a href="https://www.natural.com/blog/voice">Natural Voice lets a voice agent take card payment on the call, with the PCI scope carried by Natural</a></h4>
@@ -1834,15 +1874,15 @@
           <div class="sources"><a href="https://horizon-labs.ai/">Horizon Labs</a> &middot; <span class="via">via TLDR AI (Nov 18)</span></div>
         </article>
 
-        <article class="story" id="gemini-tasks-calls-purchases">
-          <span class="when">2026-11-17</span>
-          <h4><a href="https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/">Gemini tasks can call businesses, book appointments and buy within a spending limit</a></h4>
-          <p>Google expanded <strong>tasks</strong> in the Gemini app so the agent can call businesses, book appointments, sign into approved sites and make purchases, with shopping capped by a spending limit the user sets. The permission boundary is the account&rsquo;s: approved sites and a budget. Neither summary says how often a call or purchase completes.</p>
-          <div class="sources"><a href="https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/">Google</a> &middot; <a href="https://techcrunch.com/2026/11/17/google-expands-access-to-gemini-tasks-which-can-help-with-calls-purchases/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Nov 18), Forward Future (Nov 18)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (16)</summary>
+          <summary>Earlier in this section (17)</summary>
+
+          <article class="story" id="gemini-tasks-calls-purchases">
+            <span class="when">2026-11-17</span>
+            <h4><a href="https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/">Gemini tasks can call businesses, book appointments and buy within a spending limit</a></h4>
+            <p>Google expanded <strong>tasks</strong> in the Gemini app so the agent can call businesses, book appointments, sign into approved sites and make purchases, with shopping capped by a spending limit the user sets. The permission boundary is the account&rsquo;s: approved sites and a budget. Neither summary says how often a call or purchase completes.</p>
+            <div class="sources"><a href="https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/">Google</a> &middot; <a href="https://techcrunch.com/2026/11/17/google-expands-access-to-gemini-tasks-which-can-help-with-calls-purchases/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Nov 18), Forward Future (Nov 18)</span></div>
+          </article>
 
           <article class="story" id="chatgpt-wallet">
             <span class="when">2026-11-16</span>
@@ -1968,6 +2008,10 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-08</span><span class="label"><a href="#workload-authorization-grant">Workload Authorization Grant gives each agent its own short-lived credential, in an IETF draft from Anthropic, OpenAI, Okta and others</a></span></li>
+        <li><span class="date">2026-12-08</span><span class="label"><a href="#unhobbling-agent-harnesses">Anthropic: telling Opus 5.5 to double-check its work raised cost 23% on a support benchmark with no gain</a></span></li>
+        <li><span class="date">2026-12-04</span><span class="label"><a href="#freehand">Microsoft&rsquo;s Freehand gives a model one shell and a 200-word prompt, and beats the labs&rsquo; own harnesses in all 11 settings</a></span></li>
+        <li><span class="date">2026-12-03</span><span class="label"><a href="#decagon-arcus">Decagon&rsquo;s Arcus follows customer-service procedures as reliably as GPT-6.2 Sol and answers two to three times faster</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#hatchery-event-log-memory">Hatchery: an agent querying its own event log with SQL beats or matches dedicated memory systems on five memory benchmarks</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#molmoweb-2">Ai2&rsquo;s MolmoWeb 2 web agents gain 10.5 points on Online-Mind2Web from RL, with 4B, 9B and 27B weights and data released</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#openai-dots-plus">OpenAI moves Dots, its always-running ChatGPT agents, from the $200 Pro plan to $20 Plus worldwide</a></span></li>
@@ -1975,6 +2019,7 @@
         <li><span class="date">2026-12-01</span><span class="label"><a href="#safari-mcp-server">Safari 27 ships an MCP server inside safaridriver, exposing 17 browser tools to coding agents with nothing to install</a></span></li>
         <li><span class="date">2026-11-29</span><span class="label"><a href="#bridge-minimal-rag-memory">BRIDGE, a minimal RAG memory, matches heavier agent-memory stacks, and one prompt change lifts rule-following from 52.6% to 94.7%</a></span></li>
         <li><span class="date">2026-11-26</span><span class="label"><a href="#graph-rag-reasoning-bottleneck">An audit of KET-RAG finds retrieval surfaces the answer 77&ndash;91% of the time while reasoning gets 35&ndash;78% right</a></span></li>
+        <li><span class="date">2026-11-25</span><span class="label"><a href="#cloudflare-search-for-agents">Cloudflare&rsquo;s Search for Agents gives any site a search endpoint that visiting agents can find, behind one toggle</a></span></li>
         <li><span class="date">2026-11-25</span><span class="label"><a href="#swarms-do-not-raise-the-roof">Paradigm 3: at equal token budgets, agent swarms run about 6&times; faster and score about 7% lower than one agent</a></span></li>
         <li><span class="date">2026-11-24</span><span class="label"><a href="#mcp-skills-tasks-elicitation">MCP gains Skills in public beta, with Tasks and Elicitation generally available and File Uploads to follow</a></span></li>
         <li><span class="date">2026-11-23</span><span class="label"><a href="#natural-voice">Natural Voice lets a voice agent take card payment on the call, with the PCI scope carried by Natural</a></span></li>
