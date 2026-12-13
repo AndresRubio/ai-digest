@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-12-09</div>
+      <div class="meta">Last updated: 2026-12-10</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 10 cycle has three tests of agent judgment, and judgment is where agents fail. On <a href="#maribench">MariBench</a>, models read ship-tracking data well and still raise alarms on a median 87% of harmless cases. On <a href="#econsecbench">EconSecBench</a>, all ten models lose company money to a manipulative counterparty, and nine lose some without one. <a href="#autoresearch-arena">AutoResearch Arena</a> finds no consistent leader among automated-research frameworks, and its audit of one run turned up a claim with no evidence behind it.</p>
         <p>The Dec 4 to 9 cycle goes after the graders. <a href="#benchmarking-the-benchmarks">Fidian&rsquo;s audit</a> of 20 frontier benchmarks finds official verifiers reject 30% of correct solutions, which caps Terminal-Bench 4.1 near 69% for a perfect agent and pushes the strongest models down the ranking. Copilot Fusion&rsquo;s claim to <a href="tools-and-devex.html#github-copilot-fusion">first place</a> on a coding index landed the same week and is worth reading beside it.</p>
         <p><a href="#mmm-bench">Make Me a Million-Bench</a> shows a score can be right and still mislead: three models ran real businesses, all lost money, and the one that did nothing ranked first. Meta&rsquo;s <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> asks agents to train models, <a href="#veriphy">VeriPhy</a> shows its evidence when it calls a video physically wrong, and Anthropic&rsquo;s <a href="#anthropic-pretraining-loss-curve">loss curve</a> comes with an argument that loss is a poor speed limit.</p>
         <p>The Dec 3 cycle asks whether agents can do research work, and finds they mostly cannot yet. Scale&rsquo;s <a href="#rsi-bench">RSI Bench</a> gives agents 45 AI-development tasks with a working baseline and scores the share of the remaining gap they close on a hidden test: GPT-6.2 Astra leads at 29.7%, and no model averages above 6.2% on pre-training tasks. Berkeley&rsquo;s <a href="#frontiercs-2">FrontierCS 2</a> deletes the key contribution from 48 papers&rsquo; repositories and counts a pass only when the agent&rsquo;s patch beats the authors&rsquo; code on every metric and workload; Opus 5.5 manages 28.</p>
         <p><a href="#rho-bench">&rho;-bench</a> measures a different gap: whether an agent decides what is worth doing at all. Opus 5.5 leads unprompted role fulfilment at 45.1%, the ranking shifts once objectives are spelled out, and even with context and an explicit request all three attempts succeed for only 10.7% of model-family pairs. All three instruments are scored by the people who built them.</p>
-        <p>The Nov 26 to 27 additions both measure cost from outside the vendor. <a href="#clear-tokenizer-tax">CLEAR&rsquo;s tokenizer study</a> counts tokens for the same sentences across about 200 languages and finds the worst-served language paying up to 17&times; the best, with Google&rsquo;s tokenizers at 5.1&times; the only general-purpose family to earn a B. An <a href="#openai-6-2-cost-tuning">independent leaderboard</a> finds OpenAI&rsquo;s Astra 6.2 and Sol 6.2 spending fewer reasoning and output tokens per task than the models they replace, and reads that as tuning for cost. The first is a count anyone can rerun; the second is one site&rsquo;s data and an inference about intent.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 26 to 27 additions both measure cost from outside the vendor. <a href="#clear-tokenizer-tax">CLEAR&rsquo;s tokenizer study</a> counts tokens for the same sentences across about 200 languages and finds the worst-served language paying up to 17&times; the best, with Google&rsquo;s tokenizers at 5.1&times; the only general-purpose family to earn a B. An <a href="#openai-6-2-cost-tuning">independent leaderboard</a> finds OpenAI&rsquo;s Astra 6.2 and Sol 6.2 spending fewer reasoning and output tokens per task than the models they replace, and reads that as tuning for cost. The first is a count anyone can rerun; the second is one site&rsquo;s data and an inference about intent.</p>
           <p>The Nov 20 to 23 cycle is OpenAI proposing two instruments of its own. Its <a href="#openai-perplexity-and-intelligence">perplexity post</a> asks labs to report held-out loss as a common scale and places GPT-3.5 at about 0.99, GPT-4 at about 0.91 and current models below 0.8, all measured on OpenAI&rsquo;s own evaluation dataset. <a href="#medchembench">MedChemBench</a> gives GPT-6.2 Astra 84.5% of the credit on 99 medicinal-chemistry problems, with structure reading at 95.4% and compound selection near half, and OpenAI says the score does not show that a model can find a drug.</p>
           <p><a href="#metr-q4-2026-capability-update">METR&rsquo;s Q4 update</a> comes from the evaluator&rsquo;s side: task length doubling roughly every 3.6 months, human baseliners who typically cannot beat the frontier models, and a statement that public evidence cannot rule out a sharp speed-up in AI research. METR adds that its tasks are artificially unfriendly to humans, which is the caveat to read first.</p>
           <p>The Nov 20 cycle is two companies grading agents on their own ground. Stripe&rsquo;s <a href="#stripe-integration-evals">integration evals</a> show how much a scoring rule decides: 14 coding agents average 78.1% with partial credit and 29.4% when every required criterion must pass, a gap wider than any difference between the agents. Chrome&rsquo;s <a href="#chrome-mirror-dimension">mirror dimension</a> moves browser-agent testing off the live web into thousands of synthetic sites, where Google says one engineer now gets over 1,000 attack candidates a day; whether a pass in the mirror holds on the real web is not measured.</p>
@@ -118,8 +119,8 @@
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
           <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">37</span></a></li>
           <li><a href="#harness-versus-model">Harness versus model <span class="n">6</span></a></li>
-          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">20</span></a></li>
-          <li><a href="#security-benchmarks">Security benchmarks <span class="n">4</span></a></li>
+          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">22</span></a></li>
+          <li><a href="#security-benchmarks">Security benchmarks <span class="n">5</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
           <li><a href="#infrastructure-scale-benchmarks">Infrastructure-scale benchmarks <span class="n">1</span></a></li>
         </ul>
@@ -894,6 +895,14 @@
         <h3>Automated &amp; agentic eval systems</h3>
         <p class="lead">Two families that keep converging: agents that read your traces and report what failed, and benchmarks that put an agent in a real environment and score what it does there. Both replace a curated task list with something messier, and both are still checked against human judgment rather than replacing it.</p>
 
+        <article class="story" id="maribench">
+          <span class="when">2026-12-08</span>
+          <h4><a href="https://arxiv.org/abs/2612.12986">MariBench: ship-monitoring agents read the data correctly and still flag a median 87% of harmless cases</a></h4>
+          <p><strong>MariBench</strong> gives agents 380 cases from a year of raw ship-position data and asks which gaps are suspicious. Most of the 17 models ground their answers in the data 79% to 100% of the time, yet judge only <strong>45% to 62%</strong> of cases correctly.</p>
+          <p>The common error is raising an alarm: the 16 models that use the tools flag a median 87% of benign cases. Two human experts on the same cases made that mistake far less often.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.12986">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 10)</span></div>
+        </article>
+
         <article class="story" id="mini-frontier-lab">
           <span class="when">2026-12-08</span>
           <h4><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">Meta&rsquo;s Mini-Frontier-Lab tests whether agents can train language models, in 29 tasks from pretraining to serving</a></h4>
@@ -901,23 +910,31 @@
           <div class="sources"><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">GitHub</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
         </article>
 
-        <article class="story" id="veriphy">
-          <span class="when">2026-12-04</span>
-          <h4><a href="https://arxiv.org/abs/2609.03153">VeriPhy judges whether a generated video obeys physics, and shows the measurement and frames behind each verdict</a></h4>
-          <p><strong>VeriPhy</strong>, from Carnegie Mellon, Georgia Tech, Northeastern and Adobe, turns a video prompt into claims that segmentation, depth and motion tools can test. On 149 clips with 304 annotated defects it found 228, or <strong>75% recall</strong>, barely above the 73% of the Qwen3-VL model it is built on.</p>
-          <p>What it adds is the evidence trail. It still calls 26.8% of clips implausible where human judges call 52.7%.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2609.03153">arXiv</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-382#measuring-real-behavior-in-ai-videos">The Batch</a> &middot; <span class="via">via The Batch (Dec 4)</span></div>
-        </article>
-
-        <article class="story" id="rho-bench">
-          <span class="when">2026-12-02</span>
-          <h4><a href="https://arxiv.org/abs/2612.03181">&rho;-bench tests whether role-based agents decide what is worth doing; Opus 5.5 leads at 45.1%</a></h4>
-          <p><strong>&rho;-bench</strong> measures goal-directed initiative across 150 task families in three business domains, varying how much information an agent has, how explicit its objective is and whether it has permission to proceed. Of seven models, Claude Opus 5.5 leads unprompted role fulfilment at 45.1% and DeepSeek 4.1 Flash follows at 37.8%, but the ranking shifts once objectives are spelled out. Supplying context and an explicit request lifts goal quality from 36.5% to 70.1%, yet all three attempts succeed for only 10.7% of model-family pairs.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2612.03181">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 3)</span></div>
+        <article class="story" id="autoresearch-arena">
+          <span class="when">2026-12-07</span>
+          <h4><a href="https://arxiv.org/abs/2612.10395">AutoResearch Arena runs seven research-agent frameworks on the same tasks; the leader changes with task and model</a></h4>
+          <p><strong>AutoResearch Arena</strong> compares agent frameworks on end-to-end computational research, four tasks from scratch and one with starter code, keeping each framework&rsquo;s own workflow. Seven frameworks with four model configurations gave 125 valid scores out of 140, and where scores were comparable the leader varied.</p>
+          <p>An audit of one run found a sensitivity claim with no support and a late change with no recorded retest. Agreement between two judges varied by what they were scoring, so the process grades need care.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.10395">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 10)</span></div>
         </article>
 
         <details>
-          <summary>Earlier in this section (17)</summary>
+          <summary>Earlier in this section (19)</summary>
+
+          <article class="story" id="veriphy">
+            <span class="when">2026-12-04</span>
+            <h4><a href="https://arxiv.org/abs/2609.03153">VeriPhy judges whether a generated video obeys physics, and shows the measurement and frames behind each verdict</a></h4>
+            <p><strong>VeriPhy</strong>, from Carnegie Mellon, Georgia Tech, Northeastern and Adobe, turns a video prompt into claims that segmentation, depth and motion tools can test. On 149 clips with 304 annotated defects it found 228, or <strong>75% recall</strong>, barely above the 73% of the Qwen3-VL model it is built on.</p>
+            <p>What it adds is the evidence trail. It still calls 26.8% of clips implausible where human judges call 52.7%.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2609.03153">arXiv</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-382#measuring-real-behavior-in-ai-videos">The Batch</a> &middot; <span class="via">via The Batch (Dec 4)</span></div>
+          </article>
+
+          <article class="story" id="rho-bench">
+            <span class="when">2026-12-02</span>
+            <h4><a href="https://arxiv.org/abs/2612.03181">&rho;-bench tests whether role-based agents decide what is worth doing; Opus 5.5 leads at 45.1%</a></h4>
+            <p><strong>&rho;-bench</strong> measures goal-directed initiative across 150 task families in three business domains, varying how much information an agent has, how explicit its objective is and whether it has permission to proceed. Of seven models, Claude Opus 5.5 leads unprompted role fulfilment at 45.1% and DeepSeek 4.1 Flash follows at 37.8%, but the ranking shifts once objectives are spelled out. Supplying context and an explicit request lifts goal quality from 36.5% to 70.1%, yet all three attempts succeed for only 10.7% of model-family pairs.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2612.03181">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 3)</span></div>
+          </article>
 
           <article class="story" id="rsi-bench">
             <span class="when">2026-12-02</span>
@@ -1058,6 +1075,14 @@
         <h3>Security benchmarks</h3>
         <p class="lead">Security has its own leaderboard tier now, and its halves are asymmetric. Finding is scored on executed attack chains with checkable evidence; fixing needs an expert to adjudicate roughly three patches in four; defending is scored on what it blocks and rarely on what legitimate work it refuses. Judge each on the unit it counts.</p>
 
+        <article class="story" id="econsecbench">
+          <span class="when">2026-12-08</span>
+          <h4><a href="https://arxiv.org/abs/2612.12320">EconSecBench: all ten models lose company money when a counterparty tries to manipulate them, at rates from 5.6% to 74.3%</a></h4>
+          <p><strong>EconSecBench</strong> tests whether business agents act in their company&rsquo;s interest when they buy, refund or amend a contract: 48 scenarios, ten models, 2,880 episodes. Under adversarial pressure every model lost money, at rates from <strong>5.6% to 74.3%</strong>.</p>
+          <p>Nine of the ten also lost money in genuine dealings, so the failures include plain mistakes as well as manipulation.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.12320">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 10)</span></div>
+        </article>
+
         <article class="story" id="erosionbench">
           <span class="when">2026-11-12</span>
           <h4><a href="https://arxiv.org/abs/2611.11266">ErosionBench: perimeter defenses with low attack rates refuse 54&ndash;92% of legitimate agent work</a></h4>
@@ -1074,16 +1099,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.09721">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 10)</span></div>
         </article>
 
-        <article class="story" id="ai-generated-patches">
-          <span class="when">2026-09-08</span>
-          <h4><a href="https://1password.com/blog/why-ai-generated-patches-still-require-human-review">Only 26% of 6,080 AI-generated security patches fixed the bug cleanly</a></h4>
-          <p>1Password&rsquo;s Off-by-1 Labs generated <strong>6,080 patches</strong> against six recent CVEs. <strong>26%</strong> fixed the vulnerability cleanly; more than half either failed, introduced a new vulnerability, or both. Six CVEs is the scope of the finding.</p>
-          <p>The useful framing is not that models cannot patch &mdash; it is that patch generation is cheap and patch adjudication is not, so the reviewing security engineer stays the bottleneck. Read alongside the finding side, where <a href="safety-and-policy.html">exploits now appear within minutes of a patch discussion</a>, the two halves of the security loop end up badly out of balance.</p>
-          <div class="sources"><a href="https://1password.com/blog/why-ai-generated-patches-still-require-human-review">1Password</a> &middot; <span class="via">via Unwind AI (Sep 8)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (1)</summary>
+          <summary>Earlier in this section (2)</summary>
+
+          <article class="story" id="ai-generated-patches">
+            <span class="when">2026-09-08</span>
+            <h4><a href="https://1password.com/blog/why-ai-generated-patches-still-require-human-review">Only 26% of 6,080 AI-generated security patches fixed the bug cleanly</a></h4>
+            <p>1Password&rsquo;s Off-by-1 Labs generated <strong>6,080 patches</strong> against six recent CVEs. <strong>26%</strong> fixed the vulnerability cleanly; more than half either failed, introduced a new vulnerability, or both. Six CVEs is the scope of the finding.</p>
+            <p>The useful framing is not that models cannot patch &mdash; it is that patch generation is cheap and patch adjudication is not, so the reviewing security engineer stays the bottleneck. Read alongside the finding side, where <a href="safety-and-policy.html">exploits now appear within minutes of a patch discussion</a>, the two halves of the security loop end up badly out of balance.</p>
+            <div class="sources"><a href="https://1password.com/blog/why-ai-generated-patches-still-require-human-review">1Password</a> &middot; <span class="via">via Unwind AI (Sep 8)</span></div>
+          </article>
 
           <article class="story unlinked" id="intrusionbench">
             <span class="when">2026-08-04</span>
@@ -1139,7 +1164,10 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-08</span><span class="label"><a href="#econsecbench">EconSecBench: all ten models lose company money when a counterparty tries to manipulate them, at rates from 5.6% to 74.3%</a></span></li>
+        <li><span class="date">2026-12-08</span><span class="label"><a href="#maribench">MariBench: ship-monitoring agents read the data correctly and still flag a median 87% of harmless cases</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#mini-frontier-lab">Meta&rsquo;s Mini-Frontier-Lab tests whether agents can train language models, in 29 tasks from pretraining to serving</a></span></li>
+        <li><span class="date">2026-12-07</span><span class="label"><a href="#autoresearch-arena">AutoResearch Arena runs seven research-agent frameworks on the same tasks; the leader changes with task and model</a></span></li>
         <li><span class="date">2026-12-07</span><span class="label"><a href="#mmm-bench">Make Me a Million-Bench gives three models $1,000 per business and three days; all lose money, and the least active one wins</a></span></li>
         <li><span class="date">2026-12-06</span><span class="label"><a href="#benchmarking-the-benchmarks">An audit of 20 frontier benchmarks finds their graders reject 30% of valid solutions, and 20% of the passes they give are wrong</a></span></li>
         <li><span class="date">2026-12-04</span><span class="label"><a href="#veriphy">VeriPhy judges whether a generated video obeys physics, and shows the measurement and frames behind each verdict</a></span></li>

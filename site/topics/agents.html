@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-09</div>
+      <div class="meta">Last updated: 2026-12-11</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 11 cycle treats agents more like staff. Google&rsquo;s <a href="#gemini-minis">minis</a> are coworker agents with their own email address, a named human owner and no default access to anyone&rsquo;s files, and OpenAI&rsquo;s <a href="#openai-dots-plus">Dots</a> now have email addresses too.</p>
+        <p>Two smaller pieces concern time and memory. <a href="#claude-async-tools">Async tools</a> let Claude do other work while a slow tool runs. Hugging Face&rsquo;s <a href="#recall-eval">recall-eval</a> checks whether a memory tool can find what happened in an old coding session, and keyword search alone misses the answer for a fifth to a third of questions.</p>
         <p>The Dec 4 to 9 cycle argues for smaller harnesses. Microsoft&rsquo;s <a href="#freehand">Freehand</a> gives a frontier model one shell and 200 words of instruction and beats Codex, Claude Code and Gemini CLI by 5.1 points at 45% lower cost; with weaker models the labs&rsquo; harnesses win again. Anthropic makes the same case from inside: one <a href="#unhobbling-agent-harnesses">double-check instruction</a> added 23% in cost to Opus 5.5 and no accuracy.</p>
         <p>The plumbing gets identities and addresses. <a href="#workload-authorization-grant">Workload Authorization Grant</a> gives each agent its own short-lived credential, in a draft standard signed by Anthropic and OpenAI engineers. Cloudflare&rsquo;s <a href="#cloudflare-search-for-agents">Search for Agents</a> gives any site an endpoint agents can query. Decagon&rsquo;s <a href="#decagon-arcus">Arcus</a> is a model trained for one job, following support procedures exactly.</p>
         <p>The Dec 3 cycle makes the always-on agent cheap and the memory stack simpler. OpenAI moved <a href="#openai-dots-plus">Dots</a>, ChatGPT agents that keep working after the app closes, from the $200 Pro plan to $20 Plus worldwide; they log in through 1Password, pay through ChatGPT Wallet after approval and reach more than 10,000 plugins, with no API of their own. Hatchery&rsquo;s <a href="#hatchery-event-log-memory">event-log post</a> argues against most memory products: keep every event, let the agent query the log with SQL, and compress only when a question arrives. On Hatchery&rsquo;s own runs over five benchmarks that matched or beat dedicated memory systems, and it gives the section a fourth answer to where memory lives.</p>
-        <p>Two releases widen what an agent can reach. OpenAI&rsquo;s <a href="#mcpfs">mcpfs</a> mounts MCP servers as a read-only filesystem, so tools become shell commands and skills become directories, and OpenAI labels it a demo. Ai2&rsquo;s <a href="#molmoweb-2">MolmoWeb 2</a> publishes weights, data and code for visual web agents from 4B to 27B, and reinforcement learning took the 27B from 64.8% to 75.3% on Online-Mind2Web.</p>
-        <p>The Dec 1 addition is a browser that ships its own agent interface. From Safari 27, macOS includes an <a href="#safari-mcp-server">MCP server inside safaridriver</a>, so Claude Code, Codex or Cursor can drive a real Safari with nothing to install; Flavio Copes found 17 tools, no resources or prompts, and tab tools that fail until a controlled window exists. It adds a sixth route to the browser section&rsquo;s list.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>Two releases widen what an agent can reach. OpenAI&rsquo;s <a href="#mcpfs">mcpfs</a> mounts MCP servers as a read-only filesystem, so tools become shell commands and skills become directories, and OpenAI labels it a demo. Ai2&rsquo;s <a href="#molmoweb-2">MolmoWeb 2</a> publishes weights, data and code for visual web agents from 4B to 27B, and reinforcement learning took the 27B from 64.8% to 75.3% on Online-Mind2Web.</p>
+          <p>The Dec 1 addition is a browser that ships its own agent interface. From Safari 27, macOS includes an <a href="#safari-mcp-server">MCP server inside safaridriver</a>, so Claude Code, Codex or Cursor can drive a real Safari with nothing to install; Flavio Copes found 17 tools, no resources or prompts, and tab tools that fail until a controlled window exists. It adds a sixth route to the browser section&rsquo;s list.</p>
           <p>The Nov 30 update adds a rank and no score. NVIDIA&rsquo;s <a href="#nvidia-auto-ontology">Auto Ontology</a>, the semantic layer that hands agents certified business definitions over MCP, CLI or API, now claims first place on the BIRD-Interact and BEAVER text-to-SQL leaderboards. When it shipped on Nov 1 its eval repo held a harness and no results, so this is the first outcome claim; the README shows the rank as badges, and the margin has to be read from the leaderboards.</p>
           <p>The Nov 29 addition says the memory stack matters less than where the memory lands in the prompt. <a href="#bridge-minimal-rag-memory">BRIDGE</a>, from Chicago and Berkeley, is notes, hybrid search and time-ordered rendering with nothing else, and it matches graph and reflection frameworks on three memory benchmarks at 17 to 154&times; fewer tokens than full history. The paper&rsquo;s probes then test whether the agent applies a remembered rule: BRIDGE found the rule every time and the model ignored it, until a pass that copies retrieved rules into a labelled header took rule application from 52.6% to 94.7%. It is the same split the <a href="#graph-rag-reasoning-bottleneck">KET-RAG audit</a> found three days earlier, retrieval succeeding and the answer still failing.</p>
           <p>The Nov 26 addition is an audit of what happens after retrieval. A paper on the graph-RAG system <a href="#graph-rag-reasoning-bottleneck">KET-RAG</a> finds its retriever covers the gold answer in 77 to 91% of multi-hop questions while final accuracy is 35 to 78%, so most errors come from reasoning over context that was already there. Splitting the question into SPARQL-style triple patterns adds up to 14 points, and a graph-walk compression cuts context by about 60%, enough for an 8B model to match an unaugmented 70B at about a twelfth of the cost. The paper dates from March and was surfaced now by AlphaSignal.</p>
@@ -132,11 +134,11 @@
       <nav class="section-index">
         <h2>On this page</h2>
         <ul>
-          <li><a href="#agent-memory">Agent memory <span class="n">17</span></a></li>
+          <li><a href="#agent-memory">Agent memory <span class="n">18</span></a></li>
           <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">32</span></a></li>
           <li><a href="#the-agentic-harness">The agentic harness <span class="n">43</span></a></li>
-          <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">19</span></a></li>
-          <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">13</span></a></li>
+          <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">20</span></a></li>
+          <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">14</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
           <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">25</span></a></li>
           <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">13</span></a></li>
@@ -150,6 +152,14 @@
       <section class="topic-section" id="agent-memory">
         <h3>Agent memory</h3>
         <p class="lead">What matters is what gets remembered &mdash; the user, or the work. Four answers to where it lives: a readable file, a wiki the agent consolidates, a raw event log queried on demand, or the weights themselves (<a href="model-releases.html">ContextPilot-14B</a>). Judge entries on whether a human can inspect and an administrator can restrict what is stored.</p>
+
+        <article class="story" id="recall-eval">
+          <span class="when">2026-12-09</span>
+          <h4><a href="https://huggingface.co/blog/recall-eval">Hugging Face&rsquo;s recall-eval tests whether an agent&rsquo;s memory tool can find answers in real coding sessions</a></h4>
+          <p><strong>recall-eval</strong> asks 676 questions about past work across six sets of transcripts in English, Chinese and Portuguese. No question shares four words in a row with the message that answers it. On the coding sessions, plain keyword search leaves the answer out of its top 30 results for 19% to 33% of questions, so a reranker never gets to see it.</p>
+          <p>The scorer reports reply length beside recall, which stops a tool from winning by dumping whole transcripts. Hugging Face&rsquo;s own memory tool, funes, does much better than the baseline, but the authors say it was tuned on this dataset.</p>
+          <div class="sources"><a href="https://huggingface.co/blog/recall-eval">Hugging Face</a> &middot; <span class="via">via TLDR AI (Dec 10)</span></div>
+        </article>
 
         <article class="story" id="hatchery-event-log-memory">
           <span class="when">2026-12-02</span>
@@ -167,16 +177,16 @@
           <div class="sources"><span class="via">via AlphaSignal Sunday deep dive (Nov 29) &mdash; no public URL given</span></div>
         </article>
 
-        <article class="story" id="self-improvement-memory">
-          <span class="when">2026-11-18</span>
-          <h4><a href="https://arxiv.org/abs/2611.18856">Self-Improvement Memory gives a harness optimizer a record of why past edits were made, adding 2.36 points</a></h4>
-          <p>Google researchers propose <strong>Self-Improvement Memory (SIM)</strong> for the optimizer that edits an agent&rsquo;s harness, not for the agent itself. It groups edits by recurring problem and records the rationale, predicted and observed outcome and evaluation context, so optimization can continue when the benchmark or policy model changes.</p>
-          <p>Across ten coding source runs, continuing with SIM beat harness-only continuation by <strong>2.36 points</strong> on average (p=0.003); AlphaSignal cites a score of 84.75 on workplace tasks.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2611.18856">arXiv</a> &middot; <span class="via">via AlphaSignal (Nov 19)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (14)</summary>
+          <summary>Earlier in this section (15)</summary>
+
+          <article class="story" id="self-improvement-memory">
+            <span class="when">2026-11-18</span>
+            <h4><a href="https://arxiv.org/abs/2611.18856">Self-Improvement Memory gives a harness optimizer a record of why past edits were made, adding 2.36 points</a></h4>
+            <p>Google researchers propose <strong>Self-Improvement Memory (SIM)</strong> for the optimizer that edits an agent&rsquo;s harness, not for the agent itself. It groups edits by recurring problem and records the rationale, predicted and observed outcome and evaluation context, so optimization can continue when the benchmark or policy model changes.</p>
+            <p>Across ten coding source runs, continuing with SIM beat harness-only continuation by <strong>2.36 points</strong> on average (p=0.003); AlphaSignal cites a score of 84.75 on workplace tasks.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2611.18856">arXiv</a> &middot; <span class="via">via AlphaSignal (Nov 19)</span></div>
+          </article>
 
           <article class="story" id="anthropic-agent-memory-components">
             <span class="when">2026-11-06</span>
@@ -875,6 +885,14 @@
         <h3>Agent loop design &amp; reliability</h3>
         <p class="lead">Plan, act, verify, repeat &mdash; and the primitives that decide whether a loop finishes or just burns budget: verifiers, persistent state, stop conditions, and a compaction policy. Judge entries on whether the measurement was fixed before the results appeared, because that is exactly how far agent self-improvement claims have held up.</p>
 
+        <article class="story" id="claude-async-tools">
+          <span class="when">2026-12-09</span>
+          <h4><a href="https://claude.com/resources/articles/async-tools">Claude can keep working while a slow tool runs, with async tools now generally available in the API</a></h4>
+          <p>With <strong>async tools</strong>, an application can tell Claude that a tool result will come later, so the model moves on to other work instead of waiting. Anthropic&rsquo;s example is writing release notes during a 20-minute test run.</p>
+          <p>Existing tool definitions stay as they are, and the choice is made call by call. It needs Opus 4.8 or newer. On Bedrock, Microsoft Foundry and Google-managed Claude it works in the Messages API only, and it helps only when there is unrelated work to do.</p>
+          <div class="sources"><a href="https://claude.com/resources/articles/async-tools">Anthropic</a> &middot; <span class="via">via The Code (Dec 10)</span></div>
+        </article>
+
         <article class="story" id="silentguard">
           <span class="when">2026-11-18</span>
           <h4><a href="https://arxiv.org/abs/2611.20595">SilentGuard cuts wrong answers from silent API failures from 70.2% to 0.5% with harness-side invariant checks</a></h4>
@@ -891,17 +909,16 @@
           <div class="sources"><a href="https://claude.com/resources/articles/building-always-on-agents">Claude</a> &middot; <span class="via">via TLDR AI (Nov 16), TLDR (Nov 16), The Code (Nov 16)</span></div>
         </article>
 
-        <article class="story" id="mcphallu">
-          <span class="when">2026-11-12</span>
-          <h4><a href="https://arxiv.org/abs/2611.07689">MCPHallu: on unreachable-goal tasks only 23.2% of MCP agent runs stop correctly</a></h4>
-          <p><strong>MCPHallu</strong> tests whether MCP agents notice when a goal cannot be reached. On its Unreachable Goal tasks only <strong>23.2%</strong> of runs pass; the rest keep calling tools. Code is on GitHub.</p>
-          <p>It measures a stop condition directly, which is the primitive this section judges loops on.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2611.07689">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 12)</span></div>
-        </article>
-
-
         <details>
-          <summary>Earlier in this section (16)</summary>
+          <summary>Earlier in this section (17)</summary>
+
+          <article class="story" id="mcphallu">
+            <span class="when">2026-11-12</span>
+            <h4><a href="https://arxiv.org/abs/2611.07689">MCPHallu: on unreachable-goal tasks only 23.2% of MCP agent runs stop correctly</a></h4>
+            <p><strong>MCPHallu</strong> tests whether MCP agents notice when a goal cannot be reached. On its Unreachable Goal tasks only <strong>23.2%</strong> of runs pass; the rest keep calling tools. Code is on GitHub.</p>
+            <p>It measures a stop condition directly, which is the primitive this section judges loops on.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2611.07689">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 12)</span></div>
+          </article>
 
           <article class="story" id="goose-dapr-durable-execution">
             <span class="when">2026-10-29</span>
@@ -1030,6 +1047,14 @@
         <h3>Meta-orchestration &amp; governance</h3>
         <p class="lead">A layer above individual agents: composing them, governing them, and knowing what came back. Two instruments compete &mdash; enforcement in flight, which costs roughly one legitimate task in eight, and anomaly detection afterwards, which costs nothing at runtime and sees only what the harness logged. Judge entries on which of the two they buy.</p>
 
+        <article class="story" id="gemini-minis">
+          <span class="when">2026-12-09</span>
+          <h4><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google opens the Gemini agent to every business and adds minis, coworker agents with their own email address</a></h4>
+          <p>Google made its <a href="#gemini-agent">Gemini agent</a> available worldwide and put it inside Gmail, Chat, Docs and Sheets. It also added <strong>minis</strong>: a personal mini sees only what its owner grants, while a team mini gets its own email address and Workspace account with no default access to anyone&rsquo;s mail, chats or files.</p>
+          <p>Every mini has a named human owner, an audit trail and an approval step before sensitive actions. Minis are in preview and roll out over the next 10 days. Admins can run Claude and OpenAI models beside Gemini 4 Neon from one console.</p>
+          <div class="sources"><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud</a> &middot; <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google</a> &middot; <a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees">VentureBeat</a> &middot; <span class="via">via TLDR AI (Dec 10), TLDR (Dec 10), The Code (Dec 10), Forward Future (Dec 10)</span></div>
+        </article>
+
         <article class="story" id="salesforce-agent-fabric">
           <span class="when">2026-10-29</span>
           <h4><a href="https://venturebeat.com/orchestration/salesforce-details-cost-controls-and-kill-switch">Salesforce Agent Fabric adds evaluations, spending controls and a triggered kill switch, GA in January 2027</a></h4>
@@ -1045,16 +1070,16 @@
           <div class="sources"><a href="https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026">Google Cloud</a> &middot; <a href="https://www.marktechpost.com/2026/10/08/google-cloud-launches-gemini-agent-one-universal-agent-for-enterprise-work/">MarkTechPost</a> &middot; <span class="via">via TLDR AI (Oct 9), MarkTechPost (Oct 9)</span></div>
         </article>
 
-        <article class="story" id="paperclip">
-          <span class="when">2026-09-28</span>
-          <h4><a href="https://github.com/paperclipai/paperclip">Paperclip runs a team of coding agents as an org chart, with roles, budgets and approvals in one dashboard</a></h4>
-          <p><strong>Paperclip</strong>, an open-source project at about 91,000 GitHub stars, manages a team of AI agents from one place: bring Claude Code, Codex, Cursor, OpenClaw or a custom agent, give each a role and goals, and track tasks, budgets, approvals and costs from a single dashboard.</p>
-          <p>It is governance bought as enforcement in flight &mdash; budgets and approvals gate what an agent does next &mdash; which the section lead prices at roughly one legitimate task in eight; the project publishes no figure for what its approvals cost or catch, so the star count is the only number here.</p>
-          <div class="sources"><a href="https://github.com/paperclipai/paperclip">GitHub</a> &middot; <span class="via">via The Code (Sep 28)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (10)</summary>
+          <summary>Earlier in this section (11)</summary>
+
+          <article class="story" id="paperclip">
+            <span class="when">2026-09-28</span>
+            <h4><a href="https://github.com/paperclipai/paperclip">Paperclip runs a team of coding agents as an org chart, with roles, budgets and approvals in one dashboard</a></h4>
+            <p><strong>Paperclip</strong>, an open-source project at about 91,000 GitHub stars, manages a team of AI agents from one place: bring Claude Code, Codex, Cursor, OpenClaw or a custom agent, give each a role and goals, and track tasks, budgets, approvals and costs from a single dashboard.</p>
+            <p>It is governance bought as enforcement in flight &mdash; budgets and approvals gate what an agent does next &mdash; which the section lead prices at roughly one legitimate task in eight; the project publishes no figure for what its approvals cost or catch, so the star count is the only number here.</p>
+            <div class="sources"><a href="https://github.com/paperclipai/paperclip">GitHub</a> &middot; <span class="via">via The Code (Sep 28)</span></div>
+          </article>
 
           <article class="story" id="agent-anomaly-detection">
             <span class="when">2026-09-17</span>
@@ -1203,8 +1228,8 @@
           <span class="when">2026-12-02</span>
           <h4><a href="https://alphasignal.ai/news/openai-drops-dots-persistent-ai-agents-to-20-chatgpt-plus-worldwide">OpenAI moves Dots, its always-running ChatGPT agents, from the $200 Pro plan to $20 Plus worldwide</a></h4>
           <p><strong>Dots</strong>, ChatGPT agents that keep running in the cloud after the app is closed, now come with the $20 Plus plan worldwide instead of only the $200 Pro tier, and reach the EEA, UK and Switzerland on every paid tier. They watch for price changes or scheduling conflicts, log into sites through 1Password, check out through ChatGPT Wallet after the user approves (US only), connect to more than 10,000 plugins including Figma, HubSpot and Atlassian, and answer through ChatGPT, Slack, a phone call or text.</p>
-          <p>Plus users run mostly on GPT-6.2 Sol with temporarily raised daily work limits, Enterprise gets Dots on by default and free until January 13, 2027, and there is no separate API, so integration goes through plugins. Dots are created on desktop; the phone only checks on and steers work already running.</p>
-          <div class="sources"><a href="https://alphasignal.ai/news/openai-drops-dots-persistent-ai-agents-to-20-chatgpt-plus-worldwide">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 3)</span></div>
+          <p>Plus users run mostly on GPT-6.2 Sol with temporarily raised daily work limits, Enterprise gets Dots on by default and free until January 13, 2027, and there is no separate API, so integration goes through plugins. Dots are created on desktop; the phone only checks on and steers work already running. Each dot now also has its own email address, so a user can forward or CC it a task without connecting an inbox to ChatGPT.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/openai-drops-dots-persistent-ai-agents-to-20-chatgpt-plus-worldwide">AlphaSignal write-up</a> &middot; <a href="https://x.com/ChatGPT/status/2130424190591533396">ChatGPT on X</a> &middot; <span class="via">via AlphaSignal (Dec 3), TLDR AI (Dec 10)</span></div>
         </article>
 
         <article class="story" id="safari-mcp-server">
@@ -2008,6 +2033,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-09</span><span class="label"><a href="#recall-eval">Hugging Face&rsquo;s recall-eval tests whether an agent&rsquo;s memory tool can find answers in real coding sessions</a></span></li>
+        <li><span class="date">2026-12-09</span><span class="label"><a href="#claude-async-tools">Claude can keep working while a slow tool runs, with async tools now generally available in the API</a></span></li>
+        <li><span class="date">2026-12-09</span><span class="label"><a href="#gemini-minis">Google opens the Gemini agent to every business and adds minis, coworker agents with their own email address</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#workload-authorization-grant">Workload Authorization Grant gives each agent its own short-lived credential, in an IETF draft from Anthropic, OpenAI, Okta and others</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#unhobbling-agent-harnesses">Anthropic: telling Opus 5.5 to double-check its work raised cost 23% on a support benchmark with no gain</a></span></li>
         <li><span class="date">2026-12-04</span><span class="label"><a href="#freehand">Microsoft&rsquo;s Freehand gives a model one shell and a 200-word prompt, and beats the labs&rsquo; own harnesses in all 11 settings</a></span></li>

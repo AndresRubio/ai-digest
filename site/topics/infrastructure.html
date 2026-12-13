@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-09</div>
+      <div class="meta">Last updated: 2026-12-11</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 11 cycle puts a meter on a query. OpenAI says a typical <a href="#openai-query-footprint">ChatGPT or Codex request</a> uses 0.33 watt-hours, while long coding jobs pull the average to 2.9. Training and API traffic are left out. Separately, <a href="#tinker-serving">Tinker Serving</a> lets a team put a fine-tuned open model into production where it was trained.</p>
         <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
         <p>Two entries are about trust in the serving layer. <a href="#qwen4-nondeterminism">Qwen4 at temperature 0</a> stops repeating itself past token 2,052 on vLLM, which undercuts any eval that assumes it does, and a <a href="#verified-zdr-inference">proposal for verified zero retention</a> answers November&rsquo;s providers caught keeping prompts. The <a href="#gemini-mid-conversation-instructions">Gemini API</a> now takes new instructions mid-session without dropping the cache.</p>
         <p>The Dec 3 addition moves a closed frontier model into the customer&rsquo;s building. Through AWS AI Factories, <a href="#claude-on-premises-aws-ai-factories">Claude runs on-premises</a> for the first time: the customer provides space and power, AWS runs the hardware, requests go through the usual Bedrock API, and AWS says its Nitro v7 chip keeps Amazon and Anthropic staff away from the data. It takes a slot that open weights held alone for regulated buyers, at the price of a three-to-six-month install and per-site pricing.</p>
         <p>The Dec 2 cycle prices three layers of the stack. <a href="#rightnow-mini">RightNow Mini</a> gets 2.83x single-stream throughput from unchanged Inkling 2 Mini weights by drafting tokens with a helper model, and a deep mode that votes over up to 32 attempts lifts SWE-bench Verified from 75 to 92 of 100. <a href="#doordash-search-grounding">DoorDash</a> took search grounding from $7.90 to $0.11 per 1,000 queries by moving search out of the model provider and caching it behind an MCP gateway, with accuracy slightly up. At the far end, Nvidia&rsquo;s <a href="#nvidia-kyber-galaxy">Kyber Galaxy</a> puts 72 Rubin GPUs in a box sized for a SpaceX launch next year, with no power or cost figures yet.</p>
-        <p>The Dec 1 addition makes a deployment option concrete. Belfort&rsquo;s <a href="#belfort-bel-0">Bel-0</a> runs Llama 3.1 8B on data encrypted on the user&rsquo;s device, so neither Belfort nor the cloud provider can read prompt or answer, at two tokens per second, which Belfort says is over 20 times the best academic prototype. That is demo speed on an 8B model, but it moves the &ldquo;host that cannot read the request&rdquo; option in Enterprise deployment patterns from a contract promise to a property of the computation.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 1 addition makes a deployment option concrete. Belfort&rsquo;s <a href="#belfort-bel-0">Bel-0</a> runs Llama 3.1 8B on data encrypted on the user&rsquo;s device, so neither Belfort nor the cloud provider can read prompt or answer, at two tokens per second, which Belfort says is over 20 times the best academic prototype. That is demo speed on an 8B model, but it moves the &ldquo;host that cannot read the request&rdquo; option in Enterprise deployment patterns from a contract promise to a property of the computation.</p>
           <p>The Nov 26 to 27 additions are a stability promise and a spending curve. <a href="#llama-cpp-1-0">llama.cpp and ggml reached 1.0.0</a>, which means a breaking change to the C API now costs a major version; for the apps built on the library that is the news, more than any feature in the release. <a href="#openrouter-jevons-elasticity">OpenRouter&rsquo;s usage data</a> shows token volume up 44&times; this year against spend up 7.6&times;, with price elasticity down from about 5.5 in the first half to 1.2 this quarter. Buyers are taking price cuts as more tokens on a flat budget. The measure has dipped to 1 twice before and recovered with new model launches.</p>
           <p>The Nov 26 addition is a draft model that stores nothing. Tencent&rsquo;s <a href="#dfly2">DFly2</a> is a 0.85B drafter that reads the target&rsquo;s own sparse KV cache and attends only to the positions the target&rsquo;s indexer already chose, so it adds no draft memory. Tencent reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K, and 1.73 times as many requests in the same memory at 32K. The weakest case is 3.9% over the DSpark baseline, and every figure is Tencent&rsquo;s own, measured on H20 GPUs.</p>
           <p>The Nov 24 additions are two serving packages for narrow jobs. vLLM-GR puts generative recommendation models on the vLLM stack and runs the whole beam search inside one request, sharing the cached user history across candidates, on NVIDIA GPUs and Ascend NPUs; the announcement gives no speed figure. Basalt packs Qwen3.8-Flash-Next and everything it needs into one file for Blackwell GPUs, keeps hot experts in VRAM and spills the rest, and reports 600 to 760 tokens per second on structured output on two consumer cards. That one is a single developer&rsquo;s release.</p>
@@ -126,12 +127,12 @@
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">10</span></a></li>
           <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">4</span></a></li>
-          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">36</span></a></li>
+          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">37</span></a></li>
           <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">13</span></a></li>
           <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">15</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
-          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">28</span></a></li>
+          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">29</span></a></li>
           <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">8</span></a></li>
           <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">1</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
@@ -726,6 +727,14 @@
         <h3>Compute &amp; AI factories</h3>
         <p class="lead">Compute is the easy part. What binds here is memory &mdash; on-chip, commodity, or absent from retail &mdash; then grid capacity, air-cooled floor space, and someone willing to carry the financing. At the far end sits the serving cost a crawled site pays for content it gave away. The constraint keeps moving off the die.</p>
 
+        <article class="story" id="openai-query-footprint">
+          <span class="when">2026-12-09</span>
+          <h4><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">OpenAI measures a typical ChatGPT or Codex query at 0.33 watt-hours, with the average nearly nine times higher</a></h4>
+          <p>OpenAI published electricity and water use for real July traffic. The median query takes <strong>0.33 Wh</strong> and 0.002 mL of water at the data center. The average is <strong>2.9 Wh</strong> because a few long Codex jobs use far more, so the average is the number for estimating a total.</p>
+          <p>Electricity per query fell 27% from March to July, mostly through software. The sample covers just over a quarter of OpenAI&rsquo;s inference capacity and leaves out training, API traffic and chip making.</p>
+          <div class="sources"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">OpenAI</a> &middot; <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">Technical report</a> &middot; <a href="https://alphasignal.ai/news/openai-reveals-how-much-water-and-power-chatgpt-really-burns">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 10)</span></div>
+        </article>
+
         <article class="story" id="moore-threads-20000-gpus">
           <span class="when">2026-12-07</span>
           <h4><a href="https://wccftech.com/china-moore-threads-delivers-20000-mtt-s5000-gpus-single-ai-cluster/">Moore Threads says it delivered 20,000 of its MTT S5000 GPUs to a single Chinese AI cluster</a></h4>
@@ -741,16 +750,16 @@
           <div class="sources"><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">CNBC (news report)</a> &middot; <span class="via">via TLDR (Dec 2), Forward Future (Dec 2)</span></div>
         </article>
 
-        <article class="story" id="frostbite-cpu">
-          <span class="when">2026-11-24</span>
-          <h4><a href="https://www.techspot.com/news/114661-ai-agents-design-new-cpu-architecture-over-4x.html">Architect Labs says its agents designed Frostbite, a CPU architecture at 4.59x performance per watt, in simulation only</a></h4>
-          <p>Palo Alto startup Architect Labs says its AI agents designed <strong>Frostbite</strong>, a new processor architecture that averaged <strong>4.59 times</strong> the performance per watt of a conventional comparison core across 25 test programs.</p>
-          <p>The result exists only in simulation, the design runs a new programming language instead of x86 or Arm software, and it has not been tested on real hardware. The figures are the company&rsquo;s, as summarised by Forward Future from TechSpot&rsquo;s report.</p>
-          <div class="sources"><a href="https://www.techspot.com/news/114661-ai-agents-design-new-cpu-architecture-over-4x.html">TechSpot</a> (news report) &middot; <span class="via">via Forward Future (Nov 24)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (33)</summary>
+          <summary>Earlier in this section (34)</summary>
+
+          <article class="story" id="frostbite-cpu">
+            <span class="when">2026-11-24</span>
+            <h4><a href="https://www.techspot.com/news/114661-ai-agents-design-new-cpu-architecture-over-4x.html">Architect Labs says its agents designed Frostbite, a CPU architecture at 4.59x performance per watt, in simulation only</a></h4>
+            <p>Palo Alto startup Architect Labs says its AI agents designed <strong>Frostbite</strong>, a new processor architecture that averaged <strong>4.59 times</strong> the performance per watt of a conventional comparison core across 25 test programs.</p>
+            <p>The result exists only in simulation, the design runs a new programming language instead of x86 or Arm software, and it has not been tested on real hardware. The figures are the company&rsquo;s, as summarised by Forward Future from TechSpot&rsquo;s report.</p>
+            <div class="sources"><a href="https://www.techspot.com/news/114661-ai-agents-design-new-cpu-architecture-over-4x.html">TechSpot</a> (news report) &middot; <span class="via">via Forward Future (Nov 24)</span></div>
+          </article>
 
           <article class="story" id="openai-chip-design-models">
             <span class="when">2026-11-18</span>
@@ -1334,6 +1343,14 @@
         <h3>Enterprise deployment patterns</h3>
         <p class="lead">An AI bill is engineered down rather than negotiated down. Routing, a gateway that can refuse, an hour-long cache and a cheaper tier appear here, beside agents that generate their own retries and quintuple an invoice. Under them sit the deployment choices (self-host, call, or call a host that cannot read the request) and what each hop costs in latency.</p>
 
+        <article class="story" id="tinker-serving">
+          <span class="when">2026-12-09</span>
+          <h4><a href="https://thinkingmachines.ai/news/tinker-serving/">Tinker Serving puts a fine-tuned open model into production from the same place it was trained</a></h4>
+          <p>Thinking Machines opened a public beta that serves models trained on Tinker, with no weights to export and no waitlist. Seven models are covered, including Inkling 2 Small, GLM-5.3 and Qwen4-35B-A3B, through OpenAI- and Anthropic-compatible APIs.</p>
+          <p>It costs the same as ordinary Tinker sampling and targets 99.9% uptime. The beta has limited features and default concurrency caps.</p>
+          <div class="sources"><a href="https://thinkingmachines.ai/news/tinker-serving/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Dec 10)</span></div>
+        </article>
+
         <article class="story" id="verified-zdr-inference">
           <span class="when">2026-12-07</span>
           <h4><a href="https://ddkang.substack.com/p/formally-verified-zdr-ai-inference">A proposal for formally verified zero-data-retention inference, after several providers were found keeping prompts</a></h4>
@@ -1350,16 +1367,16 @@
           <div class="sources"><a href="https://alphasignal.ai/news/anthropic-brings-claude-inside-corporate-data-centers-for-the-first-time">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 3)</span></div>
         </article>
 
-        <article class="story" id="belfort-bel-0">
-          <span class="when">2026-11-30</span>
-          <h4><a href="https://belfortlabs.com/blog/bel-0">Belfort&rsquo;s Bel-0 runs Llama 3.1 8B entirely on encrypted data, at two tokens per second</a></h4>
-          <p>Belfort released <strong>Bel-0</strong>, a research preview that runs Llama 3.1 8B on data encrypted on the user&rsquo;s device, so neither Belfort nor the cloud provider can read the prompt or the answer; only the user holds the key. It generates two tokens per second, which Belfort says is more than 20 times faster than the best academic prototypes.</p>
-          <p>Two tokens per second is demo speed, on an 8B model. It is the first entry on this page that makes the &ldquo;host that cannot read the request&rdquo; option concrete for a full language model.</p>
-          <div class="sources"><a href="https://belfortlabs.com/blog/bel-0">Belfort</a> &middot; <span class="via">via TLDR AI (Dec 1)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (25)</summary>
+          <summary>Earlier in this section (26)</summary>
+
+          <article class="story" id="belfort-bel-0">
+            <span class="when">2026-11-30</span>
+            <h4><a href="https://belfortlabs.com/blog/bel-0">Belfort&rsquo;s Bel-0 runs Llama 3.1 8B entirely on encrypted data, at two tokens per second</a></h4>
+            <p>Belfort released <strong>Bel-0</strong>, a research preview that runs Llama 3.1 8B on data encrypted on the user&rsquo;s device, so neither Belfort nor the cloud provider can read the prompt or the answer; only the user holds the key. It generates two tokens per second, which Belfort says is more than 20 times faster than the best academic prototypes.</p>
+            <p>Two tokens per second is demo speed, on an 8B model. It is the first entry on this page that makes the &ldquo;host that cannot read the request&rdquo; option concrete for a full language model.</p>
+            <div class="sources"><a href="https://belfortlabs.com/blog/bel-0">Belfort</a> &middot; <span class="via">via TLDR AI (Dec 1)</span></div>
+          </article>
 
           <article class="story" id="openrouter-jevons-elasticity">
             <span class="when">2026-11-26</span>
@@ -1653,6 +1670,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-09</span><span class="label"><a href="#tinker-serving">Tinker Serving puts a fine-tuned open model into production from the same place it was trained</a></span></li>
+        <li><span class="date">2026-12-09</span><span class="label"><a href="#openai-query-footprint">OpenAI measures a typical ChatGPT or Codex query at 0.33 watt-hours, with the average nearly nine times higher</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#qwen4-nondeterminism">Qwen4 at temperature 0 gives different answers past token 2,052 under vLLM, traced to the order its sparse attention picks blocks</a></span></li>
         <li><span class="date">2026-12-07</span><span class="label"><a href="#moore-threads-20000-gpus">Moore Threads says it delivered 20,000 of its MTT S5000 GPUs to a single Chinese AI cluster</a></span></li>
         <li><span class="date">2026-12-07</span><span class="label"><a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode now leaves 3 MiB on the GPU, down from 16.7 GB, so a trainer sharing the card gets nearly all of it</a></span></li>
