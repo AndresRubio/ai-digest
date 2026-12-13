@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-11</div>
+      <div class="meta">Last updated: 2026-12-13</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 13 cycle is a memory that can doubt itself. <a href="#wikitrace">WikiTrace</a> stores an agent&rsquo;s insights with the decisions and trace behind them, and rereads that history before trusting an insight that looks contradictory or came from a failed run. It reached 81.3% on PlanCraft against 73% for insights alone, and its authors counted regressions separately, which exposes memory making an agent worse in cases an average score hides.</p>
         <p>The Dec 11 cycle treats agents more like staff. Google&rsquo;s <a href="#gemini-minis">minis</a> are coworker agents with their own email address, a named human owner and no default access to anyone&rsquo;s files, and OpenAI&rsquo;s <a href="#openai-dots-plus">Dots</a> now have email addresses too.</p>
         <p>Two smaller pieces concern time and memory. <a href="#claude-async-tools">Async tools</a> let Claude do other work while a slow tool runs. Hugging Face&rsquo;s <a href="#recall-eval">recall-eval</a> checks whether a memory tool can find what happened in an old coding session, and keyword search alone misses the answer for a fifth to a third of questions.</p>
         <p>The Dec 4 to 9 cycle argues for smaller harnesses. Microsoft&rsquo;s <a href="#freehand">Freehand</a> gives a frontier model one shell and 200 words of instruction and beats Codex, Claude Code and Gemini CLI by 5.1 points at 45% lower cost; with weaker models the labs&rsquo; harnesses win again. Anthropic makes the same case from inside: one <a href="#unhobbling-agent-harnesses">double-check instruction</a> added 23% in cost to Opus 5.5 and no accuracy.</p>
         <p>The plumbing gets identities and addresses. <a href="#workload-authorization-grant">Workload Authorization Grant</a> gives each agent its own short-lived credential, in a draft standard signed by Anthropic and OpenAI engineers. Cloudflare&rsquo;s <a href="#cloudflare-search-for-agents">Search for Agents</a> gives any site an endpoint agents can query. Decagon&rsquo;s <a href="#decagon-arcus">Arcus</a> is a model trained for one job, following support procedures exactly.</p>
-        <p>The Dec 3 cycle makes the always-on agent cheap and the memory stack simpler. OpenAI moved <a href="#openai-dots-plus">Dots</a>, ChatGPT agents that keep working after the app closes, from the $200 Pro plan to $20 Plus worldwide; they log in through 1Password, pay through ChatGPT Wallet after approval and reach more than 10,000 plugins, with no API of their own. Hatchery&rsquo;s <a href="#hatchery-event-log-memory">event-log post</a> argues against most memory products: keep every event, let the agent query the log with SQL, and compress only when a question arrives. On Hatchery&rsquo;s own runs over five benchmarks that matched or beat dedicated memory systems, and it gives the section a fourth answer to where memory lives.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 3 cycle makes the always-on agent cheap and the memory stack simpler. OpenAI moved <a href="#openai-dots-plus">Dots</a>, ChatGPT agents that keep working after the app closes, from the $200 Pro plan to $20 Plus worldwide; they log in through 1Password, pay through ChatGPT Wallet after approval and reach more than 10,000 plugins, with no API of their own. Hatchery&rsquo;s <a href="#hatchery-event-log-memory">event-log post</a> argues against most memory products: keep every event, let the agent query the log with SQL, and compress only when a question arrives. On Hatchery&rsquo;s own runs over five benchmarks that matched or beat dedicated memory systems, and it gives the section a fourth answer to where memory lives.</p>
           <p>Two releases widen what an agent can reach. OpenAI&rsquo;s <a href="#mcpfs">mcpfs</a> mounts MCP servers as a read-only filesystem, so tools become shell commands and skills become directories, and OpenAI labels it a demo. Ai2&rsquo;s <a href="#molmoweb-2">MolmoWeb 2</a> publishes weights, data and code for visual web agents from 4B to 27B, and reinforcement learning took the 27B from 64.8% to 75.3% on Online-Mind2Web.</p>
           <p>The Dec 1 addition is a browser that ships its own agent interface. From Safari 27, macOS includes an <a href="#safari-mcp-server">MCP server inside safaridriver</a>, so Claude Code, Codex or Cursor can drive a real Safari with nothing to install; Flavio Copes found 17 tools, no resources or prompts, and tab tools that fail until a controlled window exists. It adds a sixth route to the browser section&rsquo;s list.</p>
           <p>The Nov 30 update adds a rank and no score. NVIDIA&rsquo;s <a href="#nvidia-auto-ontology">Auto Ontology</a>, the semantic layer that hands agents certified business definitions over MCP, CLI or API, now claims first place on the BIRD-Interact and BEAVER text-to-SQL leaderboards. When it shipped on Nov 1 its eval repo held a harness and no results, so this is the first outcome claim; the README shows the rank as badges, and the margin has to be read from the leaderboards.</p>
@@ -134,7 +135,7 @@
       <nav class="section-index">
         <h2>On this page</h2>
         <ul>
-          <li><a href="#agent-memory">Agent memory <span class="n">18</span></a></li>
+          <li><a href="#agent-memory">Agent memory <span class="n">19</span></a></li>
           <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">32</span></a></li>
           <li><a href="#the-agentic-harness">The agentic harness <span class="n">43</span></a></li>
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">20</span></a></li>
@@ -153,6 +154,14 @@
         <h3>Agent memory</h3>
         <p class="lead">What matters is what gets remembered &mdash; the user, or the work. Four answers to where it lives: a readable file, a wiki the agent consolidates, a raw event log queried on demand, or the weights themselves (<a href="model-releases.html">ContextPilot-14B</a>). Judge entries on whether a human can inspect and an administrator can restrict what is stored.</p>
 
+        <article class="story" id="wikitrace">
+          <span class="when">2026-12-11</span>
+          <h4><a href="https://arxiv.org/abs/2611.14320">WikiTrace checks a remembered insight against the decisions and trace behind it, reaching 81.3% on PlanCraft</a></h4>
+          <p><strong>WikiTrace</strong>, from KAIST and DeepAuto.ai under Apache 2.0, is a memory backend that stores a summary of the agent&rsquo;s key decisions and up to three procedural insights per task, then at inference checks each relevant insight for contradictions, a failed-run origin and enough detail to act on. When an insight fails, the agent rereads the decisions and trace behind it and either reinterprets the insight or ignores it.</p>
+          <p>In the Pi harness on DeepSeek-V4-Flash it reached <strong>81.3% on PlanCraft</strong> against 73% with insights alone, and averaged a <strong>65% gain rate with 5% regressions</strong>, against 58% and 7% for the next best. Counting gains and regressions separately is the useful part: memory sometimes made agents worse, which an average score hides.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2611.14320">arXiv</a> &middot; <a href="https://github.com/yukyeongleee/wikitrace">GitHub</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-383/">The Batch issue 383</a> &middot; <span class="via">via The Batch (Dec 11)</span></div>
+        </article>
+
         <article class="story" id="recall-eval">
           <span class="when">2026-12-09</span>
           <h4><a href="https://huggingface.co/blog/recall-eval">Hugging Face&rsquo;s recall-eval tests whether an agent&rsquo;s memory tool can find answers in real coding sessions</a></h4>
@@ -169,16 +178,17 @@
           <div class="sources"><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">Hatchery</a> &middot; <span class="via">via TLDR AI (Dec 3)</span></div>
         </article>
 
-        <article class="story unlinked" id="bridge-minimal-rag-memory">
-          <span class="when">2026-11-29</span>
-          <h4>BRIDGE, a minimal RAG memory, matches heavier agent-memory stacks, and one prompt change lifts rule-following from 52.6% to 94.7%</h4>
-          <p>Researchers at the University of Chicago and UC Berkeley built <strong>BRIDGE</strong>, a memory system with no graph, reflection loop or contradiction engine: chained summary notes over 2,000-token blocks, hybrid vector and BM25 search, and the top ten blocks rendered in time order with three in full. It matches heavier frameworks on LongMemEval-S, BEAM and EverMemBench while using <strong>17 to 154&times; fewer tokens</strong> than passing the full history.</p>
-          <p>Their five probes test whether an agent acts on a remembered rule, not whether it can recall it, and none of four architectures won them all. BRIDGE retrieved the rule every time and the model ignored it; an extra pass that lifts retrieved rules into a labelled header raised rule application from <strong>52.6% to 94.7%</strong>, past LangMem&rsquo;s 80.0%.</p>
-          <div class="sources"><span class="via">via AlphaSignal Sunday deep dive (Nov 29) &mdash; no public URL given</span></div>
-        </article>
 
         <details>
-          <summary>Earlier in this section (15)</summary>
+          <summary>Earlier in this section (16)</summary>
+
+          <article class="story unlinked" id="bridge-minimal-rag-memory">
+            <span class="when">2026-11-29</span>
+            <h4>BRIDGE, a minimal RAG memory, matches heavier agent-memory stacks, and one prompt change lifts rule-following from 52.6% to 94.7%</h4>
+            <p>Researchers at the University of Chicago and UC Berkeley built <strong>BRIDGE</strong>, a memory system with no graph, reflection loop or contradiction engine: chained summary notes over 2,000-token blocks, hybrid vector and BM25 search, and the top ten blocks rendered in time order with three in full. It matches heavier frameworks on LongMemEval-S, BEAM and EverMemBench while using <strong>17 to 154&times; fewer tokens</strong> than passing the full history.</p>
+            <p>Their five probes test whether an agent acts on a remembered rule, not whether it can recall it, and none of four architectures won them all. BRIDGE retrieved the rule every time and the model ignored it; an extra pass that lifts retrieved rules into a labelled header raised rule application from <strong>52.6% to 94.7%</strong>, past LangMem&rsquo;s 80.0%.</p>
+            <div class="sources"><span class="via">via AlphaSignal Sunday deep dive (Nov 29) &mdash; no public URL given</span></div>
+          </article>
 
           <article class="story" id="self-improvement-memory">
             <span class="when">2026-11-18</span>
@@ -2033,6 +2043,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-11</span><span class="label"><a href="#wikitrace">WikiTrace checks a remembered insight against the decisions and trace behind it, reaching 81.3% on PlanCraft</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#recall-eval">Hugging Face&rsquo;s recall-eval tests whether an agent&rsquo;s memory tool can find answers in real coding sessions</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#claude-async-tools">Claude can keep working while a slow tool runs, with async tools now generally available in the API</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#gemini-minis">Google opens the Gemini agent to every business and adds minis, coworker agents with their own email address</a></span></li>

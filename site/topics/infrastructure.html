@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-11</div>
+      <div class="meta">Last updated: 2026-12-13</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 13 cycle moves the KV cache off the GPU. MiniMax&rsquo;s <a href="#minimax-mflashkv">MFlashKV</a> keeps MiniMax-M4&rsquo;s cache on NVMe SSDs and reaches 99.3% of all-HBM throughput on 768 replayed agent sessions by fetching each layer&rsquo;s blocks two layers early. The condition is the interesting part: the model has to be co-trained for it, so this is a model-and-engine pair rather than a drop-in cache for any open model.</p>
         <p>The Dec 11 cycle puts a meter on a query. OpenAI says a typical <a href="#openai-query-footprint">ChatGPT or Codex request</a> uses 0.33 watt-hours, while long coding jobs pull the average to 2.9. Training and API traffic are left out. Separately, <a href="#tinker-serving">Tinker Serving</a> lets a team put a fine-tuned open model into production where it was trained.</p>
         <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
         <p>Two entries are about trust in the serving layer. <a href="#qwen4-nondeterminism">Qwen4 at temperature 0</a> stops repeating itself past token 2,052 on vLLM, which undercuts any eval that assumes it does, and a <a href="#verified-zdr-inference">proposal for verified zero retention</a> answers November&rsquo;s providers caught keeping prompts. The <a href="#gemini-mid-conversation-instructions">Gemini API</a> now takes new instructions mid-session without dropping the cache.</p>
-        <p>The Dec 3 addition moves a closed frontier model into the customer&rsquo;s building. Through AWS AI Factories, <a href="#claude-on-premises-aws-ai-factories">Claude runs on-premises</a> for the first time: the customer provides space and power, AWS runs the hardware, requests go through the usual Bedrock API, and AWS says its Nitro v7 chip keeps Amazon and Anthropic staff away from the data. It takes a slot that open weights held alone for regulated buyers, at the price of a three-to-six-month install and per-site pricing.</p>
-        <p>The Dec 2 cycle prices three layers of the stack. <a href="#rightnow-mini">RightNow Mini</a> gets 2.83x single-stream throughput from unchanged Inkling 2 Mini weights by drafting tokens with a helper model, and a deep mode that votes over up to 32 attempts lifts SWE-bench Verified from 75 to 92 of 100. <a href="#doordash-search-grounding">DoorDash</a> took search grounding from $7.90 to $0.11 per 1,000 queries by moving search out of the model provider and caching it behind an MCP gateway, with accuracy slightly up. At the far end, Nvidia&rsquo;s <a href="#nvidia-kyber-galaxy">Kyber Galaxy</a> puts 72 Rubin GPUs in a box sized for a SpaceX launch next year, with no power or cost figures yet.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 3 addition moves a closed frontier model into the customer&rsquo;s building. Through AWS AI Factories, <a href="#claude-on-premises-aws-ai-factories">Claude runs on-premises</a> for the first time: the customer provides space and power, AWS runs the hardware, requests go through the usual Bedrock API, and AWS says its Nitro v7 chip keeps Amazon and Anthropic staff away from the data. It takes a slot that open weights held alone for regulated buyers, at the price of a three-to-six-month install and per-site pricing.</p>
+          <p>The Dec 2 cycle prices three layers of the stack. <a href="#rightnow-mini">RightNow Mini</a> gets 2.83x single-stream throughput from unchanged Inkling 2 Mini weights by drafting tokens with a helper model, and a deep mode that votes over up to 32 attempts lifts SWE-bench Verified from 75 to 92 of 100. <a href="#doordash-search-grounding">DoorDash</a> took search grounding from $7.90 to $0.11 per 1,000 queries by moving search out of the model provider and caching it behind an MCP gateway, with accuracy slightly up. At the far end, Nvidia&rsquo;s <a href="#nvidia-kyber-galaxy">Kyber Galaxy</a> puts 72 Rubin GPUs in a box sized for a SpaceX launch next year, with no power or cost figures yet.</p>
           <p>The Dec 1 addition makes a deployment option concrete. Belfort&rsquo;s <a href="#belfort-bel-0">Bel-0</a> runs Llama 3.1 8B on data encrypted on the user&rsquo;s device, so neither Belfort nor the cloud provider can read prompt or answer, at two tokens per second, which Belfort says is over 20 times the best academic prototype. That is demo speed on an 8B model, but it moves the &ldquo;host that cannot read the request&rdquo; option in Enterprise deployment patterns from a contract promise to a property of the computation.</p>
           <p>The Nov 26 to 27 additions are a stability promise and a spending curve. <a href="#llama-cpp-1-0">llama.cpp and ggml reached 1.0.0</a>, which means a breaking change to the C API now costs a major version; for the apps built on the library that is the news, more than any feature in the release. <a href="#openrouter-jevons-elasticity">OpenRouter&rsquo;s usage data</a> shows token volume up 44&times; this year against spend up 7.6&times;, with price elasticity down from about 5.5 in the first half to 1.2 this quarter. Buyers are taking price cuts as more tokens on a flat budget. The measure has dipped to 1 twice before and recovered with new model launches.</p>
           <p>The Nov 26 addition is a draft model that stores nothing. Tencent&rsquo;s <a href="#dfly2">DFly2</a> is a 0.85B drafter that reads the target&rsquo;s own sparse KV cache and attends only to the positions the target&rsquo;s indexer already chose, so it adds no draft memory. Tencent reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K, and 1.73 times as many requests in the same memory at 32K. The weakest case is 3.9% over the DSpark baseline, and every figure is Tencent&rsquo;s own, measured on H20 GPUs.</p>
@@ -121,7 +122,7 @@
       <nav class="section-index">
         <h2>On this page</h2>
         <ul>
-          <li><a href="#long-context-serving">Long-context serving <span class="n">11</span></a></li>
+          <li><a href="#long-context-serving">Long-context serving <span class="n">12</span></a></li>
           <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">26</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">4</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
@@ -143,6 +144,13 @@
         <h3>Long-context serving</h3>
         <p class="lead">Every lever here buys long-context throughput by refusing to store or attend to everything: sparse attention, a flat cache, a compressed cache, a draft model. They compose across layers of the stack, but each speedup is quoted against a different baseline on different hardware &mdash; read the comparator before the multiple.</p>
 
+        <article class="story" id="minimax-mflashkv">
+          <span class="when">2026-12-09</span>
+          <h4><a href="https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/">MiniMax&rsquo;s MFlashKV keeps MiniMax-M4&rsquo;s KV cache on NVMe SSDs at 99.3% of all-HBM throughput</a></h4>
+          <p>MiniMax open-sourced <strong>MFlashKV</strong> under MIT, an engine that lets <a href="model-releases.html#minimax-m4">MiniMax-M4</a> hold its KV cache on NVMe SSDs: each layer selects its KV blocks two layers early, so the reads overlap compute. On 768 replayed agent sessions it reached <strong>99.3% of all-HBM throughput</strong>. The catch is that the model has to be co-trained for it, and it needs Hopper-class GPUs or newer with RoCEv2 networking.</p>
+          <div class="sources"><a href="https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Dec 12)</span></div>
+        </article>
+
         <article class="story" id="dfly2">
           <span class="when">2026-11-26</span>
           <h4><a href="https://arxiv.org/abs/2611.34776">Tencent&rsquo;s DFly2 drafter keeps no KV cache of its own and reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K</a></h4>
@@ -159,16 +167,17 @@
                   <div class="sources"><a href="https://developer.nvidia.com/blog/co-designing-sparse-attention-for-efficient-long-context-inference/">NVIDIA Developer</a> &middot; <span class="via">via TLDR AI (Nov 18)</span></div>
                 </article>
 
-        <article class="story" id="tokengate">
-                  <span class="when">2026-10-25</span>
-                  <h4><a href="https://www.marktechpost.com/2026/10/25/stanford-berkeley-tokengate-learned-token-pruning-llm-prefill/">TokenGate&rsquo;s learned gate prunes document tokens for 1.4&ndash;11.3&times; faster prefill on Qwen3-1.7B</a></h4>
-                  <p>Stanford and UC Berkeley&rsquo;s <strong>TokenGate</strong> adds a small MLP gate to a pretrained LLM that scores each document token; only the top-K get full processing above the gate, and the question is never pruned. On Qwen3-1.7B, time to first token is <strong>1.4&times; to 11.3&times;</strong> faster than full prefill and peak memory 1.5&times; to 3.4&times; lower, reaching 13.0&times; at 128k.</p>
-                  <p>The gate has to be trained with LoRA r=16, each training step runs 1.3&times; slower, and a gate is tied to its backbone. Code and checkpoints are Apache 2.0.</p>
-                  <div class="sources"><a href="https://www.marktechpost.com/2026/10/25/stanford-berkeley-tokengate-learned-token-pruning-llm-prefill/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Oct 26)</span></div>
-                </article>
 
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="tokengate">
+                    <span class="when">2026-10-25</span>
+                    <h4><a href="https://www.marktechpost.com/2026/10/25/stanford-berkeley-tokengate-learned-token-pruning-llm-prefill/">TokenGate&rsquo;s learned gate prunes document tokens for 1.4&ndash;11.3&times; faster prefill on Qwen3-1.7B</a></h4>
+                    <p>Stanford and UC Berkeley&rsquo;s <strong>TokenGate</strong> adds a small MLP gate to a pretrained LLM that scores each document token; only the top-K get full processing above the gate, and the question is never pruned. On Qwen3-1.7B, time to first token is <strong>1.4&times; to 11.3&times;</strong> faster than full prefill and peak memory 1.5&times; to 3.4&times; lower, reaching 13.0&times; at 128k.</p>
+                    <p>The gate has to be trained with LoRA r=16, each training step runs 1.3&times; slower, and a gate is tied to its backbone. Code and checkpoints are Apache 2.0.</p>
+                    <div class="sources"><a href="https://www.marktechpost.com/2026/10/25/stanford-berkeley-tokengate-learned-token-pruning-llm-prefill/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Oct 26)</span></div>
+                  </article>
 
           <article class="story unlinked" id="angelspec">
                     <span class="when">2026-07-31</span>
@@ -1672,6 +1681,7 @@
       <ul class="timeline index">
         <li><span class="date">2026-12-09</span><span class="label"><a href="#tinker-serving">Tinker Serving puts a fine-tuned open model into production from the same place it was trained</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#openai-query-footprint">OpenAI measures a typical ChatGPT or Codex query at 0.33 watt-hours, with the average nearly nine times higher</a></span></li>
+        <li><span class="date">2026-12-09</span><span class="label"><a href="#minimax-mflashkv">MiniMax&rsquo;s MFlashKV keeps MiniMax-M4&rsquo;s KV cache on NVMe SSDs at 99.3% of all-HBM throughput</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#qwen4-nondeterminism">Qwen4 at temperature 0 gives different answers past token 2,052 under vLLM, traced to the order its sparse attention picks blocks</a></span></li>
         <li><span class="date">2026-12-07</span><span class="label"><a href="#moore-threads-20000-gpus">Moore Threads says it delivered 20,000 of its MTT S5000 GPUs to a single Chinese AI cluster</a></span></li>
         <li><span class="date">2026-12-07</span><span class="label"><a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode now leaves 3 MiB on the GPU, down from 16.7 GB, so a trainer sharing the card gets nearly all of it</a></span></li>
