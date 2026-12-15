@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-13</div>
+      <div class="meta">Last updated: 2026-12-15</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 14 cycle keeps shrinking the harness. <a href="#schmid-single-bash-harness">Philipp Schmid</a> reports a coding agent with one Bash tool matching larger harnesses across about 350 tasks at roughly half the cost. Anthropic&rsquo;s <a href="#unhobbling-agent-harnesses">audit</a> gained two figures: a reviewer on every tool call raised cost about 89%, and Claude Code dropped more than 80% of its system prompt with no measurable loss. <a href="#claude-duet">Claude Duet</a> left research preview on December 10.</p>
         <p>The Dec 13 cycle is a memory that can doubt itself. <a href="#wikitrace">WikiTrace</a> stores an agent&rsquo;s insights with the decisions and trace behind them, and rereads that history before trusting an insight that looks contradictory or came from a failed run. It reached 81.3% on PlanCraft against 73% for insights alone, and its authors counted regressions separately, which exposes memory making an agent worse in cases an average score hides.</p>
         <p>The Dec 11 cycle treats agents more like staff. Google&rsquo;s <a href="#gemini-minis">minis</a> are coworker agents with their own email address, a named human owner and no default access to anyone&rsquo;s files, and OpenAI&rsquo;s <a href="#openai-dots-plus">Dots</a> now have email addresses too.</p>
         <p>Two smaller pieces concern time and memory. <a href="#claude-async-tools">Async tools</a> let Claude do other work while a slow tool runs. Hugging Face&rsquo;s <a href="#recall-eval">recall-eval</a> checks whether a memory tool can find what happened in an old coding session, and keyword search alone misses the answer for a fifth to a third of questions.</p>
         <p>The Dec 4 to 9 cycle argues for smaller harnesses. Microsoft&rsquo;s <a href="#freehand">Freehand</a> gives a frontier model one shell and 200 words of instruction and beats Codex, Claude Code and Gemini CLI by 5.1 points at 45% lower cost; with weaker models the labs&rsquo; harnesses win again. Anthropic makes the same case from inside: one <a href="#unhobbling-agent-harnesses">double-check instruction</a> added 23% in cost to Opus 5.5 and no accuracy.</p>
-        <p>The plumbing gets identities and addresses. <a href="#workload-authorization-grant">Workload Authorization Grant</a> gives each agent its own short-lived credential, in a draft standard signed by Anthropic and OpenAI engineers. Cloudflare&rsquo;s <a href="#cloudflare-search-for-agents">Search for Agents</a> gives any site an endpoint agents can query. Decagon&rsquo;s <a href="#decagon-arcus">Arcus</a> is a model trained for one job, following support procedures exactly.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The plumbing gets identities and addresses. <a href="#workload-authorization-grant">Workload Authorization Grant</a> gives each agent its own short-lived credential, in a draft standard signed by Anthropic and OpenAI engineers. Cloudflare&rsquo;s <a href="#cloudflare-search-for-agents">Search for Agents</a> gives any site an endpoint agents can query. Decagon&rsquo;s <a href="#decagon-arcus">Arcus</a> is a model trained for one job, following support procedures exactly.</p>
           <p>The Dec 3 cycle makes the always-on agent cheap and the memory stack simpler. OpenAI moved <a href="#openai-dots-plus">Dots</a>, ChatGPT agents that keep working after the app closes, from the $200 Pro plan to $20 Plus worldwide; they log in through 1Password, pay through ChatGPT Wallet after approval and reach more than 10,000 plugins, with no API of their own. Hatchery&rsquo;s <a href="#hatchery-event-log-memory">event-log post</a> argues against most memory products: keep every event, let the agent query the log with SQL, and compress only when a question arrives. On Hatchery&rsquo;s own runs over five benchmarks that matched or beat dedicated memory systems, and it gives the section a fourth answer to where memory lives.</p>
           <p>Two releases widen what an agent can reach. OpenAI&rsquo;s <a href="#mcpfs">mcpfs</a> mounts MCP servers as a read-only filesystem, so tools become shell commands and skills become directories, and OpenAI labels it a demo. Ai2&rsquo;s <a href="#molmoweb-2">MolmoWeb 2</a> publishes weights, data and code for visual web agents from 4B to 27B, and reinforcement learning took the 27B from 64.8% to 75.3% on Online-Mind2Web.</p>
           <p>The Dec 1 addition is a browser that ships its own agent interface. From Safari 27, macOS includes an <a href="#safari-mcp-server">MCP server inside safaridriver</a>, so Claude Code, Codex or Cursor can drive a real Safari with nothing to install; Flavio Copes found 17 tools, no resources or prompts, and tab tools that fail until a controlled window exists. It adds a sixth route to the browser section&rsquo;s list.</p>
@@ -137,7 +138,7 @@
         <ul>
           <li><a href="#agent-memory">Agent memory <span class="n">19</span></a></li>
           <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">32</span></a></li>
-          <li><a href="#the-agentic-harness">The agentic harness <span class="n">43</span></a></li>
+          <li><a href="#the-agentic-harness">The agentic harness <span class="n">44</span></a></li>
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">20</span></a></li>
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">14</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
@@ -560,12 +561,20 @@
         <h3>The agentic harness</h3>
         <p class="lead">The scaffolding around the model &mdash; tools, skills, memory, sandbox, permissions &mdash; treated as a standardizable layer rather than bespoke glue. The open argument is how much of it to build: a lab will now give its production harness away, and the same model in two harnesses differs fourfold in cost. Judge entries on what is actually owned.</p>
 
+        <article class="story" id="schmid-single-bash-harness">
+          <span class="when">2026-12-14</span>
+          <h4><a href="https://www.youtube.com/watch?v=AnUH-wLTizU">Philipp Schmid cut his coding agent to one Bash tool; across about 350 tasks bigger harnesses scored the same at nearly twice the cost</a></h4>
+          <p>In an AI Engineer talk, Google DeepMind&rsquo;s Philipp Schmid says he rebuilds his coding agent about every six months and deleted 90% of the harness in the latest version, which keeps a single Bash tool plus a media viewer for images. Across about <strong>350 tasks</strong> the bigger harnesses scored about the same and cost nearly twice as much per task.</p>
+          <p>It sits beside <a href="#freehand">Freehand</a> and Anthropic&rsquo;s <a href="#unhobbling-agent-harnesses">harness audit</a>. The figures are from Unwind AI&rsquo;s summary of the talk.</p>
+          <div class="sources"><a href="https://www.youtube.com/watch?v=AnUH-wLTizU">Talk (YouTube)</a> &middot; <span class="via">via Unwind AI (Dec 14)</span></div>
+        </article>
+
         <article class="story" id="unhobbling-agent-harnesses">
           <span class="when">2026-12-08</span>
           <h4><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic: telling Opus 5.5 to double-check its work raised cost 23% on a support benchmark with no gain</a></h4>
-          <p>Anthropic&rsquo;s Lance Martin lists harness patterns that newer Claude models have outgrown, such as verification rituals and redundant review steps. On a toy 44-ticket support benchmark, one instruction to look up the order again after every refund added <strong>about 23% in cost</strong> and no performance.</p>
+          <p>Anthropic&rsquo;s Lance Martin lists harness patterns that newer Claude models have outgrown, such as verification rituals and redundant review steps. On a toy 44-ticket support benchmark, one instruction to look up the order again after every refund added <strong>about 23% in cost</strong> and no performance. Putting a reviewer on every tool call raised cost by about 89%, and Claude Code cut more than 80% of its system prompt with no measurable loss.</p>
           <p>Two new commands in the claude-api skill, <code>harness-audit</code> and <code>prompt-audit</code>, look for these patterns.</p>
-          <div class="sources"><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 9)</span></div>
+          <div class="sources"><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 9), Unwind AI (Dec 14)</span></div>
         </article>
 
         <article class="story" id="freehand">
@@ -576,16 +585,16 @@
           <div class="sources"><a href="https://microsoft.github.io/FreeHand/">Microsoft Research</a> &middot; <a href="https://github.com/microsoft/FreeHand">GitHub</a> &middot; <span class="via">via AlphaSignal (Dec 4), TLDR AI (Dec 7), The Code (Dec 7)</span></div>
         </article>
 
-        <article class="story" id="hermes-enterprise">
-          <span class="when">2026-11-18</span>
-          <h4><a href="https://nousresearch.com/hermes-enterprise-in-microsoft-teams">Hermes Enterprise puts Nous&rsquo;s MIT-licensed agent in Teams and Azure sandboxes, with team-shared skills</a></h4>
-          <p>Nous Research launched <strong>Hermes Enterprise</strong>: Hermes Desktop in the Microsoft Store, task assignment inside Microsoft Teams, and agent runs in Azure Container Apps sandboxes, isolated microVMs that start in under a second. Its Collective Wisdom feature turns an approach that worked into a skill (a written definition plus code for the stable steps) that teammates can adopt after review.</p>
-          <p>Nous says Hermes Agent is the top public open agent on OpenRouter at nearly 2 trillion tokens a day; the agent is MIT-licensed and can be deployed inside a company&rsquo;s own Azure tenant. It is the product of the <a href="industry-and-business.html">$90M Series B</a> raised in October to take Hermes into enterprises.</p>
-          <div class="sources"><a href="https://nousresearch.com/hermes-enterprise-in-microsoft-teams">Nous Research</a> &middot; <span class="via">via AlphaSignal (Nov 20)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (40)</summary>
+          <summary>Earlier in this section (41)</summary>
+
+          <article class="story" id="hermes-enterprise">
+            <span class="when">2026-11-18</span>
+            <h4><a href="https://nousresearch.com/hermes-enterprise-in-microsoft-teams">Hermes Enterprise puts Nous&rsquo;s MIT-licensed agent in Teams and Azure sandboxes, with team-shared skills</a></h4>
+            <p>Nous Research launched <strong>Hermes Enterprise</strong>: Hermes Desktop in the Microsoft Store, task assignment inside Microsoft Teams, and agent runs in Azure Container Apps sandboxes, isolated microVMs that start in under a second. Its Collective Wisdom feature turns an approach that worked into a skill (a written definition plus code for the stable steps) that teammates can adopt after review.</p>
+            <p>Nous says Hermes Agent is the top public open agent on OpenRouter at nearly 2 trillion tokens a day; the agent is MIT-licensed and can be deployed inside a company&rsquo;s own Azure tenant. It is the product of the <a href="industry-and-business.html">$90M Series B</a> raised in October to take Hermes into enterprises.</p>
+            <div class="sources"><a href="https://nousresearch.com/hermes-enterprise-in-microsoft-teams">Nous Research</a> &middot; <span class="via">via AlphaSignal (Nov 20)</span></div>
+          </article>
 
           <article class="story" id="kagent-1-0">
             <span class="when">2026-11-18</span>
@@ -1327,8 +1336,8 @@
             <span class="when">2026-10-22</span>
             <h4><a href="https://claude.com/resources/articles/claude-duet">Claude Duet: Anthropic&rsquo;s always-on Opus 5.5 agent reaches 6,000+ apps and can buy through Link and Shop Pay, with trades and transfers blocked</a></h4>
             <p>Anthropic unveiled <strong>Claude Duet</strong>, a research preview of a proactive agent on Opus 5.5 that watches connected apps, prioritises tasks, sends a morning briefing drawn from email, calendar and work apps, and keeps working on its own cloud computer after the user logs off, messaging when it needs a decision. It connects to <strong>more than 6,000 outside apps</strong>, inherits the skills, memory and connectors already on the user&rsquo;s Claude account, and can make purchases through Stripe&rsquo;s Link and Shopify&rsquo;s Shop Pay; it shows its plan before acting, and some actions, trading stocks and moving money between accounts, stay blocked even with approval. The waitlist is open to US Pro and Max subscribers.</p>
-            <p>It is Anthropic&rsquo;s answer to OpenAI&rsquo;s <a href="#openai-dots">dots</a> and Meta&rsquo;s <a href="#muse-downloads">Muse</a>, built for work rather than errands by TLDR&rsquo;s account, and the hard block on money movement is a narrower permission model than dots&rsquo; custom rules. No task benchmark, price or incident figure is given.</p>
-            <div class="sources"><a href="https://claude.com/resources/articles/claude-duet">Anthropic</a> &middot; <a href="https://claude.com/product/claude-duet">Waitlist</a> &middot; <span class="via">via TLDR AI (Oct 22), TLDR (Oct 22), The Code (Oct 22)</span></div>
+            <p>It is Anthropic&rsquo;s answer to OpenAI&rsquo;s <a href="#openai-dots">dots</a> and Meta&rsquo;s <a href="#muse-downloads">Muse</a>, built for work rather than errands by TLDR&rsquo;s account, and the hard block on money movement is a narrower permission model than dots&rsquo; custom rules. No task benchmark, price or incident figure is given. It left research preview on December 10.</p>
+            <div class="sources"><a href="https://claude.com/resources/articles/claude-duet">Anthropic</a> &middot; <a href="https://claude.com/product/claude-duet">Waitlist</a> &middot; <span class="via">via TLDR AI (Oct 22), TLDR (Oct 22), The Code (Oct 22), Unwind AI (Dec 14)</span></div>
           </article>
 
           <article class="story" id="cua-spaces-sdk">
@@ -2043,6 +2052,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#schmid-single-bash-harness">Philipp Schmid cut his coding agent to one Bash tool; across about 350 tasks bigger harnesses scored the same at nearly twice the cost</a></span></li>
         <li><span class="date">2026-12-11</span><span class="label"><a href="#wikitrace">WikiTrace checks a remembered insight against the decisions and trace behind it, reaching 81.3% on PlanCraft</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#recall-eval">Hugging Face&rsquo;s recall-eval tests whether an agent&rsquo;s memory tool can find answers in real coding sessions</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#claude-async-tools">Claude can keep working while a slow tool runs, with async tools now generally available in the API</a></span></li>

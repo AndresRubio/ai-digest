@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-13</div>
+      <div class="meta">Last updated: 2026-12-15</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 14 cycle tests a plugin many coding agents run. <a href="#superpowers-plugin-study">Randal Olson&rsquo;s study</a> of 42 issues found that Superpowers, which forces a spec, a plan and tests before any code, lowered Codex solve rates on the two stronger models and raised Sol&rsquo;s median cost from $0.75 to $2.19, while the weakest model improved. The sample is small, and it agrees with what <a href="agents.html#unhobbling-agent-harnesses">Anthropic reported</a> about its own harness.</p>
         <p>The Dec 13 cycle is one vendor writing down what a software factory is. Warp&rsquo;s <a href="#warp-open-factory-spec">Open Factory Spec</a> puts a system&rsquo;s agents, workflows, permissions and evals into one MIT-licensed <code>factory.yaml</code>, so the setup gets reviewed and rolled back like code. No other tool reads the format yet.</p>
         <p>The Dec 11 cycle is a lab removing people from code review and saying what happened. Anthropic merges <a href="#anthropic-zero-review">about a third of its Claude app changes</a> with no human review; reverts fell by two thirds, though follow-up fixes are not counted. Cloudflare&rsquo;s new <a href="#cloudflare-security-audit">security-audit skill</a> found seven of ten known bugs in a blind test at about $19 a repository.</p>
         <p><a href="#minimax-code">MiniMax Code</a> is an open coding agent claiming Claude Code&rsquo;s quality on 57% fewer tokens, and Claude&rsquo;s <a href="#claude-explore">Explore</a> page helps a team reuse tools its members have built.</p>
         <p>The Dec 4 to 9 cycle puts more agents on review and records what they do. <a href="#devin-red-teaming">Devin Red Teaming</a> attacks your own live system and proves each flaw on video, Grafana&rsquo;s <a href="#agento11y">agento11y</a> keeps one local log across Claude Code, Cursor and Codex, and <a href="#grok-build-multiplayer">Grok Build</a> lets a whole team steer an agent from Slack under a shared account.</p>
-        <p><a href="#github-copilot-fusion">Copilot Fusion</a> now claims first place on the Artificial Analysis coding index at about a third of the cost of Claude Code with Opus 5.5, by choosing models turn by turn. Anthropic&rsquo;s <a href="#anthropic-terraform-provider">Terraform provider</a> lets teams manage Claude agents through pull requests, and <a href="#fastsh">fastsh</a> removes shell startup delays on Windows.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p><a href="#github-copilot-fusion">Copilot Fusion</a> now claims first place on the Artificial Analysis coding index at about a third of the cost of Claude Code with Opus 5.5, by choosing models turn by turn. Anthropic&rsquo;s <a href="#anthropic-terraform-provider">Terraform provider</a> lets teams manage Claude agents through pull requests, and <a href="#fastsh">fastsh</a> removes shell startup delays on Windows.</p>
           <p>The Dec 3 cycle gives a coding agent hardware it used to have to borrow. <a href="#devin-gpu">Devin</a> now gets a whole NVIDIA T4 per cloud session through PCI passthrough, wiped between sessions, so it can run and watch graphics-heavy work such as a game mod instead of handing testing back to the customer&rsquo;s machine. The OpenAI cutoff hanging over <a href="#cursor-becomes-grok-build">Grok Build</a> is also gone: a December 2 agreement with SpaceX keeps the whole GPT-6 family in the tool, Astra and Sol 6.2 included.</p>
           <p>The Dec 2 cycle pushes on human review from two sides. <a href="#obvious-seal">Obvious</a> lets an agent give the final PR approval with no human review and has the insurer Corgi cover sealed code up to $1 million, without published defect figures or policy terms. GitHub Next&rsquo;s <a href="#github-next-projections">Projections</a> keeps the human reviewing but changes what they read, turning a change into structured, interactive views of the codebase; it is a local research prototype with no measure yet of what it catches.</p>
           <p>The Dec 1 cycle is review becoming a pipeline stage with more than one reviewer. Anthropic&rsquo;s <a href="#claude-security-github-action">Claude Security</a> now runs as a GitHub Action whose verifier agents confirm each finding and can block the merge, with patches never applied automatically and a token bill that grows with every re-check. GitHub rebuilt <a href="#copilot-code-review-ensemble">Copilot code review</a> on the arithmetic that two independent reviewers with a 60% catch rate find a bug 84% of the time, and added a Max tier. AWS&rsquo;s <a href="#aws-project-c2">Project C2</a> pairs the LLM with automated reasoning and reports over 800 bugs in 22 open-source projects. Every one of those figures is the vendor&rsquo;s own. Separately, <a href="#cursor-becomes-grok-build">Cursor is now Grok Build</a>, rewritten for a claimed 3 to 10&times; speedup, and users retag @Build from December 7.</p>
@@ -141,7 +142,7 @@
           <li><a href="#token-economics-and-prompt-caching">Token economics &amp; prompt caching <span class="n">16</span></a></li>
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
           <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">53</span></a></li>
-          <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">21</span></a></li>
+          <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">22</span></a></li>
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">19</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">22</span></a></li>
@@ -914,6 +915,14 @@
         <h3>Plugin &amp; extensibility layers for coding agents</h3>
         <p class="lead">Beyond ad-hoc skills and MCP servers, coding agents are gaining formal package management. Two things to watch: whether a bundle targets an open specification or one client, and whether the surface answers only what can be added to a harness or also what can be centrally removed.</p>
 
+        <article class="story" id="superpowers-plugin-study">
+          <span class="when">2026-12-12</span>
+          <h4><a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent">The Superpowers plugin lowers Codex solve rates on stronger models across 42 issues and nearly triples Sol&rsquo;s cost</a></h4>
+          <p>Randal Olson ran 42 real coding issues through Codex with and without the <strong>Superpowers</strong> plugin, which makes the agent write a spec, a plan and tests before it codes. Solve rates fell for Sol from 65.5% to 54.8% and for Terra from 56.0% to 53.6%, rose for the weakest model, Luna, from 27.4% to 34.5%, and Sol&rsquo;s median cost per issue went from <strong>$0.75 to $2.19</strong>.</p>
+          <p>His reading is that process instructions tell strong models what they can already work out, the same conclusion as Anthropic&rsquo;s <a href="agents.html#unhobbling-agent-harnesses">harness audit</a>. It is one harness and 42 issues.</p>
+          <div class="sources"><a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent">Randal Olson</a> &middot; <span class="via">via TLDR AI (Dec 14)</span></div>
+        </article>
+
         <article class="story" id="warp-open-factory-spec">
           <span class="when">2026-12-11</span>
           <h4><a href="https://github.com/warpdotdev/open-factory-spec">Warp open-sources the Open Factory Spec, an MIT-licensed factory.yaml for defining systems of coding agents as code</a></h4>
@@ -929,17 +938,17 @@
           <div class="sources"><a href="https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/">9to5Mac</a> &middot; <span class="via">via TLDR AI (Dec 10), AlphaSignal (Dec 10), The Code (Dec 10)</span></div>
         </article>
 
-        <article class="story" id="claude-install-as-app">
-          <span class="when">2026-11-24</span>
-          <h4><a href="https://claude.com/resources/articles/install-as-app">Claude artifacts install as Mac and Windows apps, in beta, with three permission levels</a></h4>
-          <p><strong>Install as app</strong> turns a Claude artifact into a desktop app with its own icon and window, in beta in Claude for Mac and Windows on all plans. An installed app can use Claude and the user&rsquo;s connectors, send notifications, sit in the menu bar or system tray, and it updates when the underlying artifact is edited.</p>
-          <p>Permissions come in three levels: browser-equivalent by default, app permissions for things like global shortcuts, and full computer access to run programs and change files. <strong>Approval covers one version only</strong>, so Claude asks again after every update, and Team and Enterprise admins can switch the upper levels off. AlphaSignal notes that an app needs a signed-in Claude session to open and that Anthropic does not review apps before install.</p>
-          <div class="sources"><a href="https://claude.com/resources/articles/install-as-app">Claude</a> &middot; <span class="via">via TLDR AI (Nov 25), AlphaSignal (Nov 25)</span></div>
-        </article>
-
 
         <details>
-          <summary>Earlier in this section (18)</summary>
+          <summary>Earlier in this section (19)</summary>
+
+          <article class="story" id="claude-install-as-app">
+            <span class="when">2026-11-24</span>
+            <h4><a href="https://claude.com/resources/articles/install-as-app">Claude artifacts install as Mac and Windows apps, in beta, with three permission levels</a></h4>
+            <p><strong>Install as app</strong> turns a Claude artifact into a desktop app with its own icon and window, in beta in Claude for Mac and Windows on all plans. An installed app can use Claude and the user&rsquo;s connectors, send notifications, sit in the menu bar or system tray, and it updates when the underlying artifact is edited.</p>
+            <p>Permissions come in three levels: browser-equivalent by default, app permissions for things like global shortcuts, and full computer access to run programs and change files. <strong>Approval covers one version only</strong>, so Claude asks again after every update, and Team and Enterprise admins can switch the upper levels off. AlphaSignal notes that an app needs a signed-in Claude session to open and that Anthropic does not review apps before install.</p>
+            <div class="sources"><a href="https://claude.com/resources/articles/install-as-app">Claude</a> &middot; <span class="via">via TLDR AI (Nov 25), AlphaSignal (Nov 25)</span></div>
+          </article>
 
           <article class="story" id="elephant-goldfish-plugin">
             <span class="when">2026-11-08</span>
@@ -2212,6 +2221,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-12</span><span class="label"><a href="#superpowers-plugin-study">The Superpowers plugin lowers Codex solve rates on stronger models across 42 issues and nearly triples Sol&rsquo;s cost</a></span></li>
         <li><span class="date">2026-12-11</span><span class="label"><a href="#warp-open-factory-spec">Warp open-sources the Open Factory Spec, an MIT-licensed factory.yaml for defining systems of coding agents as code</a></span></li>
         <li><span class="date">2026-12-10</span><span class="label"><a href="#minimax-code">MiniMax open-sources its coding agent and claims Claude Code&rsquo;s quality on 57% fewer tokens</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#cloudflare-security-audit">Cloudflare rebuilds its open-source security-audit skill, at about $15 to $100 for a full audit</a></span></li>

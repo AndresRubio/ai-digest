@@ -30,10 +30,11 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-12-13</div>
+      <div class="meta">Last updated: 2026-12-15</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 14 cycle adds a benchmark measured in weeks. <a href="#psival">PSIVal</a> from Meta scores personal agents on goals like buying a home or changing careers, across 37 scenarios with simulated relatives, doctors&rsquo; offices and insurers. Meta&rsquo;s strongest model passes 27.6% of runs at $23 a rollout and needs up to 38 context compactions on the longest ones. Meta wrote the test and its own model leads it.</p>
         <p>The Dec 13 update gives <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> its first result: the best of eight frontier models cleared the expert bar on 3.4% of its attempts to train a model. It is the plainest number yet on whether agents can do a lab&rsquo;s research work, and the answer for now is mostly no.</p>
         <p>The Dec 10 cycle has three tests of agent judgment, and judgment is where agents fail. On <a href="#maribench">MariBench</a>, models read ship-tracking data well and still raise alarms on a median 87% of harmless cases. On <a href="#econsecbench">EconSecBench</a>, all ten models lose company money to a manipulative counterparty, and nine lose some without one. <a href="#autoresearch-arena">AutoResearch Arena</a> finds no consistent leader among automated-research frameworks, and its audit of one run turned up a claim with no evidence behind it.</p>
         <p>The Dec 4 to 9 cycle goes after the graders. <a href="#benchmarking-the-benchmarks">Fidian&rsquo;s audit</a> of 20 frontier benchmarks finds official verifiers reject 30% of correct solutions, which caps Terminal-Bench 4.1 near 69% for a perfect agent and pushes the strongest models down the ranking. Copilot Fusion&rsquo;s claim to <a href="tools-and-devex.html#github-copilot-fusion">first place</a> on a coding index landed the same week and is worth reading beside it.</p>
@@ -120,7 +121,7 @@
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
           <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">37</span></a></li>
           <li><a href="#harness-versus-model">Harness versus model <span class="n">6</span></a></li>
-          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">22</span></a></li>
+          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">23</span></a></li>
           <li><a href="#security-benchmarks">Security benchmarks <span class="n">5</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
           <li><a href="#infrastructure-scale-benchmarks">Infrastructure-scale benchmarks <span class="n">1</span></a></li>
@@ -896,6 +897,14 @@
         <h3>Automated &amp; agentic eval systems</h3>
         <p class="lead">Two families that keep converging: agents that read your traces and report what failed, and benchmarks that put an agent in a real environment and score what it does there. Both replace a curated task list with something messier, and both are still checked against human judgment rather than replacing it.</p>
 
+        <article class="story" id="psival">
+          <span class="when">2026-12-14</span>
+          <h4><a href="https://research.meta.ai/blog/psival">PSIVal scores personal agents on multi-week goals, and Meta&rsquo;s best model passes 27.6% of runs at $23 a rollout</a></h4>
+          <p>Meta Superintelligence Labs built <strong>PSIVal</strong>, 37 scenarios such as buying a home, caring for a parent or changing careers, played against simulated relatives, doctors&rsquo; offices and insurers that know only what they can see. The strongest model, Muse Wonder Full, passes <strong>27.6%</strong> of runs at $23 a rollout, and the longest horizons force up to 38 context compactions even with a 256K window.</p>
+          <p>Meta calls it the benchmark it evaluates Muse against, so the lab that wrote the test also holds its top score.</p>
+          <div class="sources"><a href="https://research.meta.ai/blog/psival">Meta</a> &middot; <span class="via">via TLDR AI (Dec 14)</span></div>
+        </article>
+
         <article class="story" id="maribench">
           <span class="when">2026-12-08</span>
           <h4><a href="https://arxiv.org/abs/2612.12986">MariBench: ship-monitoring agents read the data correctly and still flag a median 87% of harmless cases</a></h4>
@@ -912,16 +921,16 @@
           <div class="sources"><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">GitHub</a> &middot; <a href="https://arxiv.org/abs/2612.17333">arXiv</a> &middot; <span class="via">via TLDR AI (Dec 8), MarkTechPost (Dec 12)</span></div>
         </article>
 
-        <article class="story" id="autoresearch-arena">
-          <span class="when">2026-12-07</span>
-          <h4><a href="https://arxiv.org/abs/2612.10395">AutoResearch Arena runs seven research-agent frameworks on the same tasks; the leader changes with task and model</a></h4>
-          <p><strong>AutoResearch Arena</strong> compares agent frameworks on end-to-end computational research, four tasks from scratch and one with starter code, keeping each framework&rsquo;s own workflow. Seven frameworks with four model configurations gave 125 valid scores out of 140, and where scores were comparable the leader varied.</p>
-          <p>An audit of one run found a sensitivity claim with no support and a late change with no recorded retest. Agreement between two judges varied by what they were scoring, so the process grades need care.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2612.10395">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (19)</summary>
+          <summary>Earlier in this section (20)</summary>
+
+          <article class="story" id="autoresearch-arena">
+            <span class="when">2026-12-07</span>
+            <h4><a href="https://arxiv.org/abs/2612.10395">AutoResearch Arena runs seven research-agent frameworks on the same tasks; the leader changes with task and model</a></h4>
+            <p><strong>AutoResearch Arena</strong> compares agent frameworks on end-to-end computational research, four tasks from scratch and one with starter code, keeping each framework&rsquo;s own workflow. Seven frameworks with four model configurations gave 125 valid scores out of 140, and where scores were comparable the leader varied.</p>
+            <p>An audit of one run found a sensitivity claim with no support and a late change with no recorded retest. Agreement between two judges varied by what they were scoring, so the process grades need care.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2612.10395">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 10)</span></div>
+          </article>
 
           <article class="story" id="veriphy">
             <span class="when">2026-12-04</span>
@@ -1166,6 +1175,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#psival">PSIVal scores personal agents on multi-week goals, and Meta&rsquo;s best model passes 27.6% of runs at $23 a rollout</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#econsecbench">EconSecBench: all ten models lose company money when a counterparty tries to manipulate them, at rates from 5.6% to 74.3%</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#maribench">MariBench: ship-monitoring agents read the data correctly and still flag a median 87% of harmless cases</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#mini-frontier-lab">Meta&rsquo;s Mini-Frontier-Lab tests whether agents can train language models, in 29 tasks from pretraining to serving</a></span></li>

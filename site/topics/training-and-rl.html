@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-10</div>
+      <div class="meta">Last updated: 2026-12-15</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 14 cycle has two pieces on what fine-tuning can and cannot do. A <a href="#base-model-reversion">reversion test</a> on OLMo 3 7B Instruct found that fine-tuning on plain text undid less than 0.1% of the post-training weight changes after 20 million tokens, so a post-trained release does not stand in for its base. <a href="#unsloth-gguf-finetuning">Unsloth</a> now fine-tunes GGUF models locally and fits Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD, with no training speed reported.</p>
         <p>The Dec 10 addition trains on the moment a run goes wrong. NVIDIA&rsquo;s <a href="#pivotopd">PivotOPD</a> traces most failed agent runs to an early mistake that could often still be undone, and teaches a model both to avoid it and to recover. A Nemotron-3.5 student gains 3.2 points on SWE-Bench Verified, where ordinary distillation from the same teacher adds 0.2.</p>
         <p>The Dec 4 to 9 cycle has two ways to train with less. Hugging Face&rsquo;s <a href="#harness-adapters-for-all">harness adapters</a> fit an open model to one agent tool with a small add-on, lifting Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1. Google&rsquo;s <a href="#commitment-tuning">commitment tuning</a> learns reasoning from answers alone, with no worked examples, though only within a narrow range of its one setting.</p>
         <p>The Dec 3 addition is an environment builder released with the agent it trained. Ai2&rsquo;s <a href="#dr-tulu-2">DR Tulu 2</a> is a 4B deep-research agent trained without distillation inside simulated search environments that its DR-Anything framework builds automatically, so RL no longer waits on paid web-search APIs and their rate limits. Ai2 reports it leads open deep-research agents on 9 of 10 benchmarks at lower search cost; the comparison is Ai2&rsquo;s own.</p>
         <p>The Dec 2 cycle is two measured gains from changing what a model trains on. <a href="#epochal-forecasting-agent">Epochal</a> trained Qwen3.5-9B on 10,000 prediction-market events with search held to the date of each question and nearly doubled its forecasting skill score, from 12.4 to 24.0, past a 27B sibling; the figures are Epochal&rsquo;s, read through TLDR. <a href="#arguinas">Arguinas</a> adds a fine-tuning stage on synthetic argument reconstructions and lifts six of seven critical-thinking benchmarks, with argument-quality F1 up by as much as 51.3%.</p>
-        <p>The Dec 1 addition carries the pi adapter to a new base and states its limit outright. Hugging Face&rsquo;s harness-hub trained an RL LoRA so <a href="#inkling-2-mini-pi-adapted">Inkling-2-Mini runs leaner under pi</a>: with time to spare it solves the same Terminal-Bench 2.1 tasks with 22% to 33% fewer tool calls and about 40% fewer output tokens, which under a one-hour cap becomes 44.2% to 56.9%. At four hours the gain is not significant, and the card says the adapter makes the model quicker without making it more capable, the plainest statement yet of what training inside the harness buys.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 1 addition carries the pi adapter to a new base and states its limit outright. Hugging Face&rsquo;s harness-hub trained an RL LoRA so <a href="#inkling-2-mini-pi-adapted">Inkling-2-Mini runs leaner under pi</a>: with time to spare it solves the same Terminal-Bench 2.1 tasks with 22% to 33% fewer tool calls and about 40% fewer output tokens, which under a one-hour cap becomes 44.2% to 56.9%. At four hours the gain is not significant, and the card says the adapter makes the model quicker without making it more capable, the plainest statement yet of what training inside the harness buys.</p>
           <p>The Nov 20 to 26 cycle is about where the signal comes from when rollouts fail or the reward can be fooled. <a href="#splice-all-fail-rollouts">SPLICE</a> turns all-fail groups, which give group-relative RL nothing, into training targets by splicing short options into failed trajectories, and beats GRPO by 2.8 to 9.8 points on SWE-bench Verified and BrowseComp-Plus. A <a href="#counterfactual-sql-rewards">counterfactual text-to-SQL reward</a> runs each query on hidden database copies and cuts fully paid reward hacks from 54.1% to 1.9%, though training on it did not raise in-domain accuracy and one seed reversed the result. ByteDance Seed and HKU&rsquo;s <a href="#bytedance-laminar">Laminar</a> decouples rollout, training and weight sync and takes Qwen3-Coder-30B-A3B from 46.6% to 52.2% on SWE-bench Verified. A March study resurfaced on Nov 25 shows <a href="#video-sft-temporal-trap">video fine-tuning eroding image skills</a> until each sample gets its own frame budget.</p>
           <p>The Nov 24 cycle is a recipe carried to new bases and an environment with a clock. Harvey applied its Tenet post-training recipe to four US open-weight models, and Muse Spark Open became the first model past 30% all-pass on Legal Agent Bench, with the other three above 20%; the benchmark and the recipe are both Harvey&rsquo;s. Epochal&rsquo;s Time Portal lets an agent browse the web as it stood on a past date, so forecasting evals and RL environments can run without later information leaking in. Its coverage claim is the company&rsquo;s own.</p>
           <p>The Nov 22 to 24 cycle has a model editing itself and a lab describing the machinery it trains with. In <a href="#selfwrite">SELFWRITE</a>, Qwen3.8-27B writes programs that build low-rank edits to its own weights, and five generations lift held-out maths accuracy from 76.30% to 77.75% without a gradient step; it is one model on one dataset. Microsoft AI&rsquo;s <a href="#mai-rocket">Rocket</a> post describes asynchronous GRPO on Ray with an SGLang fork, post-training MAI Base 2 with no distillation from other labs. Rocket is not released and no score comes with it.</p>
@@ -102,7 +103,8 @@
           <li><a href="#rl-environment-infrastructure">RL environment infrastructure <span class="n">15</span></a></li>
           <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">8</span></a></li>
           <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">2</span></a></li>
-          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">11</span></a></li>
+          <li><a href="#local-fine-tuning">Local fine-tuning <span class="n">1</span></a></li>
+          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">12</span></a></li>
           <li><a href="#fine-tuning-data-mixtures">Fine-tuning data mixtures <span class="n">4</span></a></li>
         </ul>
       </nav>
@@ -690,9 +692,29 @@
         </article>
       </section>
 
+      <section class="topic-section" id="local-fine-tuning">
+        <h3>Local fine-tuning</h3>
+        <p class="lead">Fine-tuning on hardware the user already owns, where memory is the limit before compute is. Judge entries on what fits, what gets offloaded and where, and whether a training speed is reported.</p>
+
+        <article class="story" id="unsloth-gguf-finetuning">
+          <span class="when">2026-12-14</span>
+          <h4><a href="https://alphasignal.ai/news/unsloth-now-fine-tunes-35b-models-on-8gb-consumer-gpus">Unsloth fine-tunes GGUF models locally, fitting Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD</a></h4>
+          <p><strong>Unsloth</strong> now fine-tunes GGUF models on the local machine, and <a href="model-releases.html#qwen4-35b-a3b">Qwen4-35B-A3B</a> fits in <strong>8GB of VRAM</strong> with at least 32GB of system RAM. Setting <code>offload_layers="auto"</code> spills the layers that do not fit the GPU into RAM and then onto the SSD, and it supports Qwen4, DeepSeek and Inkling from 1-bit to BF16 on NVIDIA, AMD and CPU. No training speed is given.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/unsloth-now-fine-tunes-35b-models-on-8gb-consumer-gpus">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 14)</span></div>
+        </article>
+      </section>
+
       <section class="topic-section" id="pretraining-efficiency-and-data">
         <h3>Pretraining efficiency &amp; data</h3>
-        <p class="lead">Everything here sits before post-training: what a run costs, what compute it can span, how much efficiency the recipe still hides, what the corpus contains, and what the model learns along the way. Budget and efficiency figures are reported by whoever made the run; only the six-year analysis is outside work. Check who measured, and against what baseline.</p>
+        <p class="lead">Everything here sits before post-training: what a run costs, what compute it can span, how much efficiency the recipe still hides, what the corpus contains, what the model learns along the way, and whether a base can be recovered. Figures come from whoever made the run; only the six-year analysis and the reversion test are outside work. Check the baseline.</p>
+
+        <article class="story" id="base-model-reversion">
+          <span class="when">2026-12-14</span>
+          <h4><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">Fine-tuning OLMo 3 7B Instruct on plain text undoes under 0.1% of its post-training weight changes</a></h4>
+          <p>Sid Black fine-tuned <strong>OLMo 3 7B Instruct</strong> on plain text to see whether the base model comes back. After 20 million tokens the run closed 60&ndash;70% of the loss gap and reversed <strong>less than 0.1%</strong> of the post-training weight changes; an oracle trained against the base model&rsquo;s own predictions recovered 83% after 250 million tokens and was still improving when stopped.</p>
+          <p>Most open labs ship only post-trained models, and base models are what research on training dynamics, internals and misalignment needs, which is the case for releases like <a href="model-releases.html#inkling-2-mini-base">Inkling 2 Mini Base</a>.</p>
+          <div class="sources"><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">LessWrong</a> &middot; <span class="via">via TLDR AI (Dec 14)</span></div>
+        </article>
 
         <article class="story" id="quark">
           <span class="when">2026-11-15</span>
@@ -710,16 +732,16 @@
           <div class="sources"><a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Nov 16)</span></div>
         </article>
 
-        <article class="story" id="h-nets-raw-bytes">
-          <span class="when">2026-11-05</span>
-          <h4><a href="https://x.com/_albertgu/status/2115502111924600855">Cartesia&rsquo;s newer H-Nets learn from raw bytes and match a 3B Transformer with 10&times; less compute and data</a></h4>
-          <p>Cartesia published two posts on a newer generation of <strong>H-Nets</strong>, hierarchical networks that learn directly from raw bytes. Its summary of the first says the model matches an open-source 3B Transformer with <strong>10&times; less compute and data</strong>; the second argues that byte-level models carry pretraining performance over to downstream tasks more faithfully.</p>
-          <p>Both posts are dated Oct 28 and the figure is Cartesia&rsquo;s own. The link here is Albert Gu&rsquo;s announcement thread, which points to them.</p>
-          <div class="sources"><a href="https://x.com/_albertgu/status/2115502111924600855">Albert Gu on X</a> (announcement thread) &middot; <span class="via">via TLDR AI (Nov 5)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="h-nets-raw-bytes">
+            <span class="when">2026-11-05</span>
+            <h4><a href="https://x.com/_albertgu/status/2115502111924600855">Cartesia&rsquo;s newer H-Nets learn from raw bytes and match a 3B Transformer with 10&times; less compute and data</a></h4>
+            <p>Cartesia published two posts on a newer generation of <strong>H-Nets</strong>, hierarchical networks that learn directly from raw bytes. Its summary of the first says the model matches an open-source 3B Transformer with <strong>10&times; less compute and data</strong>; the second argues that byte-level models carry pretraining performance over to downstream tasks more faithfully.</p>
+            <p>Both posts are dated Oct 28 and the figure is Cartesia&rsquo;s own. The link here is Albert Gu&rsquo;s announcement thread, which points to them.</p>
+            <div class="sources"><a href="https://x.com/_albertgu/status/2115502111924600855">Albert Gu on X</a> (announcement thread) &middot; <span class="via">via TLDR AI (Nov 5)</span></div>
+          </article>
 
           <article class="story" id="linum-p-jit-21k">
             <span class="when">2026-11-04</span>
@@ -830,6 +852,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#unsloth-gguf-finetuning">Unsloth fine-tunes GGUF models locally, fitting Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD</a></span></li>
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#base-model-reversion">Fine-tuning OLMo 3 7B Instruct on plain text undoes under 0.1% of its post-training weight changes</a></span></li>
         <li><span class="date">2026-12-10</span><span class="label"><a href="#pivotopd">NVIDIA&rsquo;s PivotOPD trains agents to avoid and recover from the early mistake behind most failed runs, adding 3.2 points on SWE-Bench Verified</a></span></li>
         <li><span class="date">2026-12-07</span><span class="label"><a href="#harness-adapters-for-all">Hugging Face trains LoRA adapters that fit an open model to a specific agent harness: 70.8% on Terminal-Bench, up from 56.2%</a></span></li>
         <li><span class="date">2026-12-04</span><span class="label"><a href="#commitment-tuning">Google&rsquo;s commitment tuning trains reasoning from questions and answers alone, with one dial between RL and supervised learning</a></span></li>
