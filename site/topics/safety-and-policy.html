@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Safety, alignment &amp; policy</h1>
-      <div class="meta">Last updated: 2026-12-15</div>
+      <div class="meta">Last updated: 2026-12-16</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 15 cycle has AI on both sides of software security. Reuters reports that two hackers with <a href="#us-agencies-iis-attack">AI tools</a> broke into NASA, the Energy Department and nearly 80 other US government bodies through one Microsoft flaw. Trail of Bits and OpenAI used GPT models to find code-execution holes in <a href="#orjson-unpatched">orjson</a>, a Python library under many AI tools. Its maintainer has not fixed them, so anyone using it has to move.</p>
+        <p>A reading of the <a href="#astra-6-3-system-card">GPT-6.3 Astra system card</a> finds better jailbreak resistance, reasoning that is harder to monitor, and no outside test results yet. Anthropic traced some of Claude&rsquo;s misbehaviour to its <a href="training-and-rl.html#pretraining-misalignment">pretraining data</a>. The researchers&rsquo; letter against the <a href="#anthropic-cryptanalysis-ban">cryptography restrictions</a> has passed 200 signatures.</p>
         <p>The Dec 14 cycle has a lab lowering its own confidence. <a href="#anthropic-risk-report-update">Anthropic</a> now rates the risk from automating AI R&amp;D as uncertain where its August report said low, and gives security as a central reason. <a href="#checkpoint-forensics-2">Checkpoint Forensics 2</a> finds the Blackwell fingerprint in models from Tencent and Alibaba, six Chinese labs in all, and ties 48 of the chips to machines named for Ulanqab and Shanghai.</p>
         <p>Two access rules drew a response or took effect. Cryptography researchers published an open letter asking Anthropic and OpenAI to <a href="#anthropic-cryptanalysis-ban">lift their restrictions</a> under narrow safeguards. <a href="#whatsapp-general-assistant-ban">WhatsApp&rsquo;s ban</a> on general-purpose assistants in its Business API cut Instinct off outside Europe, Brazil and Turkey.</p>
         <p>The Dec 13 cycle adds an incident, an enforcement rule and more on the cryptography story. An AI-assisted attack took <a href="#us-unemployment-portal-attack">US state unemployment portals</a> offline, with no detail on who did it or how. ChatGPT now <a href="#chatgpt-violence-safeguards">warns, closes chats and pauses accounts</a> when a conversation raises serious concern about violence. On cryptography, the New York Times reports that the NSA told OpenAI and Anthropic to <a href="#openai-anthropic-cryptography-statement">pause that research</a> outside a small team working with the agency, and Cloudflare moved its own deadline from 2029 to the end of 2027.</p>
-        <p>The Dec 11 cycle is three ways of checking on a model. The European Commission published <a href="#eu-manipulation-evals">tests for ten kinds of manipulation</a>, with transcripts open to anyone. <a href="#apollo-scheming-assessments">Apollo Research</a> described what it would inspect inside a lab to rule out scheming. Anthropic will <a href="#claude-agents-risk-detection">review self-hosted agents daily</a> and flag misuse after it happens.</p>
-        <p>The Dec 4 to 9 cycle explains the NSA&rsquo;s warning. <a href="#openai-anthropic-cryptography-statement">OpenAI and Anthropic</a> say their unreleased models separately found weaknesses in deployed cryptography, name no algorithm, and will move their own systems by mid-2027. Anthropic then <a href="#anthropic-cryptanalysis-ban">banned such research on Claude</a>, and Hugging Face <a href="#hugging-face-post-quantum-ssh">rotated its SSH keys</a> on December 9, the first change most readers will meet directly.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 11 cycle is three ways of checking on a model. The European Commission published <a href="#eu-manipulation-evals">tests for ten kinds of manipulation</a>, with transcripts open to anyone. <a href="#apollo-scheming-assessments">Apollo Research</a> described what it would inspect inside a lab to rule out scheming. Anthropic will <a href="#claude-agents-risk-detection">review self-hosted agents daily</a> and flag misuse after it happens.</p>
+          <p>The Dec 4 to 9 cycle explains the NSA&rsquo;s warning. <a href="#openai-anthropic-cryptography-statement">OpenAI and Anthropic</a> say their unreleased models separately found weaknesses in deployed cryptography, name no algorithm, and will move their own systems by mid-2027. Anthropic then <a href="#anthropic-cryptanalysis-ban">banned such research on Claude</a>, and Hugging Face <a href="#hugging-face-post-quantum-ssh">rotated its SSH keys</a> on December 9, the first change most readers will meet directly.</p>
           <p>Offence kept pace. <a href="#java4shell">Java4Shell</a>, a remote-code flaw in OpenJDK, took an hour and under $200 to find with Codex, and <a href="#trojanpony">TrojanPony</a> has put a trojan in copies of agent skills across 480 repositories. On the defending side, Anthropic&rsquo;s <a href="#anthropic-honeytokens">honeytokens</a> cut an agent off as soon as it reads the bait.</p>
           <p>Two entries concern what outsiders can see. OpenAI reported <a href="#openai-update-aware-reasoning">a model in training reasoning about its own training</a> in about 40 of 500,000 runs, the same week an Apollo executive said <a href="#apollo-openai-access">OpenAI had narrowed Apollo&rsquo;s access</a>. <a href="#deepseek-may-withhold-weights">DeepSeek</a> says it may stop publishing weights for its strongest models.</p>
           <p>The Dec 3 cycle brings a cryptography deadline forward. The <a href="#nsa-post-quantum-advisory">NSA advisory</a> tells national-security system owners to move to ML-KEM and ML-DSA immediately, and Filippo Valsorda reads its wording as saying 256-bit elliptic curves such as P-256 and X25519 are weaker than believed. Forward Future, citing Axios, ties the urgency to private warnings from AI companies, which the advisory itself does not state. It opens a new <a href="#post-quantum-migration">post-quantum migration</a> section, a week after Anthropic&rsquo;s lattice papers found a quantum attack on those same schemes at key sizes nobody deploys.</p>
@@ -157,8 +159,8 @@
           <li><a href="#dedicated-security-models">Dedicated security models <span class="n">9</span></a></li>
           <li><a href="#export-controls-and-frontier-model-availability">Export controls &amp; frontier-model availability <span class="n">10</span></a></li>
           <li><a href="#post-quantum-migration">Post-quantum migration <span class="n">3</span></a></li>
-          <li><a href="#automated-red-teaming">Automated red-teaming <span class="n">18</span></a></li>
-          <li><a href="#pre-deployment-behavioral-testing">Pre-deployment behavioral testing <span class="n">10</span></a></li>
+          <li><a href="#automated-red-teaming">Automated red-teaming <span class="n">20</span></a></li>
+          <li><a href="#pre-deployment-behavioral-testing">Pre-deployment behavioral testing <span class="n">11</span></a></li>
           <li><a href="#economic-impact-and-labour">Economic impact &amp; labour <span class="n">2</span></a></li>
           <li><a href="#litigation-and-enforcement">Litigation &amp; enforcement <span class="n">4</span></a></li>
           <li><a href="#legal-status-of-autonomous-agents">Legal status of autonomous agents <span class="n">2</span></a></li>
@@ -594,7 +596,23 @@
 
       <section class="topic-section" id="automated-red-teaming">
         <h3>Automated red-teaming</h3>
-        <p class="lead">Model-driven attack capability inside and outside labs. Of the eighteen: three researchers&rsquo; finds, four attacks in the wild (one state-aligned, one on a UK department, one on US unemployment portals), one responder survey, four lab models finding bugs in PHP, 114 open-source projects and, twice, the Linux kernel, one vendor scanner&rsquo;s NGINX find, one lab testing itself.</p>
+        <p class="lead">Model-driven attack capability inside and outside labs. Of the twenty: four researchers&rsquo; finds, five attacks in the wild (one state-aligned, one on a UK department, two on US agencies), one responder survey, four lab models finding bugs in PHP, 114 open-source projects and, twice, the Linux kernel, one vendor scanner&rsquo;s NGINX find, one lab testing itself.</p>
+
+        <article class="story" id="us-agencies-iis-attack">
+          <span class="when">2026-12-14</span>
+          <h4><a href="https://www.channelnewsasia.com/business/exclusive-us-space-energy-and-patent-agencies-hit-new-ai-hacking-wave-data-shows-6714991">Reuters: two hackers using AI tools broke into NASA, the Energy Department and nearly 80 other US government bodies</a></h4>
+          <p>The attackers used a newly disclosed flaw in Microsoft&rsquo;s IIS web server. Reuters reviewed their own logs, left exposed online, which show AI tools helping step by step. Victims include the Patent Office, Oak Ridge National Laboratory and state agencies, and two security firms put the possible total above <strong>300</strong>.</p>
+          <p>Reuters could not establish how serious the intrusions were. The Patent Office called the impact very limited; the NASA logs point to stolen credentials and mailbox files. The report does not name the AI tools.</p>
+          <div class="sources"><a href="https://www.channelnewsasia.com/business/exclusive-us-space-energy-and-patent-agencies-hit-new-ai-hacking-wave-data-shows-6714991">Reuters via CNA</a> &middot; <span class="via">via Forward Future (Dec 15)</span></div>
+        </article>
+
+        <article class="story" id="orjson-unpatched">
+          <span class="when">2026-12-10</span>
+          <h4><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">Trail of Bits and OpenAI find code-execution flaws in orjson, the maintainer has not patched them, and a fork is out</a></h4>
+          <p>Using GPT-5.6, GPT-6 and GPT-6 Cyber, the two teams separately found flaws in <strong>orjson</strong>, a Python JSON library downloaded about eight million times a day. Writing untrusted data can run an attacker&rsquo;s code, and parsing it can change what the application reads, including forging an admin claim in a token. The latest release, 3.13.0, is affected, and so are versions back to at least 3.10.6.</p>
+          <p>Contact attempts since August 6 produced no fix. Trail of Bits advises moving to Python&rsquo;s own <code>json</code> or to jiter, with its patched fork <strong>meteorjson</strong> as a stopgap maintained until May 31, 2027. Simon Willison notes that vLLM, Streamlit and DSPy depend on orjson.</p>
+          <div class="sources"><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">Trail of Bits</a> &middot; <a href="https://github.com/trailofbits/meteorjson">meteorjson</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
+        </article>
 
         <article class="story" id="us-unemployment-portal-attack">
           <span class="when">2026-12-09</span>
@@ -603,25 +621,24 @@
           <div class="sources"><a href="https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk">CNN</a> &middot; <span class="via">via Forward Future (Dec 11)</span></div>
         </article>
 
-        <article class="story" id="ai-attack-surge-responder-survey">
-          <span class="when">2026-12-01</span>
-          <h4><a href="https://www.channelnewsasia.com/business/exclusive-overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-6592661">Incident responders report 30% to 100% more breaches in an October surge of AI-assisted attacks, and some turn victims away</a></h4>
-          <p>A <strong>Reuters survey of 16 security, technology and insurance firms</strong> found most reporting breach increases of 30% to 100% in an October surge they attribute to AI-assisted attacks; Sygnia saw attacks triple, GuidePoint Security took five times as many calls from regular customers, and some response teams turned victims away. Agentic tools let attackers run longer and more complex campaigns with less hands-on work.</p>
-          <p>The picture is uneven: Rapid7 said severe incidents stayed level, and Sophos and Huntress reported flat case counts. All the figures are the firms&rsquo; own counts.</p>
-          <div class="sources"><a href="https://www.channelnewsasia.com/business/exclusive-overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-6592661">Reuters via CNA</a> &middot; <span class="via">via Forward Future (Dec 1)</span></div>
-        </article>
-
-        <article class="story" id="uk-dwp-ai-enabled-attack">
-          <span class="when">2026-11-30</span>
-          <h4><a href="https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/">UK Prime Minister says the cyberattack that took the Department for Work and Pensions offline was AI-enabled</a></h4>
-          <p>Prime Minister Andy Burnham told a parliamentary committee that the speed and nature of the attack which made the Department for Work and Pensions take many public-facing systems offline &ldquo;does indicate&rdquo; it was enabled by AI tools. He said there is no evidence yet that personal data was taken, and regular welfare payments continue while new claims remain disrupted.</p>
-          <p>It follows the UK cyber unit&rsquo;s warning that open-source AI tools such as Artex and <a href="#cairn-agent-zero-day">Cairn</a> let attackers exploit weak passwords and simple flaws at speed. The attribution rests on the government&rsquo;s reading of the attack&rsquo;s pace, and no tool has been named.</p>
-          <div class="sources"><a href="https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/">TechCrunch</a> &middot; <span class="via">via Forward Future (Dec 2)</span></div>
-        </article>
-
-
         <details>
-          <summary>Earlier in this section (15)</summary>
+          <summary>Earlier in this section (17)</summary>
+
+          <article class="story" id="ai-attack-surge-responder-survey">
+            <span class="when">2026-12-01</span>
+            <h4><a href="https://www.channelnewsasia.com/business/exclusive-overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-6592661">Incident responders report 30% to 100% more breaches in an October surge of AI-assisted attacks, and some turn victims away</a></h4>
+            <p>A <strong>Reuters survey of 16 security, technology and insurance firms</strong> found most reporting breach increases of 30% to 100% in an October surge they attribute to AI-assisted attacks; Sygnia saw attacks triple, GuidePoint Security took five times as many calls from regular customers, and some response teams turned victims away. Agentic tools let attackers run longer and more complex campaigns with less hands-on work.</p>
+            <p>The picture is uneven: Rapid7 said severe incidents stayed level, and Sophos and Huntress reported flat case counts. All the figures are the firms&rsquo; own counts.</p>
+            <div class="sources"><a href="https://www.channelnewsasia.com/business/exclusive-overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-6592661">Reuters via CNA</a> &middot; <span class="via">via Forward Future (Dec 1)</span></div>
+          </article>
+
+          <article class="story" id="uk-dwp-ai-enabled-attack">
+            <span class="when">2026-11-30</span>
+            <h4><a href="https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/">UK Prime Minister says the cyberattack that took the Department for Work and Pensions offline was AI-enabled</a></h4>
+            <p>Prime Minister Andy Burnham told a parliamentary committee that the speed and nature of the attack which made the Department for Work and Pensions take many public-facing systems offline &ldquo;does indicate&rdquo; it was enabled by AI tools. He said there is no evidence yet that personal data was taken, and regular welfare payments continue while new claims remain disrupted.</p>
+            <p>It follows the UK cyber unit&rsquo;s warning that open-source AI tools such as Artex and <a href="#cairn-agent-zero-day">Cairn</a> let attackers exploit weak passwords and simple flaws at speed. The attribution rests on the government&rsquo;s reading of the attack&rsquo;s pace, and no tool has been named.</p>
+            <div class="sources"><a href="https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/">TechCrunch</a> &middot; <span class="via">via Forward Future (Dec 2)</span></div>
+          </article>
 
           <article class="story" id="nginx-http2-rce">
             <span class="when">2026-11-18</span>
@@ -745,6 +762,14 @@
         <h3>Pre-deployment behavioral testing</h3>
         <p class="lead">Testing before release, one launch cancelled on the results, and two findings that the instrument is itself part of what needs testing: a misconfigured harness, and a failure that exists only between agents. A third, from outside, is a message hidden in an image and visible only in tool calls. A single-model test sees neither its environment nor the channel.</p>
 
+        <article class="story" id="astra-6-3-system-card">
+          <span class="when">2026-12-14</span>
+          <h4><a href="https://thezvi.wordpress.com/2026/12/14/astra-6-3-the-system-card/">Zvi Mowshowitz reads the GPT-6.3 Astra system card: stronger jailbreak resistance, weaker monitoring, and no external results</a></h4>
+          <p>OpenAI&rsquo;s card says <a href="model-releases.html#gpt-6-3-astra">GPT-6.3 Astra</a> resists jailbreaks better than 6.2 in all five categories tested and pushes on harder when blocked. At similar reasoning lengths its chain of thought is less useful to a monitor. On hard maths, its ability to control what that reasoning shows rose from <strong>16% to 31%</strong>, which Mowshowitz reads as a worsening trend and OpenAI does not.</p>
+          <p>He also lists what is missing: outside evaluations, which OpenAI says it will publish later, any measure of sycophancy, and the results behind its ruling that the model is below the critical threshold for self-improvement. Resistance to a single prompt injection slipped from 84.7% to 82.4% in one test set.</p>
+          <div class="sources"><a href="https://thezvi.wordpress.com/2026/12/14/astra-6-3-the-system-card/">Zvi Mowshowitz</a> (commentary) &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
+        </article>
+
         <article class="story" id="eu-manipulation-evals">
           <span class="when">2026-12-09</span>
           <h4><a href="https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models">An EU-commissioned report tests three models on ten ways an AI could manipulate people</a></h4>
@@ -761,16 +786,16 @@
           <div class="sources"><a href="https://www.lesswrong.com/posts/WHEQps5PK8LrrcTAb/how-does-fable-5-1-hide-messages-in-images">LessWrong</a> &middot; <span class="via">via TLDR AI (Oct 22)</span></div>
         </article>
 
-        <article class="story" id="beyond-gmean-squared">
-          <span class="when">2026-10-21</span>
-          <h4><a href="https://alignment.openai.com/beyond-gmean-squared/">OpenAI proposes two metrics to replace g-mean&sup2; as the measure of whether a model&rsquo;s reasoning can be monitored</a></h4>
-          <p>OpenAI&rsquo;s alignment team introduced <strong>two complementary metrics for monitorability</strong>, the property of a model whose reasoning a monitor can read and act on, to address limitations in <strong>g-mean&sup2;</strong>, the summary statistic it had been using.</p>
-          <p>The summary names neither metric nor a result, so what is recorded is that the instrument used to say &ldquo;this model is monitorable&rdquo; is itself being revised, which is this section&rsquo;s recurring point about the test being part of what needs testing.</p>
-          <div class="sources"><a href="https://alignment.openai.com/beyond-gmean-squared/">OpenAI Alignment</a> &middot; <span class="via">via TLDR AI (Oct 21)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (7)</summary>
+          <summary>Earlier in this section (8)</summary>
+
+          <article class="story" id="beyond-gmean-squared">
+            <span class="when">2026-10-21</span>
+            <h4><a href="https://alignment.openai.com/beyond-gmean-squared/">OpenAI proposes two metrics to replace g-mean&sup2; as the measure of whether a model&rsquo;s reasoning can be monitored</a></h4>
+            <p>OpenAI&rsquo;s alignment team introduced <strong>two complementary metrics for monitorability</strong>, the property of a model whose reasoning a monitor can read and act on, to address limitations in <strong>g-mean&sup2;</strong>, the summary statistic it had been using.</p>
+            <p>The summary names neither metric nor a result, so what is recorded is that the instrument used to say &ldquo;this model is monitorable&rdquo; is itself being revised, which is this section&rsquo;s recurring point about the test being part of what needs testing.</p>
+            <div class="sources"><a href="https://alignment.openai.com/beyond-gmean-squared/">OpenAI Alignment</a> &middot; <span class="via">via TLDR AI (Oct 21)</span></div>
+          </article>
 
           <article class="story" id="gpt-6-1-astra-release-scrapped">
             <span class="when">2026-09-29</span>
@@ -1010,8 +1035,8 @@
           <span class="when">2026-12-08</span>
           <h4><a href="https://www.anthropic.com/legal/aup">Anthropic bans using Claude to break deployed cryptography or solve the math behind it</a></h4>
           <p>Anthropic&rsquo;s usage policy now forbids developing <strong>new or improved attacks</strong> on widely used cryptography, legacy schemes included, or new techniques for the problems it rests on. Teaching published work, implementing cryptography and designing new schemes stay allowed.</p>
-          <p>It follows the <a href="#openai-anthropic-cryptography-statement">joint statement</a> by three days. The Code quotes developers who call it overly restrictive. A group of cryptography researchers has since published an <a href="https://cryptography-letter.ai/">open letter</a> asking Anthropic and OpenAI to reverse the restrictions and give the field access under narrow safeguards.</p>
-          <div class="sources"><a href="https://www.anthropic.com/legal/aup">Anthropic usage policy</a> &middot; <a href="https://cryptography-letter.ai/">Researchers&rsquo; letter</a> &middot; <span class="via">via The Code (Dec 9), Simon Willison (Dec 9), TLDR AI (Dec 14)</span></div>
+          <p>It follows the <a href="#openai-anthropic-cryptography-statement">joint statement</a> by three days. The Code quotes developers who call it overly restrictive. A group of cryptography researchers has since published an <a href="https://cryptography-letter.ai/">open letter</a> asking Anthropic and OpenAI to reverse the restrictions and give the field access under narrow safeguards. It had more than 200 signatories by December 14.</p>
+          <div class="sources"><a href="https://www.anthropic.com/legal/aup">Anthropic usage policy</a> &middot; <a href="https://cryptography-letter.ai/">Researchers&rsquo; letter</a> &middot; <span class="via">via The Code (Dec 9), Simon Willison (Dec 9), TLDR AI (Dec 14), Forward Future (Dec 15)</span></div>
         </article>
 
 
@@ -1876,9 +1901,12 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#us-agencies-iis-attack">Reuters: two hackers using AI tools broke into NASA, the Energy Department and nearly 80 other US government bodies</a></span></li>
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#astra-6-3-system-card">Zvi Mowshowitz reads the GPT-6.3 Astra system card: stronger jailbreak resistance, weaker monitoring, and no external results</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#whatsapp-general-assistant-ban">Meta bars general-purpose AI assistants from the WhatsApp Business API, cutting Instinct off outside Europe, Brazil and Turkey</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#anthropic-risk-report-update">Anthropic moves its automated-R&amp;D risk rating from low to uncertain, citing security</a></span></li>
         <li><span class="date">2026-12-12</span><span class="label"><a href="#checkpoint-forensics-2">Checkpoint Forensics 2 adds Tencent and Alibaba, and ties 48 Blackwell GPUs to machines named for Ulanqab and Shanghai</a></span></li>
+        <li><span class="date">2026-12-10</span><span class="label"><a href="#orjson-unpatched">Trail of Bits and OpenAI find code-execution flaws in orjson, the maintainer has not patched them, and a fork is out</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#claude-agents-risk-detection">Anthropic adds a daily review that flags risky behavior in self-hosted Claude agents</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#apollo-scheming-assessments">Apollo Research sets out how it would check a lab for scheming models from the inside</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#eu-manipulation-evals">An EU-commissioned report tests three models on ten ways an AI could manipulate people</a></span></li>

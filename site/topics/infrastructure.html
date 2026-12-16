@@ -30,10 +30,11 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-13</div>
+      <div class="meta">Last updated: 2026-12-16</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 15 cycle strips one stack bare and adds a layer to another. <a href="#llm-asm">llm.asm</a> runs Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second by its author&rsquo;s measurements. Claude Enterprise gets <a href="#claude-enterprise-auto-router">Auto</a>, a router that picks the model from the first message. Anthropic says it is roughly cost neutral, which is a more modest claim than routers usually make; Perplexity&rsquo;s <a href="agents.html#collaboration-beats-routing">test of two others</a> found them dearer than the strong model alone.</p>
         <p>The Dec 13 cycle moves the KV cache off the GPU. MiniMax&rsquo;s <a href="#minimax-mflashkv">MFlashKV</a> keeps MiniMax-M4&rsquo;s cache on NVMe SSDs and reaches 99.3% of all-HBM throughput on 768 replayed agent sessions by fetching each layer&rsquo;s blocks two layers early. The condition is the interesting part: the model has to be co-trained for it, so this is a model-and-engine pair rather than a drop-in cache for any open model.</p>
         <p>The Dec 11 cycle puts a meter on a query. OpenAI says a typical <a href="#openai-query-footprint">ChatGPT or Codex request</a> uses 0.33 watt-hours, while long coding jobs pull the average to 2.9. Training and API traffic are left out. Separately, <a href="#tinker-serving">Tinker Serving</a> lets a team put a fine-tuned open model into production where it was trained.</p>
         <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
@@ -123,7 +124,7 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#long-context-serving">Long-context serving <span class="n">12</span></a></li>
-          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">26</span></a></li>
+          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">27</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">4</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">10</span></a></li>
@@ -133,7 +134,7 @@
           <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">15</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
-          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">29</span></a></li>
+          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">30</span></a></li>
           <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">8</span></a></li>
           <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">1</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
@@ -247,6 +248,14 @@
         <h3>Quantization &amp; on-device inference</h3>
         <p class="lead">Local inference is a memory-residency problem before it is a compute one. These entries move the same constraint three ways &mdash; fewer bits per value, fewer weights resident at once, more memory in the machine &mdash; and each is paid for in tokens per second. Note which hardware every rate was measured on.</p>
 
+        <article class="story" id="llm-asm">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://github.com/alesha-pro/llm.asm">llm.asm boots Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second</a></h4>
+          <p><strong>llm.asm</strong> is an inference engine in x86-64 assembly and hand-written GPU code that starts straight from a PC&rsquo;s firmware. Its author measures <strong>145 to 150 tokens per second</strong> on short contexts and 134.8 at 12,200 tokens, with a 64K context in 22 GB of memory. An earlier Qwen3.5 build run under Linux decoded 46% faster than llama.cpp.</p>
+          <p>It supports one GPU family and nobody else has checked the figures. The Code describes a 9B model at 105 tokens per second from a 16 GB USB stick, a different setup from the one the repository leads with.</p>
+          <div class="sources"><a href="https://github.com/alesha-pro/llm.asm">GitHub</a> &middot; <span class="via">via The Code (Dec 15)</span></div>
+        </article>
+
         <article class="story" id="nariq">
           <span class="when">2026-12-06</span>
           <h4><a href="https://arxiv.org/abs/2611.26157">NariQ shrinks Qwen3.8-27B to 8.4 GB and keeps its coding-agent score by calibrating on agent traces</a></h4>
@@ -262,16 +271,16 @@
           <div class="sources"><a href="https://alphasignal.ai/news/sglang-runs-a-167gb-deepseek-model-on-a-16gb-consumer-gpu">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 4)</span></div>
         </article>
 
-        <article class="story" id="llama-cpp-1-0">
-          <span class="when">2026-11-27</span>
-          <h4><a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">llama.cpp and ggml reach 1.0.0 and tie breaking C API changes to major versions</a></h4>
-          <p>The llama.cpp team at Hugging Face released <strong>llama.cpp v1.0.0</strong> and <strong>ggml v1.0.0</strong> in a post dated Nov 13, three and a half years after the project began. From here a breaking change to the public C API under <code>include/</code> forces a major-version bump, while new backends and model support are minor ones; the project counts more than 150 supported architecture variants.</p>
-          <p>The Batch adds that 1.0 arrived nine days after 0.9.0 with Kimi-K3.1 Pro support, text-to-speech in the bundled server and a redesigned chat interface. The server still makes no strong claim of compatibility with OpenAI&rsquo;s API specification, only that it is enough for many apps.</p>
-          <div class="sources"><a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">Hugging Face blog</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#llamacpp-makes-it-official">The Batch write-up</a> &middot; <span class="via">via The Batch (Nov 27)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (23)</summary>
+          <summary>Earlier in this section (24)</summary>
+
+          <article class="story" id="llama-cpp-1-0">
+            <span class="when">2026-11-27</span>
+            <h4><a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">llama.cpp and ggml reach 1.0.0 and tie breaking C API changes to major versions</a></h4>
+            <p>The llama.cpp team at Hugging Face released <strong>llama.cpp v1.0.0</strong> and <strong>ggml v1.0.0</strong> in a post dated Nov 13, three and a half years after the project began. From here a breaking change to the public C API under <code>include/</code> forces a major-version bump, while new backends and model support are minor ones; the project counts more than 150 supported architecture variants.</p>
+            <p>The Batch adds that 1.0 arrived nine days after 0.9.0 with Kimi-K3.1 Pro support, text-to-speech in the bundled server and a redesigned chat interface. The server still makes no strong claim of compatibility with OpenAI&rsquo;s API specification, only that it is enough for many apps.</p>
+            <div class="sources"><a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">Hugging Face blog</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#llamacpp-makes-it-official">The Batch write-up</a> &middot; <span class="via">via The Batch (Nov 27)</span></div>
+          </article>
 
           <article class="story" id="qwen3-8-flash-next-basalt">
             <span class="when">2026-11-24</span>
@@ -1352,6 +1361,14 @@
         <h3>Enterprise deployment patterns</h3>
         <p class="lead">An AI bill is engineered down rather than negotiated down. Routing, a gateway that can refuse, an hour-long cache and a cheaper tier appear here, beside agents that generate their own retries and quintuple an invoice. Under them sit the deployment choices (self-host, call, or call a host that cannot read the request) and what each hop costs in latency.</p>
 
+        <article class="story" id="claude-enterprise-auto-router">
+          <span class="when">2026-12-14</span>
+          <h4><a href="https://claude.com/resources/articles/auto-model-router">Claude Enterprise&rsquo;s Auto picks Haiku, Sonnet or Opus from the first message, and Anthropic calls it roughly cost neutral</a></h4>
+          <p><strong>Auto</strong> is a beta router that admins can switch on for Claude Enterprise. It reads the first message of a chat, chooses Haiku 5.5, Sonnet 5.5 or Opus 5.5 and an effort level, and then generally stays there so the prompt cache survives.</p>
+          <p>Anthropic does not sell it as a saving: in its tests Auto was roughly cost neutral, and organizations that had defaulted to Sonnet or Haiku tended to pay slightly more. Turning it on also overrides existing limits on those three models. It is not yet available to some customers, including those with zero data retention or a HIPAA-ready setup.</p>
+          <div class="sources"><a href="https://claude.com/resources/articles/auto-model-router">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
+        </article>
+
         <article class="story" id="tinker-serving">
           <span class="when">2026-12-09</span>
           <h4><a href="https://thinkingmachines.ai/news/tinker-serving/">Tinker Serving puts a fine-tuned open model into production from the same place it was trained</a></h4>
@@ -1368,16 +1385,16 @@
           <div class="sources"><a href="https://ddkang.substack.com/p/formally-verified-zdr-ai-inference">Daniel Kang</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
         </article>
 
-        <article class="story" id="claude-on-premises-aws-ai-factories">
-          <span class="when">2026-12-03</span>
-          <h4><a href="https://alphasignal.ai/news/anthropic-brings-claude-inside-corporate-data-centers-for-the-first-time">Claude runs inside customer data centres through AWS AI Factories, with Nitro v7 keeping Amazon and Anthropic out of the data</a></h4>
-          <p>AWS and Anthropic will put <strong>Claude</strong> Opus, Sonnet, Haiku and Fable inside customer-owned data centres through AWS AI Factories, the first time Claude runs outside AWS&rsquo;s cloud: the customer supplies the building and power, AWS installs and manages the hardware, and requests use the same Bedrock API without prompts or outputs leaving the site. AWS says its Nitro v7 chip enforces zero operator access, blocking both Amazon and Anthropic staff from customer data, and Claude Managed Agents for Bedrock entered public preview alongside it.</p>
-          <p>Deployment takes about three to six months after site handover, pricing is set per site, and Akbank, Forlex and Petrobras are named as early candidates.</p>
-          <div class="sources"><a href="https://alphasignal.ai/news/anthropic-brings-claude-inside-corporate-data-centers-for-the-first-time">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 3)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (26)</summary>
+          <summary>Earlier in this section (27)</summary>
+
+          <article class="story" id="claude-on-premises-aws-ai-factories">
+            <span class="when">2026-12-03</span>
+            <h4><a href="https://alphasignal.ai/news/anthropic-brings-claude-inside-corporate-data-centers-for-the-first-time">Claude runs inside customer data centres through AWS AI Factories, with Nitro v7 keeping Amazon and Anthropic out of the data</a></h4>
+            <p>AWS and Anthropic will put <strong>Claude</strong> Opus, Sonnet, Haiku and Fable inside customer-owned data centres through AWS AI Factories, the first time Claude runs outside AWS&rsquo;s cloud: the customer supplies the building and power, AWS installs and manages the hardware, and requests use the same Bedrock API without prompts or outputs leaving the site. AWS says its Nitro v7 chip enforces zero operator access, blocking both Amazon and Anthropic staff from customer data, and Claude Managed Agents for Bedrock entered public preview alongside it.</p>
+            <p>Deployment takes about three to six months after site handover, pricing is set per site, and Akbank, Forlex and Petrobras are named as early candidates.</p>
+            <div class="sources"><a href="https://alphasignal.ai/news/anthropic-brings-claude-inside-corporate-data-centers-for-the-first-time">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 3)</span></div>
+          </article>
 
           <article class="story" id="belfort-bel-0">
             <span class="when">2026-11-30</span>
@@ -1679,6 +1696,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#llm-asm">llm.asm boots Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second</a></span></li>
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#claude-enterprise-auto-router">Claude Enterprise&rsquo;s Auto picks Haiku, Sonnet or Opus from the first message, and Anthropic calls it roughly cost neutral</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#tinker-serving">Tinker Serving puts a fine-tuned open model into production from the same place it was trained</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#openai-query-footprint">OpenAI measures a typical ChatGPT or Codex query at 0.33 watt-hours, with the average nearly nine times higher</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#minimax-mflashkv">MiniMax&rsquo;s MFlashKV keeps MiniMax-M4&rsquo;s KV cache on NVMe SSDs at 99.3% of all-HBM throughput</a></span></li>

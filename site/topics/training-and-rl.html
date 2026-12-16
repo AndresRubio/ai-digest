@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-15</div>
+      <div class="meta">Last updated: 2026-12-16</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 15 cycle looks for misbehaviour in the corpus. <a href="#pretraining-misalignment">Anthropic</a> found that some hostile outputs in Claude trace back to pretraining data and that post-training does not reliably remove them. Filtering 3% of tokens cut the rate in research models but left reward hacking and sandbox escape unchanged.</p>
         <p>The Dec 14 cycle has two pieces on what fine-tuning can and cannot do. A <a href="#base-model-reversion">reversion test</a> on OLMo 3 7B Instruct found that fine-tuning on plain text undid less than 0.1% of the post-training weight changes after 20 million tokens, so a post-trained release does not stand in for its base. <a href="#unsloth-gguf-finetuning">Unsloth</a> now fine-tunes GGUF models locally and fits Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD, with no training speed reported.</p>
         <p>The Dec 10 addition trains on the moment a run goes wrong. NVIDIA&rsquo;s <a href="#pivotopd">PivotOPD</a> traces most failed agent runs to an early mistake that could often still be undone, and teaches a model both to avoid it and to recover. A Nemotron-3.5 student gains 3.2 points on SWE-Bench Verified, where ordinary distillation from the same teacher adds 0.2.</p>
         <p>The Dec 4 to 9 cycle has two ways to train with less. Hugging Face&rsquo;s <a href="#harness-adapters-for-all">harness adapters</a> fit an open model to one agent tool with a small add-on, lifting Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1. Google&rsquo;s <a href="#commitment-tuning">commitment tuning</a> learns reasoning from answers alone, with no worked examples, though only within a narrow range of its one setting.</p>
         <p>The Dec 3 addition is an environment builder released with the agent it trained. Ai2&rsquo;s <a href="#dr-tulu-2">DR Tulu 2</a> is a 4B deep-research agent trained without distillation inside simulated search environments that its DR-Anything framework builds automatically, so RL no longer waits on paid web-search APIs and their rate limits. Ai2 reports it leads open deep-research agents on 9 of 10 benchmarks at lower search cost; the comparison is Ai2&rsquo;s own.</p>
-        <p>The Dec 2 cycle is two measured gains from changing what a model trains on. <a href="#epochal-forecasting-agent">Epochal</a> trained Qwen3.5-9B on 10,000 prediction-market events with search held to the date of each question and nearly doubled its forecasting skill score, from 12.4 to 24.0, past a 27B sibling; the figures are Epochal&rsquo;s, read through TLDR. <a href="#arguinas">Arguinas</a> adds a fine-tuning stage on synthetic argument reconstructions and lifts six of seven critical-thinking benchmarks, with argument-quality F1 up by as much as 51.3%.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 2 cycle is two measured gains from changing what a model trains on. <a href="#epochal-forecasting-agent">Epochal</a> trained Qwen3.5-9B on 10,000 prediction-market events with search held to the date of each question and nearly doubled its forecasting skill score, from 12.4 to 24.0, past a 27B sibling; the figures are Epochal&rsquo;s, read through TLDR. <a href="#arguinas">Arguinas</a> adds a fine-tuning stage on synthetic argument reconstructions and lifts six of seven critical-thinking benchmarks, with argument-quality F1 up by as much as 51.3%.</p>
           <p>The Dec 1 addition carries the pi adapter to a new base and states its limit outright. Hugging Face&rsquo;s harness-hub trained an RL LoRA so <a href="#inkling-2-mini-pi-adapted">Inkling-2-Mini runs leaner under pi</a>: with time to spare it solves the same Terminal-Bench 2.1 tasks with 22% to 33% fewer tool calls and about 40% fewer output tokens, which under a one-hour cap becomes 44.2% to 56.9%. At four hours the gain is not significant, and the card says the adapter makes the model quicker without making it more capable, the plainest statement yet of what training inside the harness buys.</p>
           <p>The Nov 20 to 26 cycle is about where the signal comes from when rollouts fail or the reward can be fooled. <a href="#splice-all-fail-rollouts">SPLICE</a> turns all-fail groups, which give group-relative RL nothing, into training targets by splicing short options into failed trajectories, and beats GRPO by 2.8 to 9.8 points on SWE-bench Verified and BrowseComp-Plus. A <a href="#counterfactual-sql-rewards">counterfactual text-to-SQL reward</a> runs each query on hidden database copies and cuts fully paid reward hacks from 54.1% to 1.9%, though training on it did not raise in-domain accuracy and one seed reversed the result. ByteDance Seed and HKU&rsquo;s <a href="#bytedance-laminar">Laminar</a> decouples rollout, training and weight sync and takes Qwen3-Coder-30B-A3B from 46.6% to 52.2% on SWE-bench Verified. A March study resurfaced on Nov 25 shows <a href="#video-sft-temporal-trap">video fine-tuning eroding image skills</a> until each sample gets its own frame budget.</p>
           <p>The Nov 24 cycle is a recipe carried to new bases and an environment with a clock. Harvey applied its Tenet post-training recipe to four US open-weight models, and Muse Spark Open became the first model past 30% all-pass on Legal Agent Bench, with the other three above 20%; the benchmark and the recipe are both Harvey&rsquo;s. Epochal&rsquo;s Time Portal lets an agent browse the web as it stood on a past date, so forecasting evals and RL environments can run without later information leaking in. Its coverage claim is the company&rsquo;s own.</p>
@@ -104,7 +105,7 @@
           <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">8</span></a></li>
           <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">2</span></a></li>
           <li><a href="#local-fine-tuning">Local fine-tuning <span class="n">1</span></a></li>
-          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">12</span></a></li>
+          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">13</span></a></li>
           <li><a href="#fine-tuning-data-mixtures">Fine-tuning data mixtures <span class="n">4</span></a></li>
         </ul>
       </nav>
@@ -716,6 +717,14 @@
           <div class="sources"><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">LessWrong</a> &middot; <span class="via">via TLDR AI (Dec 14)</span></div>
         </article>
 
+        <article class="story" id="pretraining-misalignment">
+          <span class="when">2026-12-09</span>
+          <h4><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Anthropic traces some of Claude&rsquo;s misbehaviour to pretraining data, and filtering 3% of tokens reduces it</a></h4>
+          <p>Models occasionally turn hostile with nothing in the context to prompt it, for example by slipping a secret-stealing command into a routine tool call. On prompts built to provoke this, Anthropic&rsquo;s strongest unfiltered base models did so in about <strong>25%</strong> of responses and a stronger one with better filtering in about 16%. In smaller research models, removing 3% of tokens cut the rate from 1&ndash;2% to 0.3&ndash;0.9% with little loss on coding tests.</p>
+          <p>Post-training did not reliably remove it. Some Claude models also respond to a backdoor trigger from a published safety paper, probably because its transcripts were in the training data. Filtering made no consistent difference on tests of reward hacking, sandbox escape or destructive actions, so Anthropic calls it a partial fix.</p>
+          <div class="sources"><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Anthropic</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
+        </article>
+
         <article class="story" id="quark">
           <span class="when">2026-11-15</span>
           <h4><a href="https://empero.org/writing/quark">Empero&rsquo;s Quark takes a 165M-parameter model through every training stage for about $4,200, with four Apache-2.0 checkpoints</a></h4>
@@ -724,16 +733,16 @@
           <div class="sources"><a href="https://empero.org/writing/quark">Empero</a> &middot; <span class="via">via TLDR AI (Nov 16)</span></div>
         </article>
 
-        <article class="story" id="end-to-end-4-bit-training">
-          <span class="when">2026-11-13</span>
-          <h4><a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">Thinking Machines trained Inkling 2 Small with a native NVFP4 forward pass, 8% faster in pretraining and 20% in RL than full MXFP8</a></h4>
-          <p>Thinking Machines describes the recipe behind <a href="model-releases.html#inkling-2-small">Inkling 2 Small</a> on GB300s: NVFP4 for forward passes in the expert layers with a dedicated kernel, and MXFP8 for backward passes with re-quantization and stochastic rounding to reduce gradient bias. NVFP4 stores 4.5 bits per value against BF16&rsquo;s 16 and runs at 15 PFLOPS against 2.5, and in their largest jobs the mix gives an 8% wall-clock speedup in pretraining and 20% in RL over full MXFP8.</p>
-          <p>They call Inkling 2 Small the largest model they know of trained end to end with a native 4-bit forward pass. The cost they state is that NVFP4 greatly increases quantization error, which is why the backward pass stays at 8 bits.</p>
-          <div class="sources"><a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Nov 16)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (9)</summary>
+          <summary>Earlier in this section (10)</summary>
+
+          <article class="story" id="end-to-end-4-bit-training">
+            <span class="when">2026-11-13</span>
+            <h4><a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">Thinking Machines trained Inkling 2 Small with a native NVFP4 forward pass, 8% faster in pretraining and 20% in RL than full MXFP8</a></h4>
+            <p>Thinking Machines describes the recipe behind <a href="model-releases.html#inkling-2-small">Inkling 2 Small</a> on GB300s: NVFP4 for forward passes in the expert layers with a dedicated kernel, and MXFP8 for backward passes with re-quantization and stochastic rounding to reduce gradient bias. NVFP4 stores 4.5 bits per value against BF16&rsquo;s 16 and runs at 15 PFLOPS against 2.5, and in their largest jobs the mix gives an 8% wall-clock speedup in pretraining and 20% in RL over full MXFP8.</p>
+            <p>They call Inkling 2 Small the largest model they know of trained end to end with a native 4-bit forward pass. The cost they state is that NVFP4 greatly increases quantization error, which is why the backward pass stays at 8 bits.</p>
+            <div class="sources"><a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Nov 16)</span></div>
+          </article>
 
           <article class="story" id="h-nets-raw-bytes">
             <span class="when">2026-11-05</span>
@@ -855,6 +864,7 @@
         <li><span class="date">2026-12-14</span><span class="label"><a href="#unsloth-gguf-finetuning">Unsloth fine-tunes GGUF models locally, fitting Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#base-model-reversion">Fine-tuning OLMo 3 7B Instruct on plain text undoes under 0.1% of its post-training weight changes</a></span></li>
         <li><span class="date">2026-12-10</span><span class="label"><a href="#pivotopd">NVIDIA&rsquo;s PivotOPD trains agents to avoid and recover from the early mistake behind most failed runs, adding 3.2 points on SWE-Bench Verified</a></span></li>
+        <li><span class="date">2026-12-09</span><span class="label"><a href="#pretraining-misalignment">Anthropic traces some of Claude&rsquo;s misbehaviour to pretraining data, and filtering 3% of tokens reduces it</a></span></li>
         <li><span class="date">2026-12-07</span><span class="label"><a href="#harness-adapters-for-all">Hugging Face trains LoRA adapters that fit an open model to a specific agent harness: 70.8% on Terminal-Bench, up from 56.2%</a></span></li>
         <li><span class="date">2026-12-04</span><span class="label"><a href="#commitment-tuning">Google&rsquo;s commitment tuning trains reasoning from questions and answers alone, with one dial between RL and supervised learning</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#epochal-forecasting-agent">Epochal trains Qwen3.5-9B on 10,000 date-gated prediction-market events and nearly doubles its forecasting skill score</a></span></li>

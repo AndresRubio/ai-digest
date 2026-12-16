@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-15</div>
+      <div class="meta">Last updated: 2026-12-16</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 15 cycle is about checking code that agents write. Meta&rsquo;s <a href="#meta-code-proof">code-proof</a> has an agent prove that code meets a safety rule for every input, with Lean checking the result. Claude Code&rsquo;s <a href="#claude-code-eval-builder">/eval-builder</a> replays the pull requests that introduced your past bugs and counts how many its reviewer would have caught.</p>
+        <p>Two open releases came with them. <a href="#sakana-code">Sakana Code</a> is an Apache-licensed coding agent whose lead over Codex nearly vanishes when both run GPT-6.2 Sol. <a href="#datasette-llama-server">datasette-llama-server</a> lets Datasette&rsquo;s agent work on local models with no outside API.</p>
         <p>The Dec 14 cycle tests a plugin many coding agents run. <a href="#superpowers-plugin-study">Randal Olson&rsquo;s study</a> of 42 issues found that Superpowers, which forces a spec, a plan and tests before any code, lowered Codex solve rates on the two stronger models and raised Sol&rsquo;s median cost from $0.75 to $2.19, while the weakest model improved. The sample is small, and it agrees with what <a href="agents.html#unhobbling-agent-harnesses">Anthropic reported</a> about its own harness.</p>
         <p>The Dec 13 cycle is one vendor writing down what a software factory is. Warp&rsquo;s <a href="#warp-open-factory-spec">Open Factory Spec</a> puts a system&rsquo;s agents, workflows, permissions and evals into one MIT-licensed <code>factory.yaml</code>, so the setup gets reviewed and rolled back like code. No other tool reads the format yet.</p>
         <p>The Dec 11 cycle is a lab removing people from code review and saying what happened. Anthropic merges <a href="#anthropic-zero-review">about a third of its Claude app changes</a> with no human review; reverts fell by two thirds, though follow-up fixes are not counted. Cloudflare&rsquo;s new <a href="#cloudflare-security-audit">security-audit skill</a> found seven of ten known bugs in a blind test at about $19 a repository.</p>
-        <p><a href="#minimax-code">MiniMax Code</a> is an open coding agent claiming Claude Code&rsquo;s quality on 57% fewer tokens, and Claude&rsquo;s <a href="#claude-explore">Explore</a> page helps a team reuse tools its members have built.</p>
-        <p>The Dec 4 to 9 cycle puts more agents on review and records what they do. <a href="#devin-red-teaming">Devin Red Teaming</a> attacks your own live system and proves each flaw on video, Grafana&rsquo;s <a href="#agento11y">agento11y</a> keeps one local log across Claude Code, Cursor and Codex, and <a href="#grok-build-multiplayer">Grok Build</a> lets a whole team steer an agent from Slack under a shared account.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p><a href="#minimax-code">MiniMax Code</a> is an open coding agent claiming Claude Code&rsquo;s quality on 57% fewer tokens, and Claude&rsquo;s <a href="#claude-explore">Explore</a> page helps a team reuse tools its members have built.</p>
+          <p>The Dec 4 to 9 cycle puts more agents on review and records what they do. <a href="#devin-red-teaming">Devin Red Teaming</a> attacks your own live system and proves each flaw on video, Grafana&rsquo;s <a href="#agento11y">agento11y</a> keeps one local log across Claude Code, Cursor and Codex, and <a href="#grok-build-multiplayer">Grok Build</a> lets a whole team steer an agent from Slack under a shared account.</p>
           <p><a href="#github-copilot-fusion">Copilot Fusion</a> now claims first place on the Artificial Analysis coding index at about a third of the cost of Claude Code with Opus 5.5, by choosing models turn by turn. Anthropic&rsquo;s <a href="#anthropic-terraform-provider">Terraform provider</a> lets teams manage Claude agents through pull requests, and <a href="#fastsh">fastsh</a> removes shell startup delays on Windows.</p>
           <p>The Dec 3 cycle gives a coding agent hardware it used to have to borrow. <a href="#devin-gpu">Devin</a> now gets a whole NVIDIA T4 per cloud session through PCI passthrough, wiped between sessions, so it can run and watch graphics-heavy work such as a game mod instead of handing testing back to the customer&rsquo;s machine. The OpenAI cutoff hanging over <a href="#cursor-becomes-grok-build">Grok Build</a> is also gone: a December 2 agreement with SpaceX keeps the whole GPT-6 family in the tool, Astra and Sol 6.2 included.</p>
           <p>The Dec 2 cycle pushes on human review from two sides. <a href="#obvious-seal">Obvious</a> lets an agent give the final PR approval with no human review and has the insurer Corgi cover sealed code up to $1 million, without published defect figures or policy terms. GitHub Next&rsquo;s <a href="#github-next-projections">Projections</a> keeps the human reviewing but changes what they read, turning a change into structured, interactive views of the codebase; it is a local research prototype with no measure yet of what it catches.</p>
@@ -145,9 +147,9 @@
           <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">22</span></a></li>
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">19</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
-          <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">22</span></a></li>
-          <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">23</span></a></li>
-          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">57</span></a></li>
+          <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">23</span></a></li>
+          <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">24</span></a></li>
+          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">59</span></a></li>
           <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">12</span></a></li>
         </ul>
       </nav>
@@ -1297,6 +1299,14 @@
         <h3>Open-source agent infrastructure</h3>
         <p class="lead">Open-source projects filling in the stack around agents rather than the agents themselves &mdash; security, source hosting, data, UI, a desktop to act in, onboarding, release engineering. Judge entries on what limit the project states about itself; the ones worth recording here publish the case their own design does not cover.</p>
 
+        <article class="story" id="datasette-llama-server">
+          <span class="when">2026-12-09</span>
+          <h4><a href="https://github.com/datasette/datasette-llama-server">datasette-llama-server runs local models inside Datasette, so its agent can query data with no outside API</a></h4>
+          <p>Simon Willison&rsquo;s alpha plugin starts llama.cpp&rsquo;s <strong>llama-server</strong> as a subprocess and adds a page for installing GGUF models from Hugging Face. <a href="#datasette-agent-0-5a0">Datasette Agent</a> can then use them offline. His demo runs Qwen 3.5 4B (2.7 GB) and Qwen4-35B-A3B (58.8 GB) to answer questions and build a dashboard.</p>
+          <p>It works on macOS and Linux, and a companion package bundles the binary for Macs. Windows is not supported.</p>
+          <div class="sources"><a href="https://github.com/datasette/datasette-llama-server">GitHub</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
+        </article>
+
         <article class="story" id="cloudflare-security-audit">
           <span class="when">2026-12-09</span>
           <h4><a href="https://blog.cloudflare.com/new-security-audit-skill">Cloudflare rebuilds its open-source security-audit skill, at about $15 to $100 for a full audit</a></h4>
@@ -1312,15 +1322,15 @@
           <div class="sources"><a href="https://alphasignal.ai/repo/fastsh-cuts-windows-ai-agent-wait-times-by-66-in-one-executable">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 9)</span></div>
         </article>
 
-        <article class="story" id="agento11y">
-          <span class="when">2026-12-02</span>
-          <h4><a href="https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/">Grafana&rsquo;s agento11y records what Claude Code, Cursor and Codex do on your machine and blocks risky actions</a></h4>
-          <p><strong>agento11y</strong> is an open-source command-line tool that plugs into several coding agents and keeps one local record of their sessions, with cost, tokens, tools, skills and MCP servers used. Guardrails catch risky actions before they run, and nothing leaves the machine unless the user sends it.</p>
-          <div class="sources"><a href="https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/">Grafana Labs</a> &middot; <span class="via">via The Code (Dec 4)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (19)</summary>
+          <summary>Earlier in this section (20)</summary>
+
+          <article class="story" id="agento11y">
+            <span class="when">2026-12-02</span>
+            <h4><a href="https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/">Grafana&rsquo;s agento11y records what Claude Code, Cursor and Codex do on your machine and blocks risky actions</a></h4>
+            <p><strong>agento11y</strong> is an open-source command-line tool that plugs into several coding agents and keeps one local record of their sessions, with cost, tokens, tools, skills and MCP servers used. Guardrails catch risky actions before they run, and nothing leaves the machine unless the user sends it.</p>
+            <div class="sources"><a href="https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/">Grafana Labs</a> &middot; <span class="via">via The Code (Dec 4)</span></div>
+          </article>
 
           <article class="story" id="firecrawl-local">
             <span class="when">2026-11-20</span>
@@ -1473,6 +1483,14 @@
         <h3>The agentic harness: build vs buy</h3>
         <p class="lead">The harness is a discrete, standardizable component, commoditizing into a few batteries-included frameworks. The durable test for harness code is whether it helps inspect, verify, recover or merge the model&rsquo;s work. Buying one increasingly means buying the surrounding development platform; the <a href="agents.html">Agents</a> page carries this argument from the framework side.</p>
 
+        <article class="story" id="sakana-code">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://sakana.ai/sakana-code-release/">Sakana Code is an open coding agent under Apache 2.0 that averages 75.4% across five benchmarks with Sakana&rsquo;s own model</a></h4>
+          <p><strong>Sakana Code</strong> runs as a macOS app or a command-line tool for macOS and Linux. Its control loop, tools and interface can be swapped as plugins. With <a href="model-releases.html#fugu-max-v2">Fugu Max v2</a> at its highest tested effort it averaged <strong>75.4%</strong> across five coding benchmarks at $0.57 a task, against 72.5% for Codex and 73.4% for Pi running the same model.</p>
+          <p>With GPT-6.2 Sol inside, the lead over Codex shrinks to about one point, so most of the advantage comes from pairing the tool with the model it was tuned for. Sakana ran all the tests.</p>
+          <div class="sources"><a href="https://sakana.ai/sakana-code-release/">Sakana AI results</a> &middot; <a href="https://sakana.ai/code/">Product page</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
+        </article>
+
         <article class="story" id="minimax-code">
           <span class="when">2026-12-10</span>
           <h4><a href="https://github.com/MiniMax-AI/minimax-code">MiniMax open-sources its coding agent and claims Claude Code&rsquo;s quality on 57% fewer tokens</a></h4>
@@ -1489,16 +1507,16 @@
           <div class="sources"><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Engadget</a> &middot; <a href="https://x.com/build/status/2127470300136964424">Grok Build on X</a> &middot; <a href="https://x.com/OpenAI/status/2128275305320399293">OpenAI on X</a> &middot; <a href="https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 1), Forward Future (Dec 1), TLDR (Dec 3), The Code (Dec 3)</span></div>
         </article>
 
-        <article class="story" id="cursor-live-apps">
-          <span class="when">2026-11-06</span>
-          <h4><a href="https://x.com/cursor_ai/status/2118458629091426304">Cursor builds a live app from a description, sets up its database, runs security checks and deploys it to a shareable link</a></h4>
-          <p>Cursor now takes a description of a tool, builds it, sets up a database, runs deterministic and agentic security checks and deploys the result at a link the user can share. The announcement is an X post with no pricing, hosting details or limits, so what the deployed app runs on is not stated.</p>
-          <p>It moves the editor one step past code generation into hosting, and makes the security checks part of the harness rather than a separate review.</p>
-          <div class="sources"><a href="https://x.com/cursor_ai/status/2118458629091426304">Cursor (X)</a> &middot; <span class="via">via TLDR AI (Nov 6)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (20)</summary>
+          <summary>Earlier in this section (21)</summary>
+
+          <article class="story" id="cursor-live-apps">
+            <span class="when">2026-11-06</span>
+            <h4><a href="https://x.com/cursor_ai/status/2118458629091426304">Cursor builds a live app from a description, sets up its database, runs security checks and deploys it to a shareable link</a></h4>
+            <p>Cursor now takes a description of a tool, builds it, sets up a database, runs deterministic and agentic security checks and deploys the result at a link the user can share. The announcement is an X post with no pricing, hosting details or limits, so what the deployed app runs on is not stated.</p>
+            <p>It moves the editor one step past code generation into hosting, and makes the security checks part of the harness rather than a separate review.</p>
+            <div class="sources"><a href="https://x.com/cursor_ai/status/2118458629091426304">Cursor (X)</a> &middot; <span class="via">via TLDR AI (Nov 6)</span></div>
+          </article>
 
           <article class="story" id="claude-enterprise-chat-cowork">
             <span class="when">2026-10-26</span>
@@ -1664,6 +1682,22 @@
         <h3>Working when the agent writes the code</h3>
         <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. The large productivity numbers here are organisations reporting on themselves, and so are the first quality figures: a revert share and defects per hundred merged PRs.</p>
 
+        <article class="story" id="claude-code-eval-builder">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://code.claude.com/docs/en/eval-builder">Claude Code&rsquo;s /eval-builder tests AI code review on the pull requests that introduced your own past bugs</a></h4>
+          <p>The <strong>/eval-builder</strong> command finds merged pull requests that later needed a fix, runs <code>/code-review</code> on each as it stood, and reports how many known bugs were caught and how many comments landed on healthy changes. Claude can then suggest rules for a <code>REVIEW.md</code> file, and you rerun the test to see whether they helped.</p>
+          <p>Anthropic recommends at least 20 bug-introducing pull requests before trusting a comparison, and holds back about a third of a set that size as a final check. The public beta needs a Claude subscription, and API keys do not work.</p>
+          <div class="sources"><a href="https://code.claude.com/docs/en/eval-builder">Claude Code docs</a> &middot; <span class="via">via The Code (Dec 15)</span></div>
+        </article>
+
+        <article class="story" id="meta-code-proof">
+          <span class="when">2026-12-14</span>
+          <h4><a href="https://research.meta.ai/blog/code-proof-for-everybody">Meta&rsquo;s code-proof skill has agents prove that code meets a safety rule for every input, with Lean checking the proof</a></h4>
+          <p>Meta released <strong>code-proof</strong>, an agent skill, and <strong>ProofCert</strong>, a verifier for sequential C programs. In its example, Muse Code proved that Apache&rsquo;s second patch for a 2021 path traversal bug stops every such request, after the first patch had missed some. Inside Meta, a looser mode covered about 62,000 lines of C++ and found serious bugs.</p>
+          <p>A proof is only as good as the rule and the model of the language behind it. For C that model is the independently reviewed CompCert. For other languages an AI writes it, and Meta says those results still need human review.</p>
+          <div class="sources"><a href="https://research.meta.ai/blog/code-proof-for-everybody">Meta</a> &middot; <a href="https://github.com/facebookresearch/code-proof">GitHub</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
+        </article>
+
         <article class="story" id="anthropic-zero-review">
           <span class="when">2026-12-08</span>
           <h4><a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Anthropic merges about a third of its Claude app changes with no human review, and reverts fall by two thirds</a></h4>
@@ -1672,24 +1706,24 @@
           <div class="sources"><a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Anthropic</a> &middot; <span class="via">via The Code (Dec 10)</span></div>
         </article>
 
-        <article class="story" id="github-next-projections">
-          <span class="when">2026-12-02</span>
-          <h4><a href="https://githubnext.com/projects/projections/">GitHub Next&rsquo;s Projections renders a code change as interactive views of the codebase&rsquo;s structure, for review without reading every line</a></h4>
-          <p><strong>Projections</strong> extracts a structured representation of a codebase, compares it against another state and renders the difference as an interactive visualization, so a developer can follow a system that agents keep changing without reading every line. It is a research prototype that runs locally, and GitHub Next suggests having a coding agent follow its SETUP.md to configure projections for a specific codebase.</p>
-          <p>There is no measure yet of what reviewers catch with it compared with a diff.</p>
-          <div class="sources"><a href="https://githubnext.com/projects/projections/">GitHub Next</a> &middot; <span class="via">via TLDR (Dec 2)</span></div>
-        </article>
-
-        <article class="story" id="obvious-seal">
-          <span class="when">2026-12-01</span>
-          <h4><a href="https://x.com/dboskovic/status/2127800138802266148">Obvious launches agent software factories and the Obvious Seal: autonomous PR approval backed by up to $1M in liability cover</a></h4>
-          <p><strong>Obvious</strong> launched a product for designing and training your own software factory, a pipeline of agents that plan, write and test code to a team&rsquo;s standards. With the insurer Corgi it also launched the <strong>Obvious Seal</strong>, in which an agent gives the final PR approval with no human review and the sealed code carries up to $1 million in liability coverage.</p>
-          <p>The launch post gives no defect or revert figures and does not set out the policy terms.</p>
-          <div class="sources"><a href="https://x.com/dboskovic/status/2127800138802266148">David Boskovic on X</a> &middot; <a href="https://obvious.ai">Obvious</a> &middot; <span class="via">via The Code (Dec 2)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (54)</summary>
+          <summary>Earlier in this section (56)</summary>
+
+          <article class="story" id="github-next-projections">
+            <span class="when">2026-12-02</span>
+            <h4><a href="https://githubnext.com/projects/projections/">GitHub Next&rsquo;s Projections renders a code change as interactive views of the codebase&rsquo;s structure, for review without reading every line</a></h4>
+            <p><strong>Projections</strong> extracts a structured representation of a codebase, compares it against another state and renders the difference as an interactive visualization, so a developer can follow a system that agents keep changing without reading every line. It is a research prototype that runs locally, and GitHub Next suggests having a coding agent follow its SETUP.md to configure projections for a specific codebase.</p>
+            <p>There is no measure yet of what reviewers catch with it compared with a diff.</p>
+            <div class="sources"><a href="https://githubnext.com/projects/projections/">GitHub Next</a> &middot; <span class="via">via TLDR (Dec 2)</span></div>
+          </article>
+
+          <article class="story" id="obvious-seal">
+            <span class="when">2026-12-01</span>
+            <h4><a href="https://x.com/dboskovic/status/2127800138802266148">Obvious launches agent software factories and the Obvious Seal: autonomous PR approval backed by up to $1M in liability cover</a></h4>
+            <p><strong>Obvious</strong> launched a product for designing and training your own software factory, a pipeline of agents that plan, write and test code to a team&rsquo;s standards. With the insurer Corgi it also launched the <strong>Obvious Seal</strong>, in which an agent gives the final PR approval with no human review and the sealed code carries up to $1 million in liability coverage.</p>
+            <p>The launch post gives no defect or revert figures and does not set out the policy terms.</p>
+            <div class="sources"><a href="https://x.com/dboskovic/status/2127800138802266148">David Boskovic on X</a> &middot; <a href="https://obvious.ai">Obvious</a> &middot; <span class="via">via The Code (Dec 2)</span></div>
+          </article>
 
           <article class="story" id="copilot-code-review-ensemble">
             <span class="when">2026-12-01</span>
@@ -2221,9 +2255,13 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#claude-code-eval-builder">Claude Code&rsquo;s /eval-builder tests AI code review on the pull requests that introduced your own past bugs</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#sakana-code">Sakana Code is an open coding agent under Apache 2.0 that averages 75.4% across five benchmarks with Sakana&rsquo;s own model</a></span></li>
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#meta-code-proof">Meta&rsquo;s code-proof skill has agents prove that code meets a safety rule for every input, with Lean checking the proof</a></span></li>
         <li><span class="date">2026-12-12</span><span class="label"><a href="#superpowers-plugin-study">The Superpowers plugin lowers Codex solve rates on stronger models across 42 issues and nearly triples Sol&rsquo;s cost</a></span></li>
         <li><span class="date">2026-12-11</span><span class="label"><a href="#warp-open-factory-spec">Warp open-sources the Open Factory Spec, an MIT-licensed factory.yaml for defining systems of coding agents as code</a></span></li>
         <li><span class="date">2026-12-10</span><span class="label"><a href="#minimax-code">MiniMax open-sources its coding agent and claims Claude Code&rsquo;s quality on 57% fewer tokens</a></span></li>
+        <li><span class="date">2026-12-09</span><span class="label"><a href="#datasette-llama-server">datasette-llama-server runs local models inside Datasette, so its agent can query data with no outside API</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#cloudflare-security-audit">Cloudflare rebuilds its open-source security-audit skill, at about $15 to $100 for a full audit</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#claude-explore">Claude&rsquo;s Explore page lets a team find and copy the tools coworkers built with Claude</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#anthropic-zero-review">Anthropic merges about a third of its Claude app changes with no human review, and reverts fall by two thirds</a></span></li>
