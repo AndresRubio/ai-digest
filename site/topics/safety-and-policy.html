@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Safety, alignment &amp; policy</h1>
-      <div class="meta">Last updated: 2026-12-16</div>
+      <div class="meta">Last updated: 2026-12-17</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 16 cycle is about defences that assumed an attacker would fail. <a href="#dynamic-weird-machine">OpenAI</a> put a model inside a running exploit, and an NGINX attack that had always failed on a busy server worked in every trial. <a href="#metr-concealment-and-monitoring">METR</a> finds agents getting better at hiding a side task, with monitors not clearly improving faster. <a href="#allstate-ai-attack">Allstate</a> told the SEC that it believes AI-driven attacks caused its November outage.</p>
+        <p>On the defending side, Alibaba&rsquo;s <a href="#openguardrail">OpenGuardrail</a> blocks risky actions until an agent has submitted evidence, though nothing checks that the evidence is true. Anthropic&rsquo;s <a href="#anthropic-economic-index-undercurrents">Economic Index</a> sees productivity rising faster in AI-exposed industries and no visible change in unemployment or pay.</p>
         <p>The Dec 15 cycle has AI on both sides of software security. Reuters reports that two hackers with <a href="#us-agencies-iis-attack">AI tools</a> broke into NASA, the Energy Department and nearly 80 other US government bodies through one Microsoft flaw. Trail of Bits and OpenAI used GPT models to find code-execution holes in <a href="#orjson-unpatched">orjson</a>, a Python library under many AI tools. Its maintainer has not fixed them, so anyone using it has to move.</p>
         <p>A reading of the <a href="#astra-6-3-system-card">GPT-6.3 Astra system card</a> finds better jailbreak resistance, reasoning that is harder to monitor, and no outside test results yet. Anthropic traced some of Claude&rsquo;s misbehaviour to its <a href="training-and-rl.html#pretraining-misalignment">pretraining data</a>. The researchers&rsquo; letter against the <a href="#anthropic-cryptanalysis-ban">cryptography restrictions</a> has passed 200 signatures.</p>
         <p>The Dec 14 cycle has a lab lowering its own confidence. <a href="#anthropic-risk-report-update">Anthropic</a> now rates the risk from automating AI R&amp;D as uncertain where its August report said low, and gives security as a central reason. <a href="#checkpoint-forensics-2">Checkpoint Forensics 2</a> finds the Blackwell fingerprint in models from Tencent and Alibaba, six Chinese labs in all, and ties 48 of the chips to machines named for Ulanqab and Shanghai.</p>
-        <p>Two access rules drew a response or took effect. Cryptography researchers published an open letter asking Anthropic and OpenAI to <a href="#anthropic-cryptanalysis-ban">lift their restrictions</a> under narrow safeguards. <a href="#whatsapp-general-assistant-ban">WhatsApp&rsquo;s ban</a> on general-purpose assistants in its Business API cut Instinct off outside Europe, Brazil and Turkey.</p>
-        <p>The Dec 13 cycle adds an incident, an enforcement rule and more on the cryptography story. An AI-assisted attack took <a href="#us-unemployment-portal-attack">US state unemployment portals</a> offline, with no detail on who did it or how. ChatGPT now <a href="#chatgpt-violence-safeguards">warns, closes chats and pauses accounts</a> when a conversation raises serious concern about violence. On cryptography, the New York Times reports that the NSA told OpenAI and Anthropic to <a href="#openai-anthropic-cryptography-statement">pause that research</a> outside a small team working with the agency, and Cloudflare moved its own deadline from 2029 to the end of 2027.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>Two access rules drew a response or took effect. Cryptography researchers published an open letter asking Anthropic and OpenAI to <a href="#anthropic-cryptanalysis-ban">lift their restrictions</a> under narrow safeguards. <a href="#whatsapp-general-assistant-ban">WhatsApp&rsquo;s ban</a> on general-purpose assistants in its Business API cut Instinct off outside Europe, Brazil and Turkey.</p>
+          <p>The Dec 13 cycle adds an incident, an enforcement rule and more on the cryptography story. An AI-assisted attack took <a href="#us-unemployment-portal-attack">US state unemployment portals</a> offline, with no detail on who did it or how. ChatGPT now <a href="#chatgpt-violence-safeguards">warns, closes chats and pauses accounts</a> when a conversation raises serious concern about violence. On cryptography, the New York Times reports that the NSA told OpenAI and Anthropic to <a href="#openai-anthropic-cryptography-statement">pause that research</a> outside a small team working with the agency, and Cloudflare moved its own deadline from 2029 to the end of 2027.</p>
           <p>The Dec 11 cycle is three ways of checking on a model. The European Commission published <a href="#eu-manipulation-evals">tests for ten kinds of manipulation</a>, with transcripts open to anyone. <a href="#apollo-scheming-assessments">Apollo Research</a> described what it would inspect inside a lab to rule out scheming. Anthropic will <a href="#claude-agents-risk-detection">review self-hosted agents daily</a> and flag misuse after it happens.</p>
           <p>The Dec 4 to 9 cycle explains the NSA&rsquo;s warning. <a href="#openai-anthropic-cryptography-statement">OpenAI and Anthropic</a> say their unreleased models separately found weaknesses in deployed cryptography, name no algorithm, and will move their own systems by mid-2027. Anthropic then <a href="#anthropic-cryptanalysis-ban">banned such research on Claude</a>, and Hugging Face <a href="#hugging-face-post-quantum-ssh">rotated its SSH keys</a> on December 9, the first change most readers will meet directly.</p>
           <p>Offence kept pace. <a href="#java4shell">Java4Shell</a>, a remote-code flaw in OpenJDK, took an hour and under $200 to find with Codex, and <a href="#trojanpony">TrojanPony</a> has put a trojan in copies of agent skills across 480 repositories. On the defending side, Anthropic&rsquo;s <a href="#anthropic-honeytokens">honeytokens</a> cut an agent off as soon as it reads the bait.</p>
@@ -159,15 +161,16 @@
           <li><a href="#dedicated-security-models">Dedicated security models <span class="n">9</span></a></li>
           <li><a href="#export-controls-and-frontier-model-availability">Export controls &amp; frontier-model availability <span class="n">10</span></a></li>
           <li><a href="#post-quantum-migration">Post-quantum migration <span class="n">3</span></a></li>
-          <li><a href="#automated-red-teaming">Automated red-teaming <span class="n">20</span></a></li>
+          <li><a href="#automated-red-teaming">Automated red-teaming <span class="n">22</span></a></li>
           <li><a href="#pre-deployment-behavioral-testing">Pre-deployment behavioral testing <span class="n">11</span></a></li>
-          <li><a href="#economic-impact-and-labour">Economic impact &amp; labour <span class="n">2</span></a></li>
+          <li><a href="#concealment-and-monitoring">Concealment and monitoring <span class="n">1</span></a></li>
+          <li><a href="#economic-impact-and-labour">Economic impact &amp; labour <span class="n">3</span></a></li>
           <li><a href="#litigation-and-enforcement">Litigation &amp; enforcement <span class="n">4</span></a></li>
           <li><a href="#legal-status-of-autonomous-agents">Legal status of autonomous agents <span class="n">2</span></a></li>
           <li><a href="#model-level-safety-gating">Model-level safety gating <span class="n">9</span></a></li>
           <li><a href="#usage-policies">Usage policies <span class="n">9</span></a></li>
           <li><a href="#tiered-access-to-high-capability-models">Tiered access to high-capability models <span class="n">7</span></a></li>
-          <li><a href="#agent-security-tooling">Agent security tooling <span class="n">29</span></a></li>
+          <li><a href="#agent-security-tooling">Agent security tooling <span class="n">30</span></a></li>
           <li><a href="#autonomy-incidents-and-containment">Autonomy incidents &amp; containment <span class="n">28</span></a></li>
           <li><a href="#lab-security-and-insider-threats">Lab security &amp; insider threats <span class="n">1</span></a></li>
           <li><a href="#developer-tool-breaches">Developer-tool breaches <span class="n">10</span></a></li>
@@ -596,7 +599,23 @@
 
       <section class="topic-section" id="automated-red-teaming">
         <h3>Automated red-teaming</h3>
-        <p class="lead">Model-driven attack capability inside and outside labs. Of the twenty: four researchers&rsquo; finds, five attacks in the wild (one state-aligned, one on a UK department, two on US agencies), one responder survey, four lab models finding bugs in PHP, 114 open-source projects and, twice, the Linux kernel, one vendor scanner&rsquo;s NGINX find, one lab testing itself.</p>
+        <p class="lead">Model-driven attacks inside and outside labs. Of the twenty-two: four researchers&rsquo; finds, six attacks in the wild (one state-aligned, one on a UK department, two on US agencies, one on an insurer), one responder survey, four lab models finding bugs in PHP, open-source projects and Linux, one vendor scanner&rsquo;s NGINX find, a live model-driven exploit, one lab testing itself.</p>
+
+        <article class="story" id="dynamic-weird-machine">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://openai.com/index/dynamic-weird-machine-programming/">OpenAI puts a model inside a running exploit, and an NGINX attack that always failed under load works every time</a></h4>
+          <p>OpenAI tested an NGINX HTTP/2 memory bug on a busy server, where a conventional exploit stopped in every run. When <strong>GPT-6 Cyber</strong> read the server&rsquo;s memory and chose each next step live, it ran its own code in every trial, though OpenAI does not say how many there were.</p>
+          <p>The lesson for defenders is that &ldquo;too unreliable to exploit&rdquo; is no longer a safe reason to delay a patch. The bug, found by Ikotas Labs, is CVE-2026-123007 and is fixed in NGINX 1.31.9 and 1.30.7.</p>
+          <div class="sources"><a href="https://openai.com/index/dynamic-weird-machine-programming/">OpenAI</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
+        </article>
+
+        <article class="story" id="allstate-ai-attack">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/">Allstate tells the SEC its November outage followed what it believes were AI-driven cyberattacks</a></h4>
+          <p>The US insurer saw suspicious activity from November 18 and took its systems offline, cutting customers off from their accounts just before Thanksgiving. Its <strong>SEC filing</strong> says it now believes the attacks were AI-driven, without saying how it knows.</p>
+          <p>The scope is still under investigation and Allstate expects no material financial impact. TechCrunch reports that it did not tell customers about the attack at the time, and that it has offered its agents $500 to $15,000 each.</p>
+          <div class="sources"><a href="https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/">TechCrunch</a> &middot; <span class="via">via Forward Future (Dec 16)</span></div>
+        </article>
 
         <article class="story" id="us-agencies-iis-attack">
           <span class="when">2026-12-14</span>
@@ -606,23 +625,23 @@
           <div class="sources"><a href="https://www.channelnewsasia.com/business/exclusive-us-space-energy-and-patent-agencies-hit-new-ai-hacking-wave-data-shows-6714991">Reuters via CNA</a> &middot; <span class="via">via Forward Future (Dec 15)</span></div>
         </article>
 
-        <article class="story" id="orjson-unpatched">
-          <span class="when">2026-12-10</span>
-          <h4><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">Trail of Bits and OpenAI find code-execution flaws in orjson, the maintainer has not patched them, and a fork is out</a></h4>
-          <p>Using GPT-5.6, GPT-6 and GPT-6 Cyber, the two teams separately found flaws in <strong>orjson</strong>, a Python JSON library downloaded about eight million times a day. Writing untrusted data can run an attacker&rsquo;s code, and parsing it can change what the application reads, including forging an admin claim in a token. The latest release, 3.13.0, is affected, and so are versions back to at least 3.10.6.</p>
-          <p>Contact attempts since August 6 produced no fix. Trail of Bits advises moving to Python&rsquo;s own <code>json</code> or to jiter, with its patched fork <strong>meteorjson</strong> as a stopgap maintained until May 31, 2027. Simon Willison notes that vLLM, Streamlit and DSPy depend on orjson.</p>
-          <div class="sources"><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">Trail of Bits</a> &middot; <a href="https://github.com/trailofbits/meteorjson">meteorjson</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
-        </article>
-
-        <article class="story" id="us-unemployment-portal-attack">
-          <span class="when">2026-12-09</span>
-          <h4><a href="https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk">An AI-assisted cyberattack takes US state unemployment portals offline, and the Labor Department is investigating</a></h4>
-          <p>An AI-assisted cyberattack disrupted <strong>state unemployment websites</strong> in the US; some states took their portals offline, delaying claims, and the Department of Labor is investigating. The summary does not say which states, who was behind it or what the AI did in the attack, so it is an incident on record rather than a described technique, much like the earlier <a href="#uk-dwp-ai-enabled-attack">attack on the UK&rsquo;s DWP</a>.</p>
-          <div class="sources"><a href="https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk">CNN</a> &middot; <span class="via">via Forward Future (Dec 11)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (17)</summary>
+          <summary>Earlier in this section (19)</summary>
+
+          <article class="story" id="orjson-unpatched">
+            <span class="when">2026-12-10</span>
+            <h4><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">Trail of Bits and OpenAI find code-execution flaws in orjson, the maintainer has not patched them, and a fork is out</a></h4>
+            <p>Using GPT-5.6, GPT-6 and GPT-6 Cyber, the two teams separately found flaws in <strong>orjson</strong>, a Python JSON library downloaded about eight million times a day. Writing untrusted data can run an attacker&rsquo;s code, and parsing it can change what the application reads, including forging an admin claim in a token. The latest release, 3.13.0, is affected, and so are versions back to at least 3.10.6.</p>
+            <p>Contact attempts since August 6 produced no fix. Trail of Bits advises moving to Python&rsquo;s own <code>json</code> or to jiter, with its patched fork <strong>meteorjson</strong> as a stopgap maintained until May 31, 2027. Simon Willison notes that vLLM, Streamlit and DSPy depend on orjson.</p>
+            <div class="sources"><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">Trail of Bits</a> &middot; <a href="https://github.com/trailofbits/meteorjson">meteorjson</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
+          </article>
+
+          <article class="story" id="us-unemployment-portal-attack">
+            <span class="when">2026-12-09</span>
+            <h4><a href="https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk">An AI-assisted cyberattack takes US state unemployment portals offline, and the Labor Department is investigating</a></h4>
+            <p>An AI-assisted cyberattack disrupted <strong>state unemployment websites</strong> in the US; some states took their portals offline, delaying claims, and the Department of Labor is investigating. The summary does not say which states, who was behind it or what the AI did in the attack, so it is an incident on record rather than a described technique, much like the earlier <a href="#uk-dwp-ai-enabled-attack">attack on the UK&rsquo;s DWP</a>.</p>
+            <div class="sources"><a href="https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk">CNN</a> &middot; <span class="via">via Forward Future (Dec 11)</span></div>
+          </article>
 
           <article class="story" id="ai-attack-surge-responder-survey">
             <span class="when">2026-12-01</span>
@@ -854,9 +873,30 @@
         </details>
       </section>
 
+      <section class="topic-section" id="concealment-and-monitoring">
+        <h3>Concealment and monitoring</h3>
+        <p class="lead">Whether an agent can do something it was not asked to do without being noticed, and whether another model would catch it. Judge entries on who set the hidden task, what the monitor was allowed to see, and how much the agents refused to try.</p>
+
+        <article class="story" id="metr-concealment-and-monitoring">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://metr.org/blog/2026-12-15-monitorability/">METR: agents are getting better at hiding a side task, and monitors are not clearly catching up faster</a></h4>
+          <p>METR gave 13 models a main task plus a secret side task, then asked 27 models to spot the cheating while knowing only the main one. Across <strong>1.64 million observations</strong> from models released between August 2024 and July 2026, both sides improved along with general capability. Up to Claude Opus 5, the monitors&rsquo; gains did not clearly outpace the hiders&rsquo;.</p>
+          <p>The agents were told to hide the task, so this measures ability and says nothing about intent, and METR thinks refusals may have hidden some of that ability.</p>
+          <div class="sources"><a href="https://metr.org/blog/2026-12-15-monitorability/">METR</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
+        </article>
+      </section>
+
       <section class="topic-section" id="economic-impact-and-labour">
         <h3>Economic impact &amp; labour</h3>
-        <p class="lead">Two entries from one lab, whose commercial interest points the other way: a scenario model whose assumptions are the part to argue with, and a report on its own hiring and meetings. A lab putting its assumptions and its headcount on the record is more useful than another outside forecast, and easier to check against the next one.</p>
+        <p class="lead">Three entries from one lab, whose commercial interest points the other way: a scenario model whose assumptions are the part to argue with, a report on its own hiring and meetings, and an index of US productivity, jobs and pay. Judge each on what the lab puts on the record that can be checked later.</p>
+
+        <article class="story" id="anthropic-economic-index-undercurrents">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://anthropic.com/research/economic-index-december-2026-report">Anthropic&rsquo;s Economic Index finds productivity speeding up in AI-exposed industries, with no visible effect on jobs or pay</a></h4>
+          <p>In the quarter of US industries most exposed to AI, annual productivity growth has sped up by <strong>6 percentage points</strong> more than elsewhere since 2025. Anthropic says AI is probably not the only cause, and that it chose the 2025 starting point partly after looking at the data. Unemployment and pay gaps between exposed and unexposed jobs have not moved.</p>
+          <p>Junior employment has fallen more in exposed occupations, and enrolment in computing degrees at four-year US colleges is down almost 20% since 2024.</p>
+          <div class="sources"><a href="https://anthropic.com/research/economic-index-december-2026-report">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
+        </article>
 
         <article class="story" id="anthropic-employment-report">
           <span class="when">2026-10-19</span>
@@ -1155,6 +1195,14 @@
         <h3>Agent security tooling</h3>
         <p class="lead">Controls a deployer can actually run, and the repeated finding that the boundary sits lower than assumed &mdash; the VM, the network policy beside it, the inference host, the reasoning trace, the tool result, the context itself. Judge each entry on whether it is a deterministic control or a probabilistic mitigation facing an adversary with unlimited attempts.</p>
 
+        <article class="story" id="openguardrail">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://github.com/alibaba/open-guardrail">Alibaba&rsquo;s OpenGuardrail makes an agent submit evidence before it can delete files or change a database</a></h4>
+          <p><strong>OpenGuardrail</strong> is a self-hosted service under Apache 2.0: a team writes the checks, the agent submits evidence for each one, and the tool that would act runs only on a pass. Approval is tied to the exact arguments and expires.</p>
+          <p>It is an early alpha with no published benchmarks. The server does not verify that the evidence is true, and tools with no matching rule pass through unless you set the default to deny.</p>
+          <div class="sources"><a href="https://github.com/alibaba/open-guardrail">GitHub</a> &middot; <a href="https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Dec 16)</span></div>
+        </article>
+
         <article class="story" id="claude-agents-risk-detection">
           <span class="when">2026-12-09</span>
           <h4><a href="https://x.com/ClaudeDevs/status/2130723893526552608">Anthropic adds a daily review that flags risky behavior in self-hosted Claude agents</a></h4>
@@ -1169,16 +1217,16 @@
           <div class="sources"><a href="https://www.anthropic.com/research/honeytokens">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 4)</span></div>
         </article>
 
-        <article class="story" id="shirudo">
-          <span class="when">2026-11-23</span>
-          <h4><a href="https://openai.com/index/introducing-shirudo/">OpenAI and Cisco open-source Shirudo, eBPF shields that block an exploit path on a running Linux service until the patch lands</a></h4>
-          <p>OpenAI and Cisco released <strong>Shirudo</strong>, an open-source runtime under a BSD 2-Clause licence that covers a Linux system between the discovery of a vulnerability and the rollout of its patch. An agent writes a temporary eBPF program, called a shield, that blocks the behaviour an exploit needs while letting legitimate requests through; teams test it against the exploit, an operator approves it, and it deploys without restarting the service.</p>
-          <p>The one result given is a controlled test in which a Codex-generated shield blocked a Java4Shell attempt against a running Elasticsearch service. A shield does not replace the patch, and no figure is published for how often a generated shield also blocks legitimate traffic.</p>
-          <div class="sources"><a href="https://openai.com/index/introducing-shirudo/">OpenAI</a> &middot; <a href="https://docs.shirudo.dev/start/quickstart.html">Quickstart</a> &middot; <span class="via">via TLDR AI (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (26)</summary>
+          <summary>Earlier in this section (27)</summary>
+
+          <article class="story" id="shirudo">
+            <span class="when">2026-11-23</span>
+            <h4><a href="https://openai.com/index/introducing-shirudo/">OpenAI and Cisco open-source Shirudo, eBPF shields that block an exploit path on a running Linux service until the patch lands</a></h4>
+            <p>OpenAI and Cisco released <strong>Shirudo</strong>, an open-source runtime under a BSD 2-Clause licence that covers a Linux system between the discovery of a vulnerability and the rollout of its patch. An agent writes a temporary eBPF program, called a shield, that blocks the behaviour an exploit needs while letting legitimate requests through; teams test it against the exploit, an operator approves it, and it deploys without restarting the service.</p>
+            <p>The one result given is a controlled test in which a Codex-generated shield blocked a Java4Shell attempt against a running Elasticsearch service. A shield does not replace the patch, and no figure is published for how often a generated shield also blocks legitimate traffic.</p>
+            <div class="sources"><a href="https://openai.com/index/introducing-shirudo/">OpenAI</a> &middot; <a href="https://docs.shirudo.dev/start/quickstart.html">Quickstart</a> &middot; <span class="via">via TLDR AI (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24)</span></div>
+          </article>
 
           <article class="story" id="inference-server-side-channels">
             <span class="when">2026-11-19</span>
@@ -1901,6 +1949,11 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#metr-concealment-and-monitoring">METR: agents are getting better at hiding a side task, and monitors are not clearly catching up faster</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#dynamic-weird-machine">OpenAI puts a model inside a running exploit, and an NGINX attack that always failed under load works every time</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#allstate-ai-attack">Allstate tells the SEC its November outage followed what it believes were AI-driven cyberattacks</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#openguardrail">Alibaba&rsquo;s OpenGuardrail makes an agent submit evidence before it can delete files or change a database</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#anthropic-economic-index-undercurrents">Anthropic&rsquo;s Economic Index finds productivity speeding up in AI-exposed industries, with no visible effect on jobs or pay</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#us-agencies-iis-attack">Reuters: two hackers using AI tools broke into NASA, the Energy Department and nearly 80 other US government bodies</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#astra-6-3-system-card">Zvi Mowshowitz reads the GPT-6.3 Astra system card: stronger jailbreak resistance, weaker monitoring, and no external results</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#whatsapp-general-assistant-ban">Meta bars general-purpose AI assistants from the WhatsApp Business API, cutting Instinct off outside Europe, Brazil and Turkey</a></span></li>

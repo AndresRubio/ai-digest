@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-16</div>
+      <div class="meta">Last updated: 2026-12-17</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 16 cycle is about staying in touch with agents that work for longer. Factory&rsquo;s <a href="#factory-workstreams">Workstreams</a> keeps a team of them on one goal for months. GitHub&rsquo;s <a href="#github-pr-artifacts">pull request artifacts</a> give them a place to attach proof of what they checked. Claude Code can now <a href="#claude-code-mcp-events">react to outside events</a> such as a finished build, and <a href="#claude-code-voice">talk a change through aloud</a> before starting. Three of the four are previews or betas.</p>
         <p>The Dec 15 cycle is about checking code that agents write. Meta&rsquo;s <a href="#meta-code-proof">code-proof</a> has an agent prove that code meets a safety rule for every input, with Lean checking the result. Claude Code&rsquo;s <a href="#claude-code-eval-builder">/eval-builder</a> replays the pull requests that introduced your past bugs and counts how many its reviewer would have caught.</p>
         <p>Two open releases came with them. <a href="#sakana-code">Sakana Code</a> is an Apache-licensed coding agent whose lead over Codex nearly vanishes when both run GPT-6.2 Sol. <a href="#datasette-llama-server">datasette-llama-server</a> lets Datasette&rsquo;s agent work on local models with no outside API.</p>
         <p>The Dec 14 cycle tests a plugin many coding agents run. <a href="#superpowers-plugin-study">Randal Olson&rsquo;s study</a> of 42 issues found that Superpowers, which forces a spec, a plan and tests before any code, lowered Codex solve rates on the two stronger models and raised Sol&rsquo;s median cost from $0.75 to $2.19, while the weakest model improved. The sample is small, and it agrees with what <a href="agents.html#unhobbling-agent-harnesses">Anthropic reported</a> about its own harness.</p>
         <p>The Dec 13 cycle is one vendor writing down what a software factory is. Warp&rsquo;s <a href="#warp-open-factory-spec">Open Factory Spec</a> puts a system&rsquo;s agents, workflows, permissions and evals into one MIT-licensed <code>factory.yaml</code>, so the setup gets reviewed and rolled back like code. No other tool reads the format yet.</p>
-        <p>The Dec 11 cycle is a lab removing people from code review and saying what happened. Anthropic merges <a href="#anthropic-zero-review">about a third of its Claude app changes</a> with no human review; reverts fell by two thirds, though follow-up fixes are not counted. Cloudflare&rsquo;s new <a href="#cloudflare-security-audit">security-audit skill</a> found seven of ten known bugs in a blind test at about $19 a repository.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 11 cycle is a lab removing people from code review and saying what happened. Anthropic merges <a href="#anthropic-zero-review">about a third of its Claude app changes</a> with no human review; reverts fell by two thirds, though follow-up fixes are not counted. Cloudflare&rsquo;s new <a href="#cloudflare-security-audit">security-audit skill</a> found seven of ten known bugs in a blind test at about $19 a repository.</p>
           <p><a href="#minimax-code">MiniMax Code</a> is an open coding agent claiming Claude Code&rsquo;s quality on 57% fewer tokens, and Claude&rsquo;s <a href="#claude-explore">Explore</a> page helps a team reuse tools its members have built.</p>
           <p>The Dec 4 to 9 cycle puts more agents on review and records what they do. <a href="#devin-red-teaming">Devin Red Teaming</a> attacks your own live system and proves each flaw on video, Grafana&rsquo;s <a href="#agento11y">agento11y</a> keeps one local log across Claude Code, Cursor and Codex, and <a href="#grok-build-multiplayer">Grok Build</a> lets a whole team steer an agent from Slack under a shared account.</p>
           <p><a href="#github-copilot-fusion">Copilot Fusion</a> now claims first place on the Artificial Analysis coding index at about a third of the cost of Claude Code with Opus 5.5, by choosing models turn by turn. Anthropic&rsquo;s <a href="#anthropic-terraform-provider">Terraform provider</a> lets teams manage Claude agents through pull requests, and <a href="#fastsh">fastsh</a> removes shell startup delays on Windows.</p>
@@ -144,13 +145,13 @@
           <li><a href="#token-economics-and-prompt-caching">Token economics &amp; prompt caching <span class="n">16</span></a></li>
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
           <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">53</span></a></li>
-          <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">22</span></a></li>
+          <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">23</span></a></li>
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">19</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">23</span></a></li>
           <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">24</span></a></li>
-          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">59</span></a></li>
-          <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">12</span></a></li>
+          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">61</span></a></li>
+          <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">13</span></a></li>
         </ul>
       </nav>
 
@@ -917,6 +918,14 @@
         <h3>Plugin &amp; extensibility layers for coding agents</h3>
         <p class="lead">Beyond ad-hoc skills and MCP servers, coding agents are gaining formal package management. Two things to watch: whether a bundle targets an open specification or one client, and whether the surface answers only what can be added to a harness or also what can be centrally removed.</p>
 
+        <article class="story" id="claude-code-mcp-events">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code">Claude Code can now react to events from MCP servers, such as a build finishing, in an opt-in beta</a></h4>
+          <p>Until now Claude Code called an MCP server and waited for the reply. With <strong>MCP events</strong> it can subscribe to a server that offers them and act when something happens, without being asked again.</p>
+          <p>The beta needs version 2.1.345 or later in a local terminal, on a Pro, Max or Ultra plan, with <code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1</code> set. Anthropic says the feature may change.</p>
+          <div class="sources"><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code">Claude changelog</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
+        </article>
+
         <article class="story" id="superpowers-plugin-study">
           <span class="when">2026-12-12</span>
           <h4><a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent">The Superpowers plugin lowers Codex solve rates on stronger models across 42 issues and nearly triples Sol&rsquo;s cost</a></h4>
@@ -932,17 +941,16 @@
           <div class="sources"><a href="https://github.com/warpdotdev/open-factory-spec">GitHub</a> &middot; <span class="via">via The Code (Dec 11)</span></div>
         </article>
 
-        <article class="story" id="claude-explore">
-          <span class="when">2026-12-09</span>
-          <h4><a href="https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/">Claude&rsquo;s Explore page lets a team find and copy the tools coworkers built with Claude</a></h4>
-          <p><strong>Explore</strong> collects shared Claude artifacts, such as dashboards and calculators, so a team can reuse them. A coworker&rsquo;s copy is private, the author must opt in, and admins can feature items.</p>
-          <p>It is in beta on web and desktop, on by default for Team plans and off for Enterprise until an owner enables it. A public page is open without signing in, except in the EU and UK.</p>
-          <div class="sources"><a href="https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/">9to5Mac</a> &middot; <span class="via">via TLDR AI (Dec 10), AlphaSignal (Dec 10), The Code (Dec 10)</span></div>
-        </article>
-
-
         <details>
-          <summary>Earlier in this section (19)</summary>
+          <summary>Earlier in this section (20)</summary>
+
+          <article class="story" id="claude-explore">
+            <span class="when">2026-12-09</span>
+            <h4><a href="https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/">Claude&rsquo;s Explore page lets a team find and copy the tools coworkers built with Claude</a></h4>
+            <p><strong>Explore</strong> collects shared Claude artifacts, such as dashboards and calculators, so a team can reuse them. A coworker&rsquo;s copy is private, the author must opt in, and admins can feature items.</p>
+            <p>It is in beta on web and desktop, on by default for Team plans and off for Enterprise until an owner enables it. A public page is open without signing in, except in the EU and UK.</p>
+            <div class="sources"><a href="https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/">9to5Mac</a> &middot; <span class="via">via TLDR AI (Dec 10), AlphaSignal (Dec 10), The Code (Dec 10)</span></div>
+          </article>
 
           <article class="story" id="claude-install-as-app">
             <span class="when">2026-11-24</span>
@@ -1682,6 +1690,22 @@
         <h3>Working when the agent writes the code</h3>
         <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. The large productivity numbers here are organisations reporting on themselves, and so are the first quality figures: a revert share and defects per hundred merged PRs.</p>
 
+        <article class="story" id="github-pr-artifacts">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/">GitHub pull requests get an Artifacts tab where agents attach screenshots, reports and other proof of what they checked</a></h4>
+          <p>An <strong>artifact</strong> is a Markdown or HTML file attached to a pull request and, if you like, tied to one commit. GitHub suggests before-and-after screenshots, performance comparisons and guided tours of the code.</p>
+          <p>It is in public preview for everyone on github.com, switched on under Feature Preview. Artifacts can be published through the REST API, a <code>gh</code> extension or GitHub&rsquo;s MCP server from version 2.3.0.</p>
+          <div class="sources"><a href="https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/">GitHub changelog</a> &middot; <span class="via">via TLDR (Dec 16)</span></div>
+        </article>
+
+        <article class="story" id="claude-code-voice">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://alphasignal.ai/news/anthropic-s-claude-code-now-talks-back-to-developers-in-real-time">Claude Code gets two-way voice in beta: you describe the change aloud and it answers before starting work</a></h4>
+          <p>Earlier voice support only turned speech into text; now Claude asks for missing details and talks through the plan, then hands the agreed instruction to the coding session. Plan reviews and permission prompts still have to be approved on screen.</p>
+          <p>The beta covers the desktop app and claude.ai/code in Chrome, Safari, Edge and Opera, on Pro, Max, Ultra and Team plans. The terminal, VS Code and mobile apps do not have it yet.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/anthropic-s-claude-code-now-talks-back-to-developers-in-real-time">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 16)</span></div>
+        </article>
+
         <article class="story" id="claude-code-eval-builder">
           <span class="when">2026-12-15</span>
           <h4><a href="https://code.claude.com/docs/en/eval-builder">Claude Code&rsquo;s /eval-builder tests AI code review on the pull requests that introduced your own past bugs</a></h4>
@@ -1690,24 +1714,24 @@
           <div class="sources"><a href="https://code.claude.com/docs/en/eval-builder">Claude Code docs</a> &middot; <span class="via">via The Code (Dec 15)</span></div>
         </article>
 
-        <article class="story" id="meta-code-proof">
-          <span class="when">2026-12-14</span>
-          <h4><a href="https://research.meta.ai/blog/code-proof-for-everybody">Meta&rsquo;s code-proof skill has agents prove that code meets a safety rule for every input, with Lean checking the proof</a></h4>
-          <p>Meta released <strong>code-proof</strong>, an agent skill, and <strong>ProofCert</strong>, a verifier for sequential C programs. In its example, Muse Code proved that Apache&rsquo;s second patch for a 2021 path traversal bug stops every such request, after the first patch had missed some. Inside Meta, a looser mode covered about 62,000 lines of C++ and found serious bugs.</p>
-          <p>A proof is only as good as the rule and the model of the language behind it. For C that model is the independently reviewed CompCert. For other languages an AI writes it, and Meta says those results still need human review.</p>
-          <div class="sources"><a href="https://research.meta.ai/blog/code-proof-for-everybody">Meta</a> &middot; <a href="https://github.com/facebookresearch/code-proof">GitHub</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
-        </article>
-
-        <article class="story" id="anthropic-zero-review">
-          <span class="when">2026-12-08</span>
-          <h4><a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Anthropic merges about a third of its Claude app changes with no human review, and reverts fall by two thirds</a></h4>
-          <p>With pull requests doubling every 45 days, Anthropic tuned its AI reviewer on a year of real failures until it caught close to 80% of the incidents in that set. A model then judges each change&rsquo;s risk from a plain description of the product. By early November <strong>96%</strong> of changes had one human or fewer.</p>
-          <p>Reverts fell from 4.9 to 1.6 per 1,000 changes between June and October while merges rose more than sevenfold. Fixes shipped on top are not counted as reverts, and billing, login and compliance code still needs people. The tools are sold as <a href="#claude-ship">Claude Ship</a>.</p>
-          <div class="sources"><a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Anthropic</a> &middot; <span class="via">via The Code (Dec 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (56)</summary>
+          <summary>Earlier in this section (58)</summary>
+
+          <article class="story" id="meta-code-proof">
+            <span class="when">2026-12-14</span>
+            <h4><a href="https://research.meta.ai/blog/code-proof-for-everybody">Meta&rsquo;s code-proof skill has agents prove that code meets a safety rule for every input, with Lean checking the proof</a></h4>
+            <p>Meta released <strong>code-proof</strong>, an agent skill, and <strong>ProofCert</strong>, a verifier for sequential C programs. In its example, Muse Code proved that Apache&rsquo;s second patch for a 2021 path traversal bug stops every such request, after the first patch had missed some. Inside Meta, a looser mode covered about 62,000 lines of C++ and found serious bugs.</p>
+            <p>A proof is only as good as the rule and the model of the language behind it. For C that model is the independently reviewed CompCert. For other languages an AI writes it, and Meta says those results still need human review.</p>
+            <div class="sources"><a href="https://research.meta.ai/blog/code-proof-for-everybody">Meta</a> &middot; <a href="https://github.com/facebookresearch/code-proof">GitHub</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
+          </article>
+
+          <article class="story" id="anthropic-zero-review">
+            <span class="when">2026-12-08</span>
+            <h4><a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Anthropic merges about a third of its Claude app changes with no human review, and reverts fall by two thirds</a></h4>
+            <p>With pull requests doubling every 45 days, Anthropic tuned its AI reviewer on a year of real failures until it caught close to 80% of the incidents in that set. A model then judges each change&rsquo;s risk from a plain description of the product. By early November <strong>96%</strong> of changes had one human or fewer.</p>
+            <p>Reverts fell from 4.9 to 1.6 per 1,000 changes between June and October while merges rose more than sevenfold. Fixes shipped on top are not counted as reverts, and billing, login and compliance code still needs people. The tools are sold as <a href="#claude-ship">Claude Ship</a>.</p>
+            <div class="sources"><a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Anthropic</a> &middot; <span class="via">via The Code (Dec 10)</span></div>
+          </article>
 
           <article class="story" id="github-next-projections">
             <span class="when">2026-12-02</span>
@@ -2153,6 +2177,14 @@
         <h3>Multi-session and parallel work</h3>
         <p class="lead">Running 3&ndash;6 sessions in parallel via tmux and git worktrees is the practitioner default, and the bottleneck moved from execution to writing clear specs and reviewing output. Every coordinator here is itself an agent whose output someone still has to check.</p>
 
+        <article class="story" id="factory-workstreams">
+          <span class="when">2026-12-16</span>
+          <h4><a href="https://docs.factory.com/workstreams/overview">Factory&rsquo;s Workstreams keeps a team of cloud agents on one goal for months and returns the work as pull requests</a></h4>
+          <p>You give <strong>Workstreams</strong> a goal such as a migration or a bug backlog. An orchestrator splits it up, runs an agent on each part, and keeps plans and findings in a shared folder that later agents read.</p>
+          <p>It is on every Factory plan and replaces the older Missions feature. Factory says a normal session is faster and cheaper for a quick change, and gives no results for the months-long runs.</p>
+          <div class="sources"><a href="https://docs.factory.com/workstreams/overview">Factory docs</a> &middot; <a href="https://factory.com/product/workstreams">Product page</a> &middot; <span class="via">via The Code (Dec 16)</span></div>
+        </article>
+
         <article class="story" id="grok-build-multiplayer">
           <span class="when">2026-12-07</span>
           <h4><a href="https://cursor.com/changelog/multiplayer-slack">Grok Build&rsquo;s cloud agents become multiplayer by default, steered by a team from Slack, Teams or GitHub</a></h4>
@@ -2168,16 +2200,16 @@
           <div class="sources"><a href="https://x.com/antigravity/status/2123921833883840650">Google Antigravity on X</a> &middot; <span class="via">via AlphaSignal (Nov 23)</span></div>
         </article>
 
-        <article class="story" id="antigravity-swarm">
-          <span class="when">2026-11-11</span>
-          <h4><a href="https://antigravity.google/docs/swarm/">Google Antigravity&rsquo;s /swarm splits a task across named agents that coordinate on one shared board</a></h4>
-          <p>The <strong>/swarm</strong> command, in preview in the Antigravity app and CLI on Google AI Pro and Ultra, turns the current conversation into a coordinator that splits a task among named worker agents; they work in parallel, post to one shared board, and a verifier reports before a human sees the changes. Google recommends it for work that divides cleanly by file, package or question.</p>
-          <p>Every worker is a separate agent, so a swarm uses quota much faster than one conversation. It previewed alongside the general release of <a href="model-releases.html#gemini-4-carbon">Gemini 4 Carbon</a>.</p>
-          <div class="sources"><a href="https://antigravity.google/docs/swarm/">Antigravity docs</a> &middot; <span class="via">via TLDR AI (Nov 11)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (9)</summary>
+          <summary>Earlier in this section (10)</summary>
+
+          <article class="story" id="antigravity-swarm">
+            <span class="when">2026-11-11</span>
+            <h4><a href="https://antigravity.google/docs/swarm/">Google Antigravity&rsquo;s /swarm splits a task across named agents that coordinate on one shared board</a></h4>
+            <p>The <strong>/swarm</strong> command, in preview in the Antigravity app and CLI on Google AI Pro and Ultra, turns the current conversation into a coordinator that splits a task among named worker agents; they work in parallel, post to one shared board, and a verifier reports before a human sees the changes. Google recommends it for work that divides cleanly by file, package or question.</p>
+            <p>Every worker is a separate agent, so a swarm uses quota much faster than one conversation. It previewed alongside the general release of <a href="model-releases.html#gemini-4-carbon">Gemini 4 Carbon</a>.</p>
+            <div class="sources"><a href="https://antigravity.google/docs/swarm/">Antigravity docs</a> &middot; <span class="via">via TLDR AI (Nov 11)</span></div>
+          </article>
 
           <article class="story" id="ace-github-next">
             <span class="when">2026-11-09</span>
@@ -2255,6 +2287,10 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-16</span><span class="label"><a href="#factory-workstreams">Factory&rsquo;s Workstreams keeps a team of cloud agents on one goal for months and returns the work as pull requests</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#github-pr-artifacts">GitHub pull requests get an Artifacts tab where agents attach screenshots, reports and other proof of what they checked</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#claude-code-voice">Claude Code gets two-way voice in beta: you describe the change aloud and it answers before starting work</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#claude-code-mcp-events">Claude Code can now react to events from MCP servers, such as a build finishing, in an opt-in beta</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#claude-code-eval-builder">Claude Code&rsquo;s /eval-builder tests AI code review on the pull requests that introduced your own past bugs</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#sakana-code">Sakana Code is an open coding agent under Apache 2.0 that averages 75.4% across five benchmarks with Sakana&rsquo;s own model</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#meta-code-proof">Meta&rsquo;s code-proof skill has agents prove that code meets a safety rule for every input, with Lean checking the proof</a></span></li>
