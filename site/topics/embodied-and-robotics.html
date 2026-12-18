@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Embodied AI &amp; robotics</h1>
-      <div class="meta">Last updated: 2026-12-17</div>
+      <div class="meta">Last updated: 2026-12-18</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 17 cycle stretches how long a robot keeps working. Physical Intelligence&rsquo;s <a href="#pi1">&pi;1</a> runs for nearly 7 minutes per task against 39 seconds for its predecessor and transfers zero-shot to unseen robots. Genmo&rsquo;s <a href="#mochi-2">Mochi 2</a> controls robots from a 45B world model with no robot data, at 59.6% on MolmoSpaces, and <a href="#dexreach">DexReach</a> checks grasps on the GPU for up to 182% more completed transfers.</p>
         <p>The Dec 16 cycle is a driving release. comma.ai&rsquo;s <a href="#openpilot-1-0">openpilot 1.0</a> stops for red lights and slows for curves by default, using a model improved by reinforcement learning inside a learned simulation. The evidence given is simulated driving and not road results.</p>
         <p>The Dec 11 addition is mapping. Niantic Spatial&rsquo;s <a href="#niantic-vega">Vega</a> builds a 3D map from ordinary camera footage and can place a photo in it to within 17 centimeters; a robot navigation model trained on its data succeeded 98% of the time against 94% on synthetic data, by the company&rsquo;s count.</p>
         <p>The Dec 1 addition is touch at reflex speed. <a href="#omnivta">OmniVTA</a> pairs a visuo-tactile world model with a 60 Hz tactile controller, trained on OmniViTac&rsquo;s 21,879 trajectories across 86 tasks, and reports 90% real-robot success on grasping and 85% on cutting. The data and code are promised but not yet out, so the numbers rest on the authors&rsquo; own runs for now.</p>
         <p>The Nov 20 cycle is one release. Shanghai AI Lab&rsquo;s <a href="#pi4-4d-reconstruction">&pi;&#8308;</a>, about 0.5B parameters, recovers geometry and motion together from uncalibrated video in one pass, and becomes the second entry in Perception foundations, with no accuracy figures yet.</p>
-        <p>The Nov 19 addition is access rather than a new model. <a href="#genie-4">Genie 4</a>, released Oct 28 to trusted testers, is now open to eligible Google AI Ultra subscribers in Project Genie, where users edit a world by typing while exploring it. Google has still published no quantitative evaluation for it.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 19 addition is access rather than a new model. <a href="#genie-4">Genie 4</a>, released Oct 28 to trusted testers, is now open to eligible Google AI Ultra subscribers in Project Genie, where users edit a world by typing while exploring it. Google has still published no quantitative evaluation for it.</p>
           <p>The Nov 16 cycle is one world model and one exit. Nvidia&rsquo;s <a href="#birddreams">BirdDreams</a> predicts driving video together with a bird&rsquo;s-eye view so other traffic can react, cutting trajectory-following error from 5.88 m to 3.83 m against an OmniDreams-based baseline; it tests consistency while the ego vehicle acts, one of the three things the world-models section asks about. OpenAI <a href="#openai-robotics-team-disbanded">disbanded its stand-alone robotics team</a>, Yahoo Tech reports, and folded robot control into its general models, the opposite bet from Google&rsquo;s dedicated Gemini Robotics line.</p>
           <p>The Nov 10 to 12 cycle opens two sets of weights. MBZUAI&rsquo;s <a href="#pan-2">PAN 2</a> is a 29B world model under Apache 2.0 that turns a scene and a text action into up to 20 seconds of video; it leads six models with 34.0% full-plan completion on 100 multi-step tasks, self-reported, and trails MiniMax-H3 on single actions. Runway&rsquo;s <a href="#praxis-1">Praxis-1</a>, announced Oct 1 with no weights or figures, is now out at 27B under Apache 2.0 with a 46.2% success rate over 1,200 episodes on NVIDIA&rsquo;s RoboLab-120.</p>
           <p>The Nov 11 addition is a factory number. Google DeepMind says <a href="#gemini-robotics-2-5-mercedes">Gemini Robotics 2.5</a> drove Apptronik&rsquo;s Apollo 2 to 96% success sorting metal parts on live Mercedes-Benz lines, 20&ndash;30% faster than its previous systems. It is a pilot reported by Google, so it answers whether the robot can work on a real line, not whether the plant would keep it.</p>
@@ -93,9 +94,9 @@
         <ul>
           <li><a href="#robbyants-open-embodied-stack">Robbyant's open embodied stack <span class="n">1</span></a></li>
           <li><a href="#perception-foundations">Perception foundations <span class="n">3</span></a></li>
-          <li><a href="#tactile-sensing-and-dexterous-contact">Tactile sensing &amp; dexterous contact <span class="n">4</span></a></li>
-          <li><a href="#vision-language-action-and-video-action-policies">Vision-language-action &amp; video-action policies <span class="n">21</span></a></li>
-          <li><a href="#world-models">World models <span class="n">22</span></a></li>
+          <li><a href="#tactile-sensing-and-dexterous-contact">Tactile sensing &amp; dexterous contact <span class="n">5</span></a></li>
+          <li><a href="#vision-language-action-and-video-action-policies">Vision-language-action &amp; video-action policies <span class="n">22</span></a></li>
+          <li><a href="#world-models">World models <span class="n">23</span></a></li>
           <li><a href="#the-competitive-landscape">The competitive landscape <span class="n">7</span></a></li>
           <li><a href="#hardware-and-real-world-deployment">Hardware &amp; real-world deployment <span class="n">19</span></a></li>
           <li><a href="#refusal-behaviour-on-physical-hardware">Refusal behaviour on physical hardware <span class="n">1</span></a></li>
@@ -149,6 +150,14 @@
         <h3>Tactile sensing &amp; dexterous contact</h3>
         <p class="lead">Cameras update 5 to 15 times a second while a slip plays out in 10 to 20 milliseconds, and the fingers hide the contact patch anyway. These entries measure touch and shear directly, or collect hand demonstrations without a fixed arm. Judge each on what was checked against ground truth rather than on a demo clip.</p>
 
+        <article class="story" id="dexreach">
+          <span class="when">2026-12-16</span>
+          <h4><a href="https://arxiv.org/abs/2612.17331">DexReach certifies whole-body grasps on the GPU and completes up to 182% more transfers</a></h4>
+          <p><strong>DexReach</strong> checks that a multifingered grasp can hold the task&rsquo;s forces at the arm posture it will actually reach, using batched GPU inverse kinematics and a GPU linear-program solver 3.01&times; faster than C++ HiGHS at 3,584 programs.</p>
+          <p>AlphaSignal reports up to <strong>182%</strong> more completed transfers and a safety filter that runs in 36 ms on an 8GB Jetson Orin NX.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.17331">arXiv</a> &middot; <span class="via">via AlphaSignal (Dec 17)</span></div>
+        </article>
+
         <article class="story" id="omnivta">
           <span class="when">2026-12-01</span>
           <h4><a href="https://alphasignal.ai/paper/omnivta-gives-robots-a-60-hz-reflex-to-feel-and-fix-contact-errors">OmniVTA pairs a visuo-tactile world model with a 60 Hz tactile reflex, trained on 21,879 contact-rich trajectories</a></h4>
@@ -164,15 +173,15 @@
           <div class="sources"><a href="https://huggingface.co/datasets/shaniaguo/VisTa3D">Hugging Face dataset</a> &middot; <span class="via">via Artists of Intelligence (Oct 29)</span></div>
         </article>
 
-        <article class="story" id="vectile">
-          <span class="when">2026-10-29</span>
-          <h4><a href="https://jiannnh.github.io/VecTile/">VecTile measures pressure and shear on a sheet under 6 mm thick, for $34.67 with its electronics</a></h4>
-          <p>Imperial College London&rsquo;s <strong>VecTile</strong> is a flexible sheet under <strong>6 mm</strong> thick with 16 touch points, each a silicone bump over four electrodes: equal readings give pressing force, and the difference between opposite electrodes gives shear. The sensor costs <strong>$3.57</strong> to make and <strong>$34.67</strong> with readout electronics, takes 343 readings a second, and against an industrial force sensor its typical error was <strong>0.39 N</strong> for pressing and <strong>0.16 N</strong> for sideways force.</p>
-          <div class="sources"><a href="https://jiannnh.github.io/VecTile/">Project page</a> &middot; <span class="via">via Artists of Intelligence (Oct 29)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (1)</summary>
+          <summary>Earlier in this section (2)</summary>
+
+          <article class="story" id="vectile">
+            <span class="when">2026-10-29</span>
+            <h4><a href="https://jiannnh.github.io/VecTile/">VecTile measures pressure and shear on a sheet under 6 mm thick, for $34.67 with its electronics</a></h4>
+            <p>Imperial College London&rsquo;s <strong>VecTile</strong> is a flexible sheet under <strong>6 mm</strong> thick with 16 touch points, each a silicone bump over four electrodes: equal readings give pressing force, and the difference between opposite electrodes gives shear. The sensor costs <strong>$3.57</strong> to make and <strong>$34.67</strong> with readout electronics, takes 343 readings a second, and against an industrial force sensor its typical error was <strong>0.39 N</strong> for pressing and <strong>0.16 N</strong> for sideways force.</p>
+            <div class="sources"><a href="https://jiannnh.github.io/VecTile/">Project page</a> &middot; <span class="via">via Artists of Intelligence (Oct 29)</span></div>
+          </article>
 
           <article class="story" id="dexport">
             <span class="when">2026-10-29</span>
@@ -186,6 +195,14 @@
       <section class="topic-section" id="vision-language-action-and-video-action-policies">
         <h3>Vision-language-action &amp; video-action policies</h3>
         <p class="lead">The expensive input is the demonstration. Four entries make it cheap (a glove, one video, a $10-an-hour UMI pipeline, repairs filmed for free); one bets video pretraining replaces it, one that a generalist model needs none. Five papers fix what breaks on hardware: latency, camera choice, metric depth, sensor drift, attention. Judge each on what outsiders can check.</p>
+
+        <article class="story" id="pi1">
+          <span class="when">2026-12-16</span>
+          <h4><a href="https://www.pi.website/blog/pi1">Physical Intelligence&rsquo;s &pi;1 works for nearly 7 minutes per task, up from 39 seconds, and transfers zero-shot to unseen robots</a></h4>
+          <p><strong>&pi;1</strong> starts from the 8B Qwen3 language model, adds a vision encoder trained from scratch and trains vision, language and action prediction jointly. Physical Intelligence reports a physical task horizon of just under <strong>7 minutes</strong> against 39 seconds for its previous model, and 30.6 successful tasks per hour against 9.9, over 300 prompts in unseen environments.</p>
+          <p>It transferred zero-shot to robots it was not trained on, and is available for fine-tuning and hosted inference through the <a href="#pi-api-beta">Pi API beta</a>.</p>
+          <div class="sources"><a href="https://www.pi.website/blog/pi1">Physical Intelligence</a> &middot; <span class="via">via AlphaSignal (Dec 17)</span></div>
+        </article>
 
         <article class="story" id="amp1">
           <span class="when">2026-11-10</span>
@@ -202,15 +219,15 @@
           <div class="sources"><a href="https://arxiv.org/abs/2610.22146">arXiv</a> &middot; <span class="via">via Artists of Intelligence (Nov 3)</span></div>
         </article>
 
-        <article class="story" id="focusvla">
-          <span class="when">2026-11-03</span>
-          <h4><a href="https://arxiv.org/abs/2610.31423">FocusVLA routes between wrist and static cameras, lifting real-world success from 71.7% to 85%</a></h4>
-          <p><strong>FocusVLA</strong> (Xu, Yu and Li) infers intent from recent action chunks, favouring the static camera while reaching and the wrist camera near contact, and fits existing policies without redesign. It adds 10.1 points of average success over pi_0.5 on RoboTwin 2.0, and physical evaluations rise from 71.7% to <strong>85.0%</strong>.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2610.31423">arXiv</a> &middot; <span class="via">via Artists of Intelligence (Nov 3)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (18)</summary>
+          <summary>Earlier in this section (19)</summary>
+
+          <article class="story" id="focusvla">
+            <span class="when">2026-11-03</span>
+            <h4><a href="https://arxiv.org/abs/2610.31423">FocusVLA routes between wrist and static cameras, lifting real-world success from 71.7% to 85%</a></h4>
+            <p><strong>FocusVLA</strong> (Xu, Yu and Li) infers intent from recent action chunks, favouring the static camera while reaching and the wrist camera near contact, and fits existing policies without redesign. It adds 10.1 points of average success over pi_0.5 on RoboTwin 2.0, and physical evaluations rise from 71.7% to <strong>85.0%</strong>.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2610.31423">arXiv</a> &middot; <span class="via">via Artists of Intelligence (Nov 3)</span></div>
+          </article>
 
           <article class="story" id="gazeact">
             <span class="when">2026-11-03</span>
@@ -356,7 +373,15 @@
 
       <section class="topic-section" id="world-models">
         <h3>World models</h3>
-        <p class="lead">Twenty-two entries and one open question: does a model that predicts pixels represent physics, or a domain? Consistency while something acts inside the world, memory across a long rollout, and transfer between domains are what separate a simulator you can train in from a video generator. Judge each on which of the three it measured.</p>
+        <p class="lead">Twenty-three entries and one open question: does a model that predicts pixels represent physics, or a domain? Consistency while something acts inside the world, memory across a long rollout, and transfer between domains are what separate a simulator you can train in from a video generator. Judge each on which of the three it measured.</p>
+
+        <article class="story" id="mochi-2">
+          <span class="when">2026-12-15</span>
+          <h4><a href="https://www.marktechpost.com/2026/12/15/genmo-mochi-2-world-model-robot-control/">Genmo&rsquo;s Mochi 2, a 45B sparse world model, controls robots zero-shot at 59.6% on MolmoSpaces</a></h4>
+          <p>Genmo&rsquo;s <strong>Mochi 2</strong> is a 45B sparse mixture-of-experts world model that simulates a robot and then controls it with no task-specific robot data. It scores <strong>59.6%</strong> on MolmoSpaces in Genmo&rsquo;s own comparison, from 93.1% on Close-v1 down to 34.6% on Pick-and-Place-NextTo-v2.</p>
+          <p>Real-time control runs on one NVIDIA B200.</p>
+          <div class="sources"><a href="https://www.marktechpost.com/2026/12/15/genmo-mochi-2-world-model-robot-control/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Dec 17)</span></div>
+        </article>
 
         <article class="story" id="birddreams">
           <span class="when">2026-11-16</span>
@@ -374,16 +399,16 @@
           <div class="sources"><a href="https://www.marktechpost.com/2026/11/10/ifm-pan-2-open-world-model/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Nov 12)</span></div>
         </article>
 
-        <article class="story" id="gr00t-2">
-          <span class="when">2026-11-10</span>
-          <h4><a href="https://research.nvidia.com/labs/gear/gr00t-2/">NVIDIA&rsquo;s GR00T 2 world-action model goes from 40% zero-shot to 95% on unseen tasks after five demonstrations and a 30-minute fine-tune</a></h4>
-          <p><strong>GR00T 2</strong> is one diffusion transformer that denoises future video and robot actions together, with small per-robot heads, which lets it learn from human video; it runs on parallel grippers, dexterous hands and humanoids. On 50 tasks never seen on the target robot it succeeds 40% of the time zero-shot, and five demonstrations per task (under three minutes of robot data) plus a 30-minute fine-tune on one RTX 5090 raise that to 95%.</p>
-          <p>A smaller GR00T 2 Turbo runs on the Unitree G1&rsquo;s own Jetson Thor at 124 ms per prediction. Every figure is NVIDIA&rsquo;s, and the code is listed for December.</p>
-          <div class="sources"><a href="https://research.nvidia.com/labs/gear/gr00t-2/">NVIDIA Research</a> &middot; <span class="via">via TLDR AI (Nov 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (19)</summary>
+          <summary>Earlier in this section (20)</summary>
+
+          <article class="story" id="gr00t-2">
+            <span class="when">2026-11-10</span>
+            <h4><a href="https://research.nvidia.com/labs/gear/gr00t-2/">NVIDIA&rsquo;s GR00T 2 world-action model goes from 40% zero-shot to 95% on unseen tasks after five demonstrations and a 30-minute fine-tune</a></h4>
+            <p><strong>GR00T 2</strong> is one diffusion transformer that denoises future video and robot actions together, with small per-robot heads, which lets it learn from human video; it runs on parallel grippers, dexterous hands and humanoids. On 50 tasks never seen on the target robot it succeeds 40% of the time zero-shot, and five demonstrations per task (under three minutes of robot data) plus a 30-minute fine-tune on one RTX 5090 raise that to 95%.</p>
+            <p>A smaller GR00T 2 Turbo runs on the Unitree G1&rsquo;s own Jetson Thor at 124 ms per prediction. Every figure is NVIDIA&rsquo;s, and the code is listed for December.</p>
+            <div class="sources"><a href="https://research.nvidia.com/labs/gear/gr00t-2/">NVIDIA Research</a> &middot; <span class="via">via TLDR AI (Nov 10)</span></div>
+          </article>
 
           <article class="story" id="cosmos-3-interactive-world-models">
             <span class="when">2026-11-06</span>
@@ -792,7 +817,10 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-16</span><span class="label"><a href="#dexreach">DexReach certifies whole-body grasps on the GPU and completes up to 182% more transfers</a></span></li>
+        <li><span class="date">2026-12-16</span><span class="label"><a href="#pi1">Physical Intelligence&rsquo;s &pi;1 works for nearly 7 minutes per task, up from 39 seconds, and transfers zero-shot to unseen robots</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#openpilot-1-0">openpilot 1.0 stops for red lights and slows for curves by default, with a driving model trained inside a world model</a></span></li>
+        <li><span class="date">2026-12-15</span><span class="label"><a href="#mochi-2">Genmo&rsquo;s Mochi 2, a 45B sparse world model, controls robots zero-shot at 59.6% on MolmoSpaces</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#niantic-vega">Niantic Spatial&rsquo;s Vega turns photos and video into 3D maps robots can navigate, locating a photo to within 17 cm</a></span></li>
         <li><span class="date">2026-12-01</span><span class="label"><a href="#omnivta">OmniVTA pairs a visuo-tactile world model with a 60 Hz tactile reflex, trained on 21,879 contact-rich trajectories</a></span></li>
         <li><span class="date">2026-11-20</span><span class="label"><a href="#pi4-4d-reconstruction">Shanghai AI Lab&rsquo;s &pi;&#8308; recovers 4D geometry and motion from uncalibrated video in one pass</a></span></li>

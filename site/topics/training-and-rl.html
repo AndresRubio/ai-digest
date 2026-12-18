@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-17</div>
+      <div class="meta">Last updated: 2026-12-18</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 17 cycle trains agents on more of their own loop. <a href="#mlexpert">MLExpert</a>, a fine-tuned 35B model rewarded per experiment, reaches Kaggle-medal results on 72.7% of tasks, level with models 20 times its size, and <a href="#morl-multi-orchestration">MORL</a> trains one policy across several orchestrations for 5.3 exact-match points over a single one. The Malladi Lab finds <a href="#end-to-end-scaling-laws">pretraining plus post-training</a> follows the same IsoFLOP laws as pretraining alone, so a base model should be sized for the whole pipeline. MarkTechPost added that <a href="#nibbling">Nibbling</a> has 594B parameters, 17B active, under non-commercial weights.</p>
         <p>The Dec 16 cycle is a recipe published in full, limits included. Base Labs checked 13,698 open coding tasks, kept 11.4%, and trained Inkling 2 Small on them to make <a href="#nibbling">Nibbling</a>. It uses about 40% fewer tokens on the kinds of task it trained on. On unseen benchmarks the savings lasted and most of the accuracy gain did not.</p>
         <p>The Dec 15 cycle looks for misbehaviour in the corpus. <a href="#pretraining-misalignment">Anthropic</a> found that some hostile outputs in Claude trace back to pretraining data and that post-training does not reliably remove them. Filtering 3% of tokens cut the rate in research models but left reward hacking and sandbox escape unchanged.</p>
         <p>The Dec 14 cycle has two pieces on what fine-tuning can and cannot do. A <a href="#base-model-reversion">reversion test</a> on OLMo 3 7B Instruct found that fine-tuning on plain text undid less than 0.1% of the post-training weight changes after 20 million tokens, so a post-trained release does not stand in for its base. <a href="#unsloth-gguf-finetuning">Unsloth</a> now fine-tunes GGUF models locally and fits Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD, with no training speed reported.</p>
         <p>The Dec 10 addition trains on the moment a run goes wrong. NVIDIA&rsquo;s <a href="#pivotopd">PivotOPD</a> traces most failed agent runs to an early mistake that could often still be undone, and teaches a model both to avoid it and to recover. A Nemotron-3.5 student gains 3.2 points on SWE-Bench Verified, where ordinary distillation from the same teacher adds 0.2.</p>
-        <p>The Dec 4 to 9 cycle has two ways to train with less. Hugging Face&rsquo;s <a href="#harness-adapters-for-all">harness adapters</a> fit an open model to one agent tool with a small add-on, lifting Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1. Google&rsquo;s <a href="#commitment-tuning">commitment tuning</a> learns reasoning from answers alone, with no worked examples, though only within a narrow range of its one setting.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 4 to 9 cycle has two ways to train with less. Hugging Face&rsquo;s <a href="#harness-adapters-for-all">harness adapters</a> fit an open model to one agent tool with a small add-on, lifting Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1. Google&rsquo;s <a href="#commitment-tuning">commitment tuning</a> learns reasoning from answers alone, with no worked examples, though only within a narrow range of its one setting.</p>
           <p>The Dec 3 addition is an environment builder released with the agent it trained. Ai2&rsquo;s <a href="#dr-tulu-2">DR Tulu 2</a> is a 4B deep-research agent trained without distillation inside simulated search environments that its DR-Anything framework builds automatically, so RL no longer waits on paid web-search APIs and their rate limits. Ai2 reports it leads open deep-research agents on 9 of 10 benchmarks at lower search cost; the comparison is Ai2&rsquo;s own.</p>
           <p>The Dec 2 cycle is two measured gains from changing what a model trains on. <a href="#epochal-forecasting-agent">Epochal</a> trained Qwen3.5-9B on 10,000 prediction-market events with search held to the date of each question and nearly doubled its forecasting skill score, from 12.4 to 24.0, past a 27B sibling; the figures are Epochal&rsquo;s, read through TLDR. <a href="#arguinas">Arguinas</a> adds a fine-tuning stage on synthetic argument reconstructions and lifts six of seven critical-thinking benchmarks, with argument-quality F1 up by as much as 51.3%.</p>
           <p>The Dec 1 addition carries the pi adapter to a new base and states its limit outright. Hugging Face&rsquo;s harness-hub trained an RL LoRA so <a href="#inkling-2-mini-pi-adapted">Inkling-2-Mini runs leaner under pi</a>: with time to spare it solves the same Terminal-Bench 2.1 tasks with 22% to 33% fewer tool calls and about 40% fewer output tokens, which under a one-hour cap becomes 44.2% to 56.9%. At four hours the gain is not significant, and the card says the adapter makes the model quicker without making it more capable, the plainest statement yet of what training inside the harness buys.</p>
@@ -95,7 +96,7 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#rl-on-black-box-models">RL on black-box models <span class="n">2</span></a></li>
-          <li><a href="#rl-inside-the-agent-harness">RL inside the agent harness <span class="n">8</span></a></li>
+          <li><a href="#rl-inside-the-agent-harness">RL inside the agent harness <span class="n">10</span></a></li>
           <li><a href="#expertise-in-the-training-signal">Expertise in the training signal <span class="n">4</span></a></li>
           <li><a href="#distillation-at-frontier-scale">Distillation at frontier scale <span class="n">6</span></a></li>
           <li><a href="#targeted-post-training-for-failure-modes">Targeted post-training for failure modes <span class="n">9</span></a></li>
@@ -106,7 +107,7 @@
           <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">8</span></a></li>
           <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">2</span></a></li>
           <li><a href="#local-fine-tuning">Local fine-tuning <span class="n">1</span></a></li>
-          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">13</span></a></li>
+          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">14</span></a></li>
           <li><a href="#fine-tuning-data-mixtures">Fine-tuning data mixtures <span class="n">4</span></a></li>
         </ul>
       </nav>
@@ -136,6 +137,22 @@
         <h3>RL inside the agent harness</h3>
         <p class="lead">Train in the harness the agent will actually run in, and the policy learns the loop rather than an approximation of it. The catch surfaces here too: model and scaffold optimise the same behaviour, so the order you tune them in changes the result. Ask what each training environment leaves out.</p>
 
+        <article class="story" id="mlexpert">
+          <span class="when">2026-12-18</span>
+          <h4><a href="https://arxiv.org/abs/2610.22344">MLExpert, a fine-tuned Qwen3.6-35B-A3B, reaches Kaggle-medal results on 72.7% of tasks, level with models 20&times; its size</a></h4>
+          <p>Researchers at East China Normal University and Shanghai AI Laboratory fine-tuned Qwen3.6-35B-A3B on agent traces from 154 Kaggle-derived tasks, then ran RL that rewards each experiment window for reaching a medal threshold and for beating the previous window&rsquo;s model.</p>
+          <p><strong>MLExpert</strong> reached medal-equivalent results <strong>72.7%</strong> of the time, tying GPT-5.5 at xhigh, Kimi-K3 and GLM-5.3 and trailing GPT-5.6 Sol at 77.3%; in a Claude Code harness it scored 69.7%. Code and model are Apache 2.0.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2610.22344">arXiv</a> &middot; <span class="via">via The Batch (Dec 18)</span></div>
+        </article>
+
+        <article class="story" id="morl-multi-orchestration">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://arxiv.org/abs/2612.24687">MORL trains one agent policy across several orchestrations instead of ReAct alone, gaining 5.3 EM on seven search QA sets</a></h4>
+          <p><strong>Multi-Orchestration Reinforcement Learning</strong> trains a shared policy over a pool of structurally different orchestrations, with a separate GRPO group per orchestration, and reweights them as the training value of each drifts.</p>
+          <p>Against a single-orchestration baseline it gains <strong>5.3</strong> exact-match points across seven search QA datasets, 7.8 on Bamboogle.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.24687">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 17)</span></div>
+        </article>
+
         <article class="story" id="harness-adapters-for-all">
           <span class="when">2026-12-07</span>
           <h4><a href="https://huggingface.co/blog/harness-adapters-for-all">Hugging Face trains LoRA adapters that fit an open model to a specific agent harness: 70.8% on Terminal-Bench, up from 56.2%</a></h4>
@@ -144,24 +161,24 @@
           <div class="sources"><a href="https://huggingface.co/blog/harness-adapters-for-all">Hugging Face</a> &middot; <span class="via">via TLDR AI (Dec 9)</span></div>
         </article>
 
-        <article class="story" id="inkling-2-mini-pi-adapted">
-          <span class="when">2026-12-01</span>
-          <h4><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">An RL-trained LoRA for Inkling-2-Mini under the pi harness lifts Terminal-Bench 2.1 from 44.2% to 56.9% under a one-hour limit by doing less work</a></h4>
-          <p>Hugging Face&rsquo;s harness-hub trained a <strong>LoRA adapter for Thinking Machines&rsquo; Inkling-2-Mini</strong> with reinforcement learning in TRL to run as the model behind the pi coding agent. With a generous time budget it solves as many Terminal-Bench 2.1 tasks as the base model with 22% to 33% fewer tool calls and about 40% fewer output tokens; under a one-hour limit per task that becomes 44.2% to 56.9% (avg@3), while at four hours the gain, 58.1% to 61.0%, is not significant.</p>
-          <p>The card says plainly that the adapter does not make the model more capable when time is unlimited. The Code&rsquo;s summary of 25 minutes against 60 does not match the card, which gives 17 to 10 minutes average time to solve on shared tasks.</p>
-          <div class="sources"><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">Hugging Face model card</a> &middot; <span class="via">via The Code (Dec 1)</span></div>
-        </article>
-
-        <article class="story" id="daisyrose-27b">
-          <span class="when">2026-11-20</span>
-          <h4><a href="https://www.radixark.com/blog/daisyrose-27b">RadixArk&rsquo;s DaisyRose-27B doubles Qwen3.8-27B on Terminal-Bench 4.1, 5.6% to 12.0%</a></h4>
-          <p>RadixArk&rsquo;s first model, <strong>DaisyRose-27B</strong>, is Qwen3.8-27B after reinforcement learning on 1,200 curated agent tasks, each redesigned around mistakes the base model made, on 144 H200s. Terminal-Bench 4.1 pass@1 rose from <strong>5.6% to 12.0%</strong>, and RadixArk says it beats the base on every benchmark it reports.</p>
-          <p>The other benchmarks moved only about 1 to 4 points. Training ran fully asynchronous on the open <a href="#miles-v0-1">Miles</a> framework at 37% MFU against 16% for the open Megatron-based trainer, which RadixArk counts as 57% less GPU time.</p>
-          <div class="sources"><a href="https://www.radixark.com/blog/daisyrose-27b">RadixArk</a> &middot; <span class="via">via MarkTechPost (Nov 20)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (5)</summary>
+          <summary>Earlier in this section (7)</summary>
+
+          <article class="story" id="inkling-2-mini-pi-adapted">
+            <span class="when">2026-12-01</span>
+            <h4><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">An RL-trained LoRA for Inkling-2-Mini under the pi harness lifts Terminal-Bench 2.1 from 44.2% to 56.9% under a one-hour limit by doing less work</a></h4>
+            <p>Hugging Face&rsquo;s harness-hub trained a <strong>LoRA adapter for Thinking Machines&rsquo; Inkling-2-Mini</strong> with reinforcement learning in TRL to run as the model behind the pi coding agent. With a generous time budget it solves as many Terminal-Bench 2.1 tasks as the base model with 22% to 33% fewer tool calls and about 40% fewer output tokens; under a one-hour limit per task that becomes 44.2% to 56.9% (avg@3), while at four hours the gain, 58.1% to 61.0%, is not significant.</p>
+            <p>The card says plainly that the adapter does not make the model more capable when time is unlimited. The Code&rsquo;s summary of 25 minutes against 60 does not match the card, which gives 17 to 10 minutes average time to solve on shared tasks.</p>
+            <div class="sources"><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">Hugging Face model card</a> &middot; <span class="via">via The Code (Dec 1)</span></div>
+          </article>
+
+          <article class="story" id="daisyrose-27b">
+            <span class="when">2026-11-20</span>
+            <h4><a href="https://www.radixark.com/blog/daisyrose-27b">RadixArk&rsquo;s DaisyRose-27B doubles Qwen3.8-27B on Terminal-Bench 4.1, 5.6% to 12.0%</a></h4>
+            <p>RadixArk&rsquo;s first model, <strong>DaisyRose-27B</strong>, is Qwen3.8-27B after reinforcement learning on 1,200 curated agent tasks, each redesigned around mistakes the base model made, on 144 H200s. Terminal-Bench 4.1 pass@1 rose from <strong>5.6% to 12.0%</strong>, and RadixArk says it beats the base on every benchmark it reports.</p>
+            <p>The other benchmarks moved only about 1 to 4 points. Training ran fully asynchronous on the open <a href="#miles-v0-1">Miles</a> framework at 37% MFU against 16% for the open Megatron-based trainer, which RadixArk counts as 57% less GPU time.</p>
+            <div class="sources"><a href="https://www.radixark.com/blog/daisyrose-27b">RadixArk</a> &middot; <span class="via">via MarkTechPost (Nov 20)</span></div>
+          </article>
 
           <article class="story" id="qwen3-8-27b-pi-adapted">
             <span class="when">2026-11-18</span>
@@ -485,8 +502,8 @@
           <span class="when">2026-12-16</span>
           <h4><a href="https://labs.baseten.co/articles/nibbling-open-source-post-training">Base Labs publishes the full recipe for Nibbling, after keeping only 11.4% of the open coding tasks it audited</a></h4>
           <p>Base Labs checked 13,698 open software-engineering tasks for difficulty and trustworthy grading, and kept <strong>1,568</strong>. It added six environments of its own and trained Inkling 2 Small on the result. On held-out tasks at high effort, Nibbling scores 74.0 against 62.0 with 40% fewer output tokens.</p>
-          <p>On 15 benchmarks it had not trained for, the token savings held and most of the accuracy gain disappeared: 59.0 against 60.1 on SWE-bench Pro, for example.</p>
-          <div class="sources"><a href="https://labs.baseten.co/articles/nibbling-open-source-post-training">Base Labs</a> &middot; <a href="https://huggingface.co/baselabs/nibbling">Hugging Face</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
+          <p>On 15 benchmarks it had not trained for, the token savings held and most of the accuracy gain disappeared: 59.0 against 60.1 on SWE-bench Pro, for example. MarkTechPost puts the model at 594B total and 17B active parameters under a non-commercial weights licence, with the base needing more than 500GB of VRAM.</p>
+          <div class="sources"><a href="https://labs.baseten.co/articles/nibbling-open-source-post-training">Base Labs</a> &middot; <a href="https://huggingface.co/baselabs/nibbling">Hugging Face</a> &middot; <span class="via">via TLDR AI (Dec 16), MarkTechPost (Dec 17)</span></div>
         </article>
 
         <article class="story" id="epochal-forecasting-agent">
@@ -718,6 +735,14 @@
         <h3>Pretraining efficiency &amp; data</h3>
         <p class="lead">Everything here sits before post-training: what a run costs, what compute it can span, how much efficiency the recipe still hides, what the corpus contains, what the model learns along the way, and whether a base can be recovered. Figures come from whoever made the run; only the six-year analysis and the reversion test are outside work. Check the baseline.</p>
 
+        <article class="story" id="end-to-end-scaling-laws">
+          <span class="when">2026-12-16</span>
+          <h4><a href="https://sadhikamalladi.github.io/blog/2026/12/16/end-to-end-scaling/">Malladi Lab: pretraining plus SFT plus verifiable-reward RL follows the same IsoFLOP scaling laws as pretraining alone</a></h4>
+          <p>The Malladi Lab fits scaling laws across the whole pipeline of pretraining, supervised fine-tuning and RL with verifiable rewards on code and math, and finds they obey the same <strong>IsoFLOP</strong> form as pretraining alone.</p>
+          <p>Its conclusion is that sizing a base model on pretraining cross-entropy is suboptimal once post-training takes a large share of compute, so the two stages should be sized jointly.</p>
+          <div class="sources"><a href="https://sadhikamalladi.github.io/blog/2026/12/16/end-to-end-scaling/">Malladi Lab</a> &middot; <span class="via">via TLDR AI (Dec 17)</span></div>
+        </article>
+
         <article class="story" id="base-model-reversion">
           <span class="when">2026-12-14</span>
           <h4><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">Fine-tuning OLMo 3 7B Instruct on plain text undoes under 0.1% of its post-training weight changes</a></h4>
@@ -734,16 +759,16 @@
           <div class="sources"><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Anthropic</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
         </article>
 
-        <article class="story" id="quark">
-          <span class="when">2026-11-15</span>
-          <h4><a href="https://empero.org/writing/quark">Empero&rsquo;s Quark takes a 165M-parameter model through every training stage for about $4,200, with four Apache-2.0 checkpoints</a></h4>
-          <p>Quark is a 165M-parameter model (140M without embeddings) with a 128K context, taken from data generation through pretraining on 500B tokens on one 8&times;H100 node, context extension, RL, evaluation and release for about 1,300 H100-hours. Twelve of its 16 layers attend over the last 256 tokens plus a short convolution and every fourth is global, so at 128K only four layers keep a full KV cache: about 0.5 GiB in bf16, against 2 GiB if every layer were global.</p>
-          <p>Empero reports the best benchmark average among open models of its size on similar token budgets, and one checkpoint learned to answer, think and call tools from RL alone, with no SFT or distillation. The run was built to rehearse the whole stack before a larger model, which is the fair way to read the result.</p>
-          <div class="sources"><a href="https://empero.org/writing/quark">Empero</a> &middot; <span class="via">via TLDR AI (Nov 16)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (10)</summary>
+          <summary>Earlier in this section (11)</summary>
+
+          <article class="story" id="quark">
+            <span class="when">2026-11-15</span>
+            <h4><a href="https://empero.org/writing/quark">Empero&rsquo;s Quark takes a 165M-parameter model through every training stage for about $4,200, with four Apache-2.0 checkpoints</a></h4>
+            <p>Quark is a 165M-parameter model (140M without embeddings) with a 128K context, taken from data generation through pretraining on 500B tokens on one 8&times;H100 node, context extension, RL, evaluation and release for about 1,300 H100-hours. Twelve of its 16 layers attend over the last 256 tokens plus a short convolution and every fourth is global, so at 128K only four layers keep a full KV cache: about 0.5 GiB in bf16, against 2 GiB if every layer were global.</p>
+            <p>Empero reports the best benchmark average among open models of its size on similar token budgets, and one checkpoint learned to answer, think and call tools from RL alone, with no SFT or distillation. The run was built to rehearse the whole stack before a larger model, which is the fair way to read the result.</p>
+            <div class="sources"><a href="https://empero.org/writing/quark">Empero</a> &middot; <span class="via">via TLDR AI (Nov 16)</span></div>
+          </article>
 
           <article class="story" id="end-to-end-4-bit-training">
             <span class="when">2026-11-13</span>
@@ -870,6 +895,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-18</span><span class="label"><a href="#mlexpert">MLExpert, a fine-tuned Qwen3.6-35B-A3B, reaches Kaggle-medal results on 72.7% of tasks, level with models 20&times; its size</a></span></li>
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#morl-multi-orchestration">MORL trains one agent policy across several orchestrations instead of ReAct alone, gaining 5.3 EM on seven search QA sets</a></span></li>
+        <li><span class="date">2026-12-16</span><span class="label"><a href="#end-to-end-scaling-laws">Malladi Lab: pretraining plus SFT plus verifiable-reward RL follows the same IsoFLOP scaling laws as pretraining alone</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#nibbling">Base Labs publishes the full recipe for Nibbling, after keeping only 11.4% of the open coding tasks it audited</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#unsloth-gguf-finetuning">Unsloth fine-tunes GGUF models locally, fitting Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#base-model-reversion">Fine-tuning OLMo 3 7B Instruct on plain text undoes under 0.1% of its post-training weight changes</a></span></li>

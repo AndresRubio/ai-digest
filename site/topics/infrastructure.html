@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-17</div>
+      <div class="meta">Last updated: 2026-12-18</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 17 cycle is plumbing for models that hear and speak. <a href="#sglang-omni">SGLang-Omni</a> serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends, and Hugging Face&rsquo;s <a href="#tokenizers-1-0">tokenizers 1.0</a> runs up to 50 times faster while matching old token IDs 99.99% of the time. At the small end, Loyal fits a <a href="#loyal-27b-apple-watch">27B model into 6GB</a> with near-ternary weights and runs it on an Apple Watch, with no accuracy comparison against the full model.</p>
         <p>The Dec 16 cycle removes work that used to sit between a model and its user. <a href="#infergen">InferGen</a> compiles an ordinary PyTorch model for vLLM or SGLang without hand-written support, and averages the same speed as native vLLM. Hugging Face&rsquo;s <a href="#diffusers-js">Diffusers.js</a> runs image, video and music models in the browser at about PyTorch&rsquo;s speed on a Mac. OpenRouter&rsquo;s <a href="#openrouter-decisions-api-v1">Decisions API v1</a> judges a document and extracts its fields in one call.</p>
         <p>The Dec 15 cycle strips one stack bare and adds a layer to another. <a href="#llm-asm">llm.asm</a> runs Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second by its author&rsquo;s measurements. Claude Enterprise gets <a href="#claude-enterprise-auto-router">Auto</a>, a router that picks the model from the first message. Anthropic says it is roughly cost neutral, which is a more modest claim than routers usually make; Perplexity&rsquo;s <a href="agents.html#collaboration-beats-routing">test of two others</a> found them dearer than the strong model alone.</p>
         <p>The Dec 13 cycle moves the KV cache off the GPU. MiniMax&rsquo;s <a href="#minimax-mflashkv">MFlashKV</a> keeps MiniMax-M4&rsquo;s cache on NVMe SSDs and reaches 99.3% of all-HBM throughput on 768 replayed agent sessions by fetching each layer&rsquo;s blocks two layers early. The condition is the interesting part: the model has to be co-trained for it, so this is a model-and-engine pair rather than a drop-in cache for any open model.</p>
         <p>The Dec 11 cycle puts a meter on a query. OpenAI says a typical <a href="#openai-query-footprint">ChatGPT or Codex request</a> uses 0.33 watt-hours, while long coding jobs pull the average to 2.9. Training and API traffic are left out. Separately, <a href="#tinker-serving">Tinker Serving</a> lets a team put a fine-tuned open model into production where it was trained.</p>
-        <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
           <p>Two entries are about trust in the serving layer. <a href="#qwen4-nondeterminism">Qwen4 at temperature 0</a> stops repeating itself past token 2,052 on vLLM, which undercuts any eval that assumes it does, and a <a href="#verified-zdr-inference">proposal for verified zero retention</a> answers November&rsquo;s providers caught keeping prompts. The <a href="#gemini-mid-conversation-instructions">Gemini API</a> now takes new instructions mid-session without dropping the cache.</p>
           <p>The Dec 3 addition moves a closed frontier model into the customer&rsquo;s building. Through AWS AI Factories, <a href="#claude-on-premises-aws-ai-factories">Claude runs on-premises</a> for the first time: the customer provides space and power, AWS runs the hardware, requests go through the usual Bedrock API, and AWS says its Nitro v7 chip keeps Amazon and Anthropic staff away from the data. It takes a slot that open weights held alone for regulated buyers, at the price of a three-to-six-month install and per-site pricing.</p>
           <p>The Dec 2 cycle prices three layers of the stack. <a href="#rightnow-mini">RightNow Mini</a> gets 2.83x single-stream throughput from unchanged Inkling 2 Mini weights by drafting tokens with a helper model, and a deep mode that votes over up to 32 attempts lifts SWE-bench Verified from 75 to 92 of 100. <a href="#doordash-search-grounding">DoorDash</a> took search grounding from $7.90 to $0.11 per 1,000 queries by moving search out of the model provider and caching it behind an MCP gateway, with accuracy slightly up. At the far end, Nvidia&rsquo;s <a href="#nvidia-kyber-galaxy">Kyber Galaxy</a> puts 72 Rubin GPUs in a box sized for a SpaceX launch next year, with no power or cost figures yet.</p>
@@ -125,10 +126,10 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#long-context-serving">Long-context serving <span class="n">12</span></a></li>
-          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">27</span></a></li>
+          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">28</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">5</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
-          <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">11</span></a></li>
+          <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">12</span></a></li>
           <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">4</span></a></li>
           <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">37</span></a></li>
           <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">13</span></a></li>
@@ -137,7 +138,7 @@
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
           <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">31</span></a></li>
           <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">8</span></a></li>
-          <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">1</span></a></li>
+          <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">2</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
         </ul>
       </nav>
@@ -249,6 +250,14 @@
         <h3>Quantization &amp; on-device inference</h3>
         <p class="lead">Local inference is a memory-residency problem before it is a compute one. These entries move the same constraint three ways &mdash; fewer bits per value, fewer weights resident at once, more memory in the machine &mdash; and each is paid for in tokens per second. Note which hardware every rate was measured on.</p>
 
+        <article class="story" id="loyal-27b-apple-watch">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://loyal.ai/6gb">Loyal squeezes a 27B model from 54GB to 6GB with near-ternary weights and runs it on an Apple Watch</a></h4>
+          <p>Loyal, which builds a private on-device assistant, stored nearly every weight of a <strong>27B</strong> model as one of three values, shrinking it from about 54GB to <strong>6GB</strong>. Its founder loaded it onto an Apple Watch, where it answers questions locally.</p>
+          <p>The weights are open. The Code reports only the demo; no accuracy comparison against the full-precision model is given.</p>
+          <div class="sources"><a href="https://loyal.ai/6gb">Loyal</a> &middot; <span class="via">via The Code (Dec 17)</span></div>
+        </article>
+
         <article class="story" id="llm-asm">
           <span class="when">2026-12-15</span>
           <h4><a href="https://github.com/alesha-pro/llm.asm">llm.asm boots Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second</a></h4>
@@ -264,16 +273,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.26157">arXiv</a> &middot; <span class="via">via AlphaSignal (Dec 6)</span></div>
         </article>
 
-        <article class="story" id="sglang-paged-experts">
-          <span class="when">2026-12-02</span>
-          <h4><a href="https://alphasignal.ai/news/sglang-runs-a-167gb-deepseek-model-on-a-16gb-consumer-gpu">SGLang&rsquo;s Paged Experts runs a 167GB DeepSeek model on a 16GB consumer GPU at 13 tokens per second</a></h4>
-          <p><strong>Paged Experts</strong> treats GPU memory as a cache for a mixture-of-experts model, keeping busy experts on the card and fetching the rest from RAM or SSD. DeepSeek-V4-Flash, 167GB, reaches <strong>13 tokens per second on a 16GB RTX 5070 Ti</strong> with 62GB of RAM; Qwen3-Next-80B reaches 116.</p>
-          <p>It works because few experts are used at a time: only 0.8% of expert lookups miss a well-sized cache. It ships in SGLang v1.0.0 behind <code>--enable-paged-experts</code>, for one GPU.</p>
-          <div class="sources"><a href="https://alphasignal.ai/news/sglang-runs-a-167gb-deepseek-model-on-a-16gb-consumer-gpu">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 4)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (24)</summary>
+          <summary>Earlier in this section (25)</summary>
+
+          <article class="story" id="sglang-paged-experts">
+            <span class="when">2026-12-02</span>
+            <h4><a href="https://alphasignal.ai/news/sglang-runs-a-167gb-deepseek-model-on-a-16gb-consumer-gpu">SGLang&rsquo;s Paged Experts runs a 167GB DeepSeek model on a 16GB consumer GPU at 13 tokens per second</a></h4>
+            <p><strong>Paged Experts</strong> treats GPU memory as a cache for a mixture-of-experts model, keeping busy experts on the card and fetching the rest from RAM or SSD. DeepSeek-V4-Flash, 167GB, reaches <strong>13 tokens per second on a 16GB RTX 5070 Ti</strong> with 62GB of RAM; Qwen3-Next-80B reaches 116.</p>
+            <p>It works because few experts are used at a time: only 0.8% of expert lookups miss a well-sized cache. It ships in SGLang v1.0.0 behind <code>--enable-paged-experts</code>, for one GPU.</p>
+            <div class="sources"><a href="https://alphasignal.ai/news/sglang-runs-a-167gb-deepseek-model-on-a-16gb-consumer-gpu">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 4)</span></div>
+          </article>
 
           <article class="story" id="llama-cpp-1-0">
             <span class="when">2026-11-27</span>
@@ -626,6 +635,14 @@
         <h3>Serving across accelerators</h3>
         <p class="lead">Portability as its own serving problem: write a model once and run it on whatever accelerator is in the rack, not only the GPU its kernels were tuned for. Judge entries on the efficiency given up against the native path, and on which hardware that figure was measured.</p>
 
+        <article class="story" id="sglang-omni">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://sgl-project.github.io/sglang-omni/">SGLang-Omni serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends</a></h4>
+          <p><strong>SGLang-Omni</strong> is a model server from the SGLang project that transcribes audio, generates speech and serves models taking audio, images and video, all through OpenAI-compatible APIs, and streams transcripts and speech as they are produced.</p>
+          <p>It runs on CUDA, Apple Silicon, Ascend NPU, Intel XPU, Intel CPU and MUSA, though which models run where varies by platform.</p>
+          <div class="sources"><a href="https://sgl-project.github.io/sglang-omni/">SGLang-Omni docs</a> &middot; <span class="via">via TLDR AI (Dec 17)</span></div>
+        </article>
+
         <article class="story" id="infergen">
           <span class="when">2026-12-11</span>
           <h4><a href="https://arxiv.org/abs/2612.18018">InferGen compiles an unmodified PyTorch model to run on vLLM, SGLang or Transformers in under 30 seconds</a></h4>
@@ -642,16 +659,16 @@
           <div class="sources"><a href="https://vllm.ai/blog/2026-11-24-vllm-gr-announcement">vLLM blog</a> &middot; <a href="https://github.com/vllm-project/vllm-gr">GitHub</a> &middot; <span class="via">via TLDR AI (Nov 25)</span></div>
         </article>
 
-        <article class="story" id="cerebras-disaggregated-inference">
-          <span class="when">2026-11-18</span>
-          <h4><a href="https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference">Cerebras puts prefill on GPUs and decode on its own systems for 5&times; more tokens per megawatt</a></h4>
-          <p>Cerebras launched <strong>disaggregated inference</strong>: GPUs process the prompt (prefill) and Cerebras systems generate the output (decode), which the company says yields <strong>five times more tokens per megawatt</strong> at its usual decode speed. Partners can run the same split in their own datacenters; the blog calls it in production while TLDR describes early access that is being widened.</p>
-          <p>The 5&times; comes with no stated baseline hardware or model.</p>
-          <div class="sources"><a href="https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference">Cerebras</a> &middot; <span class="via">via TLDR AI (Nov 18)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="cerebras-disaggregated-inference">
+            <span class="when">2026-11-18</span>
+            <h4><a href="https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference">Cerebras puts prefill on GPUs and decode on its own systems for 5&times; more tokens per megawatt</a></h4>
+            <p>Cerebras launched <strong>disaggregated inference</strong>: GPUs process the prompt (prefill) and Cerebras systems generate the output (decode), which the company says yields <strong>five times more tokens per megawatt</strong> at its usual decode speed. Partners can run the same split in their own datacenters; the blog calls it in production while TLDR describes early access that is being widened.</p>
+            <p>The 5&times; comes with no stated baseline hardware or model.</p>
+            <div class="sources"><a href="https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference">Cerebras</a> &middot; <span class="via">via TLDR AI (Nov 18)</span></div>
+          </article>
 
           <article class="story" id="helion-compile-time-heuristics">
             <span class="when">2026-11-13</span>
@@ -1697,6 +1714,14 @@
         <h3>Tokenization throughput</h3>
         <p class="lead">One stage sits upstream of everything else on this page: turning text into tokens. It is easy to leave un-optimised because it never appears on an inference invoice, and easy to misread, because a throughput figure for it is quoted per machine rather than per core.</p>
 
+        <article class="story" id="tokenizers-1-0">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://huggingface.co/blog/tokenizers-v1-release">Hugging Face tokenizers 1.0 runs up to 50&times; faster and matches previous token IDs in 99.99% of cases</a></h4>
+          <p>Hugging Face&rsquo;s <strong>tokenizers</strong> library reached <strong>v1.0.0</strong>, up to 50&times; faster than its last stable release, with Python, Rust and JavaScript bindings and a new WebAssembly build that runs in the browser.</p>
+          <p>It produces the same token IDs as before in <strong>99.99%</strong> of cases, so the remaining 0.01% is worth checking before an upgrade touches a training or eval pipeline.</p>
+          <div class="sources"><a href="https://huggingface.co/blog/tokenizers-v1-release">Hugging Face</a> &middot; <span class="via">via TLDR AI (Dec 17)</span></div>
+        </article>
+
         <article class="story unlinked" id="gigatoken">
           <span class="when">2026-07-25</span>
           <h4>GigaToken, a Rust BPE tokenizer, encodes at 24.53 GB/s on a 144-core EPYC</h4>
@@ -1721,6 +1746,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#loyal-27b-apple-watch">Loyal squeezes a 27B model from 54GB to 6GB with near-ternary weights and runs it on an Apple Watch</a></span></li>
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#tokenizers-1-0">Hugging Face tokenizers 1.0 runs up to 50&times; faster and matches previous token IDs in 99.99% of cases</a></span></li>
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#sglang-omni">SGLang-Omni serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#openrouter-decisions-api-v1">OpenRouter&rsquo;s Decisions API v1 judges a document and extracts its fields in one request across more than 50 models</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#diffusers-js">Hugging Face&rsquo;s Diffusers.js generates images, video and music in the browser at about the speed of PyTorch on a Mac</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#llm-asm">llm.asm boots Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second</a></span></li>

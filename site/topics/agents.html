@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-17</div>
+      <div class="meta">Last updated: 2026-12-18</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 17 cycle moves agent supervision to the phone. Nous Research&rsquo;s <a href="#hermes-mobile">Hermes Mobile</a> runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud so you can watch it work and approve its tool calls, and it arrives with a v1.0.5 release of 358 merged pull requests.</p>
         <p>The Dec 16 cycle asks what more agents buy. <a href="#anthropic-scaling-agents">Anthropic</a> had about 43,000 running at once in October, against 5,300 employees, and says larger teams mostly finish sooner. A <a href="#more-agents-more-echo">new paper</a> shows the opposite risk: each added agent repeats what everyone already knows, and with 17 of them accuracy fell to 10.2% until a side channel showed who knew what.</p>
         <p>Paradigm&rsquo;s <a href="#nanocode">Nanocode</a> treats the cloud agent as a database problem, with each session kept as one log that any worker can resume.</p>
         <p>The Dec 15 cycle is two labs putting an agent on the consumer&rsquo;s own screen. OpenAI&rsquo;s <a href="#skydive">Skydive</a> watches a live feed of a Mac and finishes desktop tasks in about 2 minutes where the older tool took 11, at similar accuracy. Google&rsquo;s <a href="#gemini-personal-agent">Gemini agent</a> is free in four countries and keeps mail, calendar and errands in one conversation. <a href="#claude-duet">Claude Duet</a>, the closest rival, now covers more than 150 countries with no waitlist, though not the EEA, UK or Switzerland.</p>
         <p>On cost, Perplexity found that a strong model <a href="#collaboration-beats-routing">handing subtasks to a cheap one</a> matches the strong model alone at 52% of the price, and beats two commercial routers given the same pair by about 12 points. Forcing more hand-offs can undo the gain.</p>
-        <p>The Dec 14 cycle keeps shrinking the harness. <a href="#schmid-single-bash-harness">Philipp Schmid</a> reports a coding agent with one Bash tool matching larger harnesses across about 350 tasks at roughly half the cost. Anthropic&rsquo;s <a href="#unhobbling-agent-harnesses">audit</a> gained two figures: a reviewer on every tool call raised cost about 89%, and Claude Code dropped more than 80% of its system prompt with no measurable loss. <a href="#claude-duet">Claude Duet</a> left research preview on December 10.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 14 cycle keeps shrinking the harness. <a href="#schmid-single-bash-harness">Philipp Schmid</a> reports a coding agent with one Bash tool matching larger harnesses across about 350 tasks at roughly half the cost. Anthropic&rsquo;s <a href="#unhobbling-agent-harnesses">audit</a> gained two figures: a reviewer on every tool call raised cost about 89%, and Claude Code dropped more than 80% of its system prompt with no measurable loss. <a href="#claude-duet">Claude Duet</a> left research preview on December 10.</p>
           <p>The Dec 13 cycle is a memory that can doubt itself. <a href="#wikitrace">WikiTrace</a> stores an agent&rsquo;s insights with the decisions and trace behind them, and rereads that history before trusting an insight that looks contradictory or came from a failed run. It reached 81.3% on PlanCraft against 73% for insights alone, and its authors counted regressions separately, which exposes memory making an agent worse in cases an average score hides.</p>
           <p>The Dec 11 cycle treats agents more like staff. Google&rsquo;s <a href="#gemini-minis">minis</a> are coworker agents with their own email address, a named human owner and no default access to anyone&rsquo;s files, and OpenAI&rsquo;s <a href="#openai-dots-plus">Dots</a> now have email addresses too.</p>
           <p>Two smaller pieces concern time and memory. <a href="#claude-async-tools">Async tools</a> let Claude do other work while a slow tool runs. Hugging Face&rsquo;s <a href="#recall-eval">recall-eval</a> checks whether a memory tool can find what happened in an old coding session, and keyword search alone misses the answer for a fifth to a third of questions.</p>
@@ -141,7 +142,7 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#agent-memory">Agent memory <span class="n">19</span></a></li>
-          <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">32</span></a></li>
+          <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">33</span></a></li>
           <li><a href="#the-agentic-harness">The agentic harness <span class="n">45</span></a></li>
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">20</span></a></li>
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">14</span></a></li>
@@ -314,6 +315,14 @@
         <h3>Frameworks &amp; infrastructure</h3>
         <p class="lead">MCP is the connective tissue, and the interesting servers are no longer wrappers somebody wrote but the canonical interface a platform or an artifact ships. Judge entries on where the dependency lands: aggregating across vendors is substitutable, a vendor aggregating its own catalogue makes the protocol the integration point and itself the only thing behind it.</p>
 
+        <article class="story" id="hermes-mobile">
+          <span class="when">2026-12-16</span>
+          <h4><a href="https://hermesagent.com/mobile">Hermes Mobile turns a phone into a remote control for a Hermes agent, as v1.0.5 rolls up 358 merged PRs</a></h4>
+          <p>Nous Research shipped <strong>Hermes Mobile</strong> on iOS and Android, free. It runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud, so you can watch it work, approve or reject tool calls, talk to it in voice mode, SSH into the host and manage scheduled routines. A running Hermes gateway is required.</p>
+          <p>Hermes Agent <strong>v1.0.5</strong> rolls up 358 merged pull requests across the CLI, desktop apps, Docker and Hermes Cloud.</p>
+          <div class="sources"><a href="https://hermesagent.com/mobile">Hermes</a> &middot; <a href="https://github.com/NousResearch/hermes-agent/releases">GitHub releases</a> &middot; <span class="via">via AlphaSignal (Dec 17), MarkTechPost (Dec 17)</span></div>
+        </article>
+
         <article class="story" id="workload-authorization-grant">
           <span class="when">2026-12-08</span>
           <h4><a href="https://claude.com/resources/articles/workload-authorization-grant">Workload Authorization Grant gives each agent its own short-lived credential, in an IETF draft from Anthropic, OpenAI, Okta and others</a></h4>
@@ -329,16 +338,16 @@
           <div class="sources"><a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare</a> &middot; <span class="via">via Unwind AI (Dec 7)</span></div>
         </article>
 
-        <article class="story" id="mcp-skills-tasks-elicitation">
-          <span class="when">2026-11-24</span>
-          <h4><a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">MCP gains Skills in public beta, with Tasks and Elicitation generally available and File Uploads to follow</a></h4>
-          <p>Anthropic extended the Model Context Protocol in four places. <strong>Skills over MCP</strong>, in public beta, lets a server ship workflow instructions beside its tools, loaded only when needed and updated server-side. <strong>Tasks</strong> and <strong>Elicitation</strong> are generally available: a server can run a long job in the background, and can pause mid-call to ask the user to confirm a costly or destructive action.</p>
-          <p>A File Uploads extension, which sends files to a server without passing them through the context window, is listed as coming soon. AlphaSignal reports that tool search cuts context use by more than 85% in multi-server setups, and that Skills are live for Pro, Max and Ultra plans. The specifications are open, but each client has to support an extension before a server can use it.</p>
-          <div class="sources"><a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Claude</a> &middot; <span class="via">via AlphaSignal (Nov 25)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (29)</summary>
+          <summary>Earlier in this section (30)</summary>
+
+          <article class="story" id="mcp-skills-tasks-elicitation">
+            <span class="when">2026-11-24</span>
+            <h4><a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">MCP gains Skills in public beta, with Tasks and Elicitation generally available and File Uploads to follow</a></h4>
+            <p>Anthropic extended the Model Context Protocol in four places. <strong>Skills over MCP</strong>, in public beta, lets a server ship workflow instructions beside its tools, loaded only when needed and updated server-side. <strong>Tasks</strong> and <strong>Elicitation</strong> are generally available: a server can run a long job in the background, and can pause mid-call to ask the user to confirm a costly or destructive action.</p>
+            <p>A File Uploads extension, which sends files to a server without passing them through the context window, is listed as coming soon. AlphaSignal reports that tool search cuts context use by more than 85% in multi-server setups, and that Skills are live for Pro, Max and Ultra plans. The specifications are open, but each client has to support an extension before a server can use it.</p>
+            <div class="sources"><a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">Claude</a> &middot; <span class="via">via AlphaSignal (Nov 25)</span></div>
+          </article>
 
           <article class="story" id="vercel-eve-1-0">
             <span class="when">2026-11-17</span>
@@ -2104,6 +2113,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-16</span><span class="label"><a href="#hermes-mobile">Hermes Mobile turns a phone into a remote control for a Hermes agent, as v1.0.5 rolls up 358 merged PRs</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#anthropic-scaling-agents">Anthropic ran about 43,000 agents at once in October, eight for every employee, mostly in teams of ten or more</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#more-agents-more-echo">Adding agents can make a team&rsquo;s answer worse, because shared facts get repeated and drown out what one agent knows</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#nanocode">Paradigm open-sources Nanocode 1.0, a cloud agent harness that stores each session as one append-only database log</a></span></li>

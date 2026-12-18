@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-12-15</div>
+      <div class="meta">Last updated: 2026-12-18</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 17 cycle makes grading cheaper and attacks harder to fake. LangChain&rsquo;s <a href="#raven-1">raven-1</a> claims 90% of Opus 5.5&rsquo;s accuracy at grading agent runs for 450 times less, cheap enough to grade every run, by LangChain&rsquo;s own figures. MLCommons&rsquo; <a href="#mlcommons-agentic-security-1-0">Agentic Security 1.0</a> attacks agents in five ways while they work and scores them without an LLM judge, though only members can run it for now.</p>
         <p>The Dec 14 cycle adds a benchmark measured in weeks. <a href="#psival">PSIVal</a> from Meta scores personal agents on goals like buying a home or changing careers, across 37 scenarios with simulated relatives, doctors&rsquo; offices and insurers. Meta&rsquo;s strongest model passes 27.6% of runs at $23 a rollout and needs up to 38 context compactions on the longest ones. Meta wrote the test and its own model leads it.</p>
         <p>The Dec 13 update gives <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> its first result: the best of eight frontier models cleared the expert bar on 3.4% of its attempts to train a model. It is the plainest number yet on whether agents can do a lab&rsquo;s research work, and the answer for now is mostly no.</p>
         <p>The Dec 10 cycle has three tests of agent judgment, and judgment is where agents fail. On <a href="#maribench">MariBench</a>, models read ship-tracking data well and still raise alarms on a median 87% of harmless cases. On <a href="#econsecbench">EconSecBench</a>, all ten models lose company money to a manipulative counterparty, and nine lose some without one. <a href="#autoresearch-arena">AutoResearch Arena</a> finds no consistent leader among automated-research frameworks, and its audit of one run turned up a claim with no evidence behind it.</p>
-        <p>The Dec 4 to 9 cycle goes after the graders. <a href="#benchmarking-the-benchmarks">Fidian&rsquo;s audit</a> of 20 frontier benchmarks finds official verifiers reject 30% of correct solutions, which caps Terminal-Bench 4.1 near 69% for a perfect agent and pushes the strongest models down the ranking. Copilot Fusion&rsquo;s claim to <a href="tools-and-devex.html#github-copilot-fusion">first place</a> on a coding index landed the same week and is worth reading beside it.</p>
-        <p><a href="#mmm-bench">Make Me a Million-Bench</a> shows a score can be right and still mislead: three models ran real businesses, all lost money, and the one that did nothing ranked first. Meta&rsquo;s <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> asks agents to train models, <a href="#veriphy">VeriPhy</a> shows its evidence when it calls a video physically wrong, and Anthropic&rsquo;s <a href="#anthropic-pretraining-loss-curve">loss curve</a> comes with an argument that loss is a poor speed limit.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 4 to 9 cycle goes after the graders. <a href="#benchmarking-the-benchmarks">Fidian&rsquo;s audit</a> of 20 frontier benchmarks finds official verifiers reject 30% of correct solutions, which caps Terminal-Bench 4.1 near 69% for a perfect agent and pushes the strongest models down the ranking. Copilot Fusion&rsquo;s claim to <a href="tools-and-devex.html#github-copilot-fusion">first place</a> on a coding index landed the same week and is worth reading beside it.</p>
+          <p><a href="#mmm-bench">Make Me a Million-Bench</a> shows a score can be right and still mislead: three models ran real businesses, all lost money, and the one that did nothing ranked first. Meta&rsquo;s <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> asks agents to train models, <a href="#veriphy">VeriPhy</a> shows its evidence when it calls a video physically wrong, and Anthropic&rsquo;s <a href="#anthropic-pretraining-loss-curve">loss curve</a> comes with an argument that loss is a poor speed limit.</p>
           <p>The Dec 3 cycle asks whether agents can do research work, and finds they mostly cannot yet. Scale&rsquo;s <a href="#rsi-bench">RSI Bench</a> gives agents 45 AI-development tasks with a working baseline and scores the share of the remaining gap they close on a hidden test: GPT-6.2 Astra leads at 29.7%, and no model averages above 6.2% on pre-training tasks. Berkeley&rsquo;s <a href="#frontiercs-2">FrontierCS 2</a> deletes the key contribution from 48 papers&rsquo; repositories and counts a pass only when the agent&rsquo;s patch beats the authors&rsquo; code on every metric and workload; Opus 5.5 manages 28.</p>
           <p><a href="#rho-bench">&rho;-bench</a> measures a different gap: whether an agent decides what is worth doing at all. Opus 5.5 leads unprompted role fulfilment at 45.1%, the ranking shifts once objectives are spelled out, and even with context and an explicit request all three attempts succeed for only 10.7% of model-family pairs. All three instruments are scored by the people who built them.</p>
           <p>The Nov 26 to 27 additions both measure cost from outside the vendor. <a href="#clear-tokenizer-tax">CLEAR&rsquo;s tokenizer study</a> counts tokens for the same sentences across about 200 languages and finds the worst-served language paying up to 17&times; the best, with Google&rsquo;s tokenizers at 5.1&times; the only general-purpose family to earn a B. An <a href="#openai-6-2-cost-tuning">independent leaderboard</a> finds OpenAI&rsquo;s Astra 6.2 and Sol 6.2 spending fewer reasoning and output tokens per task than the models they replace, and reads that as tuning for cost. The first is a count anyone can rerun; the second is one site&rsquo;s data and an inference about intent.</p>
@@ -121,8 +122,8 @@
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
           <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">37</span></a></li>
           <li><a href="#harness-versus-model">Harness versus model <span class="n">6</span></a></li>
-          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">23</span></a></li>
-          <li><a href="#security-benchmarks">Security benchmarks <span class="n">5</span></a></li>
+          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">24</span></a></li>
+          <li><a href="#security-benchmarks">Security benchmarks <span class="n">6</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
           <li><a href="#infrastructure-scale-benchmarks">Infrastructure-scale benchmarks <span class="n">1</span></a></li>
         </ul>
@@ -897,6 +898,14 @@
         <h3>Automated &amp; agentic eval systems</h3>
         <p class="lead">Two families that keep converging: agents that read your traces and report what failed, and benchmarks that put an agent in a real environment and score what it does there. Both replace a curated task list with something messier, and both are still checked against human judgment rather than replacing it.</p>
 
+        <article class="story" id="raven-1">
+          <span class="when">2026-12-16</span>
+          <h4><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain&rsquo;s raven-1 grades agent trajectories at 90% of Opus 5.5&rsquo;s accuracy for 450&times; less</a></h4>
+          <p>LangChain released <strong>raven-1</strong>, a model built to evaluate agent runs in production, including million-token sessions that are too expensive to grade with a frontier model.</p>
+          <p>LangChain reports <strong>90%</strong> of Claude Opus 5.5&rsquo;s accuracy at <strong>450&times;</strong> lower cost, cheap enough to grade every run instead of a sample. Both figures are its own.</p>
+          <div class="sources"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain</a> &middot; <span class="via">via The Code (Dec 17)</span></div>
+        </article>
+
         <article class="story" id="psival">
           <span class="when">2026-12-14</span>
           <h4><a href="https://research.meta.ai/blog/psival">PSIVal scores personal agents on multi-week goals, and Meta&rsquo;s best model passes 27.6% of runs at $23 a rollout</a></h4>
@@ -913,16 +922,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2612.12986">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 10)</span></div>
         </article>
 
-        <article class="story" id="mini-frontier-lab">
-          <span class="when">2026-12-08</span>
-          <h4><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">Meta&rsquo;s Mini-Frontier-Lab tests whether agents can train language models, in 29 tasks from pretraining to serving</a></h4>
-          <p><strong>Mini-Frontier-Lab</strong> scores an agent against the reproduced result of a strong reference recipe on 29 tasks, or has it carry one model through five stages from random weights to a finished assistant. Tasks run up to 12 hours on eight H100s, such as pretraining a model to predict held-out web text.</p>
-          <p><em>Updated Dec 12:</em> The paper gives the first result: the best of eight frontier models cleared the expert bar on <strong>3.4%</strong> of attempts.</p>
-          <div class="sources"><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">GitHub</a> &middot; <a href="https://arxiv.org/abs/2612.17333">arXiv</a> &middot; <span class="via">via TLDR AI (Dec 8), MarkTechPost (Dec 12)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (20)</summary>
+          <summary>Earlier in this section (21)</summary>
+
+          <article class="story" id="mini-frontier-lab">
+            <span class="when">2026-12-08</span>
+            <h4><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">Meta&rsquo;s Mini-Frontier-Lab tests whether agents can train language models, in 29 tasks from pretraining to serving</a></h4>
+            <p><strong>Mini-Frontier-Lab</strong> scores an agent against the reproduced result of a strong reference recipe on 29 tasks, or has it carry one model through five stages from random weights to a finished assistant. Tasks run up to 12 hours on eight H100s, such as pretraining a model to predict held-out web text.</p>
+            <p><em>Updated Dec 12:</em> The paper gives the first result: the best of eight frontier models cleared the expert bar on <strong>3.4%</strong> of attempts.</p>
+            <div class="sources"><a href="https://github.com/facebookresearch/Mini-Frontier-Lab">GitHub</a> &middot; <a href="https://arxiv.org/abs/2612.17333">arXiv</a> &middot; <span class="via">via TLDR AI (Dec 8), MarkTechPost (Dec 12)</span></div>
+          </article>
 
           <article class="story" id="autoresearch-arena">
             <span class="when">2026-12-07</span>
@@ -1086,6 +1095,14 @@
         <h3>Security benchmarks</h3>
         <p class="lead">Security has its own leaderboard tier now, and its halves are asymmetric. Finding is scored on executed attack chains with checkable evidence; fixing needs an expert to adjudicate roughly three patches in four; defending is scored on what it blocks and rarely on what legitimate work it refuses. Judge each on the unit it counts.</p>
 
+        <article class="story" id="mlcommons-agentic-security-1-0">
+          <span class="when">2026-12-16</span>
+          <h4><a href="https://mlcommons.org/2026/12/agentic-security-1-0-launch/">MLCommons Agentic Security 1.0 attacks agents five ways mid-task and scores them without an LLM judge</a></h4>
+          <p>MLCommons launched <strong>Agentic Security 1.0</strong>, which attacks agents in five ways, from secret pivots across tools to lookalike recipients, while they carry out normal tasks. Scoring is deterministic, with no LLM judge.</p>
+          <p>It is open to MLCommons members only for now. The MLCommons page sits behind a bot check and was not read.</p>
+          <div class="sources"><a href="https://mlcommons.org/2026/12/agentic-security-1-0-launch/">MLCommons</a> &middot; <span class="via">via MarkTechPost (Dec 17)</span></div>
+        </article>
+
         <article class="story" id="econsecbench">
           <span class="when">2026-12-08</span>
           <h4><a href="https://arxiv.org/abs/2612.12320">EconSecBench: all ten models lose company money when a counterparty tries to manipulate them, at rates from 5.6% to 74.3%</a></h4>
@@ -1102,16 +1119,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.11266">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 12)</span></div>
         </article>
 
-        <article class="story" id="memorydojo">
-          <span class="when">2026-11-10</span>
-          <h4><a href="https://arxiv.org/abs/2611.09721">MemoryDojo: all five agent memory systems tested can be poisoned, across 155 multi-session trajectories</a></h4>
-          <p><strong>MemoryDojo</strong> follows a malicious instruction from the session where an agent meets it, through storage and retrieval, to what the agent does in a later session. It holds 155 multi-session long-horizon trajectories across four domains and supports five memory systems; all five were susceptible, with large differences in downstream effect.</p>
-          <p>A memory-aware poison optimisation raises attack efficacy further and is what separates the architectures. Mitigation is left to future work.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2611.09721">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (2)</summary>
+          <summary>Earlier in this section (3)</summary>
+
+          <article class="story" id="memorydojo">
+            <span class="when">2026-11-10</span>
+            <h4><a href="https://arxiv.org/abs/2611.09721">MemoryDojo: all five agent memory systems tested can be poisoned, across 155 multi-session trajectories</a></h4>
+            <p><strong>MemoryDojo</strong> follows a malicious instruction from the session where an agent meets it, through storage and retrieval, to what the agent does in a later session. It holds 155 multi-session long-horizon trajectories across four domains and supports five memory systems; all five were susceptible, with large differences in downstream effect.</p>
+            <p>A memory-aware poison optimisation raises attack efficacy further and is what separates the architectures. Mitigation is left to future work.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2611.09721">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 10)</span></div>
+          </article>
 
           <article class="story" id="ai-generated-patches">
             <span class="when">2026-09-08</span>
@@ -1175,6 +1192,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-16</span><span class="label"><a href="#mlcommons-agentic-security-1-0">MLCommons Agentic Security 1.0 attacks agents five ways mid-task and scores them without an LLM judge</a></span></li>
+        <li><span class="date">2026-12-16</span><span class="label"><a href="#raven-1">LangChain&rsquo;s raven-1 grades agent trajectories at 90% of Opus 5.5&rsquo;s accuracy for 450&times; less</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#psival">PSIVal scores personal agents on multi-week goals, and Meta&rsquo;s best model passes 27.6% of runs at $23 a rollout</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#econsecbench">EconSecBench: all ten models lose company money when a counterparty tries to manipulate them, at rates from 5.6% to 74.3%</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#maribench">MariBench: ship-monitoring agents read the data correctly and still flag a median 87% of harmless cases</a></span></li>
