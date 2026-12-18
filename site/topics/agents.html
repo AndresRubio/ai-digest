@@ -34,7 +34,7 @@
 
       <h2>Current state</h2>
       <div class="current-state">
-        <p>The Dec 17 cycle moves agent supervision to the phone. Nous Research&rsquo;s <a href="#hermes-mobile">Hermes Mobile</a> runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud so you can watch it work and approve its tool calls, and it arrives with a v1.0.5 release of 358 merged pull requests.</p>
+        <p>The Dec 17 cycle moves agent supervision to the phone. Nous Research&rsquo;s <a href="#hermes-mobile">Hermes Mobile</a> runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud so you can watch it work and approve its tool calls, and it arrives with a v1.0.5 release of 358 merged pull requests. Added by hand, Mark Ajzenstadt&rsquo;s <a href="#ai-native-enterprise-traits">15-point checklist</a> from Dec 7 asks for the same approval step across a whole company: a human gate on every irreversible write, one named owner for the agent inventory, and no agents running off employees&rsquo; own laptops. Its only measured figure is his own suite of 13,650 tests on every pull request.</p>
         <p>The Dec 16 cycle asks what more agents buy. <a href="#anthropic-scaling-agents">Anthropic</a> had about 43,000 running at once in October, against 5,300 employees, and says larger teams mostly finish sooner. A <a href="#more-agents-more-echo">new paper</a> shows the opposite risk: each added agent repeats what everyone already knows, and with 17 of them accuracy fell to 10.2% until a side channel showed who knew what.</p>
         <p>Paradigm&rsquo;s <a href="#nanocode">Nanocode</a> treats the cloud agent as a database problem, with each session kept as one log that any worker can resume.</p>
         <p>The Dec 15 cycle is two labs putting an agent on the consumer&rsquo;s own screen. OpenAI&rsquo;s <a href="#skydive">Skydive</a> watches a live feed of a Mac and finishes desktop tasks in about 2 minutes where the older tool took 11, at similar accuracy. Google&rsquo;s <a href="#gemini-personal-agent">Gemini agent</a> is free in four countries and keeps mail, calendar and errands in one conversation. <a href="#claude-duet">Claude Duet</a>, the closest rival, now covers more than 150 countries with no waitlist, though not the EEA, UK or Switzerland.</p>
@@ -145,7 +145,7 @@
           <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">33</span></a></li>
           <li><a href="#the-agentic-harness">The agentic harness <span class="n">45</span></a></li>
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">20</span></a></li>
-          <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">14</span></a></li>
+          <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">15</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
           <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">27</span></a></li>
           <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">13</span></a></li>
@@ -1095,6 +1095,14 @@
           <div class="sources"><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud</a> &middot; <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google</a> &middot; <a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees">VentureBeat</a> &middot; <span class="via">via TLDR AI (Dec 10), TLDR (Dec 10), The Code (Dec 10), Forward Future (Dec 10)</span></div>
         </article>
 
+        <article class="story" id="ai-native-enterprise-traits">
+          <span class="when">2026-12-07</span>
+          <h4><a href="https://x.com/mardehaym/status/2129857696421532076">Mark Ajzenstadt scores an AI-native enterprise on 15 points, from one governed skills repo to human approval on every irreversible write</a></h4>
+          <p>In an X post, Mark Ajzenstadt lists <strong>15 traits</strong> an organisation can score itself against. They include one governed Git repo of skills and guardrails pushed to Claude Code, Cursor or Codex, a central LLM gateway with spend caps and per-workflow costs, golden-set evals that re-run whenever a provider updates its model, no AI on auth, payments or key management, and deterministic code handling 80% of each workflow with models left the narrow 20%.</p>
+          <p>Against this section&rsquo;s two instruments it asks for both: human approval gates and spend caps in flight, then usage telemetry and one named owner of the agent inventory who kills what isn&rsquo;t working. The only measured claim is his own, <strong>13,650 tests</strong> on every pull request in under 10 minutes on one production system; the other points are advice with no data behind them in the post.</p>
+          <div class="sources"><a href="https://x.com/mardehaym/status/2129857696421532076">X post</a> &middot; <span class="via">via The Code (Dec 8); added by hand from a user-supplied link (Dec 18)</span></div>
+        </article>
+
         <article class="story" id="salesforce-agent-fabric">
           <span class="when">2026-10-29</span>
           <h4><a href="https://venturebeat.com/orchestration/salesforce-details-cost-controls-and-kill-switch">Salesforce Agent Fabric adds evaluations, spending controls and a triggered kill switch, GA in January 2027</a></h4>
@@ -1102,16 +1110,16 @@
           <div class="sources"><a href="https://venturebeat.com/orchestration/salesforce-details-cost-controls-and-kill-switch">VentureBeat</a> &middot; <span class="via">via Forward Future (Oct 29)</span></div>
         </article>
 
-        <article class="story" id="gemini-agent">
-          <span class="when">2026-10-08</span>
-          <h4><a href="https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026">Google Cloud&rsquo;s Gemini Agent puts one agent behind one API, routing across Gemini and Claude with per-project spend caps</a></h4>
-          <p>Google Cloud launched <strong>Gemini Agent</strong>, one agent for enterprise work behind a single prompt box and API that answers questions, does knowledge work, generates media and writes and runs code, from web, CLI, Workspace, Microsoft 365 and Slack. It routes across Gemini and Claude today, with other models &ldquo;planned&rdquo;; keeps <strong>four memory types</strong> (session, semantic, procedural, episodic) across tasks; gives coworker agents their own Workspace identity with email, calendar and Drive; and pauses an agent at a <strong>per-project spend cap</strong> until a human resumes it.</p>
-          <p>The agent is the product and the model a routing decision, the position <a href="#cursor-projects">Cursor Projects</a> and OpenAI&rsquo;s <a href="#openai-dots">Dots</a> reached from other directions. The governance controls are what to judge it on, and they are described rather than measured.</p>
-          <div class="sources"><a href="https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026">Google Cloud</a> &middot; <a href="https://www.marktechpost.com/2026/10/08/google-cloud-launches-gemini-agent-one-universal-agent-for-enterprise-work/">MarkTechPost</a> &middot; <span class="via">via TLDR AI (Oct 9), MarkTechPost (Oct 9)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (11)</summary>
+          <summary>Earlier in this section (12)</summary>
+
+          <article class="story" id="gemini-agent">
+            <span class="when">2026-10-08</span>
+            <h4><a href="https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026">Google Cloud&rsquo;s Gemini Agent puts one agent behind one API, routing across Gemini and Claude with per-project spend caps</a></h4>
+            <p>Google Cloud launched <strong>Gemini Agent</strong>, one agent for enterprise work behind a single prompt box and API that answers questions, does knowledge work, generates media and writes and runs code, from web, CLI, Workspace, Microsoft 365 and Slack. It routes across Gemini and Claude today, with other models &ldquo;planned&rdquo;; keeps <strong>four memory types</strong> (session, semantic, procedural, episodic) across tasks; gives coworker agents their own Workspace identity with email, calendar and Drive; and pauses an agent at a <strong>per-project spend cap</strong> until a human resumes it.</p>
+            <p>The agent is the product and the model a routing decision, the position <a href="#cursor-projects">Cursor Projects</a> and OpenAI&rsquo;s <a href="#openai-dots">Dots</a> reached from other directions. The governance controls are what to judge it on, and they are described rather than measured.</p>
+            <div class="sources"><a href="https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026">Google Cloud</a> &middot; <a href="https://www.marktechpost.com/2026/10/08/google-cloud-launches-gemini-agent-one-universal-agent-for-enterprise-work/">MarkTechPost</a> &middot; <span class="via">via TLDR AI (Oct 9), MarkTechPost (Oct 9)</span></div>
+          </article>
 
           <article class="story" id="paperclip">
             <span class="when">2026-09-28</span>
@@ -2127,6 +2135,7 @@
         <li><span class="date">2026-12-09</span><span class="label"><a href="#gemini-minis">Google opens the Gemini agent to every business and adds minis, coworker agents with their own email address</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#workload-authorization-grant">Workload Authorization Grant gives each agent its own short-lived credential, in an IETF draft from Anthropic, OpenAI, Okta and others</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#unhobbling-agent-harnesses">Anthropic: telling Opus 5.5 to double-check its work raised cost 23% on a support benchmark with no gain</a></span></li>
+        <li><span class="date">2026-12-07</span><span class="label"><a href="#ai-native-enterprise-traits">Mark Ajzenstadt scores an AI-native enterprise on 15 points, from one governed skills repo to human approval on every irreversible write</a></span></li>
         <li><span class="date">2026-12-04</span><span class="label"><a href="#freehand">Microsoft&rsquo;s Freehand gives a model one shell and a 200-word prompt, and beats the labs&rsquo; own harnesses in all 11 settings</a></span></li>
         <li><span class="date">2026-12-03</span><span class="label"><a href="#decagon-arcus">Decagon&rsquo;s Arcus follows customer-service procedures as reliably as GPT-6.2 Sol and answers two to three times faster</a></span></li>
         <li><span class="date">2026-12-02</span><span class="label"><a href="#hatchery-event-log-memory">Hatchery: an agent querying its own event log with SQL beats or matches dedicated memory systems on five memory benchmarks</a></span></li>
