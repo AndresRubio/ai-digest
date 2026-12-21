@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-18</div>
+      <div class="meta">Last updated: 2026-12-21</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 18 to 21 cycle has agents writing low-level code for a chip they had never seen. OpenAI&rsquo;s models wrote a <a href="#openai-etched-sohu-kernels">kernel for Etched&rsquo;s Sohu chip</a> from its documentation and reached 97% of the estimated peak in 28 hours. A community <a href="#deepseek-1214-exl3">2.9-bit build</a> fits DeepSeek&rsquo;s small model on two DGX Sparks. OpenAI also explained how <a href="#chatgpt-intelligent-ui">ChatGPT streams a custom interface</a> with each answer, after first cutting the server cost that doubled in early tests.</p>
         <p>The Dec 17 cycle is plumbing for models that hear and speak. <a href="#sglang-omni">SGLang-Omni</a> serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends, and Hugging Face&rsquo;s <a href="#tokenizers-1-0">tokenizers 1.0</a> runs up to 50 times faster while matching old token IDs 99.99% of the time. At the small end, Loyal fits a <a href="#loyal-27b-apple-watch">27B model into 6GB</a> with near-ternary weights and runs it on an Apple Watch, with no accuracy comparison against the full model.</p>
         <p>The Dec 16 cycle removes work that used to sit between a model and its user. <a href="#infergen">InferGen</a> compiles an ordinary PyTorch model for vLLM or SGLang without hand-written support, and averages the same speed as native vLLM. Hugging Face&rsquo;s <a href="#diffusers-js">Diffusers.js</a> runs image, video and music models in the browser at about PyTorch&rsquo;s speed on a Mac. OpenRouter&rsquo;s <a href="#openrouter-decisions-api-v1">Decisions API v1</a> judges a document and extracts its fields in one call.</p>
         <p>The Dec 15 cycle strips one stack bare and adds a layer to another. <a href="#llm-asm">llm.asm</a> runs Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second by its author&rsquo;s measurements. Claude Enterprise gets <a href="#claude-enterprise-auto-router">Auto</a>, a router that picks the model from the first message. Anthropic says it is roughly cost neutral, which is a more modest claim than routers usually make; Perplexity&rsquo;s <a href="agents.html#collaboration-beats-routing">test of two others</a> found them dearer than the strong model alone.</p>
         <p>The Dec 13 cycle moves the KV cache off the GPU. MiniMax&rsquo;s <a href="#minimax-mflashkv">MFlashKV</a> keeps MiniMax-M4&rsquo;s cache on NVMe SSDs and reaches 99.3% of all-HBM throughput on 768 replayed agent sessions by fetching each layer&rsquo;s blocks two layers early. The condition is the interesting part: the model has to be co-trained for it, so this is a model-and-engine pair rather than a drop-in cache for any open model.</p>
-        <p>The Dec 11 cycle puts a meter on a query. OpenAI says a typical <a href="#openai-query-footprint">ChatGPT or Codex request</a> uses 0.33 watt-hours, while long coding jobs pull the average to 2.9. Training and API traffic are left out. Separately, <a href="#tinker-serving">Tinker Serving</a> lets a team put a fine-tuned open model into production where it was trained.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 11 cycle puts a meter on a query. OpenAI says a typical <a href="#openai-query-footprint">ChatGPT or Codex request</a> uses 0.33 watt-hours, while long coding jobs pull the average to 2.9. Training and API traffic are left out. Separately, <a href="#tinker-serving">Tinker Serving</a> lets a team put a fine-tuned open model into production where it was trained.</p>
           <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
           <p>Two entries are about trust in the serving layer. <a href="#qwen4-nondeterminism">Qwen4 at temperature 0</a> stops repeating itself past token 2,052 on vLLM, which undercuts any eval that assumes it does, and a <a href="#verified-zdr-inference">proposal for verified zero retention</a> answers November&rsquo;s providers caught keeping prompts. The <a href="#gemini-mid-conversation-instructions">Gemini API</a> now takes new instructions mid-session without dropping the cache.</p>
           <p>The Dec 3 addition moves a closed frontier model into the customer&rsquo;s building. Through AWS AI Factories, <a href="#claude-on-premises-aws-ai-factories">Claude runs on-premises</a> for the first time: the customer provides space and power, AWS runs the hardware, requests go through the usual Bedrock API, and AWS says its Nitro v7 chip keeps Amazon and Anthropic staff away from the data. It takes a slot that open weights held alone for regulated buyers, at the price of a three-to-six-month install and per-site pricing.</p>
@@ -126,17 +127,17 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#long-context-serving">Long-context serving <span class="n">12</span></a></li>
-          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">28</span></a></li>
+          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">29</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">5</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">12</span></a></li>
           <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">4</span></a></li>
-          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">37</span></a></li>
+          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">38</span></a></li>
           <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">13</span></a></li>
           <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">15</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
-          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">31</span></a></li>
+          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">32</span></a></li>
           <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">8</span></a></li>
           <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">2</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
@@ -250,6 +251,14 @@
         <h3>Quantization &amp; on-device inference</h3>
         <p class="lead">Local inference is a memory-residency problem before it is a compute one. These entries move the same constraint three ways &mdash; fewer bits per value, fewer weights resident at once, more memory in the machine &mdash; and each is paid for in tokens per second. Note which hardware every rate was measured on.</p>
 
+        <article class="story" id="deepseek-1214-exl3">
+          <span class="when">2026-12-19</span>
+          <h4><a href="https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw">A 2.9-bit build of DeepSeek-V4.1-Flash-1214 fits two DGX Sparks and picks the same next token 97% of the time</a></h4>
+          <p>Mia-AiLab compressed <a href="model-releases.html#deepseek-v4-1-flash-1214">DeepSeek-V4.1-Flash-1214</a> to <strong>199 GiB</strong> of memory for two DGX Sparks, with another 189 GiB of lookup tables left on SSD. On 123 held-out conversations it agreed with the original on 97.13% of next tokens. Tool calls and maths held up best, multi-step tool use and long chats worst at about 95%.</p>
+          <p>The test covers the first 4,096 tokens of a conversation, so it says nothing about long agent sessions. The card&rsquo;s quality tables give no benchmark scores. A smaller 172 GiB build targets two RTX PRO 6000 cards.</p>
+          <div class="sources"><a href="https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw">Hugging Face</a> &middot; <span class="via">via AlphaSignal (Dec 21)</span></div>
+        </article>
+
         <article class="story" id="loyal-27b-apple-watch">
           <span class="when">2026-12-17</span>
           <h4><a href="https://loyal.ai/6gb">Loyal squeezes a 27B model from 54GB to 6GB with near-ternary weights and runs it on an Apple Watch</a></h4>
@@ -266,15 +275,15 @@
           <div class="sources"><a href="https://github.com/alesha-pro/llm.asm">GitHub</a> &middot; <span class="via">via The Code (Dec 15)</span></div>
         </article>
 
-        <article class="story" id="nariq">
-          <span class="when">2026-12-06</span>
-          <h4><a href="https://arxiv.org/abs/2611.26157">NariQ shrinks Qwen3.8-27B to 8.4 GB and keeps its coding-agent score by calibrating on agent traces</a></h4>
-          <p>Below 4 bits, small errors compound over the 150 tool calls of a typical coding task. Nari Labs&rsquo; <strong>NariQ</strong> calibrates on coding-agent traces instead of web text and counts only the tokens the model wrote. At <strong>2.5 bits per weight</strong> it solves 46 DeepSWE tasks against 44 at full precision, within noise. Figures are from AlphaSignal&rsquo;s write-up.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2611.26157">arXiv</a> &middot; <span class="via">via AlphaSignal (Dec 6)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (25)</summary>
+          <summary>Earlier in this section (26)</summary>
+
+          <article class="story" id="nariq">
+            <span class="when">2026-12-06</span>
+            <h4><a href="https://arxiv.org/abs/2611.26157">NariQ shrinks Qwen3.8-27B to 8.4 GB and keeps its coding-agent score by calibrating on agent traces</a></h4>
+            <p>Below 4 bits, small errors compound over the 150 tool calls of a typical coding task. Nari Labs&rsquo; <strong>NariQ</strong> calibrates on coding-agent traces instead of web text and counts only the tokens the model wrote. At <strong>2.5 bits per weight</strong> it solves 46 DeepSWE tasks against 44 at full precision, within noise. Figures are from AlphaSignal&rsquo;s write-up.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2611.26157">arXiv</a> &middot; <span class="via">via AlphaSignal (Dec 6)</span></div>
+          </article>
 
           <article class="story" id="sglang-paged-experts">
             <span class="when">2026-12-02</span>
@@ -779,6 +788,14 @@
         <h3>Compute &amp; AI factories</h3>
         <p class="lead">Compute is the easy part. What binds here is memory &mdash; on-chip, commodity, or absent from retail &mdash; then grid capacity, air-cooled floor space, and someone willing to carry the financing. At the far end sits the serving cost a crawled site pays for content it gave away. The constraint keeps moving off the die.</p>
 
+        <article class="story" id="openai-etched-sohu-kernels">
+          <span class="when">2026-12-18</span>
+          <h4><a href="https://alphasignal.ai/news/openai-agents-write-etched-s-sohu-chip-to-97-peak-speed-in-28-hours">OpenAI&rsquo;s agents write a kernel for Etched&rsquo;s Sohu chip that reaches 97% of its estimated peak in 28 hours</a></h4>
+          <p>AlphaSignal reports on work by OpenAI and Etched in which agents learned <strong>Sohu</strong>, a transformer-only chip absent from their training data, from its documentation. They wrote an attention kernel for Kimi K3 and tuned it to 97% of the chip&rsquo;s calculated ceiling. Prefill throughput on the full model rose 14.2% over the version engineers had tuned.</p>
+          <p>DeepSeek-V3.1 decoding improved by 27% to 116% depending on concurrency. The ceiling is Etched&rsquo;s own estimate, the companies measured themselves, and we read AlphaSignal&rsquo;s summary, not OpenAI&rsquo;s report.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/openai-agents-write-etched-s-sohu-chip-to-97-peak-speed-in-28-hours">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 21)</span></div>
+        </article>
+
         <article class="story" id="openai-query-footprint">
           <span class="when">2026-12-09</span>
           <h4><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">OpenAI measures a typical ChatGPT or Codex query at 0.33 watt-hours, with the average nearly nine times higher</a></h4>
@@ -794,16 +811,16 @@
           <div class="sources"><a href="https://wccftech.com/china-moore-threads-delivers-20000-mtt-s5000-gpus-single-ai-cluster/">Wccftech</a> &middot; <span class="via">via Forward Future (Dec 7)</span></div>
         </article>
 
-        <article class="story" id="nvidia-kyber-galaxy">
-          <span class="when">2026-12-01</span>
-          <h4><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">Nvidia&rsquo;s Kyber Galaxy packs 72 Rubin GPUs and 32 Vera CPUs into a third-size box for orbit, launching with SpaceX next year</a></h4>
-          <p>Nvidia says <strong>Kyber Galaxy</strong>, 72 Rubin GPUs and 32 Vera CPUs with redesigned thermal, mechanical and electrical systems, is about one-third the size of the equivalent Kyber rack on Earth so it fits a commercial launch payload. It goes to orbit with SpaceX next year, and Nvidia&rsquo;s Ian Buck pitched orbital data centers as extra inference capacity running on unlimited solar power.</p>
-          <p>The report carries no power, cost-per-GPU or link-latency figures.</p>
-          <div class="sources"><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">CNBC (news report)</a> &middot; <span class="via">via TLDR (Dec 2), Forward Future (Dec 2)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (34)</summary>
+          <summary>Earlier in this section (35)</summary>
+
+          <article class="story" id="nvidia-kyber-galaxy">
+            <span class="when">2026-12-01</span>
+            <h4><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">Nvidia&rsquo;s Kyber Galaxy packs 72 Rubin GPUs and 32 Vera CPUs into a third-size box for orbit, launching with SpaceX next year</a></h4>
+            <p>Nvidia says <strong>Kyber Galaxy</strong>, 72 Rubin GPUs and 32 Vera CPUs with redesigned thermal, mechanical and electrical systems, is about one-third the size of the equivalent Kyber rack on Earth so it fits a commercial launch payload. It goes to orbit with SpaceX next year, and Nvidia&rsquo;s Ian Buck pitched orbital data centers as extra inference capacity running on unlimited solar power.</p>
+            <p>The report carries no power, cost-per-GPU or link-latency figures.</p>
+            <div class="sources"><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html">CNBC (news report)</a> &middot; <span class="via">via TLDR (Dec 2), Forward Future (Dec 2)</span></div>
+          </article>
 
           <article class="story" id="frostbite-cpu">
             <span class="when">2026-11-24</span>
@@ -1395,6 +1412,14 @@
         <h3>Enterprise deployment patterns</h3>
         <p class="lead">An AI bill is engineered down rather than negotiated down. Routing, a gateway that can refuse, an hour-long cache and a cheaper tier appear here, beside agents that generate their own retries and quintuple an invoice. Under them sit the deployment choices (self-host, call, or call a host that cannot read the request) and what each hop costs in latency.</p>
 
+        <article class="story" id="chatgpt-intelligent-ui">
+          <span class="when">2026-12-18</span>
+          <h4><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI explains how ChatGPT streams a custom interface for each answer, using JSX compiled on the server</a></h4>
+          <p>Markdown was limited to text, and HTML was slow to generate and awkward inside mobile apps. <strong>Intelligent UI</strong> has the model write Markdown, JSX and small blocks of JavaScript. A server-side compiler closes unfinished tags so a component shows while it is still being written, and native renderers draw it on each platform. The model&rsquo;s code runs in an isolated sandbox.</p>
+          <p>In early load tests the new stack more than doubled server CPU use. OpenAI says Codex agents helped its engineers bring the added cost down to a low single-digit percentage by launch. It gives no figure for how much faster answers appear.</p>
+          <div class="sources"><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
+        </article>
+
         <article class="story" id="openrouter-decisions-api-v1">
           <span class="when">2026-12-15</span>
           <h4><a href="https://openrouter.ai/blog/announcements/decisions-api-v1/">OpenRouter&rsquo;s Decisions API v1 judges a document and extracts its fields in one request across more than 50 models</a></h4>
@@ -1411,16 +1436,16 @@
           <div class="sources"><a href="https://claude.com/resources/articles/auto-model-router">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
         </article>
 
-        <article class="story" id="tinker-serving">
-          <span class="when">2026-12-09</span>
-          <h4><a href="https://thinkingmachines.ai/news/tinker-serving/">Tinker Serving puts a fine-tuned open model into production from the same place it was trained</a></h4>
-          <p>Thinking Machines opened a public beta that serves models trained on Tinker, with no weights to export and no waitlist. Seven models are covered, including Inkling 2 Small, GLM-5.3 and Qwen4-35B-A3B, through OpenAI- and Anthropic-compatible APIs.</p>
-          <p>It costs the same as ordinary Tinker sampling and targets 99.9% uptime. The beta has limited features and default concurrency caps.</p>
-          <div class="sources"><a href="https://thinkingmachines.ai/news/tinker-serving/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Dec 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (28)</summary>
+          <summary>Earlier in this section (29)</summary>
+
+          <article class="story" id="tinker-serving">
+            <span class="when">2026-12-09</span>
+            <h4><a href="https://thinkingmachines.ai/news/tinker-serving/">Tinker Serving puts a fine-tuned open model into production from the same place it was trained</a></h4>
+            <p>Thinking Machines opened a public beta that serves models trained on Tinker, with no weights to export and no waitlist. Seven models are covered, including Inkling 2 Small, GLM-5.3 and Qwen4-35B-A3B, through OpenAI- and Anthropic-compatible APIs.</p>
+            <p>It costs the same as ordinary Tinker sampling and targets 99.9% uptime. The beta has limited features and default concurrency caps.</p>
+            <div class="sources"><a href="https://thinkingmachines.ai/news/tinker-serving/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Dec 10)</span></div>
+          </article>
 
           <article class="story" id="verified-zdr-inference">
             <span class="when">2026-12-07</span>
@@ -1746,6 +1771,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-19</span><span class="label"><a href="#deepseek-1214-exl3">A 2.9-bit build of DeepSeek-V4.1-Flash-1214 fits two DGX Sparks and picks the same next token 97% of the time</a></span></li>
+        <li><span class="date">2026-12-18</span><span class="label"><a href="#chatgpt-intelligent-ui">OpenAI explains how ChatGPT streams a custom interface for each answer, using JSX compiled on the server</a></span></li>
+        <li><span class="date">2026-12-18</span><span class="label"><a href="#openai-etched-sohu-kernels">OpenAI&rsquo;s agents write a kernel for Etched&rsquo;s Sohu chip that reaches 97% of its estimated peak in 28 hours</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#loyal-27b-apple-watch">Loyal squeezes a 27B model from 54GB to 6GB with near-ternary weights and runs it on an Apple Watch</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#tokenizers-1-0">Hugging Face tokenizers 1.0 runs up to 50&times; faster and matches previous token IDs in 99.99% of cases</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#sglang-omni">SGLang-Omni serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends</a></span></li>

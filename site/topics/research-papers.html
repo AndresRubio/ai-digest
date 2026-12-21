@@ -34,12 +34,13 @@
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The evening of Dec 21 adds another claim from OpenAI&rsquo;s math repository: a proof of the <a href="#openai-bsd-rank-conjecture">Birch and Swinnerton-Dyer rank conjecture</a> for elliptic curves over the rationals. OpenAI says Lean proves the rank statement. The full formula stays open, and we have seen no outside review.</p>
         <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
         <p>The Dec 17 cycle puts a price on machine proof and a speed on neural compression. Epoch spent about $4.5 million of inference on <a href="#epoch-inference-scaling-erdos">68 Erd&#337;s problems</a>, saw no plateau as budgets grew tenfold, and got six previously unsolved problems verified in Lean. Voyage AI&rsquo;s <a href="#ilogs">ilogs</a> compresses agent logs and Wikipedia 1.4 times better than paq8px and 26 times faster than earlier LLM compressors.</p>
         <p>The Dec 16 cycle adds three proofs that come with Lean files. OpenAI claims <a href="#openai-beal-conjecture">Beal&rsquo;s conjecture</a> and the <a href="#openai-extended-riemann">extended Riemann hypothesis</a>, which would include the original. For Beal, the Lean proof takes a different route from the paper. Its <a href="#openai-abc-conjecture">abc proof</a> turns out to have Lean files too. We have seen no outside review of the three OpenAI papers.</p>
-        <p>The third result has named human authors: <a href="#hash-tables-need-randomness">hash tables need randomness</a> to be fast at both inserting and looking up, which settles a well-known open problem and changes no one&rsquo;s code.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The third result has named human authors: <a href="#hash-tables-need-randomness">hash tables need randomness</a> to be fast at both inserting and looking up, which settles a well-known open problem and changes no one&rsquo;s code.</p>
           <p>The Dec 14 cycle brings another claimed proof and a survey. OpenAI&rsquo;s <a href="#openai-abc-conjecture">82-page abc preprint</a> gives an explicit bound and a second independent proof, and says it was written without knowledge of an earlier Claude-assisted announcement whose Lean files state results without proofs. Neither claim comes with a finished formal check in the account we read.</p>
           <p><a href="#wolfe-decision-models-survey">Cameron Wolfe&rsquo;s survey of decision models</a> puts numbers on a young category, with Bison-1 at 76 on the Artificial Analysis Decision Index, and reports that overconfidence on knowledge and reasoning tasks remains.</p>
           <p>The Dec 11 cycle brings another Millennium problem partway. Two AI-assisted proofs <a href="#yang-mills-construction">construct the Yang-Mills field</a> over short distances, leaving the mass gap open, and the proofs are so long that understanding them is now the work. Meta&rsquo;s <a href="#universal-brain-model">Universal Brain Model</a> learns from five kinds of brain recording and leads its own benchmark on each.</p>
@@ -115,7 +116,7 @@
           <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">8</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">3</span></a></li>
           <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">8</span></a></li>
-          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">21</span></a></li>
+          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">22</span></a></li>
           <li><a href="#verifiers-and-runtime-monitors">Verifiers &amp; runtime monitors <span class="n">4</span></a></li>
           <li><a href="#pretraining-on-a-consumer-budget">Pretraining on a consumer budget <span class="n">1</span></a></li>
           <li><a href="#evaluate-then-act-decompositions">Evaluate-then-act decompositions <span class="n">3</span></a></li>
@@ -739,7 +740,15 @@
 
       <section class="topic-section" id="machine-produced-proof-and-its-provenance">
         <h3>Machine-produced proof and its provenance</h3>
-        <p class="lead">Twenty-one machine-assisted results: Lean behind fifteen proofs and a library of formalized papers, with a physicist, domain experts, verification code or formal methods behind most others, and one quantum-gravity construction physicists found unfinished. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order.</p>
+        <p class="lead">Twenty-two machine-assisted results: Lean behind sixteen proofs and a library of formalized papers, with a physicist, domain experts, verification code or formal methods behind most others, and one quantum-gravity construction physicists found unfinished. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order.</p>
+
+        <article class="story" id="openai-bsd-rank-conjecture">
+          <span class="when">2026-12-19</span>
+          <h4><a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026">OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals</a></h4>
+          <p>The conjecture ties the number of independent rational points on an elliptic curve to how its L-function behaves at one point, and is one of the Millennium Prize problems. OpenAI&rsquo;s manuscript claims the two numbers always agree for curves over the rationals. It does not settle the full formula, whose leading coefficient stays open in general.</p>
+          <p>OpenAI&rsquo;s repository says Lean proves the rank statement and the finiteness of Tate&ndash;Shafarevich groups over number fields. The repository describes its papers as raw research data and says some unformalized results could have issues. We have seen no outside review and did not run the Lean files.</p>
+          <div class="sources"><a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026">OpenAI preprint</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/386.md">Lean scope</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
+        </article>
 
         <article class="story" id="epoch-inference-scaling-erdos">
           <span class="when">2026-12-16</span>
@@ -757,16 +766,16 @@
           <div class="sources"><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">OpenAI preprint (PDF)</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/385.md">Lean scope</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
         </article>
 
-        <article class="story" id="openai-extended-riemann">
-          <span class="when">2026-12-12</span>
-          <h4><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">OpenAI posts a 145-page claimed proof of the extended Riemann hypothesis, which includes the original</a></h4>
-          <p>The manuscript claims that for every number field, the zeros of its zeta function inside the critical strip all lie on the critical line. The ordinary whole numbers are one case, so it would also settle the <strong>Riemann hypothesis</strong>, open since 1859.</p>
-          <p>OpenAI&rsquo;s repository says Lean proves the extended result and the classical one. We have seen no independent review, and did not run the Lean files.</p>
-          <div class="sources"><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">OpenAI preprint (PDF)</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/384.md">Lean scope</a> &middot; <span class="via">via Forward Future (Dec 15)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (18)</summary>
+          <summary>Earlier in this section (19)</summary>
+
+          <article class="story" id="openai-extended-riemann">
+            <span class="when">2026-12-12</span>
+            <h4><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">OpenAI posts a 145-page claimed proof of the extended Riemann hypothesis, which includes the original</a></h4>
+            <p>The manuscript claims that for every number field, the zeros of its zeta function inside the critical strip all lie on the critical line. The ordinary whole numbers are one case, so it would also settle the <strong>Riemann hypothesis</strong>, open since 1859.</p>
+            <p>OpenAI&rsquo;s repository says Lean proves the extended result and the classical one. We have seen no independent review, and did not run the Lean files.</p>
+            <div class="sources"><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">OpenAI preprint (PDF)</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/384.md">Lean scope</a> &middot; <span class="via">via Forward Future (Dec 15)</span></div>
+          </article>
 
           <article class="story" id="openai-abc-conjecture">
             <span class="when">2026-12-11</span>
@@ -1033,6 +1042,7 @@
       <h2>Timeline</h2>
       <ul class="timeline index">
         <li><span class="date">2026-12-20</span><span class="label"><a href="#looped-transformers-local-ai">AlphaSignal on looped transformers for local models: Dory 1.0 4B gains 11.5 points on SWE-bench Verified by looping four times</a></span></li>
+        <li><span class="date">2026-12-19</span><span class="label"><a href="#openai-bsd-rank-conjecture">OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#parattt">Liquid AI&rsquo;s ParaTTT parallelizes test-time-training layers and trains 7.3&times; faster than TTT-MLP</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#epoch-inference-scaling-erdos">Epoch spends $4.5M of inference on 68 Erd&#337;s problems; returns do not plateau and six open problems fall</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#ilogs">Voyage AI&rsquo;s ilogs compresses agent logs and Wikipedia 1.4&times; better than paq8px at 26&times; the speed</a></span></li>

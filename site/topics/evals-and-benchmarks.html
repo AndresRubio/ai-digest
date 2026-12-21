@@ -34,13 +34,14 @@
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The evening of Dec 21 adds a test of whether agents can train models. On Thinking Machines&rsquo; <a href="#tinkerbench">TinkerBench</a>, GPT-6.3 Astra leads with 31.4 out of 100 for fine-tuning small models on a $250 budget. The best results run at about 1% of a frontier model&rsquo;s cost. It is a narrower job than <a href="#mini-frontier-lab">Mini-Frontier-Lab</a>, where agents mostly fail.</p>
         <p>The Dec 18 to 20 cycle has three cases where a benchmark score and a field result point different ways. Cognition found <a href="#devin-neon-vs-opus">Gemini 4 Neon and Opus 5.5</a> equal at coding and different to work with: live Devin sessions on Neon drew 22% fewer scope complaints. One CTO&rsquo;s <a href="#bessoussa-astra-bug-hunt">20-repo bug hunt</a> put GPT-6.3 Astra last of three until persistent mode took it to 101 confirmed bugs at $5.07 each. <a href="#deepseek-1214-harness-gap">DeepSeek&rsquo;s small model</a> lost about three index points to a test harness that never compacts context.</p>
         <p>Two pieces measure the field itself. Sebastian Raschka puts the <a href="#raschka-open-weight-lag">best open-weight model 106 days behind</a> the proprietary frontier, and Hugging Face&rsquo;s <a href="#third-party-eval-rolodex">evaluator directory</a> counts 72 organizations, 31 of them with pre-release access.</p>
         <p>The Dec 17 cycle makes grading cheaper and attacks harder to fake. LangChain&rsquo;s <a href="#raven-1">raven-1</a> claims 90% of Opus 5.5&rsquo;s accuracy at grading agent runs for 450 times less, cheap enough to grade every run, by LangChain&rsquo;s own figures. MLCommons&rsquo; <a href="#mlcommons-agentic-security-1-0">Agentic Security 1.0</a> attacks agents in five ways while they work and scores them without an LLM judge, though only members can run it for now.</p>
         <p>The Dec 14 cycle adds a benchmark measured in weeks. <a href="#psival">PSIVal</a> from Meta scores personal agents on goals like buying a home or changing careers, across 37 scenarios with simulated relatives, doctors&rsquo; offices and insurers. Meta&rsquo;s strongest model passes 27.6% of runs at $23 a rollout and needs up to 38 context compactions on the longest ones. Meta wrote the test and its own model leads it.</p>
-        <p>The Dec 13 update gives <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> its first result: the best of eight frontier models cleared the expert bar on 3.4% of its attempts to train a model. It is the plainest number yet on whether agents can do a lab&rsquo;s research work, and the answer for now is mostly no.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 13 update gives <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> its first result: the best of eight frontier models cleared the expert bar on 3.4% of its attempts to train a model. It is the plainest number yet on whether agents can do a lab&rsquo;s research work, and the answer for now is mostly no.</p>
           <p>The Dec 10 cycle has three tests of agent judgment, and judgment is where agents fail. On <a href="#maribench">MariBench</a>, models read ship-tracking data well and still raise alarms on a median 87% of harmless cases. On <a href="#econsecbench">EconSecBench</a>, all ten models lose company money to a manipulative counterparty, and nine lose some without one. <a href="#autoresearch-arena">AutoResearch Arena</a> finds no consistent leader among automated-research frameworks, and its audit of one run turned up a claim with no evidence behind it.</p>
           <p>The Dec 4 to 9 cycle goes after the graders. <a href="#benchmarking-the-benchmarks">Fidian&rsquo;s audit</a> of 20 frontier benchmarks finds official verifiers reject 30% of correct solutions, which caps Terminal-Bench 4.1 near 69% for a perfect agent and pushes the strongest models down the ranking. Copilot Fusion&rsquo;s claim to <a href="tools-and-devex.html#github-copilot-fusion">first place</a> on a coding index landed the same week and is worth reading beside it.</p>
           <p><a href="#mmm-bench">Make Me a Million-Bench</a> shows a score can be right and still mislead: three models ran real businesses, all lost money, and the one that did nothing ranked first. Meta&rsquo;s <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> asks agents to train models, <a href="#veriphy">VeriPhy</a> shows its evidence when it calls a video physically wrong, and Anthropic&rsquo;s <a href="#anthropic-pretraining-loss-curve">loss curve</a> comes with an argument that loss is a poor speed limit.</p>
@@ -124,7 +125,7 @@
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
           <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">39</span></a></li>
           <li><a href="#harness-versus-model">Harness versus model <span class="n">7</span></a></li>
-          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">24</span></a></li>
+          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">25</span></a></li>
           <li><a href="#security-benchmarks">Security benchmarks <span class="n">6</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
           <li><a href="#infrastructure-scale-benchmarks">Infrastructure-scale benchmarks <span class="n">1</span></a></li>
@@ -939,6 +940,14 @@
         <h3>Automated &amp; agentic eval systems</h3>
         <p class="lead">Two families that keep converging: agents that read your traces and report what failed, and benchmarks that put an agent in a real environment and score what it does there. Both replace a curated task list with something messier, and both are still checked against human judgment rather than replacing it.</p>
 
+        <article class="story" id="tinkerbench">
+          <span class="when">2026-12-18</span>
+          <h4><a href="https://thinkingmachines.ai/news/tinkerbench/">TinkerBench scores agents on fine-tuning a small model; GPT-6.3 Astra leads at 31.4 out of 100</a></h4>
+          <p>Thinking Machines gives an agent raw data, a list of open models and <strong>$250</strong> of Tinker credit, then grades the model it submits on hidden tests of quality and running cost. Across 20 tasks GPT-6.3 Astra scores 31.4, Fable 5.2 28.7 and Opus 5.5 26.9. The best agents raise a model&rsquo;s performance by 30% on average, and the result runs at about 1% of a frontier model&rsquo;s inference cost.</p>
+          <p>Higher-scoring agents spent more of their time on data and evaluation, and scores rose with budget from $10 to $1,000. Thinking Machines sells Tinker, and only 10 of the 20 tasks are public. Artificial Analysis maintains the leaderboard.</p>
+          <div class="sources"><a href="https://thinkingmachines.ai/news/tinkerbench/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
+        </article>
+
         <article class="story" id="raven-1">
           <span class="when">2026-12-16</span>
           <h4><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain&rsquo;s raven-1 grades agent trajectories at 90% of Opus 5.5&rsquo;s accuracy for 450&times; less</a></h4>
@@ -955,16 +964,16 @@
           <div class="sources"><a href="https://research.meta.ai/blog/psival">Meta</a> &middot; <span class="via">via TLDR AI (Dec 14)</span></div>
         </article>
 
-        <article class="story" id="maribench">
-          <span class="when">2026-12-08</span>
-          <h4><a href="https://arxiv.org/abs/2612.12986">MariBench: ship-monitoring agents read the data correctly and still flag a median 87% of harmless cases</a></h4>
-          <p><strong>MariBench</strong> gives agents 380 cases from a year of raw ship-position data and asks which gaps are suspicious. Most of the 17 models ground their answers in the data 79% to 100% of the time, yet judge only <strong>45% to 62%</strong> of cases correctly.</p>
-          <p>The common error is raising an alarm: the 16 models that use the tools flag a median 87% of benign cases. Two human experts on the same cases made that mistake far less often.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2612.12986">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (21)</summary>
+          <summary>Earlier in this section (22)</summary>
+
+          <article class="story" id="maribench">
+            <span class="when">2026-12-08</span>
+            <h4><a href="https://arxiv.org/abs/2612.12986">MariBench: ship-monitoring agents read the data correctly and still flag a median 87% of harmless cases</a></h4>
+            <p><strong>MariBench</strong> gives agents 380 cases from a year of raw ship-position data and asks which gaps are suspicious. Most of the 17 models ground their answers in the data 79% to 100% of the time, yet judge only <strong>45% to 62%</strong> of cases correctly.</p>
+            <p>The common error is raising an alarm: the 16 models that use the tools flag a median 87% of benign cases. Two human experts on the same cases made that mistake far less often.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2612.12986">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 10)</span></div>
+          </article>
 
           <article class="story" id="mini-frontier-lab">
             <span class="when">2026-12-08</span>
@@ -1233,6 +1242,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-18</span><span class="label"><a href="#tinkerbench">TinkerBench scores agents on fine-tuning a small model; GPT-6.3 Astra leads at 31.4 out of 100</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#third-party-eval-rolodex">Hugging Face&rsquo;s Third-Party AI Evaluator Rolodex lists 72 evaluation organizations and which of them had pre-release access</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#deepseek-1214-harness-gap">41% of DeepSeek-V4.1-Flash-1214&rsquo;s Terminal-Bench-Science attempts ran out of context in Artificial Analysis&rsquo;s minimal harness</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#devin-neon-vs-opus">Devin routed live sessions to Gemini 4 Neon in place of Opus 5.5: the same coding ability, 22% fewer scope complaints</a></span></li>

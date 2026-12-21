@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-18</div>
+      <div class="meta">Last updated: 2026-12-21</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 18 to 21 cycle is one release about limits. NVIDIA&rsquo;s <a href="#nvidia-noca">NOCA</a> assumes a computer-use agent will be fooled, and puts credentials, approvals and the decision that a task is finished in code the model cannot touch. It still completes 88.1% of OSWorld 1.0. The gap NVIDIA names itself is that the agent keeps every permission of the account it runs in.</p>
         <p>The Dec 17 cycle moves agent supervision to the phone. Nous Research&rsquo;s <a href="#hermes-mobile">Hermes Mobile</a> runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud so you can watch it work and approve its tool calls, and it arrives with a v1.0.5 release of 358 merged pull requests. Added by hand, Mark Ajzenstadt&rsquo;s <a href="#ai-native-enterprise-traits">15-point checklist</a> from Dec 7 asks for the same approval step across a whole company: a human gate on every irreversible write, one named owner for the agent inventory, and no agents running off employees&rsquo; own laptops. Its only measured figure is his own suite of 13,650 tests on every pull request.</p>
         <p>The Dec 16 cycle asks what more agents buy. <a href="#anthropic-scaling-agents">Anthropic</a> had about 43,000 running at once in October, against 5,300 employees, and says larger teams mostly finish sooner. A <a href="#more-agents-more-echo">new paper</a> shows the opposite risk: each added agent repeats what everyone already knows, and with 17 of them accuracy fell to 10.2% until a side channel showed who knew what.</p>
         <p>Paradigm&rsquo;s <a href="#nanocode">Nanocode</a> treats the cloud agent as a database problem, with each session kept as one log that any worker can resume.</p>
         <p>The Dec 15 cycle is two labs putting an agent on the consumer&rsquo;s own screen. OpenAI&rsquo;s <a href="#skydive">Skydive</a> watches a live feed of a Mac and finishes desktop tasks in about 2 minutes where the older tool took 11, at similar accuracy. Google&rsquo;s <a href="#gemini-personal-agent">Gemini agent</a> is free in four countries and keeps mail, calendar and errands in one conversation. <a href="#claude-duet">Claude Duet</a>, the closest rival, now covers more than 150 countries with no waitlist, though not the EEA, UK or Switzerland.</p>
-        <p>On cost, Perplexity found that a strong model <a href="#collaboration-beats-routing">handing subtasks to a cheap one</a> matches the strong model alone at 52% of the price, and beats two commercial routers given the same pair by about 12 points. Forcing more hand-offs can undo the gain.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>On cost, Perplexity found that a strong model <a href="#collaboration-beats-routing">handing subtasks to a cheap one</a> matches the strong model alone at 52% of the price, and beats two commercial routers given the same pair by about 12 points. Forcing more hand-offs can undo the gain.</p>
           <p>The Dec 14 cycle keeps shrinking the harness. <a href="#schmid-single-bash-harness">Philipp Schmid</a> reports a coding agent with one Bash tool matching larger harnesses across about 350 tasks at roughly half the cost. Anthropic&rsquo;s <a href="#unhobbling-agent-harnesses">audit</a> gained two figures: a reviewer on every tool call raised cost about 89%, and Claude Code dropped more than 80% of its system prompt with no measurable loss. <a href="#claude-duet">Claude Duet</a> left research preview on December 10.</p>
           <p>The Dec 13 cycle is a memory that can doubt itself. <a href="#wikitrace">WikiTrace</a> stores an agent&rsquo;s insights with the decisions and trace behind them, and rereads that history before trusting an insight that looks contradictory or came from a failed run. It reached 81.3% on PlanCraft against 73% for insights alone, and its authors counted regressions separately, which exposes memory making an agent worse in cases an average score hides.</p>
           <p>The Dec 11 cycle treats agents more like staff. Google&rsquo;s <a href="#gemini-minis">minis</a> are coworker agents with their own email address, a named human owner and no default access to anyone&rsquo;s files, and OpenAI&rsquo;s <a href="#openai-dots-plus">Dots</a> now have email addresses too.</p>
@@ -147,7 +148,7 @@
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">20</span></a></li>
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">15</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
-          <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">27</span></a></li>
+          <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">28</span></a></li>
           <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">13</span></a></li>
           <li><a href="#on-device-and-local-agents">On-device &amp; local agents <span class="n">9</span></a></li>
           <li><a href="#agentic-retrieval">Agentic retrieval <span class="n">5</span></a></li>
@@ -1265,6 +1266,14 @@
         <h3>Browser &amp; computer-use agents</h3>
         <p class="lead">Six ways an agent drives a browser: infer the page from pixels, call cooperating sites&rsquo; published actions, borrow a logged-in profile, compile the site into an API once, write code against the DevTools protocol, or use an MCP server the browser ships. Sites now answer back, some by publishing tools and some, like United, by refusing agents outright.</p>
 
+        <article class="story" id="nvidia-noca">
+          <span class="when">2026-12-18</span>
+          <h4><a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope">NVIDIA open-sources NOCA, a computer-use agent whose limits are enforced by code outside the model</a></h4>
+          <p><strong>NOCA</strong> treats the agent&rsquo;s sandbox as already compromised. Credentials never enter it, an action is refused if the screen has changed since the agent looked, an uncertain action is checked instead of repeated, approvals cover one exact call, and a task closes only on recorded evidence. With Claude Opus 5.5 it completes 88.1% of OSWorld 1.0 and 44.4% of OSWorld 2.1, one attempt per task.</p>
+          <p>AlphaSignal reports that it clicked a prompt-injected button in 0 of 14 tests. NVIDIA&rsquo;s own security experiments are still running, and it names the main gap: the agent has every permission of the account it uses. The code is under Apache 2.0.</p>
+          <div class="sources"><a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope">NVIDIA Research</a> &middot; <a href="https://github.com/NVIDIA/NOCA">GitHub</a> &middot; <span class="via">via AlphaSignal (Dec 21)</span></div>
+        </article>
+
         <article class="story" id="gemini-personal-agent">
           <span class="when">2026-12-14</span>
           <h4><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Google puts a free personal agent in the Gemini app, with one ongoing thread across Gmail, Calendar and the web</a></h4>
@@ -1281,15 +1290,15 @@
           <div class="sources"><a href="https://openai.com/index/meet-skydive/">OpenAI</a> &middot; <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 15), TLDR (Dec 15), AlphaSignal (Dec 15), The Code (Dec 15), AI Supremacy (Dec 15)</span></div>
         </article>
 
-        <article class="story" id="molmoweb-2">
-          <span class="when">2026-12-02</span>
-          <h4><a href="https://huggingface.co/blog/allenai/molmoweb2">Ai2&rsquo;s MolmoWeb 2 web agents gain 10.5 points on Online-Mind2Web from RL, with 4B, 9B and 27B weights and data released</a></h4>
-          <p>Ai2 released <strong>MolmoWeb 2</strong>, visual web agents at 4B, 9B and 27B that work from the same pages and controls a person sees, with weights, training data and code under Apache 2.0. Reinforcement learning lifted the 27B from 64.8% to 75.3% on Online-Mind2Web, and Ai2 says it fully completes 46.0% of the long browsing tasks in Odysseys; its comparisons with proprietary agents rest on those vendors&rsquo; reported numbers.</p>
-          <div class="sources"><a href="https://huggingface.co/blog/allenai/molmoweb2">Ai2 on Hugging Face</a> &middot; <span class="via">via MarkTechPost (Dec 3)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (24)</summary>
+          <summary>Earlier in this section (25)</summary>
+
+          <article class="story" id="molmoweb-2">
+            <span class="when">2026-12-02</span>
+            <h4><a href="https://huggingface.co/blog/allenai/molmoweb2">Ai2&rsquo;s MolmoWeb 2 web agents gain 10.5 points on Online-Mind2Web from RL, with 4B, 9B and 27B weights and data released</a></h4>
+            <p>Ai2 released <strong>MolmoWeb 2</strong>, visual web agents at 4B, 9B and 27B that work from the same pages and controls a person sees, with weights, training data and code under Apache 2.0. Reinforcement learning lifted the 27B from 64.8% to 75.3% on Online-Mind2Web, and Ai2 says it fully completes 46.0% of the long browsing tasks in Odysseys; its comparisons with proprietary agents rest on those vendors&rsquo; reported numbers.</p>
+            <div class="sources"><a href="https://huggingface.co/blog/allenai/molmoweb2">Ai2 on Hugging Face</a> &middot; <span class="via">via MarkTechPost (Dec 3)</span></div>
+          </article>
 
           <article class="story" id="openai-dots-plus">
             <span class="when">2026-12-02</span>
@@ -2121,6 +2130,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-18</span><span class="label"><a href="#nvidia-noca">NVIDIA open-sources NOCA, a computer-use agent whose limits are enforced by code outside the model</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#hermes-mobile">Hermes Mobile turns a phone into a remote control for a Hermes agent, as v1.0.5 rolls up 358 merged PRs</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#anthropic-scaling-agents">Anthropic ran about 43,000 agents at once in October, eight for every employee, mostly in teams of ten or more</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#more-agents-more-echo">Adding agents can make a team&rsquo;s answer worse, because shared facts get repeated and drown out what one agent knows</a></span></li>
