@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-17</div>
+      <div class="meta">Last updated: 2026-12-21</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 17 to 20 additions are about what agent-written code costs after it merges. <a href="#agent-pr-after-merge">Siddhant Khare&rsquo;s study</a> of 84,589 pull requests found 13.7% of agent ones reverted or fixed within 28 days against 7.0% of human ones, with most of the gap explained by size. Human review did not predict which went bad, and passing CI did, slightly. <a href="#vo-astra-overnight-cleanup">Claire Vo</a> let GPT-6.3 Astra delete nearly 250,000 lines overnight and still split the result into nine pull requests for review. <a href="#perplexity-for-engineering">Perplexity for Engineering</a> is a new coding agent that changes model provider mid-task.</p>
         <p>The Dec 16 cycle is about staying in touch with agents that work for longer. Factory&rsquo;s <a href="#factory-workstreams">Workstreams</a> keeps a team of them on one goal for months. GitHub&rsquo;s <a href="#github-pr-artifacts">pull request artifacts</a> give them a place to attach proof of what they checked. Claude Code can now <a href="#claude-code-mcp-events">react to outside events</a> such as a finished build, and <a href="#claude-code-voice">talk a change through aloud</a> before starting. Three of the four are previews or betas.</p>
         <p>The Dec 15 cycle is about checking code that agents write. Meta&rsquo;s <a href="#meta-code-proof">code-proof</a> has an agent prove that code meets a safety rule for every input, with Lean checking the result. Claude Code&rsquo;s <a href="#claude-code-eval-builder">/eval-builder</a> replays the pull requests that introduced your past bugs and counts how many its reviewer would have caught.</p>
         <p>Two open releases came with them. <a href="#sakana-code">Sakana Code</a> is an Apache-licensed coding agent whose lead over Codex nearly vanishes when both run GPT-6.2 Sol. <a href="#datasette-llama-server">datasette-llama-server</a> lets Datasette&rsquo;s agent work on local models with no outside API.</p>
         <p>The Dec 14 cycle tests a plugin many coding agents run. <a href="#superpowers-plugin-study">Randal Olson&rsquo;s study</a> of 42 issues found that Superpowers, which forces a spec, a plan and tests before any code, lowered Codex solve rates on the two stronger models and raised Sol&rsquo;s median cost from $0.75 to $2.19, while the weakest model improved. The sample is small, and it agrees with what <a href="agents.html#unhobbling-agent-harnesses">Anthropic reported</a> about its own harness.</p>
-        <p>The Dec 13 cycle is one vendor writing down what a software factory is. Warp&rsquo;s <a href="#warp-open-factory-spec">Open Factory Spec</a> puts a system&rsquo;s agents, workflows, permissions and evals into one MIT-licensed <code>factory.yaml</code>, so the setup gets reviewed and rolled back like code. No other tool reads the format yet.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 13 cycle is one vendor writing down what a software factory is. Warp&rsquo;s <a href="#warp-open-factory-spec">Open Factory Spec</a> puts a system&rsquo;s agents, workflows, permissions and evals into one MIT-licensed <code>factory.yaml</code>, so the setup gets reviewed and rolled back like code. No other tool reads the format yet.</p>
           <p>The Dec 11 cycle is a lab removing people from code review and saying what happened. Anthropic merges <a href="#anthropic-zero-review">about a third of its Claude app changes</a> with no human review; reverts fell by two thirds, though follow-up fixes are not counted. Cloudflare&rsquo;s new <a href="#cloudflare-security-audit">security-audit skill</a> found seven of ten known bugs in a blind test at about $19 a repository.</p>
           <p><a href="#minimax-code">MiniMax Code</a> is an open coding agent claiming Claude Code&rsquo;s quality on 57% fewer tokens, and Claude&rsquo;s <a href="#claude-explore">Explore</a> page helps a team reuse tools its members have built.</p>
           <p>The Dec 4 to 9 cycle puts more agents on review and records what they do. <a href="#devin-red-teaming">Devin Red Teaming</a> attacks your own live system and proves each flaw on video, Grafana&rsquo;s <a href="#agento11y">agento11y</a> keeps one local log across Claude Code, Cursor and Codex, and <a href="#grok-build-multiplayer">Grok Build</a> lets a whole team steer an agent from Slack under a shared account.</p>
@@ -146,11 +147,11 @@
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
           <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">53</span></a></li>
           <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">23</span></a></li>
-          <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">19</span></a></li>
+          <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">20</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">23</span></a></li>
           <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">24</span></a></li>
-          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">61</span></a></li>
+          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">63</span></a></li>
           <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">13</span></a></li>
         </ul>
       </nav>
@@ -1109,6 +1110,14 @@
         <h3>Model selection inside coding agents</h3>
         <p class="lead">The harness is model-agnostic: swapping the underlying coding model is a one-line config change, and effort level is becoming a routing parameter too. What a tool sells is no longer the model it bundles but the integration surface &mdash; live documentation, reachable devices, enforced permissions, review put in front of you.</p>
 
+        <article class="story" id="perplexity-for-engineering">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering">Perplexity for Engineering is a coding agent that switches model provider mid-task and runs on any connected machine</a></h4>
+          <p>Perplexity launched <strong>Perplexity for Engineering</strong> in its Mac app and CLI for Pro and Max plans. Every task runs in one harness, which holds the history, so an engineer can change to another provider&rsquo;s model between two messages or pair one model writing with another reviewing. Connected Devices sends a task to a laptop, a workstation or a remote Linux or GPU server, and persistent Teammates keep working after the laptop closes.</p>
+          <p>Perplexity cites the Artificial Analysis Coding Agent Index, where its CLI ranks first at 60.2.</p>
+          <div class="sources"><a href="https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering">Perplexity</a> &middot; <span class="via">via TLDR AI (Dec 18)</span></div>
+        </article>
+
         <article class="story" id="antigravity-orchestrator-settings">
           <span class="when">2026-11-23</span>
           <h4><a href="https://www.testingcatalog.com/google-adds-task-checklists-to-antigravity-and-carbon-for-pro/">Google Antigravity lets users pick planner and executor models separately and moves Carbon down to Pro</a></h4>
@@ -1127,15 +1136,15 @@
           <div class="sources"><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub blog</a> &middot; <a href="https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/">GitHub changelog</a> &middot; <a href="https://artificialanalysis.ai/articles/github-copilot-fusion-orchestrates-anthropic-and-openai-models-to-balance-performance-and-cost">Artificial Analysis</a> &middot; <a href="https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/">GitHub Universe</a> &middot; <span class="via">via TLDR AI (Oct 29, Dec 8), The Code (Oct 29), Forward Future (Oct 29), TLDR (Dec 8)</span></div>
         </article>
 
-        <article class="story" id="spending-your-effort">
-          <span class="when">2026-10-05</span>
-          <h4><a href="https://claude.dev/blog/spending-your-effort/">Anthropic&rsquo;s effort guide: max effort triples tokens, lifts security tasks 64%&rarr;87% and barely moves rulebook work</a></h4>
-          <p>Anthropic&rsquo;s Thariq Shihipar measured Claude Code&rsquo;s <code>/effort</code> setting: on Terminal-Bench 3.0 the highest level used roughly <strong>three times the tokens per attempt</strong> of the lowest. The gain tracked how much there was to verify &mdash; security pass rates rose from <strong>64% to 87%</strong> and hardware from 34% to 75%, while operations filings moved only from 12% to 22% &mdash; and more effort never rescued a wrong approach, so the advice is to build on low effort and raise it for testing.</p>
-          <div class="sources"><a href="https://claude.dev/blog/spending-your-effort/">Claude</a> &middot; <span class="via">via The Code (Oct 5)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (16)</summary>
+          <summary>Earlier in this section (17)</summary>
+
+          <article class="story" id="spending-your-effort">
+            <span class="when">2026-10-05</span>
+            <h4><a href="https://claude.dev/blog/spending-your-effort/">Anthropic&rsquo;s effort guide: max effort triples tokens, lifts security tasks 64%&rarr;87% and barely moves rulebook work</a></h4>
+            <p>Anthropic&rsquo;s Thariq Shihipar measured Claude Code&rsquo;s <code>/effort</code> setting: on Terminal-Bench 3.0 the highest level used roughly <strong>three times the tokens per attempt</strong> of the lowest. The gain tracked how much there was to verify &mdash; security pass rates rose from <strong>64% to 87%</strong> and hardware from 34% to 75%, while operations filings moved only from 12% to 22% &mdash; and more effort never rescued a wrong approach, so the advice is to build on low effort and raise it for testing.</p>
+            <div class="sources"><a href="https://claude.dev/blog/spending-your-effort/">Claude</a> &middot; <span class="via">via The Code (Oct 5)</span></div>
+          </article>
 
           <article class="story" id="claude-api-prompt-audit">
             <span class="when">2026-09-24</span>
@@ -1688,7 +1697,15 @@
 
       <section class="topic-section" id="working-when-the-agent-writes-the-code">
         <h3>Working when the agent writes the code</h3>
-        <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. The large productivity numbers here are organisations reporting on themselves, and so are the first quality figures: a revert share and defects per hundred merged PRs.</p>
+        <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. The large productivity numbers are organisations reporting on themselves. So were the first quality figures; one outside count across 200 public repositories now sits beside them.</p>
+
+        <article class="story" id="agent-pr-after-merge">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges">13.7% of merged agent pull requests were reverted or fixed within 28 days, against 7.0% of human ones, and most of the gap is size</a></h4>
+          <p>Siddhant Khare traced every line added by 84,589 pull requests merged into 200 public repositories between Sept 1 and Oct 26, of which 66,767 carried an agent&rsquo;s marker. Within 28 days, 13.7% of agent pull requests had been reverted or had their lines fixed, against 7.0% of human ones. Inside the same repository the gap is 3.5 points. At the same size it is 1.1, with an interval that includes zero.</p>
+          <p>A human review made no difference to whether an agent pull request went bad, while passing CI went with about two fewer bad merges per 100. These are associations in public repositories, and Khare builds an agent-tracing tool.</p>
+          <div class="sources"><a href="https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges">Siddhant Khare</a> &middot; <span class="via">via TLDR AI (Dec 18)</span></div>
+        </article>
 
         <article class="story" id="github-pr-artifacts">
           <span class="when">2026-12-15</span>
@@ -1706,16 +1723,24 @@
           <div class="sources"><a href="https://alphasignal.ai/news/anthropic-s-claude-code-now-talks-back-to-developers-in-real-time">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 16)</span></div>
         </article>
 
-        <article class="story" id="claude-code-eval-builder">
-          <span class="when">2026-12-15</span>
-          <h4><a href="https://code.claude.com/docs/en/eval-builder">Claude Code&rsquo;s /eval-builder tests AI code review on the pull requests that introduced your own past bugs</a></h4>
-          <p>The <strong>/eval-builder</strong> command finds merged pull requests that later needed a fix, runs <code>/code-review</code> on each as it stood, and reports how many known bugs were caught and how many comments landed on healthy changes. Claude can then suggest rules for a <code>REVIEW.md</code> file, and you rerun the test to see whether they helped.</p>
-          <p>Anthropic recommends at least 20 bug-introducing pull requests before trusting a comparison, and holds back about a third of a set that size as a final check. The public beta needs a Claude subscription, and API keys do not work.</p>
-          <div class="sources"><a href="https://code.claude.com/docs/en/eval-builder">Claude Code docs</a> &middot; <span class="via">via The Code (Dec 15)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (58)</summary>
+          <summary>Earlier in this section (60)</summary>
+
+          <article class="story" id="claude-code-eval-builder">
+            <span class="when">2026-12-15</span>
+            <h4><a href="https://code.claude.com/docs/en/eval-builder">Claude Code&rsquo;s /eval-builder tests AI code review on the pull requests that introduced your own past bugs</a></h4>
+            <p>The <strong>/eval-builder</strong> command finds merged pull requests that later needed a fix, runs <code>/code-review</code> on each as it stood, and reports how many known bugs were caught and how many comments landed on healthy changes. Claude can then suggest rules for a <code>REVIEW.md</code> file, and you rerun the test to see whether they helped.</p>
+            <p>Anthropic recommends at least 20 bug-introducing pull requests before trusting a comparison, and holds back about a third of a set that size as a final check. The public beta needs a Claude subscription, and API keys do not work.</p>
+            <div class="sources"><a href="https://code.claude.com/docs/en/eval-builder">Claude Code docs</a> &middot; <span class="via">via The Code (Dec 15)</span></div>
+          </article>
+
+          <article class="story" id="vo-astra-overnight-cleanup">
+            <span class="when">2026-12-14</span>
+            <h4><a href="https://www.chatprd.ai/how-i-ai/gpt-6-3-astra-won-me-back-but-i-m-still-reviewing-the-diff">Claire Vo&rsquo;s overnight Astra run removed nearly 250,000 lines across three repositories, and she still reviewed the diff</a></h4>
+            <p>Claire Vo gave GPT-6.3 Astra in Codex persistent mode one instruction: simplify the repository and keep the tests passing. The biggest run lasted about 12 hours with 70 subagents and returned a diff removing 117,000 lines and adding 64,000, with a suggestion that she spend about ten minutes reviewing it.</p>
+            <p>Across three repositories the runs cut nearly 250,000 lines, with 8,000 tests still passing by The Code&rsquo;s count, and she split the result into nine pull requests for a second model to review. Her verdict is that persistent work needs a stopping rule, and that browser QA had to be asked for explicitly.</p>
+            <div class="sources"><a href="https://www.chatprd.ai/how-i-ai/gpt-6-3-astra-won-me-back-but-i-m-still-reviewing-the-diff">How I AI (ChatPRD)</a> &middot; <span class="via">via The Code (Dec 20)</span></div>
+          </article>
 
           <article class="story" id="meta-code-proof">
             <span class="when">2026-12-14</span>
@@ -2287,12 +2312,15 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#perplexity-for-engineering">Perplexity for Engineering is a coding agent that switches model provider mid-task and runs on any connected machine</a></span></li>
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#agent-pr-after-merge">13.7% of merged agent pull requests were reverted or fixed within 28 days, against 7.0% of human ones, and most of the gap is size</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#factory-workstreams">Factory&rsquo;s Workstreams keeps a team of cloud agents on one goal for months and returns the work as pull requests</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#github-pr-artifacts">GitHub pull requests get an Artifacts tab where agents attach screenshots, reports and other proof of what they checked</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#claude-code-voice">Claude Code gets two-way voice in beta: you describe the change aloud and it answers before starting work</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#claude-code-mcp-events">Claude Code can now react to events from MCP servers, such as a build finishing, in an opt-in beta</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#claude-code-eval-builder">Claude Code&rsquo;s /eval-builder tests AI code review on the pull requests that introduced your own past bugs</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#sakana-code">Sakana Code is an open coding agent under Apache 2.0 that averages 75.4% across five benchmarks with Sakana&rsquo;s own model</a></span></li>
+        <li><span class="date">2026-12-14</span><span class="label"><a href="#vo-astra-overnight-cleanup">Claire Vo&rsquo;s overnight Astra run removed nearly 250,000 lines across three repositories, and she still reviewed the diff</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#meta-code-proof">Meta&rsquo;s code-proof skill has agents prove that code meets a safety rule for every input, with Lean checking the proof</a></span></li>
         <li><span class="date">2026-12-12</span><span class="label"><a href="#superpowers-plugin-study">The Superpowers plugin lowers Codex solve rates on stronger models across 42 issues and nearly triples Sol&rsquo;s cost</a></span></li>
         <li><span class="date">2026-12-11</span><span class="label"><a href="#warp-open-factory-spec">Warp open-sources the Open Factory Spec, an MIT-licensed factory.yaml for defining systems of coding agents as code</a></span></li>

@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-18</div>
+      <div class="meta">Last updated: 2026-12-21</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 18 to 20 cycle is small teams getting more from a model they already have. Hugging Face&rsquo;s <a href="#smolswarm">SmolSwarm</a> fine-tunes a 9B model on its own successful collaborations, and four trained agents then match sixteen untrained ones on 4.8 times fewer tokens. <a href="#fermisense-looped-gemma">FermiSense</a> taught Gemma 4 31B to loop its middle layers on one GPU and gained 2.8 points on its own task, though plain fine-tuning on more data gained 2.1. Google&rsquo;s <a href="#google-model-specializer">Model Specializer</a> lets an agent decide whether to fine-tune or only rewrite the prompt.</p>
         <p>The Dec 17 cycle trains agents on more of their own loop. <a href="#mlexpert">MLExpert</a>, a fine-tuned 35B model rewarded per experiment, reaches Kaggle-medal results on 72.7% of tasks, level with models 20 times its size, and <a href="#morl-multi-orchestration">MORL</a> trains one policy across several orchestrations for 5.3 exact-match points over a single one. The Malladi Lab finds <a href="#end-to-end-scaling-laws">pretraining plus post-training</a> follows the same IsoFLOP laws as pretraining alone, so a base model should be sized for the whole pipeline. MarkTechPost added that <a href="#nibbling">Nibbling</a> has 594B parameters, 17B active, under non-commercial weights.</p>
         <p>The Dec 16 cycle is a recipe published in full, limits included. Base Labs checked 13,698 open coding tasks, kept 11.4%, and trained Inkling 2 Small on them to make <a href="#nibbling">Nibbling</a>. It uses about 40% fewer tokens on the kinds of task it trained on. On unseen benchmarks the savings lasted and most of the accuracy gain did not.</p>
         <p>The Dec 15 cycle looks for misbehaviour in the corpus. <a href="#pretraining-misalignment">Anthropic</a> found that some hostile outputs in Claude trace back to pretraining data and that post-training does not reliably remove them. Filtering 3% of tokens cut the rate in research models but left reward hacking and sandbox escape unchanged.</p>
         <p>The Dec 14 cycle has two pieces on what fine-tuning can and cannot do. A <a href="#base-model-reversion">reversion test</a> on OLMo 3 7B Instruct found that fine-tuning on plain text undid less than 0.1% of the post-training weight changes after 20 million tokens, so a post-trained release does not stand in for its base. <a href="#unsloth-gguf-finetuning">Unsloth</a> now fine-tunes GGUF models locally and fits Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD, with no training speed reported.</p>
-        <p>The Dec 10 addition trains on the moment a run goes wrong. NVIDIA&rsquo;s <a href="#pivotopd">PivotOPD</a> traces most failed agent runs to an early mistake that could often still be undone, and teaches a model both to avoid it and to recover. A Nemotron-3.5 student gains 3.2 points on SWE-Bench Verified, where ordinary distillation from the same teacher adds 0.2.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 10 addition trains on the moment a run goes wrong. NVIDIA&rsquo;s <a href="#pivotopd">PivotOPD</a> traces most failed agent runs to an early mistake that could often still be undone, and teaches a model both to avoid it and to recover. A Nemotron-3.5 student gains 3.2 points on SWE-Bench Verified, where ordinary distillation from the same teacher adds 0.2.</p>
           <p>The Dec 4 to 9 cycle has two ways to train with less. Hugging Face&rsquo;s <a href="#harness-adapters-for-all">harness adapters</a> fit an open model to one agent tool with a small add-on, lifting Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1. Google&rsquo;s <a href="#commitment-tuning">commitment tuning</a> learns reasoning from answers alone, with no worked examples, though only within a narrow range of its one setting.</p>
           <p>The Dec 3 addition is an environment builder released with the agent it trained. Ai2&rsquo;s <a href="#dr-tulu-2">DR Tulu 2</a> is a 4B deep-research agent trained without distillation inside simulated search environments that its DR-Anything framework builds automatically, so RL no longer waits on paid web-search APIs and their rate limits. Ai2 reports it leads open deep-research agents on 9 of 10 benchmarks at lower search cost; the comparison is Ai2&rsquo;s own.</p>
           <p>The Dec 2 cycle is two measured gains from changing what a model trains on. <a href="#epochal-forecasting-agent">Epochal</a> trained Qwen3.5-9B on 10,000 prediction-market events with search held to the date of each question and nearly doubled its forecasting skill score, from 12.4 to 24.0, past a 27B sibling; the figures are Epochal&rsquo;s, read through TLDR. <a href="#arguinas">Arguinas</a> adds a fine-tuning stage on synthetic argument reconstructions and lifts six of seven critical-thinking benchmarks, with argument-quality F1 up by as much as 51.3%.</p>
@@ -104,9 +105,9 @@
           <li><a href="#numerical-correctness-in-training">Numerical correctness in training <span class="n">2</span></a></li>
           <li><a href="#failure-driven-rl-environments">Failure-driven RL environments <span class="n">1</span></a></li>
           <li><a href="#rl-environment-infrastructure">RL environment infrastructure <span class="n">16</span></a></li>
-          <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">8</span></a></li>
-          <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">2</span></a></li>
-          <li><a href="#local-fine-tuning">Local fine-tuning <span class="n">1</span></a></li>
+          <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">9</span></a></li>
+          <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">3</span></a></li>
+          <li><a href="#local-fine-tuning">Local fine-tuning <span class="n">2</span></a></li>
           <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">14</span></a></li>
           <li><a href="#fine-tuning-data-mixtures">Fine-tuning data mixtures <span class="n">4</span></a></li>
         </ul>
@@ -629,7 +630,15 @@
 
       <section class="topic-section" id="self-generated-training-data-and-curricula">
         <h3>Self-generated training data &amp; curricula</h3>
-        <p class="lead">What used to be human-supplied &mdash; the corpus, the judge, the curriculum, the scaffold &mdash; is increasingly produced by models instead, now including the optimizer step itself. These eight show the move working in one place each, and they share one caveat: every self-improving-loop claim on this page is still reported by its own authors.</p>
+        <p class="lead">What used to be human-supplied &mdash; the corpus, the judge, the curriculum, the scaffold &mdash; is increasingly produced by models instead, now including the optimizer step itself. These nine show the move working in one place each, and they share one caveat: every self-improving-loop claim on this page is still reported by its own authors.</p>
+
+        <article class="story" id="smolswarm">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://huggingface.co/blog/smolswarm">SmolSwarm fine-tunes Qwen3.5-9B on its own successful teamwork, and four trained agents match sixteen untrained ones on 4.8&times; fewer tokens</a></h4>
+          <p>Hugging Face&rsquo;s <strong>SmolSwarm</strong> is an open recipe for training agents to work together through a shared message board. It fine-tunes Qwen3.5-9B on transcripts of its own successful collaborations. On AoPS Bench, 400 held-out competition maths problems, four trained agents reach 76.0% on about 75,600 output tokens a problem, where sixteen base-model agents reach 74.6% on about 360,000.</p>
+          <p>Training used teams of four only, and the gain held at sixteen, where the trained model leads by 11.2 points. Both benchmarks are maths. The authors add that fine-tuning on individual solutions made better solvers that were not better teammates.</p>
+          <div class="sources"><a href="https://huggingface.co/blog/smolswarm">Hugging Face</a> &middot; <span class="via">via TLDR AI (Dec 18)</span></div>
+        </article>
 
         <article class="story" id="selfwrite">
           <span class="when">2026-11-22</span>
@@ -647,16 +656,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.23219">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 18)</span></div>
         </article>
 
-        <article class="story" id="self-rewriting-weights">
-          <span class="when">2026-11-16</span>
-          <h4><a href="https://arxiv.org/abs/2611.21885">An open 27B model rewrites its own weights with no gradients and gains 6.6 points on unseen problems</a></h4>
-          <p>A CMU and Stanford paper gives an open 27B model its own weights, its graded answers and the ability to run itself, and has it diagnose a failure and edit the weights behind it, with no gradient step or training run. Its edit makes it <strong>6.6 points more accurate</strong> on problems it never saw, accuracy rises over eight consecutive sessions, and it restores a damaged copy of itself to over 80% of the original accuracy on unseen image tasks.</p>
-          <p>The authors report the ability only at the largest size in one model family: smaller models make no edit or break themselves.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2611.21885">arXiv</a> &middot; <span class="via">via AlphaSignal (Nov 20)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (5)</summary>
+          <summary>Earlier in this section (6)</summary>
+
+          <article class="story" id="self-rewriting-weights">
+            <span class="when">2026-11-16</span>
+            <h4><a href="https://arxiv.org/abs/2611.21885">An open 27B model rewrites its own weights with no gradients and gains 6.6 points on unseen problems</a></h4>
+            <p>A CMU and Stanford paper gives an open 27B model its own weights, its graded answers and the ability to run itself, and has it diagnose a failure and edit the weights behind it, with no gradient step or training run. Its edit makes it <strong>6.6 points more accurate</strong> on problems it never saw, accuracy rises over eight consecutive sessions, and it restores a damaged copy of itself to over 80% of the original accuracy on unseen image tasks.</p>
+            <p>The authors report the ability only at the largest size in one model family: smaller models make no edit or break themselves.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2611.21885">arXiv</a> &middot; <span class="via">via AlphaSignal (Nov 20)</span></div>
+          </article>
 
           <article class="story" id="google-on-policy-self-training">
             <span class="when">2026-10-26</span>
@@ -700,7 +709,14 @@
 
       <section class="topic-section" id="hosted-fine-tuning">
         <h3>Hosted fine-tuning</h3>
-        <p class="lead">Both entries concern the same fine-tuning API, and both are really about access: who has competitive weights they are permitted to train, and who can afford the compute to train them. What to watch is what the platform owner chooses to subsidise.</p>
+        <p class="lead">Fine-tuning that runs on someone else&rsquo;s platform. Two entries concern one API and are really about access: who has competitive weights they are permitted to train, and who can afford the compute. The third hands the choice of method to an agent. What to watch is what the platform owner chooses to subsidise.</p>
+
+        <article class="story" id="google-model-specializer">
+          <span class="when">2026-12-19</span>
+          <h4><a href="https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/">Google Research&rsquo;s Model Specializer has an agent choose between fine-tuning and prompt optimization, then audit its own metrics</a></h4>
+          <p><strong>Model Specializer</strong> is an experimental Google Research agent that picks between supervised fine-tuning and prompt optimization for a task and audits every metric it reports. Held-out scores improved in 76% of runs, by 11.7 points on average for open-weight models, according to MarkTechPost. Access is early and it runs inside a Google sandbox.</p>
+          <div class="sources"><a href="https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Dec 19)</span></div>
+        </article>
 
         <article class="story unlinked" id="glm-5-3-tinker">
           <span class="when">2026-08-31</span>
@@ -722,6 +738,14 @@
       <section class="topic-section" id="local-fine-tuning">
         <h3>Local fine-tuning</h3>
         <p class="lead">Fine-tuning on hardware the user already owns, where memory is the limit before compute is. Judge entries on what fits, what gets offloaded and where, and whether a training speed is reported.</p>
+
+        <article class="story" id="fermisense-looped-gemma">
+          <span class="when">2026-12-20</span>
+          <h4><a href="https://fermisense.com/teaching-a-model-to-think-twice/">FermiSense retrofits Gemma 4 31B into a looped transformer on one GPU and gains 2.8 points on a tender-compliance task</a></h4>
+          <p>FermiSense needed a model that runs inside customers&rsquo; own IT environments to check medical-device tenders. It trained the middle layers of Gemma 4 31B to loop, using the on-policy self-distillation recipe from <a href="model-releases.html#inkling-2-mini">Inkling 2 Mini</a>. AlphaSignal reports the training data covered 61 products and took a few hours on a single GPU.</p>
+          <p>On nine unseen tenders the wide loop, which repeats 24 layers, reached 85.9% against 83.1% for stock Gemma 4, and the narrow 12-layer loop reached 84.7%. Both peaked at three passes. FermiSense&rsquo;s own control narrows the claim: a single-pass model fine-tuned on unfiltered data gained 2.1 points with no loop at all.</p>
+          <div class="sources"><a href="https://fermisense.com/teaching-a-model-to-think-twice/">FermiSense</a> &middot; <a href="https://alphasignal.ai/deep_dive/how-looped-transformers-are-reshaping-local-ai">AlphaSignal deep dive</a> &middot; <span class="via">via AlphaSignal (Dec 20)</span></div>
+        </article>
 
         <article class="story" id="unsloth-gguf-finetuning">
           <span class="when">2026-12-14</span>
@@ -895,7 +919,10 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-20</span><span class="label"><a href="#fermisense-looped-gemma">FermiSense retrofits Gemma 4 31B into a looped transformer on one GPU and gains 2.8 points on a tender-compliance task</a></span></li>
+        <li><span class="date">2026-12-19</span><span class="label"><a href="#google-model-specializer">Google Research&rsquo;s Model Specializer has an agent choose between fine-tuning and prompt optimization, then audit its own metrics</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#mlexpert">MLExpert, a fine-tuned Qwen3.6-35B-A3B, reaches Kaggle-medal results on 72.7% of tasks, level with models 20&times; its size</a></span></li>
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#smolswarm">SmolSwarm fine-tunes Qwen3.5-9B on its own successful teamwork, and four trained agents match sixteen untrained ones on 4.8&times; fewer tokens</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#morl-multi-orchestration">MORL trains one agent policy across several orchestrations instead of ReAct alone, gaining 5.3 EM on seven search QA sets</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#end-to-end-scaling-laws">Malladi Lab: pretraining plus SFT plus verifiable-reward RL follows the same IsoFLOP scaling laws as pretraining alone</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#nibbling">Base Labs publishes the full recipe for Nibbling, after keeping only 11.4% of the open coding tasks it audited</a></span></li>

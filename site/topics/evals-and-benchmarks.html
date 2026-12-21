@@ -30,16 +30,18 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-12-18</div>
+      <div class="meta">Last updated: 2026-12-21</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 18 to 20 cycle has three cases where a benchmark score and a field result point different ways. Cognition found <a href="#devin-neon-vs-opus">Gemini 4 Neon and Opus 5.5</a> equal at coding and different to work with: live Devin sessions on Neon drew 22% fewer scope complaints. One CTO&rsquo;s <a href="#bessoussa-astra-bug-hunt">20-repo bug hunt</a> put GPT-6.3 Astra last of three until persistent mode took it to 101 confirmed bugs at $5.07 each. <a href="#deepseek-1214-harness-gap">DeepSeek&rsquo;s small model</a> lost about three index points to a test harness that never compacts context.</p>
+        <p>Two pieces measure the field itself. Sebastian Raschka puts the <a href="#raschka-open-weight-lag">best open-weight model 106 days behind</a> the proprietary frontier, and Hugging Face&rsquo;s <a href="#third-party-eval-rolodex">evaluator directory</a> counts 72 organizations, 31 of them with pre-release access.</p>
         <p>The Dec 17 cycle makes grading cheaper and attacks harder to fake. LangChain&rsquo;s <a href="#raven-1">raven-1</a> claims 90% of Opus 5.5&rsquo;s accuracy at grading agent runs for 450 times less, cheap enough to grade every run, by LangChain&rsquo;s own figures. MLCommons&rsquo; <a href="#mlcommons-agentic-security-1-0">Agentic Security 1.0</a> attacks agents in five ways while they work and scores them without an LLM judge, though only members can run it for now.</p>
         <p>The Dec 14 cycle adds a benchmark measured in weeks. <a href="#psival">PSIVal</a> from Meta scores personal agents on goals like buying a home or changing careers, across 37 scenarios with simulated relatives, doctors&rsquo; offices and insurers. Meta&rsquo;s strongest model passes 27.6% of runs at $23 a rollout and needs up to 38 context compactions on the longest ones. Meta wrote the test and its own model leads it.</p>
         <p>The Dec 13 update gives <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> its first result: the best of eight frontier models cleared the expert bar on 3.4% of its attempts to train a model. It is the plainest number yet on whether agents can do a lab&rsquo;s research work, and the answer for now is mostly no.</p>
-        <p>The Dec 10 cycle has three tests of agent judgment, and judgment is where agents fail. On <a href="#maribench">MariBench</a>, models read ship-tracking data well and still raise alarms on a median 87% of harmless cases. On <a href="#econsecbench">EconSecBench</a>, all ten models lose company money to a manipulative counterparty, and nine lose some without one. <a href="#autoresearch-arena">AutoResearch Arena</a> finds no consistent leader among automated-research frameworks, and its audit of one run turned up a claim with no evidence behind it.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 10 cycle has three tests of agent judgment, and judgment is where agents fail. On <a href="#maribench">MariBench</a>, models read ship-tracking data well and still raise alarms on a median 87% of harmless cases. On <a href="#econsecbench">EconSecBench</a>, all ten models lose company money to a manipulative counterparty, and nine lose some without one. <a href="#autoresearch-arena">AutoResearch Arena</a> finds no consistent leader among automated-research frameworks, and its audit of one run turned up a claim with no evidence behind it.</p>
           <p>The Dec 4 to 9 cycle goes after the graders. <a href="#benchmarking-the-benchmarks">Fidian&rsquo;s audit</a> of 20 frontier benchmarks finds official verifiers reject 30% of correct solutions, which caps Terminal-Bench 4.1 near 69% for a perfect agent and pushes the strongest models down the ranking. Copilot Fusion&rsquo;s claim to <a href="tools-and-devex.html#github-copilot-fusion">first place</a> on a coding index landed the same week and is worth reading beside it.</p>
           <p><a href="#mmm-bench">Make Me a Million-Bench</a> shows a score can be right and still mislead: three models ran real businesses, all lost money, and the one that did nothing ranked first. Meta&rsquo;s <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> asks agents to train models, <a href="#veriphy">VeriPhy</a> shows its evidence when it calls a video physically wrong, and Anthropic&rsquo;s <a href="#anthropic-pretraining-loss-curve">loss curve</a> comes with an argument that loss is a poor speed limit.</p>
           <p>The Dec 3 cycle asks whether agents can do research work, and finds they mostly cannot yet. Scale&rsquo;s <a href="#rsi-bench">RSI Bench</a> gives agents 45 AI-development tasks with a working baseline and scores the share of the remaining gap they close on a hidden test: GPT-6.2 Astra leads at 29.7%, and no model averages above 6.2% on pre-training tasks. Berkeley&rsquo;s <a href="#frontiercs-2">FrontierCS 2</a> deletes the key contribution from 48 papers&rsquo; repositories and counts a pass only when the agent&rsquo;s patch beats the authors&rsquo; code on every metric and workload; Opus 5.5 manages 28.</p>
@@ -114,14 +116,14 @@
         <ul>
           <li><a href="#document-ocr-vlm-parsing">Document OCR &amp; VLM parsing <span class="n">3</span></a></li>
           <li><a href="#coding-benchmarks-swe-bench">Coding benchmarks (SWE-bench) <span class="n">9</span></a></li>
-          <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">12</span></a></li>
+          <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">13</span></a></li>
           <li><a href="#active-parameter-efficiency-benchmarks">Active-parameter efficiency benchmarks <span class="n">1</span></a></li>
           <li><a href="#post-eval-failure-modes">Post-eval failure modes <span class="n">3</span></a></li>
-          <li><a href="#from-vibes-to-discipline">From vibes to discipline <span class="n">12</span></a></li>
+          <li><a href="#from-vibes-to-discipline">From vibes to discipline <span class="n">13</span></a></li>
           <li><a href="#open-source-testing-frameworks">Open-source testing frameworks <span class="n">2</span></a></li>
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
-          <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">37</span></a></li>
-          <li><a href="#harness-versus-model">Harness versus model <span class="n">6</span></a></li>
+          <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">39</span></a></li>
+          <li><a href="#harness-versus-model">Harness versus model <span class="n">7</span></a></li>
           <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">24</span></a></li>
           <li><a href="#security-benchmarks">Security benchmarks <span class="n">6</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
@@ -239,6 +241,14 @@
         <h3>Scores denominated in money</h3>
         <p class="lead">Money is the unit here rather than rank. In each case the dollar figure overturns or narrows what the score alone would support, and in each case it is only as good as its denominator &mdash; per task, per solve, per artifact, per reasoning setting, per language, per developer who stayed.</p>
 
+        <article class="story" id="bessoussa-astra-bug-hunt">
+          <span class="when">2026-12-13</span>
+          <h4><a href="https://bessoussa.com/blog/what-gpt-6-3-astra-can-really-do-with-code/">One CTO&rsquo;s 20-repo bug hunt: GPT-6.3 Astra tops Terminal-Bench and came last, then confirmed 101 bugs in persistent mode at $5.07 each</a></h4>
+          <p>Tristan Bessoussa ran GPT-6.3 Astra, Gemini 4 Neon and Claude Opus 5.5 on 20 repositories totalling 1.3 million lines, with the same bug-finding instructions. A blind panel confirmed 138 bugs for Neon, 79 for Opus and 10 for Astra, which stopped after 67 minutes. That is the reverse of OpenAI&rsquo;s Terminal-Bench 4.1 order.</p>
+          <p>Rerun in persistent mode with stricter instructions, Astra worked for 5 hours 18 minutes and a panel confirmed 101 of its 109 proposed bugs, 73 of them found by no other run. The bill rose from $98 to $512 and the cost per confirmed bug fell from $9.80 to $5.07; Neon&rsquo;s first pass cost $444. He changed the instructions, the mode and the helper agents&rsquo; effort together, the panels were models, and he prepared the post with Opus.</p>
+          <div class="sources"><a href="https://bessoussa.com/blog/what-gpt-6-3-astra-can-really-do-with-code/">Tristan Bessoussa</a> &middot; <span class="via">via The Code (Dec 20)</span></div>
+        </article>
+
         <article class="story" id="mmm-bench">
           <span class="when">2026-12-07</span>
           <h4><a href="https://andonlabs.com/evals/mmm-bench">Make Me a Million-Bench gives three models $1,000 per business and three days; all lose money, and the least active one wins</a></h4>
@@ -255,16 +265,16 @@
           <div class="sources"><a href="https://clear-languages.org/blog/the-tokenizer-tax">CLEAR</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#how-the-%E2%80%9Ctoken-tax%E2%80%9D-hurts-non-english-users">The Batch write-up</a> &middot; <span class="via">via The Batch (Nov 27)</span></div>
         </article>
 
-        <article class="story" id="openai-6-2-cost-tuning">
-          <span class="when">2026-11-26</span>
-          <h4><a href="https://micjm.com/blog/openai-is-in-cost-control-mode/">An outside leaderboard finds Astra 6.2 and Sol 6.2 reason and write less per task than their predecessors</a></h4>
-          <p>A blog that runs a head-to-head leaderboard on real work compared OpenAI&rsquo;s Astra 6.2 and Sol 6.2 with their predecessors on tokens spent per task against the opponent in the same battle. Both new models produce fewer output tokens and fewer reasoning tokens: the p-value for the drop in reasoning is <strong>0.00013 for Sol and 0.0064 for Astra</strong>, and for output 0.0055 and 0.022.</p>
-          <p>The author reads this as tuning for cost, to a degree that makes both models outliers for how little they reason. That is an inference from one leaderboard&rsquo;s own data; the post shows charts but no table of token counts, and OpenAI has not commented.</p>
-          <div class="sources"><a href="https://micjm.com/blog/openai-is-in-cost-control-mode/">micjm.com (independent analysis)</a> &middot; <span class="via">via TLDR (Nov 27)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (9)</summary>
+          <summary>Earlier in this section (10)</summary>
+
+          <article class="story" id="openai-6-2-cost-tuning">
+            <span class="when">2026-11-26</span>
+            <h4><a href="https://micjm.com/blog/openai-is-in-cost-control-mode/">An outside leaderboard finds Astra 6.2 and Sol 6.2 reason and write less per task than their predecessors</a></h4>
+            <p>A blog that runs a head-to-head leaderboard on real work compared OpenAI&rsquo;s Astra 6.2 and Sol 6.2 with their predecessors on tokens spent per task against the opponent in the same battle. Both new models produce fewer output tokens and fewer reasoning tokens: the p-value for the drop in reasoning is <strong>0.00013 for Sol and 0.0064 for Astra</strong>, and for output 0.0055 and 0.022.</p>
+            <p>The author reads this as tuning for cost, to a degree that makes both models outliers for how little they reason. That is an inference from one leaderboard&rsquo;s own data; the post shows charts but no table of token counts, and OpenAI has not commented.</p>
+            <div class="sources"><a href="https://micjm.com/blog/openai-is-in-cost-control-mode/">micjm.com (independent analysis)</a> &middot; <span class="via">via TLDR (Nov 27)</span></div>
+          </article>
 
           <article class="story" id="vals-reasoning-effort">
             <span class="when">2026-11-04</span>
@@ -386,6 +396,13 @@
         <h3>From vibes to discipline</h3>
         <p class="lead">Eval rigour as a craft: what to measure, what to stop measuring, and how to tell a well-posed question from an open-ended one. The entries run from written practice and installable tooling to experiments showing what a well-posed question settles in an afternoon &mdash; and what the vocabulary of rigour looks like without the judgment behind it.</p>
 
+        <article class="story" id="third-party-eval-rolodex">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://huggingface.co/blog/mapping-evaluation-ecosystem">Hugging Face&rsquo;s Third-Party AI Evaluator Rolodex lists 72 evaluation organizations and which of them had pre-release access</a></h4>
+          <p>Avijit Ghosh and Irene Solaiman published an interactive directory of 72 organizations that evaluate AI systems, with each one&rsquo;s expertise, past engagements and access to models. Of the 72, 31 had documented pre-release or embedded access, and six were embedded through arrangements with Anthropic or OpenAI. TLDR AI&rsquo;s summary adds that this access mostly reaches firms in the US and UK. The authors&rsquo; case is that open weights and public benchmarks are what let everyone else evaluate.</p>
+          <div class="sources"><a href="https://huggingface.co/blog/mapping-evaluation-ecosystem">Hugging Face</a> &middot; <span class="via">via TLDR AI (Dec 18)</span></div>
+        </article>
+
         <article class="story" id="anthropic-safety-eval-practice">
           <span class="when">2026-11-13</span>
           <h4><a href="https://www.anthropic.com/research/building-strong-safety-evaluations">Anthropic&rsquo;s safety-eval practice: at least 100 items per multi-turn eval, 1,000 per single-turn, and intervals that can pass &plusmn;10 points</a></h4>
@@ -402,16 +419,16 @@
           <div class="sources"><a href="https://cameronrwolfe.substack.com/p/subjective-evals">Cameron Wolfe (Substack)</a> &middot; <span class="via">via Deep (Learning) Focus (Oct 21)</span></div>
         </article>
 
-        <article class="story" id="decision-models-for-evals">
-          <span class="when">2026-10-20</span>
-          <h4><a href="https://hamel.dev/blog/posts/decision-model-evals/">Decision models as eval judges: after threshold tuning, Perplexity scores 0.79 F1 at 0.82 cents per 100 runs and OpenAI Decisions 0.87 at 3.72</a></h4>
-          <p>Hamel Husain scored six decision models as pass/fail judges on <strong>100 traces</strong> from an apartment-leasing agent, the failure-finding task of his earlier auto-evals post: Jev 1.13, Perplexity Decider 1.1 27B, Liquid d1 and d1-ultra, Cloudflare Clef Flash and OpenAI Decisions on GPT-6 Luna, all given the same criteria. The default <strong>0.50 threshold</strong> is the first thing he changes, since a model can separate the classes perfectly and still catch nothing at 0.50; thresholds are tuned per model under five-fold cross-validation with a floor of 80% precision and 80% recall, which only Perplexity, d1-ultra and OpenAI met.</p>
-          <p>After tuning, Perplexity reached an <strong>F1 of 0.79 at 0.82 cents per 100 runs</strong> and OpenAI Decisions <strong>0.87 at 3.72 cents</strong>, about 4.5&times; the cost; Jev and d1-ultra were already well calibrated, one Clef Flash bucket predicted an 8% failure rate where 60% of traces had failed, and Platt scaling fixed that while slightly worsening OpenAI&rsquo;s. It is the discipline this section records, set the floor, tune the threshold, then compare cost, on one task and one labelled set, with the prompts published.</p>
-          <div class="sources"><a href="https://hamel.dev/blog/posts/decision-model-evals/">hamel.dev</a> &middot; <span class="via">via Parlance Labs (Oct 20), TLDR (Oct 21), The Code (Oct 22)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (9)</summary>
+          <summary>Earlier in this section (10)</summary>
+
+          <article class="story" id="decision-models-for-evals">
+            <span class="when">2026-10-20</span>
+            <h4><a href="https://hamel.dev/blog/posts/decision-model-evals/">Decision models as eval judges: after threshold tuning, Perplexity scores 0.79 F1 at 0.82 cents per 100 runs and OpenAI Decisions 0.87 at 3.72</a></h4>
+            <p>Hamel Husain scored six decision models as pass/fail judges on <strong>100 traces</strong> from an apartment-leasing agent, the failure-finding task of his earlier auto-evals post: Jev 1.13, Perplexity Decider 1.1 27B, Liquid d1 and d1-ultra, Cloudflare Clef Flash and OpenAI Decisions on GPT-6 Luna, all given the same criteria. The default <strong>0.50 threshold</strong> is the first thing he changes, since a model can separate the classes perfectly and still catch nothing at 0.50; thresholds are tuned per model under five-fold cross-validation with a floor of 80% precision and 80% recall, which only Perplexity, d1-ultra and OpenAI met.</p>
+            <p>After tuning, Perplexity reached an <strong>F1 of 0.79 at 0.82 cents per 100 runs</strong> and OpenAI Decisions <strong>0.87 at 3.72 cents</strong>, about 4.5&times; the cost; Jev and d1-ultra were already well calibrated, one Clef Flash bucket predicted an 8% failure rate where 60% of traces had failed, and Platt scaling fixed that while slightly worsening OpenAI&rsquo;s. It is the discipline this section records, set the floor, tune the threshold, then compare cost, on one task and one labelled set, with the prompts published.</p>
+            <div class="sources"><a href="https://hamel.dev/blog/posts/decision-model-evals/">hamel.dev</a> &middot; <span class="via">via Parlance Labs (Oct 20), TLDR (Oct 21), The Code (Oct 22)</span></div>
+          </article>
 
           <article class="story unlinked" id="makarevych-eval-playbook">
             <span class="when">2026-10-08</span>
@@ -542,6 +559,22 @@
         <h3>Construct validity &amp; benchmark scope</h3>
         <p class="lead">Before a score means anything, someone has to inspect the instrument that produced it &mdash; and almost nobody does. These stories are that inspection: some find the instrument broken, some find it sound with a scope much narrower than its name, and two find the observing condition itself disappearing.</p>
 
+        <article class="story" id="devin-neon-vs-opus">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://devin.ai/blog/neon-vs-opus">Devin routed live sessions to Gemini 4 Neon in place of Opus 5.5: the same coding ability, 22% fewer scope complaints</a></h4>
+          <p>Cognition sent a share of non-enterprise Devin sessions to Gemini 4 Neon where it would have used Claude Opus 5.5, two models that score alike on coding benchmarks. On Neon, complaints about scope overreach fell 22.1% and sessions with explicit frustration 9.4%, while completed tasks rose 4.8% and sessions with a merged PR 4.4%.</p>
+          <p>Once a PR was open it merged at the same rate on both models, so Cognition reads the difference as working style: Neon treats the request as a boundary. Most of the signals were scored by an LLM judge, and assignment was random only at the start, since the Neon share grew during the test.</p>
+          <div class="sources"><a href="https://devin.ai/blog/neon-vs-opus">Cognition</a> &middot; <span class="via">via TLDR AI (Dec 18)</span></div>
+        </article>
+
+        <article class="story" id="raschka-open-weight-lag">
+          <span class="when">2026-12-16</span>
+          <h4><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">Raschka measures the open-weight lag: the best open model sat 106 days behind the proprietary frontier on Dec 16</a></h4>
+          <p>Sebastian Raschka dated each major open-weight release against the first public proprietary model to match its score on the Artificial Analysis Progress Index v1. Kimi K3.1 Pro was 64 days behind on release, level with Claude Fable 5.1, and 106 days behind by Dec 16 because no open model had passed it. At release Llama 3.1 405B was 71 days behind, Kimi K3 95, DeepSeek-R1 130 and Amazon Ergo 175.</p>
+          <p>The measure counts only models the public can use, so it understates the gap if labs hold stronger models internally, as Raschka says.</p>
+          <div class="sources"><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">Sebastian Raschka (Ahead of AI)</a> &middot; <span class="via">via Ahead of AI (Dec 19)</span></div>
+        </article>
+
         <article class="story" id="benchmarking-the-benchmarks">
           <span class="when">2026-12-06</span>
           <h4><a href="https://fidian.ai/blog/benchmarking-the-benchmarks/">An audit of 20 frontier benchmarks finds their graders reject 30% of valid solutions, and 20% of the passes they give are wrong</a></h4>
@@ -550,23 +583,23 @@
           <div class="sources"><a href="https://fidian.ai/blog/benchmarking-the-benchmarks/">Fidian</a> &middot; <span class="via">via TLDR AI (Dec 7)</span></div>
         </article>
 
-        <article class="story" id="anthropic-pretraining-loss-curve">
-          <span class="when">2026-12-04</span>
-          <h4><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic publishes its pretraining loss curve and argues loss alone cannot pace the frontier</a></h4>
-          <p>Jared Kaplan answers <a href="#openai-perplexity-and-intelligence">OpenAI&rsquo;s proposal</a> to use pretraining loss as a shared limit by publishing Anthropic&rsquo;s own curve. He lists three drawbacks: loss barely registers the gains from reinforcement learning, a lab can make it look worse without weakening the model, and capping it would push labs toward more RL. The two labs&rsquo; scales cannot be compared directly.</p>
-          <div class="sources"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 7)</span></div>
-        </article>
-
-        <article class="story" id="openai-perplexity-and-intelligence">
-          <span class="when">2026-11-23</span>
-          <h4><a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI proposes log-perplexity as a shared progress metric and places GPT-3.5 at about 0.99 and GPT-4 at about 0.91</a></h4>
-          <p>OpenAI published <strong>Perplexity and Intelligence</strong>, which argues that labs should report loss on held-out text as a common measure of progress and a basis for shared safety thresholds. It gives its own scale: GPT-3.5 at a log-perplexity of about <strong>0.99</strong>, GPT-4 at about 0.91, current models below 0.8, and a model at about 0.76 that it says started producing groundbreaking results.</p>
-          <p>OpenAI expects further capability jumps in the 0.68 to 0.70 window. The figures come from OpenAI&rsquo;s own evaluation dataset, and the post ties loss levels to capabilities by example and cites no benchmark correlation.</p>
-          <div class="sources"><a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI</a> &middot; <span class="via">via TLDR AI (Nov 23)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (34)</summary>
+          <summary>Earlier in this section (36)</summary>
+
+          <article class="story" id="anthropic-pretraining-loss-curve">
+            <span class="when">2026-12-04</span>
+            <h4><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic publishes its pretraining loss curve and argues loss alone cannot pace the frontier</a></h4>
+            <p>Jared Kaplan answers <a href="#openai-perplexity-and-intelligence">OpenAI&rsquo;s proposal</a> to use pretraining loss as a shared limit by publishing Anthropic&rsquo;s own curve. He lists three drawbacks: loss barely registers the gains from reinforcement learning, a lab can make it look worse without weakening the model, and capping it would push labs toward more RL. The two labs&rsquo; scales cannot be compared directly.</p>
+            <div class="sources"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 7)</span></div>
+          </article>
+
+          <article class="story" id="openai-perplexity-and-intelligence">
+            <span class="when">2026-11-23</span>
+            <h4><a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI proposes log-perplexity as a shared progress metric and places GPT-3.5 at about 0.99 and GPT-4 at about 0.91</a></h4>
+            <p>OpenAI published <strong>Perplexity and Intelligence</strong>, which argues that labs should report loss on held-out text as a common measure of progress and a basis for shared safety thresholds. It gives its own scale: GPT-3.5 at a log-perplexity of about <strong>0.99</strong>, GPT-4 at about 0.91, current models below 0.8, and a model at about 0.76 that it says started producing groundbreaking results.</p>
+            <p>OpenAI expects further capability jumps in the 0.68 to 0.70 window. The figures come from OpenAI&rsquo;s own evaluation dataset, and the post ties loss levels to capabilities by example and cites no benchmark correlation.</p>
+            <div class="sources"><a href="https://openai.com/index/perplexity-and-intelligence/">OpenAI</a> &middot; <span class="via">via TLDR AI (Nov 23)</span></div>
+          </article>
 
           <article class="story" id="metr-q4-2026-capability-update">
             <span class="when">2026-11-20</span>
@@ -838,7 +871,15 @@
 
       <section class="topic-section" id="harness-versus-model">
         <h3>Harness versus model</h3>
-        <p class="lead">A harness is not a neutral wrapper. Six entries measure it: one finds the harness barely moves the score but multiplies cost, one a 37-point spread on one checkpoint, one cost moving nearly 3&times;, one holds it fixed, one lifts a cheap model to parity, one reranks harnesses by model. Name the harness, or the number is unfinished.</p>
+        <p class="lead">No harness is neutral. Seven entries measure it: one finds it barely moves the score but multiplies cost, one a 37-point spread on one checkpoint, one cost moving nearly 3&times;, one holds it fixed, one lifts a cheap model to parity, one reranks harnesses by model, one prices missing compaction. Name the harness, or the number is unfinished.</p>
+
+        <article class="story" id="deepseek-1214-harness-gap">
+          <span class="when">2026-12-17</span>
+          <h4><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">41% of DeepSeek-V4.1-Flash-1214&rsquo;s Terminal-Bench-Science attempts ran out of context in Artificial Analysis&rsquo;s minimal harness</a></h4>
+          <p>Artificial Analysis runs its terminal benchmarks in mini-swe-agent, which does not compact context, and reported that about 41% of <a href="model-releases.html#deepseek-v4-1-flash-1214">DeepSeek-V4.1-Flash-1214</a>&rsquo;s attempts on Terminal-Bench-Science hit the 1M-token limit and counted as failures. It measured about 30% there. DeepSeek reported 46.5% in Claude Code, which compacts.</p>
+          <p>Sebastian Raschka swapped DeepSeek&rsquo;s two Terminal-Bench scores into the index and got 43.85 where Artificial Analysis has 40.64, which cuts Kimi K3.1 Pro&rsquo;s lead from 5.91 points to 2.70. On the separate Coding Agent Index, where each model runs in its own harness, DeepSeek leads 48.99 to 48.64 at $0.43 a task against $2.94. He notes that the harnesses differ in more than compaction.</p>
+          <div class="sources"><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">Sebastian Raschka (Ahead of AI)</a> &middot; <span class="via">via Ahead of AI (Dec 19)</span></div>
+        </article>
 
         <article class="story" id="frontierharness-eval-v1-1">
           <span class="when">2026-11-17</span>
@@ -856,17 +897,17 @@
           <div class="sources"><a href="https://martinfowler.com/articles/are-harnesses-worth-the-cost.html">martinfowler.com</a> &middot; <span class="via">via The Code (Oct 20), AAIF newsletter (Oct 15)</span></div>
         </article>
 
-        <article class="story" id="arena-ai-harness-tax">
-          <span class="when">2026-09-17</span>
-          <h4><a href="https://arena.ai/blog/coding-agents-harness-tax">21 model-harness pairs: the harness barely moves success rate and can raise cost up to fivefold</a></h4>
-          <p>Arena.ai evaluated 21 model-harness pairs across seven models and three harnesses and found that harness choice has little effect on task success rate but a large effect on what the task costs &mdash; up to five times, by the coverage that followed. A simple harness is competitive throughout. The result cuts against a year of harness-engineering argument in its strong form while leaving the weak form intact: if success rates converge, the harness is a cost and procurement decision rather than a capability one, and harness comparisons should carry a price the way model comparisons carry a context length.</p>
-          <p><em>Updated Sep 21:</em> the per-rollout figures arrived. Claude Fable 5 solved roughly <strong>97% of tasks across Claude Code, Codex CLI and Pi</strong>, with Claude Code costing <strong>$1.33 per rollout against Pi&rsquo;s $0.67</strong>; on SWE-bench Lite Claude Code ran about <strong>2&times; Pi and 1.6&times; Codex</strong> with success rates within two points. Most of the gap is present before the agent does anything &mdash; <strong>Claude Code opens with more than 27,000 tokens of context against roughly 2,000 for Pi</strong>. The authors add the caveat that matters more than the ranking: setups posting identical benchmark numbers fail on different tasks, so the recommendation is to measure cost per <em>solved</em> task on your own workload and retest whenever either the model or the harness changes.</p>
-          <p>The awkward part is that it does not reproduce the largest figure on the other side. <a href="agents.html">DeepSeek reported</a> a 33-point spread for one checkpoint across scaffolding modes &mdash; a score difference, not a cost one &mdash; and this study finds nothing like it. Both cannot be generally true. Until the two designs are run against each other, &ldquo;the harness does not change the score&rdquo; is a finding about these 21 pairs, not about harnesses.</p>
-          <div class="sources"><a href="https://arena.ai/blog/coding-agents-harness-tax">Arena.ai</a> &middot; <span class="via">via TLDR AI (Sep 17), The Code (Sep 17), The Code (Sep 21)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (3)</summary>
+          <summary>Earlier in this section (4)</summary>
+
+          <article class="story" id="arena-ai-harness-tax">
+            <span class="when">2026-09-17</span>
+            <h4><a href="https://arena.ai/blog/coding-agents-harness-tax">21 model-harness pairs: the harness barely moves success rate and can raise cost up to fivefold</a></h4>
+            <p>Arena.ai evaluated 21 model-harness pairs across seven models and three harnesses and found that harness choice has little effect on task success rate but a large effect on what the task costs &mdash; up to five times, by the coverage that followed. A simple harness is competitive throughout. The result cuts against a year of harness-engineering argument in its strong form while leaving the weak form intact: if success rates converge, the harness is a cost and procurement decision rather than a capability one, and harness comparisons should carry a price the way model comparisons carry a context length.</p>
+            <p><em>Updated Sep 21:</em> the per-rollout figures arrived. Claude Fable 5 solved roughly <strong>97% of tasks across Claude Code, Codex CLI and Pi</strong>, with Claude Code costing <strong>$1.33 per rollout against Pi&rsquo;s $0.67</strong>; on SWE-bench Lite Claude Code ran about <strong>2&times; Pi and 1.6&times; Codex</strong> with success rates within two points. Most of the gap is present before the agent does anything &mdash; <strong>Claude Code opens with more than 27,000 tokens of context against roughly 2,000 for Pi</strong>. The authors add the caveat that matters more than the ranking: setups posting identical benchmark numbers fail on different tasks, so the recommendation is to measure cost per <em>solved</em> task on your own workload and retest whenever either the model or the harness changes.</p>
+            <p>The awkward part is that it does not reproduce the largest figure on the other side. <a href="agents.html">DeepSeek reported</a> a 33-point spread for one checkpoint across scaffolding modes &mdash; a score difference, not a cost one &mdash; and this study finds nothing like it. Both cannot be generally true. Until the two designs are run against each other, &ldquo;the harness does not change the score&rdquo; is a finding about these 21 pairs, not about harnesses.</p>
+            <div class="sources"><a href="https://arena.ai/blog/coding-agents-harness-tax">Arena.ai</a> &middot; <span class="via">via TLDR AI (Sep 17), The Code (Sep 17), The Code (Sep 21)</span></div>
+          </article>
 
           <article class="story unlinked" id="three-js-harness-spread">
             <span class="when">2026-09-09</span>
@@ -1192,9 +1233,14 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#third-party-eval-rolodex">Hugging Face&rsquo;s Third-Party AI Evaluator Rolodex lists 72 evaluation organizations and which of them had pre-release access</a></span></li>
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#deepseek-1214-harness-gap">41% of DeepSeek-V4.1-Flash-1214&rsquo;s Terminal-Bench-Science attempts ran out of context in Artificial Analysis&rsquo;s minimal harness</a></span></li>
+        <li><span class="date">2026-12-17</span><span class="label"><a href="#devin-neon-vs-opus">Devin routed live sessions to Gemini 4 Neon in place of Opus 5.5: the same coding ability, 22% fewer scope complaints</a></span></li>
+        <li><span class="date">2026-12-16</span><span class="label"><a href="#raschka-open-weight-lag">Raschka measures the open-weight lag: the best open model sat 106 days behind the proprietary frontier on Dec 16</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#mlcommons-agentic-security-1-0">MLCommons Agentic Security 1.0 attacks agents five ways mid-task and scores them without an LLM judge</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#raven-1">LangChain&rsquo;s raven-1 grades agent trajectories at 90% of Opus 5.5&rsquo;s accuracy for 450&times; less</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#psival">PSIVal scores personal agents on multi-week goals, and Meta&rsquo;s best model passes 27.6% of runs at $23 a rollout</a></span></li>
+        <li><span class="date">2026-12-13</span><span class="label"><a href="#bessoussa-astra-bug-hunt">One CTO&rsquo;s 20-repo bug hunt: GPT-6.3 Astra tops Terminal-Bench and came last, then confirmed 101 bugs in persistent mode at $5.07 each</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#econsecbench">EconSecBench: all ten models lose company money when a counterparty tries to manipulate them, at rates from 5.6% to 74.3%</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#maribench">MariBench: ship-monitoring agents read the data correctly and still flag a median 87% of harmless cases</a></span></li>
         <li><span class="date">2026-12-08</span><span class="label"><a href="#mini-frontier-lab">Meta&rsquo;s Mini-Frontier-Lab tests whether agents can train language models, in 29 tasks from pretraining to serving</a></span></li>

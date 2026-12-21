@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Research papers</h1>
-      <div class="meta">Last updated: 2026-12-18</div>
+      <div class="meta">Last updated: 2026-12-21</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
         <p>The Dec 17 cycle puts a price on machine proof and a speed on neural compression. Epoch spent about $4.5 million of inference on <a href="#epoch-inference-scaling-erdos">68 Erd&#337;s problems</a>, saw no plateau as budgets grew tenfold, and got six previously unsolved problems verified in Lean. Voyage AI&rsquo;s <a href="#ilogs">ilogs</a> compresses agent logs and Wikipedia 1.4 times better than paq8px and 26 times faster than earlier LLM compressors.</p>
         <p>The Dec 16 cycle adds three proofs that come with Lean files. OpenAI claims <a href="#openai-beal-conjecture">Beal&rsquo;s conjecture</a> and the <a href="#openai-extended-riemann">extended Riemann hypothesis</a>, which would include the original. For Beal, the Lean proof takes a different route from the paper. Its <a href="#openai-abc-conjecture">abc proof</a> turns out to have Lean files too. We have seen no outside review of the three OpenAI papers.</p>
         <p>The third result has named human authors: <a href="#hash-tables-need-randomness">hash tables need randomness</a> to be fast at both inserting and looking up, which settles a well-known open problem and changes no one&rsquo;s code.</p>
-        <p>The Dec 14 cycle brings another claimed proof and a survey. OpenAI&rsquo;s <a href="#openai-abc-conjecture">82-page abc preprint</a> gives an explicit bound and a second independent proof, and says it was written without knowledge of an earlier Claude-assisted announcement whose Lean files state results without proofs. Neither claim comes with a finished formal check in the account we read.</p>
-        <p><a href="#wolfe-decision-models-survey">Cameron Wolfe&rsquo;s survey of decision models</a> puts numbers on a young category, with Bison-1 at 76 on the Artificial Analysis Decision Index, and reports that overconfidence on knowledge and reasoning tasks remains.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 14 cycle brings another claimed proof and a survey. OpenAI&rsquo;s <a href="#openai-abc-conjecture">82-page abc preprint</a> gives an explicit bound and a second independent proof, and says it was written without knowledge of an earlier Claude-assisted announcement whose Lean files state results without proofs. Neither claim comes with a finished formal check in the account we read.</p>
+          <p><a href="#wolfe-decision-models-survey">Cameron Wolfe&rsquo;s survey of decision models</a> puts numbers on a young category, with Bison-1 at 76 on the Artificial Analysis Decision Index, and reports that overconfidence on knowledge and reasoning tasks remains.</p>
           <p>The Dec 11 cycle brings another Millennium problem partway. Two AI-assisted proofs <a href="#yang-mills-construction">construct the Yang-Mills field</a> over short distances, leaving the mass gap open, and the proofs are so long that understanding them is now the work. Meta&rsquo;s <a href="#universal-brain-model">Universal Brain Model</a> learns from five kinds of brain recording and leads its own benchmark on each.</p>
           <p>The Dec 4 to 9 cycle adds another famous problem to the machine-proof section. An OpenAI preprint claims the <a href="#openai-smooth-4d-poincare">smooth four-dimensional Poincar&eacute; conjecture</a> is false, with two arguments of which one has been checked in Lean. DeepMind&rsquo;s <a href="#deepmind-formal-papers">Formal Papers</a> works on the bottleneck behind that gap, translating papers into Lean and marking what each proof still assumes. <a href="#theta-weight-space">Theta</a> is a different kind of bet, a model trained on other models&rsquo; weights.</p>
           <p>The Dec 2 addition is a landscape, with no new result of its own. MarkTechPost&rsquo;s <a href="#generative-recommender-report">recommender report</a> maps 24 systems from 12 companies that replace the retrieval-to-ranking cascade with one model generating Semantic IDs; Kuaishou&rsquo;s OneRec serves a quarter of its traffic at about a tenth of the cascade&rsquo;s operating cost, and every online figure is the deploying company&rsquo;s own.</p>
@@ -105,13 +106,13 @@
           <li><a href="#self-supervised-and-domain-foundation-models">Self-supervised &amp; domain foundation models <span class="n">5</span></a></li>
           <li><a href="#agent-productivity-studies">Agent productivity studies <span class="n">4</span></a></li>
           <li><a href="#learning-rules-beyond-backpropagation">Learning rules beyond backpropagation <span class="n">1</span></a></li>
-          <li><a href="#attention-and-long-context-architecture">Attention &amp; long-context architecture <span class="n">19</span></a></li>
+          <li><a href="#attention-and-long-context-architecture">Attention &amp; long-context architecture <span class="n">20</span></a></li>
           <li><a href="#retrieval-model-architecture">Retrieval-model architecture <span class="n">5</span></a></li>
           <li><a href="#decoding-and-inference">Decoding &amp; inference <span class="n">4</span></a></li>
           <li><a href="#io-aware-kernels-and-data-pipeline-primitives">IO-aware kernels &amp; data-pipeline primitives <span class="n">3</span></a></li>
           <li><a href="#world-models-and-embodied-policy-methods">World models &amp; embodied-policy methods <span class="n">2</span></a></li>
           <li><a href="#rl-on-agents">RL on agents <span class="n">4</span></a></li>
-          <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">7</span></a></li>
+          <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">8</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">3</span></a></li>
           <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">8</span></a></li>
           <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">21</span></a></li>
@@ -227,6 +228,13 @@
         <h3>Attention &amp; long-context architecture</h3>
         <p class="lead">Two constraints sit on the same mechanism: what attention costs per token once context is long, and the fact that latent computation is thrown away at every token boundary. Judge cost results on whether quality held at the claimed context length, and state-carrying results on whether anything was measured beyond the proposal.</p>
 
+        <article class="story" id="parattt">
+          <span class="when">2026-12-19</span>
+          <h4><a href="https://www.marktechpost.com/2026/12/19/liquid-ai-parattt-parallel-test-time-training/">Liquid AI&rsquo;s ParaTTT parallelizes test-time-training layers and trains 7.3&times; faster than TTT-MLP</a></h4>
+          <p><strong>ParaTTT</strong> parallelizes test-time-training layers, whose memory is a deep MLP updated as the model reads. It trains 7.3&times; faster than TTT-MLP, and a 340M model scores 41.9% on the SWDE recall test against 32.5% for Gated DeltaNet. At 1.3B it still trails a standard Transformer, 62.8% to 75.3%, so the speed-up has not closed the recall gap. The figures are MarkTechPost&rsquo;s summary of the paper.</p>
+          <div class="sources"><a href="https://www.marktechpost.com/2026/12/19/liquid-ai-parattt-parallel-test-time-training/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Dec 19)</span></div>
+        </article>
+
         <article class="story" id="statebridge">
           <span class="when">2026-11-27</span>
           <h4><a href="https://arxiv.org/abs/2608.13317">StateBridge passes 64 hidden states between same-model agents without training and beats text handoff by 2.4 to 2.9 points</a></h4>
@@ -243,17 +251,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.34923">arXiv</a> &middot; <a href="https://github.com/hustvl/MoLT">GitHub</a> &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
         </article>
 
-        <article class="story" id="stable-gated-deltanet-2">
-                  <span class="when">2026-11-26</span>
-                  <h4><a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2 traces long-context training failures to non-normal erasure and lifts 128K RULER by 6.8 points</a></h4>
-                  <p>Gated DeltaNet-2 gives each channel independent control over erasing and writing, and it fails during long-context training. This paper traces the failure to an asymmetry between the read and modify directions of erasure, which makes state grow exponentially even with no new writes; MarkTechPost reports state entries reaching 3.157&times;10<sup>36</sup> before the fix. <strong>Stable GDN-2</strong> uses symmetric erasure and decay-regulated residual writing, with a proven O(&radic;T) bound on state growth and chunkwise parallel training kept.</p>
-                  <p>At about 1.6B parameters it trains stably, raises the 128K RULER average from 4.82 to 11.62 in the recurrent setting, and adds 0.62 points across nine downstream tasks in the hybrid one.</p>
-                  <div class="sources"><a href="https://arxiv.org/abs/2611.34051">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
-                </article>
-
-
         <details>
-          <summary>Earlier in this section (16)</summary>
+          <summary>Earlier in this section (17)</summary>
+
+          <article class="story" id="stable-gated-deltanet-2">
+                    <span class="when">2026-11-26</span>
+                    <h4><a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2 traces long-context training failures to non-normal erasure and lifts 128K RULER by 6.8 points</a></h4>
+                    <p>Gated DeltaNet-2 gives each channel independent control over erasing and writing, and it fails during long-context training. This paper traces the failure to an asymmetry between the read and modify directions of erasure, which makes state grow exponentially even with no new writes; MarkTechPost reports state entries reaching 3.157&times;10<sup>36</sup> before the fix. <strong>Stable GDN-2</strong> uses symmetric erasure and decay-regulated residual writing, with a proven O(&radic;T) bound on state growth and chunkwise parallel training kept.</p>
+                    <p>At about 1.6B parameters it trains stably, raises the 128K RULER average from 4.82 to 11.62 in the recurrent setting, and adds 0.62 points across nine downstream tasks in the hybrid one.</p>
+                    <div class="sources"><a href="https://arxiv.org/abs/2611.34051">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
+                  </article>
 
           <article class="story" id="ibm-gist">
                             <span class="when">2026-11-24</span>
@@ -558,6 +565,14 @@
         <h3>Architecture analysis &amp; practitioner synthesis</h3>
         <p class="lead">Nothing here is a release; all of it is someone reading work they did not build. That makes the reading only as good as its access, so the thing to check first is what the author could actually see &mdash; published behaviour, open weights, or a system someone else has already critiqued.</p>
 
+        <article class="story" id="looped-transformers-local-ai">
+          <span class="when">2026-12-20</span>
+          <h4><a href="https://alphasignal.ai/deep_dive/how-looped-transformers-are-reshaping-local-ai">AlphaSignal on looped transformers for local models: Dory 1.0 4B gains 11.5 points on SWE-bench Verified by looping four times</a></h4>
+          <p>Ben Dickson&rsquo;s deep dive collects what looping buys on memory-bound hardware. NVIDIA&rsquo;s Dory 1.0 4B fits in 3.2 GB of VRAM and lets the developer pick one, two or four passes through its 20 shared layers at inference time. On SWE-bench Verified it scores 50.3% at one loop and 61.8% at four, above Gemma 4 26B-A4B at 57.4%.</p>
+          <p>The costs he lists: factual recall does not improve, less of the reasoning is visible as text, and the KV cache grows with each pass unless only the last pass is kept, which Dory offers as an option. A worked retrofit is under <a href="training-and-rl.html#fermisense-looped-gemma">FermiSense</a>, and Sebastian Raschka&rsquo;s per-pass timings are on <a href="model-releases.html#inkling-2-mini-base">Inkling 2 Mini Base</a>.</p>
+          <div class="sources"><a href="https://alphasignal.ai/deep_dive/how-looped-transformers-are-reshaping-local-ai">AlphaSignal</a> &middot; <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4">Dory 1.0 4B on Hugging Face</a> &middot; <span class="via">via AlphaSignal (Dec 20)</span></div>
+        </article>
+
         <article class="story" id="wolfe-decision-models-survey">
           <span class="when">2026-12-14</span>
           <h4><a href="https://cameronrwolfe.substack.com/p/decision-models">Cameron Wolfe&rsquo;s decision-model survey: Bison-1 scores 76 on the Artificial Analysis Decision Index, and overconfidence persists</a></h4>
@@ -574,16 +589,16 @@
           <div class="sources"><a href="https://www.marktechpost.com/2026/12/02/generative-ai-recommender-report-2026/">MarkTechPost report</a> &middot; <a href="https://arxiv.org/abs/2506.13695">OneRec (arXiv)</a> &middot; <a href="https://arxiv.org/abs/2608.11015">SONA (arXiv)</a> &middot; <span class="via">via MarkTechPost (Dec 2)</span></div>
         </article>
 
-        <article class="story" id="raschka-open-october">
-          <span class="when">2026-11-03</span>
-          <h4><a href="https://substack.com/@rasbt/note/c-377610833">Sebastian Raschka&rsquo;s &ldquo;Open October&rdquo;: ten open architecture releases in one month, from a 4B looped transformer to an 816B LatentMoE</a></h4>
-          <p>Sebastian Raschka catalogued <strong>ten open LLM architecture releases</strong> from October by attention and routing design. <a href="model-releases.html#aleph-alpha-kolibri">Kolibri-1</a> (78B) and <a href="model-releases.html#reflection-beam">Reflection Beam</a> (501B) use grouped-query plus sliding-window attention; <a href="model-releases.html#ling-3-1-flash">Ling 3.1 Flash</a> (560B) uses Kimi Delta Attention with gated multi-head latent attention on some layers; <a href="model-releases.html#muse-spark-open">Muse Spark Open</a> (816B), Meta&rsquo;s first major open-weight release since Llama, adds a LatentMoE to the same attention pair; <a href="model-releases.html#nemotron-3-5-super-vl">Nemotron 3.5 Super VL</a> (120B) combines Mamba-2 layers with just eight attention layers; Dory1.0 (4B) is a looped transformer; <a href="model-releases.html#recursive-flint">Recursive Flint</a> (40B) is a standard MoE; and <a href="model-releases.html#minimax-m3-1-flash">MiniMax M3.1-Flash</a> (428B) uses its own sparse attention.</p>
-          <p>The note is a classification rather than a comparison, and the digest truncates the ninth and tenth items. Where the pattern holds, grouped-query plus sliding-window attention is the default and the departures are where the architectural bets sit.</p>
-          <div class="sources"><a href="https://substack.com/@rasbt/note/c-377610833">Sebastian Raschka (Substack note)</a> &middot; <span class="via">via Substack notes (Nov 7)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (4)</summary>
+          <summary>Earlier in this section (5)</summary>
+
+          <article class="story" id="raschka-open-october">
+            <span class="when">2026-11-03</span>
+            <h4><a href="https://substack.com/@rasbt/note/c-377610833">Sebastian Raschka&rsquo;s &ldquo;Open October&rdquo;: ten open architecture releases in one month, from a 4B looped transformer to an 816B LatentMoE</a></h4>
+            <p>Sebastian Raschka catalogued <strong>ten open LLM architecture releases</strong> from October by attention and routing design. <a href="model-releases.html#aleph-alpha-kolibri">Kolibri-1</a> (78B) and <a href="model-releases.html#reflection-beam">Reflection Beam</a> (501B) use grouped-query plus sliding-window attention; <a href="model-releases.html#ling-3-1-flash">Ling 3.1 Flash</a> (560B) uses Kimi Delta Attention with gated multi-head latent attention on some layers; <a href="model-releases.html#muse-spark-open">Muse Spark Open</a> (816B), Meta&rsquo;s first major open-weight release since Llama, adds a LatentMoE to the same attention pair; <a href="model-releases.html#nemotron-3-5-super-vl">Nemotron 3.5 Super VL</a> (120B) combines Mamba-2 layers with just eight attention layers; Dory1.0 (4B) is a looped transformer; <a href="model-releases.html#recursive-flint">Recursive Flint</a> (40B) is a standard MoE; and <a href="model-releases.html#minimax-m3-1-flash">MiniMax M3.1-Flash</a> (428B) uses its own sparse attention.</p>
+            <p>The note is a classification rather than a comparison, and the digest truncates the ninth and tenth items. Where the pattern holds, grouped-query plus sliding-window attention is the default and the departures are where the architectural bets sit.</p>
+            <div class="sources"><a href="https://substack.com/@rasbt/note/c-377610833">Sebastian Raschka (Substack note)</a> &middot; <span class="via">via Substack notes (Nov 7)</span></div>
+          </article>
 
           <article class="story" id="gpt-6-astra-looped-transformer">
             <span class="when">2026-09-10</span>
@@ -1017,6 +1032,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-20</span><span class="label"><a href="#looped-transformers-local-ai">AlphaSignal on looped transformers for local models: Dory 1.0 4B gains 11.5 points on SWE-bench Verified by looping four times</a></span></li>
+        <li><span class="date">2026-12-19</span><span class="label"><a href="#parattt">Liquid AI&rsquo;s ParaTTT parallelizes test-time-training layers and trains 7.3&times; faster than TTT-MLP</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#epoch-inference-scaling-erdos">Epoch spends $4.5M of inference on 68 Erd&#337;s problems; returns do not plateau and six open problems fall</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#ilogs">Voyage AI&rsquo;s ilogs compresses agent logs and Wikipedia 1.4&times; better than paq8px at 26&times; the speed</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#openai-beal-conjecture">OpenAI posts a claimed proof of Beal&rsquo;s conjecture, with a separate Lean proof that takes a different route</a></span></li>
