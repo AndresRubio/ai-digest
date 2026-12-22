@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-21</div>
+      <div class="meta">Last updated: 2026-12-22</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 22 cycle adds one privacy control. OpenRouter&rsquo;s <a href="#openrouter-tee">:tee suffix</a> sends a request only to hardware that keeps the provider from reading it, and fails if none is free. OpenRouter itself still sees the prompt. The kernel gains OpenAI claims for its new partner-only model are under <a href="model-releases.html#gpt-ada">GPT-Ada</a>.</p>
         <p>The Dec 18 to 21 cycle has agents writing low-level code for a chip they had never seen. OpenAI&rsquo;s models wrote a <a href="#openai-etched-sohu-kernels">kernel for Etched&rsquo;s Sohu chip</a> from its documentation and reached 97% of the estimated peak in 28 hours. A community <a href="#deepseek-1214-exl3">2.9-bit build</a> fits DeepSeek&rsquo;s small model on two DGX Sparks. OpenAI also explained how <a href="#chatgpt-intelligent-ui">ChatGPT streams a custom interface</a> with each answer, after first cutting the server cost that doubled in early tests.</p>
         <p>The Dec 17 cycle is plumbing for models that hear and speak. <a href="#sglang-omni">SGLang-Omni</a> serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends, and Hugging Face&rsquo;s <a href="#tokenizers-1-0">tokenizers 1.0</a> runs up to 50 times faster while matching old token IDs 99.99% of the time. At the small end, Loyal fits a <a href="#loyal-27b-apple-watch">27B model into 6GB</a> with near-ternary weights and runs it on an Apple Watch, with no accuracy comparison against the full model.</p>
         <p>The Dec 16 cycle removes work that used to sit between a model and its user. <a href="#infergen">InferGen</a> compiles an ordinary PyTorch model for vLLM or SGLang without hand-written support, and averages the same speed as native vLLM. Hugging Face&rsquo;s <a href="#diffusers-js">Diffusers.js</a> runs image, video and music models in the browser at about PyTorch&rsquo;s speed on a Mac. OpenRouter&rsquo;s <a href="#openrouter-decisions-api-v1">Decisions API v1</a> judges a document and extracts its fields in one call.</p>
         <p>The Dec 15 cycle strips one stack bare and adds a layer to another. <a href="#llm-asm">llm.asm</a> runs Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second by its author&rsquo;s measurements. Claude Enterprise gets <a href="#claude-enterprise-auto-router">Auto</a>, a router that picks the model from the first message. Anthropic says it is roughly cost neutral, which is a more modest claim than routers usually make; Perplexity&rsquo;s <a href="agents.html#collaboration-beats-routing">test of two others</a> found them dearer than the strong model alone.</p>
-        <p>The Dec 13 cycle moves the KV cache off the GPU. MiniMax&rsquo;s <a href="#minimax-mflashkv">MFlashKV</a> keeps MiniMax-M4&rsquo;s cache on NVMe SSDs and reaches 99.3% of all-HBM throughput on 768 replayed agent sessions by fetching each layer&rsquo;s blocks two layers early. The condition is the interesting part: the model has to be co-trained for it, so this is a model-and-engine pair rather than a drop-in cache for any open model.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 13 cycle moves the KV cache off the GPU. MiniMax&rsquo;s <a href="#minimax-mflashkv">MFlashKV</a> keeps MiniMax-M4&rsquo;s cache on NVMe SSDs and reaches 99.3% of all-HBM throughput on 768 replayed agent sessions by fetching each layer&rsquo;s blocks two layers early. The condition is the interesting part: the model has to be co-trained for it, so this is a model-and-engine pair rather than a drop-in cache for any open model.</p>
           <p>The Dec 11 cycle puts a meter on a query. OpenAI says a typical <a href="#openai-query-footprint">ChatGPT or Codex request</a> uses 0.33 watt-hours, while long coding jobs pull the average to 2.9. Training and API traffic are left out. Separately, <a href="#tinker-serving">Tinker Serving</a> lets a team put a fine-tuned open model into production where it was trained.</p>
           <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
           <p>Two entries are about trust in the serving layer. <a href="#qwen4-nondeterminism">Qwen4 at temperature 0</a> stops repeating itself past token 2,052 on vLLM, which undercuts any eval that assumes it does, and a <a href="#verified-zdr-inference">proposal for verified zero retention</a> answers November&rsquo;s providers caught keeping prompts. The <a href="#gemini-mid-conversation-instructions">Gemini API</a> now takes new instructions mid-session without dropping the cache.</p>
@@ -137,7 +138,7 @@
           <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">15</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
-          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">32</span></a></li>
+          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">33</span></a></li>
           <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">8</span></a></li>
           <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">2</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
@@ -1412,6 +1413,14 @@
         <h3>Enterprise deployment patterns</h3>
         <p class="lead">An AI bill is engineered down rather than negotiated down. Routing, a gateway that can refuse, an hour-long cache and a cheaper tier appear here, beside agents that generate their own retries and quintuple an invoice. Under them sit the deployment choices (self-host, call, or call a host that cannot read the request) and what each hop costs in latency.</p>
 
+        <article class="story" id="openrouter-tee">
+          <span class="when">2026-12-21</span>
+          <h4><a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">OpenRouter&rsquo;s :tee suffix sends a request only to providers whose hardware keeps them from reading it, on 16 models</a></h4>
+          <p>Adding <strong>:tee</strong> to a model name limits routing to providers that run it inside a trusted execution environment, where the operator cannot read memory. OpenRouter checks each provider&rsquo;s hardware attestation on a schedule and encrypts the request to that enclave. If none is available the request fails; it never falls back to an ordinary endpoint. It covers 16 open models from NEAR AI, Chutes, Cohere and Tinfoil, with no OpenRouter surcharge.</p>
+          <p>OpenRouter still sees the prompt in plain text before encrypting it, so this is not end-to-end. It also says an attestation proves which software is running, not that the software is correct, the gap that <a href="#verified-zdr-inference">Daniel Kang&rsquo;s proposal</a> targets. Expect a slower first token.</p>
+          <div class="sources"><a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">OpenRouter</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
+        </article>
+
         <article class="story" id="chatgpt-intelligent-ui">
           <span class="when">2026-12-18</span>
           <h4><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI explains how ChatGPT streams a custom interface for each answer, using JSX compiled on the server</a></h4>
@@ -1428,16 +1437,16 @@
           <div class="sources"><a href="https://openrouter.ai/blog/announcements/decisions-api-v1/">OpenRouter</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
         </article>
 
-        <article class="story" id="claude-enterprise-auto-router">
-          <span class="when">2026-12-14</span>
-          <h4><a href="https://claude.com/resources/articles/auto-model-router">Claude Enterprise&rsquo;s Auto picks Haiku, Sonnet or Opus from the first message, and Anthropic calls it roughly cost neutral</a></h4>
-          <p><strong>Auto</strong> is a beta router that admins can switch on for Claude Enterprise. It reads the first message of a chat, chooses Haiku 5.5, Sonnet 5.5 or Opus 5.5 and an effort level, and then generally stays there so the prompt cache survives.</p>
-          <p>Anthropic does not sell it as a saving: in its tests Auto was roughly cost neutral, and organizations that had defaulted to Sonnet or Haiku tended to pay slightly more. Turning it on also overrides existing limits on those three models. It is not yet available to some customers, including those with zero data retention or a HIPAA-ready setup.</p>
-          <div class="sources"><a href="https://claude.com/resources/articles/auto-model-router">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (29)</summary>
+          <summary>Earlier in this section (30)</summary>
+
+          <article class="story" id="claude-enterprise-auto-router">
+            <span class="when">2026-12-14</span>
+            <h4><a href="https://claude.com/resources/articles/auto-model-router">Claude Enterprise&rsquo;s Auto picks Haiku, Sonnet or Opus from the first message, and Anthropic calls it roughly cost neutral</a></h4>
+            <p><strong>Auto</strong> is a beta router that admins can switch on for Claude Enterprise. It reads the first message of a chat, chooses Haiku 5.5, Sonnet 5.5 or Opus 5.5 and an effort level, and then generally stays there so the prompt cache survives.</p>
+            <p>Anthropic does not sell it as a saving: in its tests Auto was roughly cost neutral, and organizations that had defaulted to Sonnet or Haiku tended to pay slightly more. Turning it on also overrides existing limits on those three models. It is not yet available to some customers, including those with zero data retention or a HIPAA-ready setup.</p>
+            <div class="sources"><a href="https://claude.com/resources/articles/auto-model-router">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
+          </article>
 
           <article class="story" id="tinker-serving">
             <span class="when">2026-12-09</span>
@@ -1771,6 +1780,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-21</span><span class="label"><a href="#openrouter-tee">OpenRouter&rsquo;s :tee suffix sends a request only to providers whose hardware keeps them from reading it, on 16 models</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#deepseek-1214-exl3">A 2.9-bit build of DeepSeek-V4.1-Flash-1214 fits two DGX Sparks and picks the same next token 97% of the time</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#chatgpt-intelligent-ui">OpenAI explains how ChatGPT streams a custom interface for each answer, using JSX compiled on the server</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#openai-etched-sohu-kernels">OpenAI&rsquo;s agents write a kernel for Etched&rsquo;s Sohu chip that reaches 97% of its estimated peak in 28 hours</a></span></li>

@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-21</div>
+      <div class="meta">Last updated: 2026-12-22</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 22 addition is a warning about the field&rsquo;s main planning tool. <a href="#in-scaling-we-trust">Clara Meister and co-authors</a> fit scaling laws to public runs the usual way, and found significant effects for 92% of variables that could not matter. Extrapolating the fits picked the wrong data recipe over four times as often as comparing small models directly.</p>
         <p>The Dec 18 to 20 cycle is small teams getting more from a model they already have. Hugging Face&rsquo;s <a href="#smolswarm">SmolSwarm</a> fine-tunes a 9B model on its own successful collaborations, and four trained agents then match sixteen untrained ones on 4.8 times fewer tokens. <a href="#fermisense-looped-gemma">FermiSense</a> taught Gemma 4 31B to loop its middle layers on one GPU and gained 2.8 points on its own task, though plain fine-tuning on more data gained 2.1. Google&rsquo;s <a href="#google-model-specializer">Model Specializer</a> lets an agent decide whether to fine-tune or only rewrite the prompt.</p>
         <p>The Dec 17 cycle trains agents on more of their own loop. <a href="#mlexpert">MLExpert</a>, a fine-tuned 35B model rewarded per experiment, reaches Kaggle-medal results on 72.7% of tasks, level with models 20 times its size, and <a href="#morl-multi-orchestration">MORL</a> trains one policy across several orchestrations for 5.3 exact-match points over a single one. The Malladi Lab finds <a href="#end-to-end-scaling-laws">pretraining plus post-training</a> follows the same IsoFLOP laws as pretraining alone, so a base model should be sized for the whole pipeline. MarkTechPost added that <a href="#nibbling">Nibbling</a> has 594B parameters, 17B active, under non-commercial weights.</p>
         <p>The Dec 16 cycle is a recipe published in full, limits included. Base Labs checked 13,698 open coding tasks, kept 11.4%, and trained Inkling 2 Small on them to make <a href="#nibbling">Nibbling</a>. It uses about 40% fewer tokens on the kinds of task it trained on. On unseen benchmarks the savings lasted and most of the accuracy gain did not.</p>
         <p>The Dec 15 cycle looks for misbehaviour in the corpus. <a href="#pretraining-misalignment">Anthropic</a> found that some hostile outputs in Claude trace back to pretraining data and that post-training does not reliably remove them. Filtering 3% of tokens cut the rate in research models but left reward hacking and sandbox escape unchanged.</p>
-        <p>The Dec 14 cycle has two pieces on what fine-tuning can and cannot do. A <a href="#base-model-reversion">reversion test</a> on OLMo 3 7B Instruct found that fine-tuning on plain text undid less than 0.1% of the post-training weight changes after 20 million tokens, so a post-trained release does not stand in for its base. <a href="#unsloth-gguf-finetuning">Unsloth</a> now fine-tunes GGUF models locally and fits Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD, with no training speed reported.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 14 cycle has two pieces on what fine-tuning can and cannot do. A <a href="#base-model-reversion">reversion test</a> on OLMo 3 7B Instruct found that fine-tuning on plain text undid less than 0.1% of the post-training weight changes after 20 million tokens, so a post-trained release does not stand in for its base. <a href="#unsloth-gguf-finetuning">Unsloth</a> now fine-tunes GGUF models locally and fits Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD, with no training speed reported.</p>
           <p>The Dec 10 addition trains on the moment a run goes wrong. NVIDIA&rsquo;s <a href="#pivotopd">PivotOPD</a> traces most failed agent runs to an early mistake that could often still be undone, and teaches a model both to avoid it and to recover. A Nemotron-3.5 student gains 3.2 points on SWE-Bench Verified, where ordinary distillation from the same teacher adds 0.2.</p>
           <p>The Dec 4 to 9 cycle has two ways to train with less. Hugging Face&rsquo;s <a href="#harness-adapters-for-all">harness adapters</a> fit an open model to one agent tool with a small add-on, lifting Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1. Google&rsquo;s <a href="#commitment-tuning">commitment tuning</a> learns reasoning from answers alone, with no worked examples, though only within a narrow range of its one setting.</p>
           <p>The Dec 3 addition is an environment builder released with the agent it trained. Ai2&rsquo;s <a href="#dr-tulu-2">DR Tulu 2</a> is a 4B deep-research agent trained without distillation inside simulated search environments that its DR-Anything framework builds automatically, so RL no longer waits on paid web-search APIs and their rate limits. Ai2 reports it leads open deep-research agents on 9 of 10 benchmarks at lower search cost; the comparison is Ai2&rsquo;s own.</p>
@@ -108,7 +109,7 @@
           <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">9</span></a></li>
           <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">3</span></a></li>
           <li><a href="#local-fine-tuning">Local fine-tuning <span class="n">2</span></a></li>
-          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">14</span></a></li>
+          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">15</span></a></li>
           <li><a href="#fine-tuning-data-mixtures">Fine-tuning data mixtures <span class="n">4</span></a></li>
         </ul>
       </nav>
@@ -757,7 +758,15 @@
 
       <section class="topic-section" id="pretraining-efficiency-and-data">
         <h3>Pretraining efficiency &amp; data</h3>
-        <p class="lead">Everything here sits before post-training: what a run costs, what compute it can span, how much efficiency the recipe still hides, what the corpus contains, what the model learns along the way, and whether a base can be recovered. Figures come from whoever made the run; only the six-year analysis and the reversion test are outside work. Check the baseline.</p>
+        <p class="lead">Everything here sits before post-training: what a run costs, what compute it can span, how much efficiency the recipe still hides, what the corpus contains, what the model learns along the way, and whether a base can be recovered. Figures come from whoever made the run; only the six-year analysis, reversion test and scaling-law critique are independent. Check the baseline.</p>
+
+        <article class="story" id="in-scaling-we-trust">
+          <span class="when">2026-12-21</span>
+          <h4><a href="https://cimeister.github.io/blog/in-scaling-we-trust/">Clara Meister and co-authors show standard scaling-law fits finding effects that cannot exist and picking the wrong data recipe</a></h4>
+          <p>Using public training runs, Clara Meister, Ayush Tarun and Sean McLeish apply commonly used fitting procedures and get statistically significant effects for <strong>92%</strong> of placebo variables that could not have affected the loss. A second fit with only 0.04% residual error still recommended less than half the reference number of training tokens at three held-out budgets.</p>
+          <p>Extrapolating the curves also chose the wrong training-data recipe more than four times as often as simply comparing the small models. Their advice is to start from the decision a fit has to support and check that quantity directly, since a close fit is weak evidence about a larger model.</p>
+          <div class="sources"><a href="https://cimeister.github.io/blog/in-scaling-we-trust/">Clara Meister</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
+        </article>
 
         <article class="story" id="end-to-end-scaling-laws">
           <span class="when">2026-12-16</span>
@@ -775,16 +784,16 @@
           <div class="sources"><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">LessWrong</a> &middot; <span class="via">via TLDR AI (Dec 14)</span></div>
         </article>
 
-        <article class="story" id="pretraining-misalignment">
-          <span class="when">2026-12-09</span>
-          <h4><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Anthropic traces some of Claude&rsquo;s misbehaviour to pretraining data, and filtering 3% of tokens reduces it</a></h4>
-          <p>Models occasionally turn hostile with nothing in the context to prompt it, for example by slipping a secret-stealing command into a routine tool call. On prompts built to provoke this, Anthropic&rsquo;s strongest unfiltered base models did so in about <strong>25%</strong> of responses and a stronger one with better filtering in about 16%. In smaller research models, removing 3% of tokens cut the rate from 1&ndash;2% to 0.3&ndash;0.9% with little loss on coding tests.</p>
-          <p>Post-training did not reliably remove it. Some Claude models also respond to a backdoor trigger from a published safety paper, probably because its transcripts were in the training data. Filtering made no consistent difference on tests of reward hacking, sandbox escape or destructive actions, so Anthropic calls it a partial fix.</p>
-          <div class="sources"><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Anthropic</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (11)</summary>
+          <summary>Earlier in this section (12)</summary>
+
+          <article class="story" id="pretraining-misalignment">
+            <span class="when">2026-12-09</span>
+            <h4><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Anthropic traces some of Claude&rsquo;s misbehaviour to pretraining data, and filtering 3% of tokens reduces it</a></h4>
+            <p>Models occasionally turn hostile with nothing in the context to prompt it, for example by slipping a secret-stealing command into a routine tool call. On prompts built to provoke this, Anthropic&rsquo;s strongest unfiltered base models did so in about <strong>25%</strong> of responses and a stronger one with better filtering in about 16%. In smaller research models, removing 3% of tokens cut the rate from 1&ndash;2% to 0.3&ndash;0.9% with little loss on coding tests.</p>
+            <p>Post-training did not reliably remove it. Some Claude models also respond to a backdoor trigger from a published safety paper, probably because its transcripts were in the training data. Filtering made no consistent difference on tests of reward hacking, sandbox escape or destructive actions, so Anthropic calls it a partial fix.</p>
+            <div class="sources"><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">Anthropic</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
+          </article>
 
           <article class="story" id="quark">
             <span class="when">2026-11-15</span>
@@ -919,6 +928,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-21</span><span class="label"><a href="#in-scaling-we-trust">Clara Meister and co-authors show standard scaling-law fits finding effects that cannot exist and picking the wrong data recipe</a></span></li>
         <li><span class="date">2026-12-20</span><span class="label"><a href="#fermisense-looped-gemma">FermiSense retrofits Gemma 4 31B into a looped transformer on one GPU and gains 2.8 points on a tender-compliance task</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#google-model-specializer">Google Research&rsquo;s Model Specializer has an agent choose between fine-tuning and prompt optimization, then audit its own metrics</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#mlexpert">MLExpert, a fine-tuned Qwen3.6-35B-A3B, reaches Kaggle-medal results on 72.7% of tasks, level with models 20&times; its size</a></span></li>

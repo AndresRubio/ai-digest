@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-21</div>
+      <div class="meta">Last updated: 2026-12-22</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 22 cycle is about agents that more than one person shares. Earendil&rsquo;s <a href="#pi-roam">Pi Roam</a> lets a team use the same long-running agents and turn them into short-lived tools, with roles and permissions in each space. Meta&rsquo;s <a href="#muse-network">Muse Network</a> connects separate personal agents, so yours can settle a plan with a friend&rsquo;s. Both leave the same question open: how well an agent judges what to share. Amazon&rsquo;s <a href="applications.html#amazon-instinct">deal with Instinct</a> shows a more cautious version, with no buying allowed.</p>
         <p>The Dec 18 to 21 cycle is one release about limits. NVIDIA&rsquo;s <a href="#nvidia-noca">NOCA</a> assumes a computer-use agent will be fooled, and puts credentials, approvals and the decision that a task is finished in code the model cannot touch. It still completes 88.1% of OSWorld 1.0. The gap NVIDIA names itself is that the agent keeps every permission of the account it runs in.</p>
         <p>The Dec 17 cycle moves agent supervision to the phone. Nous Research&rsquo;s <a href="#hermes-mobile">Hermes Mobile</a> runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud so you can watch it work and approve its tool calls, and it arrives with a v1.0.5 release of 358 merged pull requests. Added by hand, Mark Ajzenstadt&rsquo;s <a href="#ai-native-enterprise-traits">15-point checklist</a> from Dec 7 asks for the same approval step across a whole company: a human gate on every irreversible write, one named owner for the agent inventory, and no agents running off employees&rsquo; own laptops. Its only measured figure is his own suite of 13,650 tests on every pull request.</p>
         <p>The Dec 16 cycle asks what more agents buy. <a href="#anthropic-scaling-agents">Anthropic</a> had about 43,000 running at once in October, against 5,300 employees, and says larger teams mostly finish sooner. A <a href="#more-agents-more-echo">new paper</a> shows the opposite risk: each added agent repeats what everyone already knows, and with 17 of them accuracy fell to 10.2% until a side channel showed who knew what.</p>
-        <p>Paradigm&rsquo;s <a href="#nanocode">Nanocode</a> treats the cloud agent as a database problem, with each session kept as one log that any worker can resume.</p>
-        <p>The Dec 15 cycle is two labs putting an agent on the consumer&rsquo;s own screen. OpenAI&rsquo;s <a href="#skydive">Skydive</a> watches a live feed of a Mac and finishes desktop tasks in about 2 minutes where the older tool took 11, at similar accuracy. Google&rsquo;s <a href="#gemini-personal-agent">Gemini agent</a> is free in four countries and keeps mail, calendar and errands in one conversation. <a href="#claude-duet">Claude Duet</a>, the closest rival, now covers more than 150 countries with no waitlist, though not the EEA, UK or Switzerland.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>Paradigm&rsquo;s <a href="#nanocode">Nanocode</a> treats the cloud agent as a database problem, with each session kept as one log that any worker can resume.</p>
+          <p>The Dec 15 cycle is two labs putting an agent on the consumer&rsquo;s own screen. OpenAI&rsquo;s <a href="#skydive">Skydive</a> watches a live feed of a Mac and finishes desktop tasks in about 2 minutes where the older tool took 11, at similar accuracy. Google&rsquo;s <a href="#gemini-personal-agent">Gemini agent</a> is free in four countries and keeps mail, calendar and errands in one conversation. <a href="#claude-duet">Claude Duet</a>, the closest rival, now covers more than 150 countries with no waitlist, though not the EEA, UK or Switzerland.</p>
           <p>On cost, Perplexity found that a strong model <a href="#collaboration-beats-routing">handing subtasks to a cheap one</a> matches the strong model alone at 52% of the price, and beats two commercial routers given the same pair by about 12 points. Forcing more hand-offs can undo the gain.</p>
           <p>The Dec 14 cycle keeps shrinking the harness. <a href="#schmid-single-bash-harness">Philipp Schmid</a> reports a coding agent with one Bash tool matching larger harnesses across about 350 tasks at roughly half the cost. Anthropic&rsquo;s <a href="#unhobbling-agent-harnesses">audit</a> gained two figures: a reviewer on every tool call raised cost about 89%, and Claude Code dropped more than 80% of its system prompt with no measurable loss. <a href="#claude-duet">Claude Duet</a> left research preview on December 10.</p>
           <p>The Dec 13 cycle is a memory that can doubt itself. <a href="#wikitrace">WikiTrace</a> stores an agent&rsquo;s insights with the decisions and trace behind them, and rereads that history before trusting an insight that looks contradictory or came from a failed run. It reached 81.3% on PlanCraft against 73% for insights alone, and its authors counted regressions separately, which exposes memory making an agent worse in cases an average score hides.</p>
@@ -143,7 +144,7 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#agent-memory">Agent memory <span class="n">19</span></a></li>
-          <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">33</span></a></li>
+          <li><a href="#frameworks-and-infrastructure">Frameworks &amp; infrastructure <span class="n">34</span></a></li>
           <li><a href="#the-agentic-harness">The agentic harness <span class="n">45</span></a></li>
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">20</span></a></li>
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">15</span></a></li>
@@ -152,7 +153,7 @@
           <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">13</span></a></li>
           <li><a href="#on-device-and-local-agents">On-device &amp; local agents <span class="n">9</span></a></li>
           <li><a href="#agentic-retrieval">Agentic retrieval <span class="n">5</span></a></li>
-          <li><a href="#multi-agent-orchestration">Multi-agent orchestration <span class="n">31</span></a></li>
+          <li><a href="#multi-agent-orchestration">Multi-agent orchestration <span class="n">32</span></a></li>
           <li><a href="#agentic-domain-applications">Agentic domain applications <span class="n">20</span></a></li>
         </ul>
       </nav>
@@ -316,6 +317,14 @@
         <h3>Frameworks &amp; infrastructure</h3>
         <p class="lead">MCP is the connective tissue, and the interesting servers are no longer wrappers somebody wrote but the canonical interface a platform or an artifact ships. Judge entries on where the dependency lands: aggregating across vendors is substitutable, a vendor aggregating its own catalogue makes the protocol the integration point and itself the only thing behind it.</p>
 
+        <article class="story" id="pi-roam">
+          <span class="when">2026-12-21</span>
+          <h4><a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/">Earendil releases Pi Roam, an open-source platform where several people build, share and run agents, with a $25M seed round</a></h4>
+          <p><strong>Pi Roam</strong> extends the open-source Pi harness and <a href="#pi-durable">Pi Durable</a>, so that a team can reach the same long-running agents remotely and work with them together. Co-founder Armin Ronacher calls it an agentic operating system that reprograms itself into short-lived tools. His example is a glyph editor that colleagues opened, used together and dropped. Roles and permissions apply inside each space.</p>
+          <p>Earendil says Pi Durable is downloaded 2.4 million times a week. USV, Accel and Balderton led the round, and the company sells inference and related services as Radius while the software stays free. TechCrunch gives no security review or benchmark for Roam.</p>
+          <div class="sources"><a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
+        </article>
+
         <article class="story" id="hermes-mobile">
           <span class="when">2026-12-16</span>
           <h4><a href="https://hermesagent.com/mobile">Hermes Mobile turns a phone into a remote control for a Hermes agent, as v1.0.5 rolls up 358 merged PRs</a></h4>
@@ -332,15 +341,15 @@
           <div class="sources"><a href="https://claude.com/resources/articles/workload-authorization-grant">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 9)</span></div>
         </article>
 
-        <article class="story" id="cloudflare-search-for-agents">
-          <span class="when">2026-11-25</span>
-          <h4><a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare&rsquo;s Search for Agents gives any site a search endpoint that visiting agents can find, behind one toggle</a></h4>
-          <p><strong>Search for Agents</strong> crawls and indexes a site, then serves ranked Markdown excerpts from <code>/.well-known/search</code> on its own domain and advertises the endpoint on every page. An agent can query the site instead of reading it page by page. It is open to every Cloudflare plan, with limits on Free.</p>
-          <div class="sources"><a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare</a> &middot; <span class="via">via Unwind AI (Dec 7)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (30)</summary>
+          <summary>Earlier in this section (31)</summary>
+
+          <article class="story" id="cloudflare-search-for-agents">
+            <span class="when">2026-11-25</span>
+            <h4><a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare&rsquo;s Search for Agents gives any site a search endpoint that visiting agents can find, behind one toggle</a></h4>
+            <p><strong>Search for Agents</strong> crawls and indexes a site, then serves ranked Markdown excerpts from <code>/.well-known/search</code> on its own domain and advertises the endpoint on every page. An agent can query the site instead of reading it page by page. It is open to every Cloudflare plan, with limits on Free.</p>
+            <div class="sources"><a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare</a> &middot; <span class="via">via Unwind AI (Dec 7)</span></div>
+          </article>
 
           <article class="story" id="mcp-skills-tasks-elicitation">
             <span class="when">2026-11-24</span>
@@ -1725,6 +1734,14 @@
         <h3>Multi-agent orchestration</h3>
         <p class="lead">Small teams of agents specialised by role &mdash; product, research, dev, eval &mdash; or by station, and the venues they coordinate in: the team&rsquo;s own chat channel or task board, or a fixed pipeline. The unsolved part is not dispatch but reconciliation &mdash; many agents each correct about overlapping regions of one codebase. Judge entries on where verification sits.</p>
 
+        <article class="story" id="muse-network">
+          <span class="when">2026-12-21</span>
+          <h4><a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Meta&rsquo;s Muse Network lets one person&rsquo;s agent negotiate plans with another&rsquo;s over an encrypted channel</a></h4>
+          <p><strong>Muse Network</strong> connects a user&rsquo;s Muse agent to the agents of people they invite, so the agents can compare calendars, plan trips and handle follow-ups. The agents talk directly over an encrypted channel, and each user can read the conversation live and step in. It is in the Muse app now, with WhatsApp to follow.</p>
+          <p>Each connection has its own sharing limits, and by default the agent asks before giving out anything beyond them. Within those limits the model itself decides which details are worth sharing. Meta&rsquo;s announcement publishes no test of how well it judges that.</p>
+          <div class="sources"><a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Meta</a> &middot; <span class="via">via TLDR AI (Dec 22), TLDR (Dec 22)</span></div>
+        </article>
+
         <article class="story" id="anthropic-scaling-agents">
           <span class="when">2026-12-15</span>
           <h4><a href="https://www.anthropic.com/institute/scaling-agents">Anthropic ran about 43,000 agents at once in October, eight for every employee, mostly in teams of ten or more</a></h4>
@@ -1741,16 +1758,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2612.24280">arXiv</a> &middot; <span class="via">via MarkTechPost (Dec 16)</span></div>
         </article>
 
-        <article class="story" id="collaboration-beats-routing">
-          <span class="when">2026-12-14</span>
-          <h4><a href="https://www.perplexity.ai/hub/blog/collaboration-beats-routing">Perplexity: a strong model handing subtasks to a cheap one matches the strong model alone at 52% of the cost</a></h4>
-          <p>Perplexity let Gemini 4 Neon lead and pass work to DeepSeek-V4.1-Flash on 158 tasks from three benchmarks. The pair scored <strong>53.1%</strong> at $3.32 a task, against 53.0% at $6.32 for Neon alone. Two hosted routers choosing between the same two models, OpenRouter&rsquo;s Auto Router and TypeSafe&rsquo;s Jev Router, scored about 41% at roughly $7.</p>
-          <p>Three choices mattered: the stronger model should lead, hand-off notes should suit the price of the receiver, and the lead&rsquo;s prompt cache should stay warm, which cut task cost by 36%. Pushing for more delegation can backfire: on Terminal-Bench Science it dropped Neon&rsquo;s pass rate from 63.5% to 38.1%.</p>
-          <div class="sources"><a href="https://www.perplexity.ai/hub/blog/collaboration-beats-routing">Perplexity</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (28)</summary>
+          <summary>Earlier in this section (29)</summary>
+
+          <article class="story" id="collaboration-beats-routing">
+            <span class="when">2026-12-14</span>
+            <h4><a href="https://www.perplexity.ai/hub/blog/collaboration-beats-routing">Perplexity: a strong model handing subtasks to a cheap one matches the strong model alone at 52% of the cost</a></h4>
+            <p>Perplexity let Gemini 4 Neon lead and pass work to DeepSeek-V4.1-Flash on 158 tasks from three benchmarks. The pair scored <strong>53.1%</strong> at $3.32 a task, against 53.0% at $6.32 for Neon alone. Two hosted routers choosing between the same two models, OpenRouter&rsquo;s Auto Router and TypeSafe&rsquo;s Jev Router, scored about 41% at roughly $7.</p>
+            <p>Three choices mattered: the stronger model should lead, hand-off notes should suit the price of the receiver, and the lead&rsquo;s prompt cache should stay warm, which cut task cost by 36%. Pushing for more delegation can backfire: on Terminal-Bench Science it dropped Neon&rsquo;s pass rate from 63.5% to 38.1%.</p>
+            <div class="sources"><a href="https://www.perplexity.ai/hub/blog/collaboration-beats-routing">Perplexity</a> &middot; <span class="via">via TLDR AI (Dec 15)</span></div>
+          </article>
 
           <article class="story" id="swarms-do-not-raise-the-roof">
             <span class="when">2026-11-25</span>
@@ -2130,6 +2147,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-21</span><span class="label"><a href="#muse-network">Meta&rsquo;s Muse Network lets one person&rsquo;s agent negotiate plans with another&rsquo;s over an encrypted channel</a></span></li>
+        <li><span class="date">2026-12-21</span><span class="label"><a href="#pi-roam">Earendil releases Pi Roam, an open-source platform where several people build, share and run agents, with a $25M seed round</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#nvidia-noca">NVIDIA open-sources NOCA, a computer-use agent whose limits are enforced by code outside the model</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#hermes-mobile">Hermes Mobile turns a phone into a remote control for a Hermes agent, as v1.0.5 rolls up 358 merged PRs</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#anthropic-scaling-agents">Anthropic ran about 43,000 agents at once in October, eight for every employee, mostly in teams of ten or more</a></span></li>

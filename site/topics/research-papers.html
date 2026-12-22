@@ -30,16 +30,17 @@
     </aside>
     <main>
       <h1>Research papers</h1>
-      <div class="meta">Last updated: 2026-12-21</div>
+      <div class="meta">Last updated: 2026-12-22</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 22 additions explain mechanisms already in use. <a href="#visual-guide-looped-transformers">Maarten Grootendorst</a> sets Inkling 2 Mini beside GLM-5.4 and shows how each reruns its middle layers while keeping the cache small. <a href="#lossy-lookups">Ian Barber</a> finds that a small model can hold a fact and miss it when the question is reworded, and that moving attention patterns between phrasings recovers part of it.</p>
         <p>The evening of Dec 21 adds another claim from OpenAI&rsquo;s math repository: a proof of the <a href="#openai-bsd-rank-conjecture">Birch and Swinnerton-Dyer rank conjecture</a> for elliptic curves over the rationals. OpenAI says Lean proves the rank statement. The full formula stays open, and we have seen no outside review.</p>
         <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
         <p>The Dec 17 cycle puts a price on machine proof and a speed on neural compression. Epoch spent about $4.5 million of inference on <a href="#epoch-inference-scaling-erdos">68 Erd&#337;s problems</a>, saw no plateau as budgets grew tenfold, and got six previously unsolved problems verified in Lean. Voyage AI&rsquo;s <a href="#ilogs">ilogs</a> compresses agent logs and Wikipedia 1.4 times better than paq8px and 26 times faster than earlier LLM compressors.</p>
-        <p>The Dec 16 cycle adds three proofs that come with Lean files. OpenAI claims <a href="#openai-beal-conjecture">Beal&rsquo;s conjecture</a> and the <a href="#openai-extended-riemann">extended Riemann hypothesis</a>, which would include the original. For Beal, the Lean proof takes a different route from the paper. Its <a href="#openai-abc-conjecture">abc proof</a> turns out to have Lean files too. We have seen no outside review of the three OpenAI papers.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 16 cycle adds three proofs that come with Lean files. OpenAI claims <a href="#openai-beal-conjecture">Beal&rsquo;s conjecture</a> and the <a href="#openai-extended-riemann">extended Riemann hypothesis</a>, which would include the original. For Beal, the Lean proof takes a different route from the paper. Its <a href="#openai-abc-conjecture">abc proof</a> turns out to have Lean files too. We have seen no outside review of the three OpenAI papers.</p>
           <p>The third result has named human authors: <a href="#hash-tables-need-randomness">hash tables need randomness</a> to be fast at both inserting and looking up, which settles a well-known open problem and changes no one&rsquo;s code.</p>
           <p>The Dec 14 cycle brings another claimed proof and a survey. OpenAI&rsquo;s <a href="#openai-abc-conjecture">82-page abc preprint</a> gives an explicit bound and a second independent proof, and says it was written without knowledge of an earlier Claude-assisted announcement whose Lean files state results without proofs. Neither claim comes with a finished formal check in the account we read.</p>
           <p><a href="#wolfe-decision-models-survey">Cameron Wolfe&rsquo;s survey of decision models</a> puts numbers on a young category, with Bison-1 at 76 on the Artificial Analysis Decision Index, and reports that overconfidence on knowledge and reasoning tasks remains.</p>
@@ -113,9 +114,9 @@
           <li><a href="#io-aware-kernels-and-data-pipeline-primitives">IO-aware kernels &amp; data-pipeline primitives <span class="n">3</span></a></li>
           <li><a href="#world-models-and-embodied-policy-methods">World models &amp; embodied-policy methods <span class="n">2</span></a></li>
           <li><a href="#rl-on-agents">RL on agents <span class="n">4</span></a></li>
-          <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">8</span></a></li>
+          <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">9</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">3</span></a></li>
-          <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">8</span></a></li>
+          <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">9</span></a></li>
           <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">22</span></a></li>
           <li><a href="#verifiers-and-runtime-monitors">Verifiers &amp; runtime monitors <span class="n">4</span></a></li>
           <li><a href="#pretraining-on-a-consumer-budget">Pretraining on a consumer budget <span class="n">1</span></a></li>
@@ -566,6 +567,14 @@
         <h3>Architecture analysis &amp; practitioner synthesis</h3>
         <p class="lead">Nothing here is a release; all of it is someone reading work they did not build. That makes the reading only as good as its access, so the thing to check first is what the author could actually see &mdash; published behaviour, open weights, or a system someone else has already critiqued.</p>
 
+        <article class="story" id="visual-guide-looped-transformers">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers">Maarten Grootendorst&rsquo;s visual guide compares how Inkling 2 Mini and GLM-5.4 loop their layers without tripling the cache</a></h4>
+          <p>Both models rerun a middle block of layers. Inkling 2 Mini runs 12 layers three times, for an effective depth of 48 from 24, and was trained that way from the start. <a href="model-releases.html#glm-5-4">GLM-5.4</a> runs 28 layers twice, for 106 from 78, and added the loop to an existing GLM-5 checkpoint. Each uses learned gates to keep repeated passes from destabilising the model.</p>
+          <p>They cut cache memory differently: Inkling uses global attention in only 2 of its 12 looped layers, and GLM&rsquo;s second pass reuses the first pass&rsquo;s cache plus a small local window. Looping saves memory and still costs the full compute of every pass, and it adds no stored facts. GLM-5.4&rsquo;s weights are not public, so that half rests on what Z.ai has published.</p>
+          <div class="sources"><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers">Maarten Grootendorst</a> &middot; <span class="via">via Exploring Language Models (Dec 22)</span></div>
+        </article>
+
         <article class="story" id="looped-transformers-local-ai">
           <span class="when">2026-12-20</span>
           <h4><a href="https://alphasignal.ai/deep_dive/how-looped-transformers-are-reshaping-local-ai">AlphaSignal on looped transformers for local models: Dory 1.0 4B gains 11.5 points on SWE-bench Verified by looping four times</a></h4>
@@ -582,16 +591,16 @@
           <div class="sources"><a href="https://cameronrwolfe.substack.com/p/decision-models">Deep (Learning) Focus</a> &middot; <span class="via">via Deep (Learning) Focus (Dec 14)</span></div>
         </article>
 
-        <article class="story" id="generative-recommender-report">
-          <span class="when">2026-12-02</span>
-          <h4><a href="https://www.marktechpost.com/2026/12/02/generative-ai-recommender-report-2026/">MarkTechPost maps 24 generative recommenders from 12 companies that fold the retrieval-to-ranking cascade into one model</a></h4>
-          <p>MarkTechPost&rsquo;s <strong>Generative AI Recommender Report 2026</strong> covers 24 systems from 12 companies in China, the US, Europe and Russia that turn each item into a Semantic ID and generate the next item&rsquo;s codes with one model. Kuaishou&rsquo;s <a href="https://arxiv.org/abs/2506.13695">OneRec</a> serves 25% of total QPS at 10.6% of the cascade&rsquo;s operating cost, OneRec-V2 reaches 62% inference MFU against 11.2% for the old ranker, and Yandex&rsquo;s SONA replaced more than 15 candidate generators plus pre-ranking and ranking for a 4.53% active-user lift in a 7-day A/B test.</p>
-          <p>Every online result is self-reported by its company. Five systems use RL post-training on live traffic, all of them Kuaishou&rsquo;s or Tencent&rsquo;s, and the report page sat behind a bot check for this run, so the figures here come from the newsletter&rsquo;s summary of it.</p>
-          <div class="sources"><a href="https://www.marktechpost.com/2026/12/02/generative-ai-recommender-report-2026/">MarkTechPost report</a> &middot; <a href="https://arxiv.org/abs/2506.13695">OneRec (arXiv)</a> &middot; <a href="https://arxiv.org/abs/2608.11015">SONA (arXiv)</a> &middot; <span class="via">via MarkTechPost (Dec 2)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (5)</summary>
+          <summary>Earlier in this section (6)</summary>
+
+          <article class="story" id="generative-recommender-report">
+            <span class="when">2026-12-02</span>
+            <h4><a href="https://www.marktechpost.com/2026/12/02/generative-ai-recommender-report-2026/">MarkTechPost maps 24 generative recommenders from 12 companies that fold the retrieval-to-ranking cascade into one model</a></h4>
+            <p>MarkTechPost&rsquo;s <strong>Generative AI Recommender Report 2026</strong> covers 24 systems from 12 companies in China, the US, Europe and Russia that turn each item into a Semantic ID and generate the next item&rsquo;s codes with one model. Kuaishou&rsquo;s <a href="https://arxiv.org/abs/2506.13695">OneRec</a> serves 25% of total QPS at 10.6% of the cascade&rsquo;s operating cost, OneRec-V2 reaches 62% inference MFU against 11.2% for the old ranker, and Yandex&rsquo;s SONA replaced more than 15 candidate generators plus pre-ranking and ranking for a 4.53% active-user lift in a 7-day A/B test.</p>
+            <p>Every online result is self-reported by its company. Five systems use RL post-training on live traffic, all of them Kuaishou&rsquo;s or Tencent&rsquo;s, and the report page sat behind a bot check for this run, so the figures here come from the newsletter&rsquo;s summary of it.</p>
+            <div class="sources"><a href="https://www.marktechpost.com/2026/12/02/generative-ai-recommender-report-2026/">MarkTechPost report</a> &middot; <a href="https://arxiv.org/abs/2506.13695">OneRec (arXiv)</a> &middot; <a href="https://arxiv.org/abs/2608.11015">SONA (arXiv)</a> &middot; <span class="via">via MarkTechPost (Dec 2)</span></div>
+          </article>
 
           <article class="story" id="raschka-open-october">
             <span class="when">2026-11-03</span>
@@ -668,6 +677,14 @@
         <h3>Mechanistic interpretability</h3>
         <p class="lead">Work on what a network&rsquo;s internals actually encode, and whether the field&rsquo;s standing assumptions about them hold. The claims here come from whoever built the instrument, on models they chose, so judge each on the model organisms used and on whether the finding has been checked on a production-scale model.</p>
 
+        <article class="story" id="lossy-lookups">
+          <span class="when">2026-12-21</span>
+          <h4><a href="https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/">Ian Barber: a small model that knows where Seattle is forgets when the question is reworded, and moving attention patterns brings some of it back</a></h4>
+          <p>Barber trained a small model on US places. It ranked the right state first about <strong>81%</strong> of the time for &ldquo;is located in&rdquo; and about <strong>7%</strong> for &ldquo;can be found in&rdquo;. Copying the attention activations from the first phrasing into the second raised that to about 40%, and activations from a different city&rsquo;s query still recovered more than 25%.</p>
+          <p>He reads this as attention carrying the way to look a fact up, separately from the fact. That would help explain why reasoning improves recall and why wording matters in prompts. The model is tiny and the test is his own, and the link to large models is his inference from two published papers.</p>
+          <div class="sources"><a href="https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/">Ian Barber</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
+        </article>
+
         <article class="story" id="cfm-concept-foundation-model">
           <span class="when">2026-12-01</span>
           <h4><a href="https://github.com/kawi19/CFM">CFM decomposes a frozen CLIP into named, patch-grounded concepts that explain classification, segmentation and captioning</a></h4>
@@ -684,16 +701,16 @@
           <div class="sources"><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Hazy Research</a> &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
         </article>
 
-        <article class="story" id="filler-token-reasoning">
-                  <span class="when">2026-11-12</span>
-                  <h4><a href="https://www.lesswrong.com/posts/EHkwCDAmhWPAWEziM/llms-can-learn-some-multi-step-reasoning-on-filler-tokens-2">LoRA-tuned Qwen3.6-35B-A3B and gpt-oss-20b learn some multi-step tasks while emitting only filler tokens</a></h4>
-                  <p>Researchers changed the training setup and applied LoRAs to <strong>Qwen3.6-35B-A3B</strong> and <strong>gpt-oss-20b</strong> so the models solve some multi-step tasks while emitting only filler tokens instead of visible reasoning. They beat an answer-only baseline on <strong>three of seven</strong> tasks; some tasks were learned out to <strong>60 steps</strong>, others failed after one to three, against theoretical layer-depth limits the authors also map.</p>
-                  <p>The aim is to separate filler-token computation from steganographic hidden reasoning when reading chain-of-thought. It is a LessWrong post on two open models, not yet checked at frontier scale.</p>
-                  <div class="sources"><a href="https://www.lesswrong.com/posts/EHkwCDAmhWPAWEziM/llms-can-learn-some-multi-step-reasoning-on-filler-tokens-2">LessWrong</a> &middot; <span class="via">via TLDR AI (Nov 12)</span></div>
-                </article>
-
         <details>
-          <summary>Earlier in this section (5)</summary>
+          <summary>Earlier in this section (6)</summary>
+
+          <article class="story" id="filler-token-reasoning">
+                    <span class="when">2026-11-12</span>
+                    <h4><a href="https://www.lesswrong.com/posts/EHkwCDAmhWPAWEziM/llms-can-learn-some-multi-step-reasoning-on-filler-tokens-2">LoRA-tuned Qwen3.6-35B-A3B and gpt-oss-20b learn some multi-step tasks while emitting only filler tokens</a></h4>
+                    <p>Researchers changed the training setup and applied LoRAs to <strong>Qwen3.6-35B-A3B</strong> and <strong>gpt-oss-20b</strong> so the models solve some multi-step tasks while emitting only filler tokens instead of visible reasoning. They beat an answer-only baseline on <strong>three of seven</strong> tasks; some tasks were learned out to <strong>60 steps</strong>, others failed after one to three, against theoretical layer-depth limits the authors also map.</p>
+                    <p>The aim is to separate filler-token computation from steganographic hidden reasoning when reading chain-of-thought. It is a LessWrong post on two open models, not yet checked at frontier scale.</p>
+                    <div class="sources"><a href="https://www.lesswrong.com/posts/EHkwCDAmhWPAWEziM/llms-can-learn-some-multi-step-reasoning-on-filler-tokens-2">LessWrong</a> &middot; <span class="via">via TLDR AI (Nov 12)</span></div>
+                  </article>
 
           <article class="story" id="qwen-concept-27b">
                     <span class="when">2026-11-11</span>
@@ -1041,6 +1058,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#visual-guide-looped-transformers">Maarten Grootendorst&rsquo;s visual guide compares how Inkling 2 Mini and GLM-5.4 loop their layers without tripling the cache</a></span></li>
+        <li><span class="date">2026-12-21</span><span class="label"><a href="#lossy-lookups">Ian Barber: a small model that knows where Seattle is forgets when the question is reworded, and moving attention patterns brings some of it back</a></span></li>
         <li><span class="date">2026-12-20</span><span class="label"><a href="#looped-transformers-local-ai">AlphaSignal on looped transformers for local models: Dory 1.0 4B gains 11.5 points on SWE-bench Verified by looping four times</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#openai-bsd-rank-conjecture">OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#parattt">Liquid AI&rsquo;s ParaTTT parallelizes test-time-training layers and trains 7.3&times; faster than TTT-MLP</a></span></li>
