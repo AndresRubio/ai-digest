@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Industry &amp; business</h1>
-      <div class="meta">Last updated: 2026-12-21</div>
+      <div class="meta">Last updated: 2026-12-24</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 23 addition measures what you give up by running a model yourself. Epoch finds that <a href="#epoch-laptop-models-gap">open models small enough for a laptop</a> match the frontier about 11 months later on average, sooner for coding and much later for facts. The distance has been growing, because the frontier improves faster.</p>
         <p>The Dec 16 to 21 cycle adds a second acquisition. Replit is buying <a href="#replit-cline">Cline</a>, an open-source coding agent with over 15 million downloads, so that companies can run its agents on their own servers with the models they choose. Cline stays under Apache 2.0.</p>
         <p>The Dec 17 cycle is an acquisition in security. Cognition is buying <a href="#cognition-zellic-v12">Zellic and its V12</a> vulnerability-research system to build Devin Security and a red-teaming service, the same week Google kept <a href="safety-and-policy.html#gemini-titanium">Gemini Titanium</a> for vetted defenders.</p>
         <p>The Dec 16 cycle is one report. Reuters says <a href="#nvidia-china-pause-l20">Nvidia</a> has stopped shipping three chips to China that it is still allowed to sell there, a month after it gave up on the H200. China brought in $11 billion last quarter, and four senators want every active export licence suspended.</p>
         <p>The Dec 13 cycle changes who owns the GPUs abroad. <a href="#nvidia-overseas-ownership">Nvidia</a> will keep ownership of the systems it supplies to overseas cloud providers, lease them and inspect where they sit, after criminal charges over chips diverted from Singapore to China. Hyperscalers are exempt, so the change lands on smaller foreign clouds, which will now rent their capacity from Nvidia instead of owning it.</p>
-        <p>The Dec 11 cycle has three counts of the same market that disagree. <a href="#llm-gateway-ai-usage-2026">LLM Gateway</a> puts open-weight models at 70% of tokens and <a href="#vercel-gateway-2026-review">Vercel</a> at 62%, while <a href="#ramp-ai-index-december">Ramp</a>, which sees what businesses pay, puts them at 1% of spend. Who is counted explains most of it: gateways attract heavy, price-sensitive users.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 11 cycle has three counts of the same market that disagree. <a href="#llm-gateway-ai-usage-2026">LLM Gateway</a> puts open-weight models at 70% of tokens and <a href="#vercel-gateway-2026-review">Vercel</a> at 62%, while <a href="#ramp-ai-index-december">Ramp</a>, which sees what businesses pay, puts them at 1% of spend. Who is counted explains most of it: gateways attract heavy, price-sensitive users.</p>
           <p>Ramp also has OpenAI&rsquo;s business spend down 6.2% in November with Anthropic up 5.5%, and no sign of agents working through the weekend. <a href="#openrouter-state-of-ai-2026">OpenRouter</a> adds that list-price cuts explain about 1% of this year&rsquo;s fall in token prices; caching explains far more.</p>
           <p>The Dec 4 to 9 cycle shows where the tokens and the money part ways. <a href="#openrouter-state-of-ai-2026">OpenRouter&rsquo;s year-end report</a> has open-weight models carrying 78% of its tokens while closed ones keep nearly three-quarters of the spend. <a href="#semianalysis-subscription-value">SemiAnalysis</a> finds a $200 Claude plan buys over $11,000 of Opus 5.5 at API prices and far less of the flagship Fable. <a href="#cognition-78b">Cognition</a> raised at $78 billion, three months after $48 billion.</p>
           <p>The Dec 3 cycle is two rounds on opposite sides of the agent economy. Jeff Dean&rsquo;s <a href="#discovery-loop-seed">Discovery Loop</a> raised a $1.2 billion seed to run AI research experiments on a version-control system, file system, scheduler and coding harness it built itself. <a href="#ora-funding">Ora</a> raised $75 million at a $435 million valuation to rebuild websites for agents, claiming up to 45&times; fewer tokens per task and a 270% rise in agent-driven conversions at MongoDB; both figures are Ora&rsquo;s.</p>
@@ -117,7 +118,7 @@
           <li><a href="#revenue-and-the-ipo-race">Revenue and the IPO race <span class="n">6</span></a></li>
           <li><a href="#funding-rounds">Funding rounds <span class="n">15</span></a></li>
           <li><a href="#compute-economics">Compute economics <span class="n">19</span></a></li>
-          <li><a href="#open-weights-and-model-sourcing">Open weights and model sourcing <span class="n">11</span></a></li>
+          <li><a href="#open-weights-and-model-sourcing">Open weights and model sourcing <span class="n">12</span></a></li>
           <li><a href="#regulatory-and-legal-risk">Regulatory &amp; legal risk <span class="n">1</span></a></li>
           <li><a href="#conferences-and-ecosystem">Conferences &amp; ecosystem <span class="n">1</span></a></li>
           <li><a href="#model-labs-and-coding-tools-converge">Model labs and coding tools converge <span class="n">4</span></a></li>
@@ -887,7 +888,15 @@
 
       <section class="topic-section" id="open-weights-and-model-sourcing">
         <h3>Open weights and model sourcing</h3>
-        <p class="lead">The argument has moved from licensing cost to who holds the alternative when a closed vendor changes access or price, a split that now sorts robotics the same way it sorts language models. Only the gateway reports (Vercel, OpenRouter, LLM Gateway) carry adoption numbers, each from its own customers; read the rest as positions taken.</p>
+        <p class="lead">The argument has moved from licensing cost to who holds the alternative when a closed vendor changes access or price, a split that now sorts robotics the same way it sorts language models. Only the gateway reports (Vercel, OpenRouter, LLM Gateway) carry adoption numbers, each from its own customers; Epoch measures capability; read the rest as positions taken.</p>
+
+        <article class="story" id="epoch-laptop-models-gap">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch: open models that fit a 48GB MacBook match the frontier about 11 months later, and the gap is widening</a></h4>
+          <p>Since January 2024, open-weight models under 40B parameters have reached the frontier&rsquo;s level on Epoch&rsquo;s capability index <strong>11.2 months later</strong> on average. They trail by five to seven months on agentic coding and technical reasoning and by about 28 months on recalling facts offline. <a href="model-releases.html#muse-glimmer-1-5">Muse Glimmer 1.5</a> holds the current record at 156.3, near Claude Opus 4.6.</p>
+          <p>The average hides a trend. Small models gain about 13.5 points a year against 17.2 for the frontier, so by Epoch&rsquo;s fitted lines the gap has grown from 6.3 months to 16.2. Epoch ran the top three on a 48GB MacBook Pro, and each finished an hour-long coding task.</p>
+          <div class="sources"><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
+        </article>
 
         <article class="story" id="vercel-gateway-2026-review">
           <span class="when">2026-12-09</span>
@@ -905,16 +914,16 @@
           <div class="sources"><a href="https://llmgateway.io/blog/state-of-ai-usage-2026">LLM Gateway</a> &middot; <span class="via">via TLDR AI (Dec 10)</span></div>
         </article>
 
-        <article class="story" id="openrouter-state-of-ai-2026">
-          <span class="when">2026-12-09</span>
-          <h4><a href="https://openrouter.ai/state-of-ai/2026">OpenRouter&rsquo;s State of AI 2026: open-weight models carry 78% of tokens while closed ones keep nearly three-quarters of the spend</a></h4>
-          <p>Weekly traffic on OpenRouter went from 5.4 trillion tokens a year ago to <strong>250 trillion</strong> in late November. Agent keys send 79% of it, up from 19%, with an average agent request of 86,200 tokens against 3,500 for a person. Open-weight models rose from 31% to <strong>78%</strong> of tokens.</p>
-          <p>Spending did not follow: closed models still take nearly three of every four dollars. From January to November paid tokens grew 52&times; and spend 8.4&times;, as the blended price fell 84%. Caching, open-weight models and input-heavy traffic caused most of that; list-price cuts caused about 1%. This is one gateway&rsquo;s traffic, so it overstates price-sensitive buyers.</p>
-          <div class="sources"><a href="https://openrouter.ai/state-of-ai/2026">OpenRouter</a> &middot; <span class="via">via TLDR AI (Dec 9), TLDR (Dec 9), OpenRouter&rsquo;s Inferred (Dec 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="openrouter-state-of-ai-2026">
+            <span class="when">2026-12-09</span>
+            <h4><a href="https://openrouter.ai/state-of-ai/2026">OpenRouter&rsquo;s State of AI 2026: open-weight models carry 78% of tokens while closed ones keep nearly three-quarters of the spend</a></h4>
+            <p>Weekly traffic on OpenRouter went from 5.4 trillion tokens a year ago to <strong>250 trillion</strong> in late November. Agent keys send 79% of it, up from 19%, with an average agent request of 86,200 tokens against 3,500 for a person. Open-weight models rose from 31% to <strong>78%</strong> of tokens.</p>
+            <p>Spending did not follow: closed models still take nearly three of every four dollars. From January to November paid tokens grew 52&times; and spend 8.4&times;, as the blended price fell 84%. Caching, open-weight models and input-heavy traffic caused most of that; list-price cuts caused about 1%. This is one gateway&rsquo;s traffic, so it overstates price-sensitive buyers.</p>
+            <div class="sources"><a href="https://openrouter.ai/state-of-ai/2026">OpenRouter</a> &middot; <span class="via">via TLDR AI (Dec 9), TLDR (Dec 9), OpenRouter&rsquo;s Inferred (Dec 10)</span></div>
+          </article>
 
           <article class="story" id="vercel-ai-gateway-index-oct-2026">
             <span class="when">2026-10-16</span>
@@ -1050,6 +1059,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#epoch-laptop-models-gap">Epoch: open models that fit a 48GB MacBook match the frontier about 11 months later, and the gap is widening</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#replit-cline">Replit buys Cline, the open-source coding agent with over 15 million downloads, to run agents on customers&rsquo; own servers</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#cognition-zellic-v12">Cognition buys security firm Zellic and its autonomous vulnerability tool V12 to build Devin Security</a></span></li>
         <li><span class="date">2026-12-15</span><span class="label"><a href="#nvidia-china-pause-l20">Nvidia reportedly halts shipments to China of three chips it is still allowed to sell there</a></span></li>

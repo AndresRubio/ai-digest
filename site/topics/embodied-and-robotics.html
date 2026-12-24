@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Embodied AI &amp; robotics</h1>
-      <div class="meta">Last updated: 2026-12-18</div>
+      <div class="meta">Last updated: 2026-12-24</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 23 addition is a building full of robots doing the dishes. Figure&rsquo;s <a href="#figure-the-loop">The Loop</a> runs 400 humanoids on one chore, retrains on their results every five minutes and sends the update back to all of them. It is a serious setup for comparing learning methods, and Figure has published no results from it yet.</p>
         <p>The Dec 17 cycle stretches how long a robot keeps working. Physical Intelligence&rsquo;s <a href="#pi1">&pi;1</a> runs for nearly 7 minutes per task against 39 seconds for its predecessor and transfers zero-shot to unseen robots. Genmo&rsquo;s <a href="#mochi-2">Mochi 2</a> controls robots from a 45B world model with no robot data, at 59.6% on MolmoSpaces, and <a href="#dexreach">DexReach</a> checks grasps on the GPU for up to 182% more completed transfers.</p>
         <p>The Dec 16 cycle is a driving release. comma.ai&rsquo;s <a href="#openpilot-1-0">openpilot 1.0</a> stops for red lights and slows for curves by default, using a model improved by reinforcement learning inside a learned simulation. The evidence given is simulated driving and not road results.</p>
         <p>The Dec 11 addition is mapping. Niantic Spatial&rsquo;s <a href="#niantic-vega">Vega</a> builds a 3D map from ordinary camera footage and can place a photo in it to within 17 centimeters; a robot navigation model trained on its data succeeded 98% of the time against 94% on synthetic data, by the company&rsquo;s count.</p>
         <p>The Dec 1 addition is touch at reflex speed. <a href="#omnivta">OmniVTA</a> pairs a visuo-tactile world model with a 60 Hz tactile controller, trained on OmniViTac&rsquo;s 21,879 trajectories across 86 tasks, and reports 90% real-robot success on grasping and 85% on cutting. The data and code are promised but not yet out, so the numbers rest on the authors&rsquo; own runs for now.</p>
-        <p>The Nov 20 cycle is one release. Shanghai AI Lab&rsquo;s <a href="#pi4-4d-reconstruction">&pi;&#8308;</a>, about 0.5B parameters, recovers geometry and motion together from uncalibrated video in one pass, and becomes the second entry in Perception foundations, with no accuracy figures yet.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Nov 20 cycle is one release. Shanghai AI Lab&rsquo;s <a href="#pi4-4d-reconstruction">&pi;&#8308;</a>, about 0.5B parameters, recovers geometry and motion together from uncalibrated video in one pass, and becomes the second entry in Perception foundations, with no accuracy figures yet.</p>
           <p>The Nov 19 addition is access rather than a new model. <a href="#genie-4">Genie 4</a>, released Oct 28 to trusted testers, is now open to eligible Google AI Ultra subscribers in Project Genie, where users edit a world by typing while exploring it. Google has still published no quantitative evaluation for it.</p>
           <p>The Nov 16 cycle is one world model and one exit. Nvidia&rsquo;s <a href="#birddreams">BirdDreams</a> predicts driving video together with a bird&rsquo;s-eye view so other traffic can react, cutting trajectory-following error from 5.88 m to 3.83 m against an OmniDreams-based baseline; it tests consistency while the ego vehicle acts, one of the three things the world-models section asks about. OpenAI <a href="#openai-robotics-team-disbanded">disbanded its stand-alone robotics team</a>, Yahoo Tech reports, and folded robot control into its general models, the opposite bet from Google&rsquo;s dedicated Gemini Robotics line.</p>
           <p>The Nov 10 to 12 cycle opens two sets of weights. MBZUAI&rsquo;s <a href="#pan-2">PAN 2</a> is a 29B world model under Apache 2.0 that turns a scene and a text action into up to 20 seconds of video; it leads six models with 34.0% full-plan completion on 100 multi-step tasks, self-reported, and trails MiniMax-H3 on single actions. Runway&rsquo;s <a href="#praxis-1">Praxis-1</a>, announced Oct 1 with no weights or figures, is now out at 27B under Apache 2.0 with a 46.2% success rate over 1,200 episodes on NVIDIA&rsquo;s RoboLab-120.</p>
@@ -98,7 +99,7 @@
           <li><a href="#vision-language-action-and-video-action-policies">Vision-language-action &amp; video-action policies <span class="n">22</span></a></li>
           <li><a href="#world-models">World models <span class="n">23</span></a></li>
           <li><a href="#the-competitive-landscape">The competitive landscape <span class="n">7</span></a></li>
-          <li><a href="#hardware-and-real-world-deployment">Hardware &amp; real-world deployment <span class="n">19</span></a></li>
+          <li><a href="#hardware-and-real-world-deployment">Hardware &amp; real-world deployment <span class="n">20</span></a></li>
           <li><a href="#refusal-behaviour-on-physical-hardware">Refusal behaviour on physical hardware <span class="n">1</span></a></li>
           <li><a href="#low-cost-and-map-less-navigation">Low-cost &amp; map-less navigation <span class="n">1</span></a></li>
         </ul>
@@ -634,6 +635,14 @@
         <h3>Hardware &amp; real-world deployment</h3>
         <p class="lead">These entries are about the gap between a robot working and a robot deployed: safety certification, regulatory approval, unit economics, the price of demonstrations, the plumbing between three compute targets, and generalization outside test conditions. Ask of each whether its evidence is work actually done or a performance under chosen conditions.</p>
 
+        <article class="story" id="figure-the-loop">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale">Figure&rsquo;s The Loop has 400 humanoids washing dishes and retraining on their own results every five minutes</a></h4>
+          <p><strong>The Loop</strong> is a building where 400 Figure robots work at home-style sinks and dishwashers. Every five minutes they upload their successes and failures, Figure fine-tunes its largest models on them, and the new policies go back to the whole fleet. With that many robots in similar conditions, Figure can split them into groups and compare learning algorithms with enough data to tell an improvement from noise.</p>
+          <p>Figure publishes no success rate, learning curve or comparison, as with <a href="#helix-2-5">Helix 2.5</a>. The setup covers one task in one building. Whether what works there carries over to 400 different homes is the question it was built to answer.</p>
+          <div class="sources"><a href="https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale">Figure</a> &middot; <span class="via">via TLDR (Dec 23), AlphaSignal (Dec 23)</span></div>
+        </article>
+
         <article class="story" id="openpilot-1-0">
           <span class="when">2026-12-16</span>
           <h4><a href="https://blog.comma.ai/1.0release/">openpilot 1.0 stops for red lights and slows for curves by default, with a driving model trained inside a world model</a></h4>
@@ -649,15 +658,15 @@
           <div class="sources"><a href="https://the-decoder.com/google-deepminds-gemini-robotics-2-5-scores-96-percent-sorting-metal-parts-in-a-mercedes-benz-assembly-pilot/">The Decoder</a> &middot; <span class="via">via Forward Future (Nov 11)</span></div>
         </article>
 
-        <article class="story" id="waymo-school-bus-recall-query">
-          <span class="when">2026-11-09</span>
-          <h4><a href="https://techcrunch.com/2026/11/09/waymo-robotaxis-kept-illegally-passing-school-buses-after-software-fix-feds-say/">NHTSA opens a recall query after most Waymo school-bus passing incidents came after its software fix</a></h4>
-          <p>NHTSA&rsquo;s defects office said in a Nov 6 filing that most reported cases of Waymo robotaxis illegally passing stopped school buses happened after the software update Waymo completed on Nov 17, 2025 under a recall, and opened a recall query into whether the remedy is adequate. Austin&rsquo;s school district had reported at least five incidents; Waymo says it has had no citations since March 2026.</p>
-          <div class="sources"><a href="https://techcrunch.com/2026/11/09/waymo-robotaxis-kept-illegally-passing-school-buses-after-software-fix-feds-say/">TechCrunch</a> &middot; <span class="via">via Forward Future (Nov 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (16)</summary>
+          <summary>Earlier in this section (17)</summary>
+
+          <article class="story" id="waymo-school-bus-recall-query">
+            <span class="when">2026-11-09</span>
+            <h4><a href="https://techcrunch.com/2026/11/09/waymo-robotaxis-kept-illegally-passing-school-buses-after-software-fix-feds-say/">NHTSA opens a recall query after most Waymo school-bus passing incidents came after its software fix</a></h4>
+            <p>NHTSA&rsquo;s defects office said in a Nov 6 filing that most reported cases of Waymo robotaxis illegally passing stopped school buses happened after the software update Waymo completed on Nov 17, 2025 under a recall, and opened a recall query into whether the remedy is adequate. Austin&rsquo;s school district had reported at least five incidents; Waymo says it has had no citations since March 2026.</p>
+            <div class="sources"><a href="https://techcrunch.com/2026/11/09/waymo-robotaxis-kept-illegally-passing-school-buses-after-software-fix-feds-say/">TechCrunch</a> &middot; <span class="via">via Forward Future (Nov 10)</span></div>
+          </article>
 
           <article class="story" id="meta-max-humanoid">
             <span class="when">2026-11-02</span>
@@ -817,6 +826,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#figure-the-loop">Figure&rsquo;s The Loop has 400 humanoids washing dishes and retraining on their own results every five minutes</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#dexreach">DexReach certifies whole-body grasps on the GPU and completes up to 182% more transfers</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#pi1">Physical Intelligence&rsquo;s &pi;1 works for nearly 7 minutes per task, up from 39 seconds, and transfers zero-shot to unseen robots</a></span></li>
         <li><span class="date">2026-12-16</span><span class="label"><a href="#openpilot-1-0">openpilot 1.0 stops for red lights and slows for curves by default, with a driving model trained inside a world model</a></span></li>

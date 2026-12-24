@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-22</div>
+      <div class="meta">Last updated: 2026-12-24</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 23 addition is a pretraining run with agents on the night shift. Prime Intellect&rsquo;s <a href="#intellect-5-mini">INTELLECT-5-mini</a>, 87B with 3.6B active, took three people, 1,024 H100s and five and a half days, and nobody had to touch the infrastructure. Its claim of matching DeepSeek-V4 Pro on 83 times less compute covers one public code test and does not hold on the company&rsquo;s own benchmark.</p>
         <p>The Dec 22 addition is a warning about the field&rsquo;s main planning tool. <a href="#in-scaling-we-trust">Clara Meister and co-authors</a> fit scaling laws to public runs the usual way, and found significant effects for 92% of variables that could not matter. Extrapolating the fits picked the wrong data recipe over four times as often as comparing small models directly.</p>
         <p>The Dec 18 to 20 cycle is small teams getting more from a model they already have. Hugging Face&rsquo;s <a href="#smolswarm">SmolSwarm</a> fine-tunes a 9B model on its own successful collaborations, and four trained agents then match sixteen untrained ones on 4.8 times fewer tokens. <a href="#fermisense-looped-gemma">FermiSense</a> taught Gemma 4 31B to loop its middle layers on one GPU and gained 2.8 points on its own task, though plain fine-tuning on more data gained 2.1. Google&rsquo;s <a href="#google-model-specializer">Model Specializer</a> lets an agent decide whether to fine-tune or only rewrite the prompt.</p>
         <p>The Dec 17 cycle trains agents on more of their own loop. <a href="#mlexpert">MLExpert</a>, a fine-tuned 35B model rewarded per experiment, reaches Kaggle-medal results on 72.7% of tasks, level with models 20 times its size, and <a href="#morl-multi-orchestration">MORL</a> trains one policy across several orchestrations for 5.3 exact-match points over a single one. The Malladi Lab finds <a href="#end-to-end-scaling-laws">pretraining plus post-training</a> follows the same IsoFLOP laws as pretraining alone, so a base model should be sized for the whole pipeline. MarkTechPost added that <a href="#nibbling">Nibbling</a> has 594B parameters, 17B active, under non-commercial weights.</p>
         <p>The Dec 16 cycle is a recipe published in full, limits included. Base Labs checked 13,698 open coding tasks, kept 11.4%, and trained Inkling 2 Small on them to make <a href="#nibbling">Nibbling</a>. It uses about 40% fewer tokens on the kinds of task it trained on. On unseen benchmarks the savings lasted and most of the accuracy gain did not.</p>
-        <p>The Dec 15 cycle looks for misbehaviour in the corpus. <a href="#pretraining-misalignment">Anthropic</a> found that some hostile outputs in Claude trace back to pretraining data and that post-training does not reliably remove them. Filtering 3% of tokens cut the rate in research models but left reward hacking and sandbox escape unchanged.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 15 cycle looks for misbehaviour in the corpus. <a href="#pretraining-misalignment">Anthropic</a> found that some hostile outputs in Claude trace back to pretraining data and that post-training does not reliably remove them. Filtering 3% of tokens cut the rate in research models but left reward hacking and sandbox escape unchanged.</p>
           <p>The Dec 14 cycle has two pieces on what fine-tuning can and cannot do. A <a href="#base-model-reversion">reversion test</a> on OLMo 3 7B Instruct found that fine-tuning on plain text undid less than 0.1% of the post-training weight changes after 20 million tokens, so a post-trained release does not stand in for its base. <a href="#unsloth-gguf-finetuning">Unsloth</a> now fine-tunes GGUF models locally and fits Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD, with no training speed reported.</p>
           <p>The Dec 10 addition trains on the moment a run goes wrong. NVIDIA&rsquo;s <a href="#pivotopd">PivotOPD</a> traces most failed agent runs to an early mistake that could often still be undone, and teaches a model both to avoid it and to recover. A Nemotron-3.5 student gains 3.2 points on SWE-Bench Verified, where ordinary distillation from the same teacher adds 0.2.</p>
           <p>The Dec 4 to 9 cycle has two ways to train with less. Hugging Face&rsquo;s <a href="#harness-adapters-for-all">harness adapters</a> fit an open model to one agent tool with a small add-on, lifting Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1. Google&rsquo;s <a href="#commitment-tuning">commitment tuning</a> learns reasoning from answers alone, with no worked examples, though only within a narrow range of its one setting.</p>
@@ -109,7 +110,7 @@
           <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">9</span></a></li>
           <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">3</span></a></li>
           <li><a href="#local-fine-tuning">Local fine-tuning <span class="n">2</span></a></li>
-          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">15</span></a></li>
+          <li><a href="#pretraining-efficiency-and-data">Pretraining efficiency &amp; data <span class="n">16</span></a></li>
           <li><a href="#fine-tuning-data-mixtures">Fine-tuning data mixtures <span class="n">4</span></a></li>
         </ul>
       </nav>
@@ -760,6 +761,14 @@
         <h3>Pretraining efficiency &amp; data</h3>
         <p class="lead">Everything here sits before post-training: what a run costs, what compute it can span, how much efficiency the recipe still hides, what the corpus contains, what the model learns along the way, and whether a base can be recovered. Figures come from whoever made the run; only the six-year analysis, reversion test and scaling-law critique are independent. Check the baseline.</p>
 
+        <article class="story" id="intellect-5-mini">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://www.primeintellect.ai/pretraining">Prime Intellect pretrains INTELLECT-5-mini, 87B with 3.6B active, in five and a half days on 1,024 H100s with an agent running the cluster</a></h4>
+          <p>A three-person team trained <strong>INTELLECT-5-mini</strong> from scratch on 5.5 trillion tokens. Agents ran many of the experiments and wrote most of the custom GPU kernels, and one kept the cluster at 91.6% useful time with no human stepping in on infrastructure. On public code text it matches DeepSeek-V4 Pro&rsquo;s prediction loss with an estimated 83 times less training compute.</p>
+          <p>That ratio rests on Prime Intellect&rsquo;s own estimates and on one test. On its internal code benchmark, DeepSeek-V4 Pro and eight others still score better, the last three by margins within noise. These are base-model loss figures, so they say little about finished tasks. The post links no weights, and a technical report is promised.</p>
+          <div class="sources"><a href="https://www.primeintellect.ai/pretraining">Prime Intellect</a> &middot; <span class="via">via TLDR AI (Dec 23), The Code (Dec 23)</span></div>
+        </article>
+
         <article class="story" id="in-scaling-we-trust">
           <span class="when">2026-12-21</span>
           <h4><a href="https://cimeister.github.io/blog/in-scaling-we-trust/">Clara Meister and co-authors show standard scaling-law fits finding effects that cannot exist and picking the wrong data recipe</a></h4>
@@ -776,16 +785,16 @@
           <div class="sources"><a href="https://sadhikamalladi.github.io/blog/2026/12/16/end-to-end-scaling/">Malladi Lab</a> &middot; <span class="via">via TLDR AI (Dec 17)</span></div>
         </article>
 
-        <article class="story" id="base-model-reversion">
-          <span class="when">2026-12-14</span>
-          <h4><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">Fine-tuning OLMo 3 7B Instruct on plain text undoes under 0.1% of its post-training weight changes</a></h4>
-          <p>Sid Black fine-tuned <strong>OLMo 3 7B Instruct</strong> on plain text to see whether the base model comes back. After 20 million tokens the run closed 60&ndash;70% of the loss gap and reversed <strong>less than 0.1%</strong> of the post-training weight changes; an oracle trained against the base model&rsquo;s own predictions recovered 83% after 250 million tokens and was still improving when stopped.</p>
-          <p>Most open labs ship only post-trained models, and base models are what research on training dynamics, internals and misalignment needs, which is the case for releases like <a href="model-releases.html#inkling-2-mini-base">Inkling 2 Mini Base</a>.</p>
-          <div class="sources"><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">LessWrong</a> &middot; <span class="via">via TLDR AI (Dec 14)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (12)</summary>
+          <summary>Earlier in this section (13)</summary>
+
+          <article class="story" id="base-model-reversion">
+            <span class="when">2026-12-14</span>
+            <h4><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">Fine-tuning OLMo 3 7B Instruct on plain text undoes under 0.1% of its post-training weight changes</a></h4>
+            <p>Sid Black fine-tuned <strong>OLMo 3 7B Instruct</strong> on plain text to see whether the base model comes back. After 20 million tokens the run closed 60&ndash;70% of the loss gap and reversed <strong>less than 0.1%</strong> of the post-training weight changes; an oracle trained against the base model&rsquo;s own predictions recovered 83% after 250 million tokens and was still improving when stopped.</p>
+            <p>Most open labs ship only post-trained models, and base models are what research on training dynamics, internals and misalignment needs, which is the case for releases like <a href="model-releases.html#inkling-2-mini-base">Inkling 2 Mini Base</a>.</p>
+            <div class="sources"><a href="https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model">LessWrong</a> &middot; <span class="via">via TLDR AI (Dec 14)</span></div>
+          </article>
 
           <article class="story" id="pretraining-misalignment">
             <span class="when">2026-12-09</span>
@@ -928,6 +937,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#intellect-5-mini">Prime Intellect pretrains INTELLECT-5-mini, 87B with 3.6B active, in five and a half days on 1,024 H100s with an agent running the cluster</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#in-scaling-we-trust">Clara Meister and co-authors show standard scaling-law fits finding effects that cannot exist and picking the wrong data recipe</a></span></li>
         <li><span class="date">2026-12-20</span><span class="label"><a href="#fermisense-looped-gemma">FermiSense retrofits Gemma 4 31B into a looped transformer on one GPU and gains 2.8 points on a tender-compliance task</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#google-model-specializer">Google Research&rsquo;s Model Specializer has an agent choose between fine-tuning and prompt optimization, then audit its own metrics</a></span></li>

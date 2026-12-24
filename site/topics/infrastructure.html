@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-22</div>
+      <div class="meta">Last updated: 2026-12-24</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 23 cycle is cheaper inference for work nobody is waiting on. Fireworks&rsquo; <a href="#fireworks-flex-spot">Flex and Spot</a> cut prices by half each and make cached input free on one DeepSeek model, which matters because agents mostly resend what the model has already seen. Vercel&rsquo;s gateway now passes <a href="#vercel-ai-gateway-batch">batch jobs</a> to each provider at batch prices, but not with zero data retention switched on.</p>
+        <p>Berkeley&rsquo;s <a href="#projection-healing">Projection Healing</a> deals with hardware that fails in place. It repairs a network&rsquo;s weights after radiation flips bits, and roughly doubles how long a small model lasts between memory clean-ups.</p>
         <p>The Dec 22 cycle adds one privacy control. OpenRouter&rsquo;s <a href="#openrouter-tee">:tee suffix</a> sends a request only to hardware that keeps the provider from reading it, and fails if none is free. OpenRouter itself still sees the prompt. The kernel gains OpenAI claims for its new partner-only model are under <a href="model-releases.html#gpt-ada">GPT-Ada</a>.</p>
         <p>The Dec 18 to 21 cycle has agents writing low-level code for a chip they had never seen. OpenAI&rsquo;s models wrote a <a href="#openai-etched-sohu-kernels">kernel for Etched&rsquo;s Sohu chip</a> from its documentation and reached 97% of the estimated peak in 28 hours. A community <a href="#deepseek-1214-exl3">2.9-bit build</a> fits DeepSeek&rsquo;s small model on two DGX Sparks. OpenAI also explained how <a href="#chatgpt-intelligent-ui">ChatGPT streams a custom interface</a> with each answer, after first cutting the server cost that doubled in early tests.</p>
         <p>The Dec 17 cycle is plumbing for models that hear and speak. <a href="#sglang-omni">SGLang-Omni</a> serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends, and Hugging Face&rsquo;s <a href="#tokenizers-1-0">tokenizers 1.0</a> runs up to 50 times faster while matching old token IDs 99.99% of the time. At the small end, Loyal fits a <a href="#loyal-27b-apple-watch">27B model into 6GB</a> with near-ternary weights and runs it on an Apple Watch, with no accuracy comparison against the full model.</p>
-        <p>The Dec 16 cycle removes work that used to sit between a model and its user. <a href="#infergen">InferGen</a> compiles an ordinary PyTorch model for vLLM or SGLang without hand-written support, and averages the same speed as native vLLM. Hugging Face&rsquo;s <a href="#diffusers-js">Diffusers.js</a> runs image, video and music models in the browser at about PyTorch&rsquo;s speed on a Mac. OpenRouter&rsquo;s <a href="#openrouter-decisions-api-v1">Decisions API v1</a> judges a document and extracts its fields in one call.</p>
-        <p>The Dec 15 cycle strips one stack bare and adds a layer to another. <a href="#llm-asm">llm.asm</a> runs Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second by its author&rsquo;s measurements. Claude Enterprise gets <a href="#claude-enterprise-auto-router">Auto</a>, a router that picks the model from the first message. Anthropic says it is roughly cost neutral, which is a more modest claim than routers usually make; Perplexity&rsquo;s <a href="agents.html#collaboration-beats-routing">test of two others</a> found them dearer than the strong model alone.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 16 cycle removes work that used to sit between a model and its user. <a href="#infergen">InferGen</a> compiles an ordinary PyTorch model for vLLM or SGLang without hand-written support, and averages the same speed as native vLLM. Hugging Face&rsquo;s <a href="#diffusers-js">Diffusers.js</a> runs image, video and music models in the browser at about PyTorch&rsquo;s speed on a Mac. OpenRouter&rsquo;s <a href="#openrouter-decisions-api-v1">Decisions API v1</a> judges a document and extracts its fields in one call.</p>
+          <p>The Dec 15 cycle strips one stack bare and adds a layer to another. <a href="#llm-asm">llm.asm</a> runs Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second by its author&rsquo;s measurements. Claude Enterprise gets <a href="#claude-enterprise-auto-router">Auto</a>, a router that picks the model from the first message. Anthropic says it is roughly cost neutral, which is a more modest claim than routers usually make; Perplexity&rsquo;s <a href="agents.html#collaboration-beats-routing">test of two others</a> found them dearer than the strong model alone.</p>
           <p>The Dec 13 cycle moves the KV cache off the GPU. MiniMax&rsquo;s <a href="#minimax-mflashkv">MFlashKV</a> keeps MiniMax-M4&rsquo;s cache on NVMe SSDs and reaches 99.3% of all-HBM throughput on 768 replayed agent sessions by fetching each layer&rsquo;s blocks two layers early. The condition is the interesting part: the model has to be co-trained for it, so this is a model-and-engine pair rather than a drop-in cache for any open model.</p>
           <p>The Dec 11 cycle puts a meter on a query. OpenAI says a typical <a href="#openai-query-footprint">ChatGPT or Codex request</a> uses 0.33 watt-hours, while long coding jobs pull the average to 2.9. Training and API traffic are left out. Separately, <a href="#tinker-serving">Tinker Serving</a> lets a team put a fine-tuned open model into production where it was trained.</p>
           <p>The Dec 4 to 9 cycle fits bigger models into smaller memory. SGLang&rsquo;s <a href="#sglang-paged-experts">Paged Experts</a> runs a 167GB DeepSeek model on a 16GB card at 13 tokens per second by caching the experts in use. <a href="#nariq">NariQ</a> takes Qwen3.8-27B to 8.4 GB without losing its coding-agent score, and <a href="#vllm-sleep-3-mib">vLLM&rsquo;s sleep mode</a> hands a trainer all but 3 MiB of the GPU.</p>
@@ -128,17 +130,17 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#long-context-serving">Long-context serving <span class="n">12</span></a></li>
-          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">29</span></a></li>
+          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">30</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">5</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">12</span></a></li>
           <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">4</span></a></li>
           <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">38</span></a></li>
           <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">13</span></a></li>
-          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">15</span></a></li>
+          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">16</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
-          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">33</span></a></li>
+          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">34</span></a></li>
           <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">8</span></a></li>
           <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">2</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
@@ -252,6 +254,14 @@
         <h3>Quantization &amp; on-device inference</h3>
         <p class="lead">Local inference is a memory-residency problem before it is a compute one. These entries move the same constraint three ways &mdash; fewer bits per value, fewer weights resident at once, more memory in the machine &mdash; and each is paid for in tokens per second. Note which hardware every rate was measured on.</p>
 
+        <article class="story" id="projection-healing">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/">Berkeley&rsquo;s Projection Healing repairs a quantized network after radiation flips its bits, with no spare copy of the weights</a></h4>
+          <p>A high-energy particle can corrupt several bits of memory at once, which ordinary error correction handles badly, and the model carries on with damaged weights. <strong>Projection Healing</strong> trains a network so its weights and activations sit in a small known subspace, then rebuilds any value that strays from it while the model runs. Across six regression benchmarks it roughly doubled the time a network could go between memory clean-ups, by a median of 2.04 times at a 5% rise in error against 1.62 for standard error correction.</p>
+          <p>The tests are on regression models. How it behaves on larger ones is an open question by the authors&rsquo; own account.</p>
+          <div class="sources"><a href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/">BAIR</a> &middot; <a href="https://arxiv.org/abs/2610.27621">arXiv</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
+        </article>
+
         <article class="story" id="deepseek-1214-exl3">
           <span class="when">2026-12-19</span>
           <h4><a href="https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw">A 2.9-bit build of DeepSeek-V4.1-Flash-1214 fits two DGX Sparks and picks the same next token 97% of the time</a></h4>
@@ -268,16 +278,16 @@
           <div class="sources"><a href="https://loyal.ai/6gb">Loyal</a> &middot; <span class="via">via The Code (Dec 17)</span></div>
         </article>
 
-        <article class="story" id="llm-asm">
-          <span class="when">2026-12-15</span>
-          <h4><a href="https://github.com/alesha-pro/llm.asm">llm.asm boots Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second</a></h4>
-          <p><strong>llm.asm</strong> is an inference engine in x86-64 assembly and hand-written GPU code that starts straight from a PC&rsquo;s firmware. Its author measures <strong>145 to 150 tokens per second</strong> on short contexts and 134.8 at 12,200 tokens, with a 64K context in 22 GB of memory. An earlier Qwen3.5 build run under Linux decoded 46% faster than llama.cpp.</p>
-          <p>It supports one GPU family and nobody else has checked the figures. The Code describes a 9B model at 105 tokens per second from a 16 GB USB stick, a different setup from the one the repository leads with.</p>
-          <div class="sources"><a href="https://github.com/alesha-pro/llm.asm">GitHub</a> &middot; <span class="via">via The Code (Dec 15)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (26)</summary>
+          <summary>Earlier in this section (27)</summary>
+
+          <article class="story" id="llm-asm">
+            <span class="when">2026-12-15</span>
+            <h4><a href="https://github.com/alesha-pro/llm.asm">llm.asm boots Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second</a></h4>
+            <p><strong>llm.asm</strong> is an inference engine in x86-64 assembly and hand-written GPU code that starts straight from a PC&rsquo;s firmware. Its author measures <strong>145 to 150 tokens per second</strong> on short contexts and 134.8 at 12,200 tokens, with a 64K context in 22 GB of memory. An earlier Qwen3.5 build run under Linux decoded 46% faster than llama.cpp.</p>
+            <p>It supports one GPU family and nobody else has checked the figures. The Code describes a 9B model at 105 tokens per second from a 16 GB USB stick, a different setup from the one the repository leads with.</p>
+            <div class="sources"><a href="https://github.com/alesha-pro/llm.asm">GitHub</a> &middot; <span class="via">via The Code (Dec 15)</span></div>
+          </article>
 
           <article class="story" id="nariq">
             <span class="when">2026-12-06</span>
@@ -1208,6 +1218,14 @@
         <h3>Cache &amp; context economics</h3>
         <p class="lead">For a long agent run the rate on the model card is nearly irrelevant: the bill is set by what gets re-read, at the cached rate or the fresh one. These entries make that visible, shrink it, route around it &mdash; and then point out that the hit is asserted by the party billing you.</p>
 
+        <article class="story" id="fireworks-flex-spot">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://fireworks.ai/blog/flex-spot-generally-available">Fireworks halves prices for background agents with Flex and Spot, and stops charging for cached input on one DeepSeek model</a></h4>
+          <p><strong>Flex</strong> runs slower and is never interrupted; <strong>Spot</strong> uses spare capacity and may ask you to retry. Each costs 50% less than Standard on most supported models, and together they cost up to 75% less. On DeepSeek V4.1 Flash 1214, Flex makes cached input free, charges $0.075 per million uncached tokens and leaves output at $0.60.</p>
+          <p>Fireworks says 94% of its DeepSeek tokens are cache hits, so the free line is most of what an agent sends. The savings of up to 84% it quotes compare Flex and Spot combined with DeepSeek&rsquo;s peak price. Spot needs a Tier 3 or Enterprise account.</p>
+          <div class="sources"><a href="https://fireworks.ai/blog/flex-spot-generally-available">Fireworks</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
+        </article>
+
         <article class="story" id="gemini-mid-conversation-instructions">
           <span class="when">2026-12-03</span>
           <h4><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Gemini API lets developers change system instructions or tools mid-conversation without losing the prompt cache</a></h4>
@@ -1223,16 +1241,16 @@
           <div class="sources"><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash Engineering</a> &middot; <span class="via">via The Code (Dec 2)</span></div>
         </article>
 
-        <article class="story" id="apify-toon-removal">
-          <span class="when">2026-11-05</span>
-          <h4><a href="https://aaif.io/blog/we-added-toon-to-our-mcp-server-then-removed-it">Apify added TOON to its MCP server and removed it after 30 days: its busiest payload cost 11.7% more tokens</a></h4>
-          <p>Apify&rsquo;s MCP team ran TOON, the token-oriented JSON alternative whose early README claimed 30 to 60% fewer tokens, in production for 30 days. The four list tools that shrank 19 to 44% under TOON received <strong>0.07%</strong> of all calls, while dataset items, 99.8% of calls to the changed tools, are nested records that do not fit TOON&rsquo;s table layout: 100 Google Maps places cost <strong>11.7% more</strong> tokens than compact JSON.</p>
-          <p>Two A/B rounds showed no consistent benefit. What worked was projection: letting the agent request three fields where it used to get about sixty cut a 1 MB payload to 12 KB, where full TOON saved 14% in bytes. The authors&rsquo; advice is to count tokens per tool with the evaluation model&rsquo;s tokenizer and to weight every saving by call volume. The post is dated Oct 30.</p>
-          <div class="sources"><a href="https://aaif.io/blog/we-added-toon-to-our-mcp-server-then-removed-it">AAIF blog</a> &middot; <span class="via">via AAIF newsletter (Nov 5)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (12)</summary>
+          <summary>Earlier in this section (13)</summary>
+
+          <article class="story" id="apify-toon-removal">
+            <span class="when">2026-11-05</span>
+            <h4><a href="https://aaif.io/blog/we-added-toon-to-our-mcp-server-then-removed-it">Apify added TOON to its MCP server and removed it after 30 days: its busiest payload cost 11.7% more tokens</a></h4>
+            <p>Apify&rsquo;s MCP team ran TOON, the token-oriented JSON alternative whose early README claimed 30 to 60% fewer tokens, in production for 30 days. The four list tools that shrank 19 to 44% under TOON received <strong>0.07%</strong> of all calls, while dataset items, 99.8% of calls to the changed tools, are nested records that do not fit TOON&rsquo;s table layout: 100 Google Maps places cost <strong>11.7% more</strong> tokens than compact JSON.</p>
+            <p>Two A/B rounds showed no consistent benefit. What worked was projection: letting the agent request three fields where it used to get about sixty cut a 1 MB payload to 12 KB, where full TOON saved 14% in bytes. The authors&rsquo; advice is to count tokens per tool with the evaluation model&rsquo;s tokenizer and to weight every saving by call volume. The post is dated Oct 30.</p>
+            <div class="sources"><a href="https://aaif.io/blog/we-added-toon-to-our-mcp-server-then-removed-it">AAIF blog</a> &middot; <span class="via">via AAIF newsletter (Nov 5)</span></div>
+          </article>
 
           <article class="story" id="max-woolf-llm-price-cuts">
             <span class="when">2026-11-04</span>
@@ -1413,6 +1431,13 @@
         <h3>Enterprise deployment patterns</h3>
         <p class="lead">An AI bill is engineered down rather than negotiated down. Routing, a gateway that can refuse, an hour-long cache and a cheaper tier appear here, beside agents that generate their own retries and quintuple an invoice. Under them sit the deployment choices (self-host, call, or call a host that cannot read the request) and what each hop costs in latency.</p>
 
+        <article class="story" id="vercel-ai-gateway-batch">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway">Vercel&rsquo;s AI Gateway runs batch jobs across providers at their discounted rates, in beta</a></h4>
+          <p>Text jobs that can wait up to 24 hours, such as evaluations or bulk extraction, can now go through one gateway to each provider&rsquo;s own batch service, with no markup. Existing OpenAI or Anthropic batch code works after changing the base URL. The catch is retention: providers store batch inputs and outputs until they are collected or expire, so the feature refuses to run when <strong>Zero Data Retention</strong> is switched on.</p>
+          <div class="sources"><a href="https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway">Vercel</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
+        </article>
+
         <article class="story" id="openrouter-tee">
           <span class="when">2026-12-21</span>
           <h4><a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">OpenRouter&rsquo;s :tee suffix sends a request only to providers whose hardware keeps them from reading it, on 16 models</a></h4>
@@ -1429,16 +1454,16 @@
           <div class="sources"><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
         </article>
 
-        <article class="story" id="openrouter-decisions-api-v1">
-          <span class="when">2026-12-15</span>
-          <h4><a href="https://openrouter.ai/blog/announcements/decisions-api-v1/">OpenRouter&rsquo;s Decisions API v1 judges a document and extracts its fields in one request across more than 50 models</a></h4>
-          <p>The alpha had one endpoint for judgments and another for pulling out values, so most pipelines paid for the same document twice. <strong>Version 1</strong> takes both kinds of question in one call, with 16 question types, and returns the position in the text that supports an extracted value where the model allows it.</p>
-          <p>In OpenRouter&rsquo;s example, Liquid&rsquo;s D1.2 answers seven questions about an invoice for $0.0000133, about 1.3 cents per 1,000 invoices. Not every model supports every type.</p>
-          <div class="sources"><a href="https://openrouter.ai/blog/announcements/decisions-api-v1/">OpenRouter</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (30)</summary>
+          <summary>Earlier in this section (31)</summary>
+
+          <article class="story" id="openrouter-decisions-api-v1">
+            <span class="when">2026-12-15</span>
+            <h4><a href="https://openrouter.ai/blog/announcements/decisions-api-v1/">OpenRouter&rsquo;s Decisions API v1 judges a document and extracts its fields in one request across more than 50 models</a></h4>
+            <p>The alpha had one endpoint for judgments and another for pulling out values, so most pipelines paid for the same document twice. <strong>Version 1</strong> takes both kinds of question in one call, with 16 question types, and returns the position in the text that supports an extracted value where the model allows it.</p>
+            <p>In OpenRouter&rsquo;s example, Liquid&rsquo;s D1.2 answers seven questions about an invoice for $0.0000133, about 1.3 cents per 1,000 invoices. Not every model supports every type.</p>
+            <div class="sources"><a href="https://openrouter.ai/blog/announcements/decisions-api-v1/">OpenRouter</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
+          </article>
 
           <article class="story" id="claude-enterprise-auto-router">
             <span class="when">2026-12-14</span>
@@ -1780,6 +1805,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#projection-healing">Berkeley&rsquo;s Projection Healing repairs a quantized network after radiation flips its bits, with no spare copy of the weights</a></span></li>
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#vercel-ai-gateway-batch">Vercel&rsquo;s AI Gateway runs batch jobs across providers at their discounted rates, in beta</a></span></li>
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#fireworks-flex-spot">Fireworks halves prices for background agents with Flex and Spot, and stops charging for cached input on one DeepSeek model</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#openrouter-tee">OpenRouter&rsquo;s :tee suffix sends a request only to providers whose hardware keeps them from reading it, on 16 models</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#deepseek-1214-exl3">A 2.9-bit build of DeepSeek-V4.1-Flash-1214 fits two DGX Sparks and picks the same next token 97% of the time</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#chatgpt-intelligent-ui">OpenAI explains how ChatGPT streams a custom interface for each answer, using JSX compiled on the server</a></span></li>

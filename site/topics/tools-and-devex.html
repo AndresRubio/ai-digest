@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-22</div>
+      <div class="meta">Last updated: 2026-12-24</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 23 cycle is two small steps in running several agents at once. <a href="#devin-ios">Devin&rsquo;s iPhone app</a> lets you review and merge a pull request away from your desk, a day after Google&rsquo;s Antigravity did much the same. <a href="#claude-projects-messaging">Claude projects</a> can now message each other, with your permission the first time.</p>
         <p>The Dec 22 cycle adds a third proof tool in ten days. <a href="#pdd-kit">PDD Kit</a>, from GitHub Next and Microsoft Research, has a coding agent write a spec, prove the code against it and keep the proof in CI, which leaves the human to check the spec. Google&rsquo;s <a href="#antigravity-mobile">Antigravity mobile app</a> puts approving an agent&rsquo;s commands on the phone.</p>
         <p>The evening of Dec 21 adds two answers to who checks agent-written code. Anthropic&rsquo;s <a href="#anthropic-rattle">Rattle</a> is a language in which the build proves a program meets its stated contract, down to the executable, though it is an unaudited preview with known holes. <a href="#snyk-software-factory">Snyk</a> uses ordinary independent checks: 56% of its merged pull requests are AI-signed, reverts fell, and human review became the bottleneck.</p>
         <p>The Dec 17 to 20 additions are about what agent-written code costs after it merges. <a href="#agent-pr-after-merge">Siddhant Khare&rsquo;s study</a> of 84,589 pull requests found 13.7% of agent ones reverted or fixed within 28 days against 7.0% of human ones, with most of the gap explained by size. Human review did not predict which went bad, and passing CI did, slightly. <a href="#vo-astra-overnight-cleanup">Claire Vo</a> let GPT-6.3 Astra delete nearly 250,000 lines overnight and still split the result into nine pull requests for review. <a href="#perplexity-for-engineering">Perplexity for Engineering</a> is a new coding agent that changes model provider mid-task.</p>
         <p>The Dec 16 cycle is about staying in touch with agents that work for longer. Factory&rsquo;s <a href="#factory-workstreams">Workstreams</a> keeps a team of them on one goal for months. GitHub&rsquo;s <a href="#github-pr-artifacts">pull request artifacts</a> give them a place to attach proof of what they checked. Claude Code can now <a href="#claude-code-mcp-events">react to outside events</a> such as a finished build, and <a href="#claude-code-voice">talk a change through aloud</a> before starting. Three of the four are previews or betas.</p>
-        <p>The Dec 15 cycle is about checking code that agents write. Meta&rsquo;s <a href="#meta-code-proof">code-proof</a> has an agent prove that code meets a safety rule for every input, with Lean checking the result. Claude Code&rsquo;s <a href="#claude-code-eval-builder">/eval-builder</a> replays the pull requests that introduced your past bugs and counts how many its reviewer would have caught.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 15 cycle is about checking code that agents write. Meta&rsquo;s <a href="#meta-code-proof">code-proof</a> has an agent prove that code meets a safety rule for every input, with Lean checking the result. Claude Code&rsquo;s <a href="#claude-code-eval-builder">/eval-builder</a> replays the pull requests that introduced your past bugs and counts how many its reviewer would have caught.</p>
           <p>Two open releases came with them. <a href="#sakana-code">Sakana Code</a> is an Apache-licensed coding agent whose lead over Codex nearly vanishes when both run GPT-6.2 Sol. <a href="#datasette-llama-server">datasette-llama-server</a> lets Datasette&rsquo;s agent work on local models with no outside API.</p>
           <p>The Dec 14 cycle tests a plugin many coding agents run. <a href="#superpowers-plugin-study">Randal Olson&rsquo;s study</a> of 42 issues found that Superpowers, which forces a spec, a plan and tests before any code, lowered Codex solve rates on the two stronger models and raised Sol&rsquo;s median cost from $0.75 to $2.19, while the weakest model improved. The sample is small, and it agrees with what <a href="agents.html#unhobbling-agent-harnesses">Anthropic reported</a> about its own harness.</p>
           <p>The Dec 13 cycle is one vendor writing down what a software factory is. Warp&rsquo;s <a href="#warp-open-factory-spec">Open Factory Spec</a> puts a system&rsquo;s agents, workflows, permissions and evals into one MIT-licensed <code>factory.yaml</code>, so the setup gets reviewed and rolled back like code. No other tool reads the format yet.</p>
@@ -154,7 +155,7 @@
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">23</span></a></li>
           <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">24</span></a></li>
           <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">66</span></a></li>
-          <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">14</span></a></li>
+          <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">16</span></a></li>
         </ul>
       </nav>
 
@@ -2228,6 +2229,21 @@
         <h3>Multi-session and parallel work</h3>
         <p class="lead">Running 3&ndash;6 sessions in parallel via tmux and git worktrees is the practitioner default, and the bottleneck moved from execution to writing clear specs and reviewing output. Every coordinator here is itself an agent whose output someone still has to check.</p>
 
+        <article class="story" id="devin-ios">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">Devin comes to iPhone and iPad, where you can start a session, review the pull request and merge it</a></h4>
+          <p>Cognition&rsquo;s app leaves the waitlisted beta it had been in since September 28. Devin keeps working in the cloud when the app is closed and sends a notification when it needs a decision; the app also takes live voice sessions. An Android version, which Cognition says one of its own Devin bots built, is in open testing.</p>
+          <p>It follows <a href="#antigravity-mobile">Google&rsquo;s Antigravity app</a> by a day. Merging from a phone makes the review step quicker to skip, and TechCrunch&rsquo;s report gives no usage or quality figures.</p>
+          <div class="sources"><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">TechCrunch (press report)</a> &middot; <span class="via">via TLDR AI (Dec 23), Forward Future (Dec 23)</span></div>
+        </article>
+
+        <article class="story" id="claude-projects-messaging">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://claude.com/changelog/projects-can-message-each-other">Claude projects can now message each other, in beta on Pro, Max and Ultra plans</a></h4>
+          <p>A project in the Claude apps can now send a message to your other projects. The first time one contacts another, Claude asks for permission, once or always, and messaging can be turned off per project. Anthropic&rsquo;s note is a few lines long and does not say what a message carries or how loops between projects are stopped.</p>
+          <div class="sources"><a href="https://claude.com/changelog/projects-can-message-each-other">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
+        </article>
+
         <article class="story" id="antigravity-mobile">
           <span class="when">2026-12-21</span>
           <h4><a href="https://antigravity.google/blog/antigravity-mobile/">Google Antigravity gets Android and iOS apps that start cloud agents and steer ones running on your own computer</a></h4>
@@ -2236,23 +2252,23 @@
           <div class="sources"><a href="https://antigravity.google/blog/antigravity-mobile/">Google Antigravity</a> &middot; <span class="via">via TLDR AI (Dec 22), AlphaSignal (Dec 22)</span></div>
         </article>
 
-        <article class="story" id="factory-workstreams">
-          <span class="when">2026-12-16</span>
-          <h4><a href="https://docs.factory.com/workstreams/overview">Factory&rsquo;s Workstreams keeps a team of cloud agents on one goal for months and returns the work as pull requests</a></h4>
-          <p>You give <strong>Workstreams</strong> a goal such as a migration or a bug backlog. An orchestrator splits it up, runs an agent on each part, and keeps plans and findings in a shared folder that later agents read.</p>
-          <p>It is on every Factory plan and replaces the older Missions feature. Factory says a normal session is faster and cheaper for a quick change, and gives no results for the months-long runs.</p>
-          <div class="sources"><a href="https://docs.factory.com/workstreams/overview">Factory docs</a> &middot; <a href="https://factory.com/product/workstreams">Product page</a> &middot; <span class="via">via The Code (Dec 16)</span></div>
-        </article>
-
-        <article class="story" id="grok-build-multiplayer">
-          <span class="when">2026-12-07</span>
-          <h4><a href="https://cursor.com/changelog/multiplayer-slack">Grok Build&rsquo;s cloud agents become multiplayer by default, steered by a team from Slack, Teams or GitHub</a></h4>
-          <p>Teammates can now add context to a running <a href="#cursor-becomes-grok-build">Grok Build</a> agent in its thread instead of interrupting it. Agents run under a <strong>team-owned service account</strong>, so one person&rsquo;s secrets never reach the shared machine, while permission requests and billing go to the individual who asked.</p>
-          <div class="sources"><a href="https://cursor.com/changelog/multiplayer-slack">Cursor changelog</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (11)</summary>
+          <summary>Earlier in this section (13)</summary>
+
+          <article class="story" id="factory-workstreams">
+            <span class="when">2026-12-16</span>
+            <h4><a href="https://docs.factory.com/workstreams/overview">Factory&rsquo;s Workstreams keeps a team of cloud agents on one goal for months and returns the work as pull requests</a></h4>
+            <p>You give <strong>Workstreams</strong> a goal such as a migration or a bug backlog. An orchestrator splits it up, runs an agent on each part, and keeps plans and findings in a shared folder that later agents read.</p>
+            <p>It is on every Factory plan and replaces the older Missions feature. Factory says a normal session is faster and cheaper for a quick change, and gives no results for the months-long runs.</p>
+            <div class="sources"><a href="https://docs.factory.com/workstreams/overview">Factory docs</a> &middot; <a href="https://factory.com/product/workstreams">Product page</a> &middot; <span class="via">via The Code (Dec 16)</span></div>
+          </article>
+
+          <article class="story" id="grok-build-multiplayer">
+            <span class="when">2026-12-07</span>
+            <h4><a href="https://cursor.com/changelog/multiplayer-slack">Grok Build&rsquo;s cloud agents become multiplayer by default, steered by a team from Slack, Teams or GitHub</a></h4>
+            <p>Teammates can now add context to a running <a href="#cursor-becomes-grok-build">Grok Build</a> agent in its thread instead of interrupting it. Agents run under a <strong>team-owned service account</strong>, so one person&rsquo;s secrets never reach the shared machine, while permission requests and billing go to the individual who asked.</p>
+            <div class="sources"><a href="https://cursor.com/changelog/multiplayer-slack">Cursor changelog</a> &middot; <span class="via">via TLDR AI (Dec 8)</span></div>
+          </article>
 
           <article class="story" id="antigravity-btw-fork">
             <span class="when">2026-11-20</span>
@@ -2346,6 +2362,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#devin-ios">Devin comes to iPhone and iPad, where you can start a session, review the pull request and merge it</a></span></li>
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#claude-projects-messaging">Claude projects can now message each other, in beta on Pro, Max and Ultra plans</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#pdd-kit">PDD Kit, from GitHub Next and Microsoft Research, has a coding agent write the spec, prove the code meets it and keep the proof in CI</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#antigravity-mobile">Google Antigravity gets Android and iOS apps that start cloud agents and steer ones running on your own computer</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#anthropic-rattle">Anthropic previews Rattle, a Rust-like language whose proofs reach down to the bytes of the executable</a></span></li>

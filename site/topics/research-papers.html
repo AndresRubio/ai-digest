@@ -30,10 +30,11 @@
     </aside>
     <main>
       <h1>Research papers</h1>
-      <div class="meta">Last updated: 2026-12-22</div>
+      <div class="meta">Last updated: 2026-12-24</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 23 additions are a model nobody trained and a check on how fast labs are speeding up. Agents at Vals AI <a href="#hand-built-language-model">set 100 million weights by hand</a> and beat 7-Zip at predicting Wikipedia, though not GPT-2. <a href="#naam-lab-productivity-data">Ramez Naam</a> compares figures from OpenAI, Anthropic and Google and finds agents dependable only on research tasks of minutes, well short of what self-sustaining improvement would need.</p>
         <p>The Dec 22 additions explain mechanisms already in use. <a href="#visual-guide-looped-transformers">Maarten Grootendorst</a> sets Inkling 2 Mini beside GLM-5.4 and shows how each reruns its middle layers while keeping the cache small. <a href="#lossy-lookups">Ian Barber</a> finds that a small model can hold a fact and miss it when the question is reworded, and that moving attention patterns between phrasings recovers part of it.</p>
         <p>The evening of Dec 21 adds another claim from OpenAI&rsquo;s math repository: a proof of the <a href="#openai-bsd-rank-conjecture">Birch and Swinnerton-Dyer rank conjecture</a> for elliptic curves over the rationals. OpenAI says Lean proves the rank statement. The full formula stays open, and we have seen no outside review.</p>
         <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
@@ -106,7 +107,7 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#self-supervised-and-domain-foundation-models">Self-supervised &amp; domain foundation models <span class="n">5</span></a></li>
-          <li><a href="#agent-productivity-studies">Agent productivity studies <span class="n">4</span></a></li>
+          <li><a href="#agent-productivity-studies">Agent productivity studies <span class="n">5</span></a></li>
           <li><a href="#learning-rules-beyond-backpropagation">Learning rules beyond backpropagation <span class="n">1</span></a></li>
           <li><a href="#attention-and-long-context-architecture">Attention &amp; long-context architecture <span class="n">20</span></a></li>
           <li><a href="#retrieval-model-architecture">Retrieval-model architecture <span class="n">5</span></a></li>
@@ -115,7 +116,7 @@
           <li><a href="#world-models-and-embodied-policy-methods">World models &amp; embodied-policy methods <span class="n">2</span></a></li>
           <li><a href="#rl-on-agents">RL on agents <span class="n">4</span></a></li>
           <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">9</span></a></li>
-          <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">3</span></a></li>
+          <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">4</span></a></li>
           <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">9</span></a></li>
           <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">22</span></a></li>
           <li><a href="#verifiers-and-runtime-monitors">Verifiers &amp; runtime monitors <span class="n">4</span></a></li>
@@ -177,6 +178,14 @@
         <h3>Agent productivity studies</h3>
         <p class="lead">Studies kept in their own section because the measurement is the contribution: outcome time, cost and judgment on real knowledge work, not a benchmark score. Judge entries here on whether the comparison baseline is the tool people actually used before, and on who paid for the study.</p>
 
+        <article class="story" id="naam-lab-productivity-data">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://www.rameznaam.com/p/anthropics-new-ai-research-data-looks">Ramez Naam: OpenAI, Anthropic and Google data agree that agents reliably finish research tasks measured in minutes</a></h4>
+          <p>Anthropic has published its own figures on how AI is changing its research, after OpenAI&rsquo;s <a href="#openai-research-acceleration">earlier reports</a>. Naam sets them beside Google DeepMind&rsquo;s and finds the same pattern: <strong>80% success</strong> only on tasks that would take a human researcher minutes, far shorter than METR&rsquo;s benchmark trend implies.</p>
+          <p>He estimates that each extra point on Epoch&rsquo;s capability index brings about 3.5% more experiments or training runs per researcher, and that self-sustaining improvement would need four to five times that. It is one writer&rsquo;s fit to data the labs chose to publish. METR&rsquo;s <a href="safety-and-policy.html#metr-anthropic-rd-acceleration">November assessment</a> found AI already speeding Anthropic up a lot.</p>
+          <div class="sources"><a href="https://www.rameznaam.com/p/anthropics-new-ai-research-data-looks">Ramez Naam (analysis)</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
+        </article>
+
         <article class="story" id="openai-research-acceleration">
           <span class="when">2026-11-18</span>
           <h4><a href="https://openai.com/index/research-acceleration-jagged-frontier/">OpenAI says its agents now finish nearly half of two-to-four-hour research tasks on their own</a></h4>
@@ -193,16 +202,16 @@
           <div class="sources"><a href="https://www.anthropic.com/research/agents-judgment-calls">Anthropic</a> &middot; <span class="via">via Forward Future (Nov 2)</span></div>
         </article>
 
-        <article class="story" id="anthropic-26-percent-rnd">
-          <span class="when">2026-09-18</span>
-          <h4><a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">Anthropic says Claude leads 26% of its R&amp;D, with tens of thousands of agents running</a></h4>
-          <p>Anthropic published a measurement framework for how much of its own research and engineering work Claude is doing, and put the current figure at <strong>26%</strong>, with <strong>over 30,000 agents active at any one time</strong> and staff reporting collaboration with the model on roughly <strong>90% of their work</strong>. The framework tracks three things it says need separating: how much AI is contributing to building the next models, whether people can still oversee that many agents, and the compute driving it.</p>
-          <p>The number is self-reported and the denominator is undefined &mdash; &ldquo;research work&rdquo; measured in tasks, hours or commits gives three different answers, and the write-up does not say which. What earns the entry is the second axis. A lab publishing an oversight metric alongside a productivity metric concedes that the productivity number is only meaningful if the oversight one holds, which is the distinction the other productivity studies in this section keep collapsing. Treat 26% as a lab&rsquo;s internal instrument rather than a measured share.</p>
-          <div class="sources"><a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">Anthropic</a> &middot; <span class="via">via TLDR AI (Sep 18), TLDR (Sep 18)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (1)</summary>
+          <summary>Earlier in this section (2)</summary>
+
+          <article class="story" id="anthropic-26-percent-rnd">
+            <span class="when">2026-09-18</span>
+            <h4><a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">Anthropic says Claude leads 26% of its R&amp;D, with tens of thousands of agents running</a></h4>
+            <p>Anthropic published a measurement framework for how much of its own research and engineering work Claude is doing, and put the current figure at <strong>26%</strong>, with <strong>over 30,000 agents active at any one time</strong> and staff reporting collaboration with the model on roughly <strong>90% of their work</strong>. The framework tracks three things it says need separating: how much AI is contributing to building the next models, whether people can still oversee that many agents, and the compute driving it.</p>
+            <p>The number is self-reported and the denominator is undefined &mdash; &ldquo;research work&rdquo; measured in tasks, hours or commits gives three different answers, and the write-up does not say which. What earns the entry is the second axis. A lab publishing an oversight metric alongside a productivity metric concedes that the productivity number is only meaningful if the oversight one holds, which is the distinction the other productivity studies in this section keep collapsing. Treat 26% as a lab&rsquo;s internal instrument rather than a measured share.</p>
+            <div class="sources"><a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">Anthropic</a> &middot; <span class="via">via TLDR AI (Sep 18), TLDR (Sep 18)</span></div>
+          </article>
 
           <article class="story unlinked" id="perplexity-harvard-agent-field-study">
             <span class="when">2026-06-09</span>
@@ -646,7 +655,15 @@
 
       <section class="topic-section" id="architecture-ablations-against-the-standard-recipe">
         <h3>Architecture ablations against the standard recipe</h3>
-        <p class="lead">Controlled experiments that remove or swap one ingredient of the usual recipe, such as a pretrained vision encoder or a looped transformer, and measure what is lost. Judge entries on whether compute is held fixed in the comparison, and on how far the tasks reach beyond puzzles and fixed benchmark suites.</p>
+        <p class="lead">Controlled experiments that remove or swap one ingredient of the usual recipe, such as a pretrained vision encoder, a looped transformer or training itself, and measure what is lost. Judge entries on whether compute is held fixed in the comparison, and on how far the tasks reach beyond puzzles and fixed benchmark suites.</p>
+
+        <article class="story" id="hand-built-language-model">
+          <span class="when">2026-12-21</span>
+          <h4><a href="https://www.vals.ai/research/hand-built-language-model">Agents write a 100M-parameter language model by hand in 73 hours, with no training, and it predicts Wikipedia better than 7-Zip</a></h4>
+          <p>Vals AI had teams of 100 agents, 200 in the end, set every weight of a transformer from reasoning alone, with no gradient steps and no word counts from a corpus. The result has 1,024 layers, 96.4% of its parameters are zero, and it needs <strong>1.54 bits per byte</strong> on the last 5 MB of enwik8, against 1.85 for 7-Zip&rsquo;s PPMd. It made no errors on 400 arithmetic problems.</p>
+          <p>GPT-2 at a similar size manages 1.16. The model scores about 28% on GSM8K, and left to write freely it repeats &ldquo;the city of the city&rdquo;. Agents saw their total scores on the hidden tests throughout, so they could steer toward them. The agents ran OpenAI&rsquo;s <a href="model-releases.html#gpt-ada">GPT-Ada</a>. The result goes further than <a href="#weights-as-code">weights-as-code</a>, which still used corpus statistics.</p>
+          <div class="sources"><a href="https://www.vals.ai/research/hand-built-language-model">Vals AI</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
+        </article>
 
         <article class="story" id="weights-as-code">
           <span class="when">2026-12-01</span>
@@ -664,13 +681,17 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.17309">arXiv</a> &middot; <span class="via">via AlphaSignal (Nov 16)</span></div>
         </article>
 
-        <article class="story" id="unbundling-vision-encoding">
-          <span class="when">2026-11-12</span>
-          <h4><a href="https://unbundling.github.io/">Unbundling Multimodal Vision Encoding: vision needs its own parameters, not its own pretraining or its own encoder</a></h4>
-          <p>Meta researchers split a pretrained vision encoder into what it bundles (a visual prior, dedicated capacity and its placement) and trained multimodal models with each removed. The prior turned out optional and dedicated capacity decisive: encoder-free models with 1.7B to 6.4B backbones needed about 3&times; the compute to match an encoder&rsquo;s average, while vision capacity placed inside the backbone stayed comparable to an encoder trained from scratch.</p>
-          <p>AlphaSignal counts more than 200 models in the study. Scores average 16 Cambrian VQA benchmarks with 224&times;224 pretraining and 448&times;448 tuning, so the finding holds for compute-matched recipes at those scales.</p>
-          <div class="sources"><a href="https://unbundling.github.io/">Project page</a> &middot; <a href="https://arxiv.org/abs/2611.17334">arXiv</a> &middot; <span class="via">via TLDR AI (Nov 16), AlphaSignal (Nov 16)</span></div>
-        </article>
+        <details>
+          <summary>Earlier in this section (1)</summary>
+
+          <article class="story" id="unbundling-vision-encoding">
+            <span class="when">2026-11-12</span>
+            <h4><a href="https://unbundling.github.io/">Unbundling Multimodal Vision Encoding: vision needs its own parameters, not its own pretraining or its own encoder</a></h4>
+            <p>Meta researchers split a pretrained vision encoder into what it bundles (a visual prior, dedicated capacity and its placement) and trained multimodal models with each removed. The prior turned out optional and dedicated capacity decisive: encoder-free models with 1.7B to 6.4B backbones needed about 3&times; the compute to match an encoder&rsquo;s average, while vision capacity placed inside the backbone stayed comparable to an encoder trained from scratch.</p>
+            <p>AlphaSignal counts more than 200 models in the study. Scores average 16 Cambrian VQA benchmarks with 224&times;224 pretraining and 448&times;448 tuning, so the finding holds for compute-matched recipes at those scales.</p>
+            <div class="sources"><a href="https://unbundling.github.io/">Project page</a> &middot; <a href="https://arxiv.org/abs/2611.17334">arXiv</a> &middot; <span class="via">via TLDR AI (Nov 16), AlphaSignal (Nov 16)</span></div>
+          </article>
+        </details>
       </section>
 
       <section class="topic-section" id="mechanistic-interpretability">
@@ -1058,7 +1079,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#naam-lab-productivity-data">Ramez Naam: OpenAI, Anthropic and Google data agree that agents reliably finish research tasks measured in minutes</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#visual-guide-looped-transformers">Maarten Grootendorst&rsquo;s visual guide compares how Inkling 2 Mini and GLM-5.4 loop their layers without tripling the cache</a></span></li>
+        <li><span class="date">2026-12-21</span><span class="label"><a href="#hand-built-language-model">Agents write a 100M-parameter language model by hand in 73 hours, with no training, and it predicts Wikipedia better than 7-Zip</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#lossy-lookups">Ian Barber: a small model that knows where Seattle is forgets when the question is reworded, and moving attention patterns brings some of it back</a></span></li>
         <li><span class="date">2026-12-20</span><span class="label"><a href="#looped-transformers-local-ai">AlphaSignal on looped transformers for local models: Dory 1.0 4B gains 11.5 points on SWE-bench Verified by looping four times</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#openai-bsd-rank-conjecture">OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals</a></span></li>

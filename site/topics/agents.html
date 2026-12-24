@@ -30,10 +30,11 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-22</div>
+      <div class="meta">Last updated: 2026-12-24</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 23 addition is about handing an agent your passwords. <a href="#claude-saved-logins">Claude can save logins</a> and sign in to websites by itself. By default you approve each sign-in and Anthropic cannot open the password. The setting that lets tasks run while you are away gives up both protections.</p>
         <p>The Dec 22 cycle is about agents that more than one person shares. Earendil&rsquo;s <a href="#pi-roam">Pi Roam</a> lets a team use the same long-running agents and turn them into short-lived tools, with roles and permissions in each space. Meta&rsquo;s <a href="#muse-network">Muse Network</a> connects separate personal agents, so yours can settle a plan with a friend&rsquo;s. Both leave the same question open: how well an agent judges what to share. Amazon&rsquo;s <a href="applications.html#amazon-instinct">deal with Instinct</a> shows a more cautious version, with no buying allowed.</p>
         <p>The Dec 18 to 21 cycle is one release about limits. NVIDIA&rsquo;s <a href="#nvidia-noca">NOCA</a> assumes a computer-use agent will be fooled, and puts credentials, approvals and the decision that a task is finished in code the model cannot touch. It still completes 88.1% of OSWorld 1.0. The gap NVIDIA names itself is that the agent keeps every permission of the account it runs in.</p>
         <p>The Dec 17 cycle moves agent supervision to the phone. Nous Research&rsquo;s <a href="#hermes-mobile">Hermes Mobile</a> runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud so you can watch it work and approve its tool calls, and it arrives with a v1.0.5 release of 358 merged pull requests. Added by hand, Mark Ajzenstadt&rsquo;s <a href="#ai-native-enterprise-traits">15-point checklist</a> from Dec 7 asks for the same approval step across a whole company: a human gate on every irreversible write, one named owner for the agent inventory, and no agents running off employees&rsquo; own laptops. Its only measured figure is his own suite of 13,650 tests on every pull request.</p>
@@ -149,7 +150,7 @@
           <li><a href="#agent-loop-design-and-reliability">Agent loop design &amp; reliability <span class="n">20</span></a></li>
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">15</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
-          <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">28</span></a></li>
+          <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">29</span></a></li>
           <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">13</span></a></li>
           <li><a href="#on-device-and-local-agents">On-device &amp; local agents <span class="n">9</span></a></li>
           <li><a href="#agentic-retrieval">Agentic retrieval <span class="n">5</span></a></li>
@@ -1275,6 +1276,14 @@
         <h3>Browser &amp; computer-use agents</h3>
         <p class="lead">Six ways an agent drives a browser: infer the page from pixels, call cooperating sites&rsquo; published actions, borrow a logged-in profile, compile the site into an API once, write code against the DevTools protocol, or use an MCP server the browser ships. Sites now answer back, some by publishing tools and some, like United, by refusing agents outright.</p>
 
+        <article class="story" id="claude-saved-logins">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://claude.com/changelog/saved-logins-for-browser-tasks">Claude can save website logins and sign in by itself, in beta for US subscribers</a></h4>
+          <p>Claude&rsquo;s cloud browser can now store a site&rsquo;s username and password and fill them in on later visits, with password fields hidden from the model. By default you approve each sign-in with a passkey, and Anthropic does not hold the key that unlocks the password. With <strong>Always allow</strong>, scheduled tasks can sign in while you are away, and Anthropic does hold the key.</p>
+          <p>Saved passwords expire after 90 days, and many banks and single sign-on providers are excluded. Once signed in, Claude can see and use whatever is on the site. <a href="#1password-for-agents">1Password for Agents</a> does the same job from the password manager&rsquo;s side.</p>
+          <div class="sources"><a href="https://claude.com/changelog/saved-logins-for-browser-tasks">Anthropic</a> &middot; <a href="https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you">Help Center</a> &middot; <span class="via">via AlphaSignal (Dec 23)</span></div>
+        </article>
+
         <article class="story" id="nvidia-noca">
           <span class="when">2026-12-18</span>
           <h4><a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope">NVIDIA open-sources NOCA, a computer-use agent whose limits are enforced by code outside the model</a></h4>
@@ -1291,16 +1300,16 @@
           <div class="sources"><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Google</a> &middot; <a href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 15), TLDR (Dec 15), AlphaSignal (Dec 15), The Code (Dec 15), Forward Future (Dec 15)</span></div>
         </article>
 
-        <article class="story" id="skydive">
-          <span class="when">2026-12-14</span>
-          <h4><a href="https://openai.com/index/meet-skydive/">OpenAI&rsquo;s Skydive watches a live feed of your Mac and finishes desktop tasks in about 2 minutes instead of 11</a></h4>
-          <p><strong>Skydive</strong> is a ChatGPT feature for macOS that works your apps as you speak or type. It sends the model continuous video of the desktop where earlier versions sent one screenshot at a time. OpenAI measures responses 17 times faster than its existing computer use with the same model, GPT-6.1 Terra, or 26 times on the fastest tier.</p>
-          <p>On OSWorld 2.1 that brings a task from 11 minutes to about 2, with similar accuracy, so the gain is speed. It pauses before sending messages or deleting files. Pro users outside the EEA, UK and Switzerland have it, as do Business Premium users everywhere, and a $100 Pro plan covers about five hours a week.</p>
-          <div class="sources"><a href="https://openai.com/index/meet-skydive/">OpenAI</a> &middot; <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 15), TLDR (Dec 15), AlphaSignal (Dec 15), The Code (Dec 15), AI Supremacy (Dec 15)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (25)</summary>
+          <summary>Earlier in this section (26)</summary>
+
+          <article class="story" id="skydive">
+            <span class="when">2026-12-14</span>
+            <h4><a href="https://openai.com/index/meet-skydive/">OpenAI&rsquo;s Skydive watches a live feed of your Mac and finishes desktop tasks in about 2 minutes instead of 11</a></h4>
+            <p><strong>Skydive</strong> is a ChatGPT feature for macOS that works your apps as you speak or type. It sends the model continuous video of the desktop where earlier versions sent one screenshot at a time. OpenAI measures responses 17 times faster than its existing computer use with the same model, GPT-6.1 Terra, or 26 times on the fastest tier.</p>
+            <p>On OSWorld 2.1 that brings a task from 11 minutes to about 2, with similar accuracy, so the gain is speed. It pauses before sending messages or deleting files. Pro users outside the EEA, UK and Switzerland have it, as do Business Premium users everywhere, and a $100 Pro plan covers about five hours a week.</p>
+            <div class="sources"><a href="https://openai.com/index/meet-skydive/">OpenAI</a> &middot; <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 15), TLDR (Dec 15), AlphaSignal (Dec 15), The Code (Dec 15), AI Supremacy (Dec 15)</span></div>
+          </article>
 
           <article class="story" id="molmoweb-2">
             <span class="when">2026-12-02</span>
@@ -2147,6 +2156,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#claude-saved-logins">Claude can save website logins and sign in by itself, in beta for US subscribers</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#muse-network">Meta&rsquo;s Muse Network lets one person&rsquo;s agent negotiate plans with another&rsquo;s over an encrypted channel</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#pi-roam">Earendil releases Pi Roam, an open-source platform where several people build, share and run agents, with a $25M seed round</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#nvidia-noca">NVIDIA open-sources NOCA, a computer-use agent whose limits are enforced by code outside the model</a></span></li>
