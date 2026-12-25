@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Research papers</h1>
-      <div class="meta">Last updated: 2026-12-24</div>
+      <div class="meta">Last updated: 2026-12-25</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 24 cycle has two views of machine-checked mathematics. <a href="#golden-library-toolkit">David Jordan</a> formalized much of quantum topology in Lean with Anthropic engineers, using tools that test whether each definition means what its source says. <a href="#symbolic-anthropic-notes-review">Symbolic Software</a> read all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and found claims that go further than the proofs, including a security proof whose reduction costs more than the attack it rules out.</p>
         <p>The Dec 23 additions are a model nobody trained and a check on how fast labs are speeding up. Agents at Vals AI <a href="#hand-built-language-model">set 100 million weights by hand</a> and beat 7-Zip at predicting Wikipedia, though not GPT-2. <a href="#naam-lab-productivity-data">Ramez Naam</a> compares figures from OpenAI, Anthropic and Google and finds agents dependable only on research tasks of minutes, well short of what self-sustaining improvement would need.</p>
         <p>The Dec 22 additions explain mechanisms already in use. <a href="#visual-guide-looped-transformers">Maarten Grootendorst</a> sets Inkling 2 Mini beside GLM-5.4 and shows how each reruns its middle layers while keeping the cache small. <a href="#lossy-lookups">Ian Barber</a> finds that a small model can hold a fact and miss it when the question is reworded, and that moving attention patterns between phrasings recovers part of it.</p>
         <p>The evening of Dec 21 adds another claim from OpenAI&rsquo;s math repository: a proof of the <a href="#openai-bsd-rank-conjecture">Birch and Swinnerton-Dyer rank conjecture</a> for elliptic curves over the rationals. OpenAI says Lean proves the rank statement. The full formula stays open, and we have seen no outside review.</p>
         <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
-        <p>The Dec 17 cycle puts a price on machine proof and a speed on neural compression. Epoch spent about $4.5 million of inference on <a href="#epoch-inference-scaling-erdos">68 Erd&#337;s problems</a>, saw no plateau as budgets grew tenfold, and got six previously unsolved problems verified in Lean. Voyage AI&rsquo;s <a href="#ilogs">ilogs</a> compresses agent logs and Wikipedia 1.4 times better than paq8px and 26 times faster than earlier LLM compressors.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 17 cycle puts a price on machine proof and a speed on neural compression. Epoch spent about $4.5 million of inference on <a href="#epoch-inference-scaling-erdos">68 Erd&#337;s problems</a>, saw no plateau as budgets grew tenfold, and got six previously unsolved problems verified in Lean. Voyage AI&rsquo;s <a href="#ilogs">ilogs</a> compresses agent logs and Wikipedia 1.4 times better than paq8px and 26 times faster than earlier LLM compressors.</p>
           <p>The Dec 16 cycle adds three proofs that come with Lean files. OpenAI claims <a href="#openai-beal-conjecture">Beal&rsquo;s conjecture</a> and the <a href="#openai-extended-riemann">extended Riemann hypothesis</a>, which would include the original. For Beal, the Lean proof takes a different route from the paper. Its <a href="#openai-abc-conjecture">abc proof</a> turns out to have Lean files too. We have seen no outside review of the three OpenAI papers.</p>
           <p>The third result has named human authors: <a href="#hash-tables-need-randomness">hash tables need randomness</a> to be fast at both inserting and looking up, which settles a well-known open problem and changes no one&rsquo;s code.</p>
           <p>The Dec 14 cycle brings another claimed proof and a survey. OpenAI&rsquo;s <a href="#openai-abc-conjecture">82-page abc preprint</a> gives an explicit bound and a second independent proof, and says it was written without knowledge of an earlier Claude-assisted announcement whose Lean files state results without proofs. Neither claim comes with a finished formal check in the account we read.</p>
@@ -118,7 +119,7 @@
           <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">9</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">4</span></a></li>
           <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">9</span></a></li>
-          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">22</span></a></li>
+          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">24</span></a></li>
           <li><a href="#verifiers-and-runtime-monitors">Verifiers &amp; runtime monitors <span class="n">4</span></a></li>
           <li><a href="#pretraining-on-a-consumer-budget">Pretraining on a consumer budget <span class="n">1</span></a></li>
           <li><a href="#evaluate-then-act-decompositions">Evaluate-then-act decompositions <span class="n">3</span></a></li>
@@ -778,7 +779,23 @@
 
       <section class="topic-section" id="machine-produced-proof-and-its-provenance">
         <h3>Machine-produced proof and its provenance</h3>
-        <p class="lead">Twenty-two machine-assisted results: Lean behind sixteen proofs and a library of formalized papers, with a physicist, domain experts, verification code or formal methods behind most others, and one quantum-gravity construction physicists found unfinished. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order.</p>
+        <p class="lead">Twenty-four entries on machine-assisted results: Lean behind sixteen proofs and two libraries, with a physicist, domain experts, verification code or formal methods behind most others, one quantum-gravity construction physicists found unfinished, and one outside audit of 222 notes. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order.</p>
+
+        <article class="story" id="golden-library-toolkit">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://www.anthropic.com/research/tools-for-a-golden-library">David Jordan and Anthropic engineers formalize quantum topology in Lean with four tools that test definitions as well as proofs</a></h4>
+          <p>In a guest post, quantum topologist David Jordan describes formalizing the active parts of his field in Lean with Anthropic engineers, including proofs of the cobordism hypothesis and geometric Langlands. The toolkit has four roles. A cataloger turns source passages into tests without seeing the Lean, an author writes statements that lock once proof work begins, a referee checks each statement against the source and plants deliberate errors, and an auditor hunts for planted errors that went undetected and for known Lean pitfalls.</p>
+          <p>The reason for all of this is that a proof of a theorem stated with a faulty definition proves nothing, and Lean alone cannot catch that. The post is Jordan&rsquo;s own account of the method.</p>
+          <div class="sources"><a href="https://www.anthropic.com/research/tools-for-a-golden-library">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
+        </article>
+
+        <article class="story" id="symbolic-anthropic-notes-review">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/">Symbolic Software reads all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and finds claims the proofs do not support</a></h4>
+          <p>Symbolic Software went through the 222 cryptography and mathematics notes that Claude wrote for Anthropic, nearly all with a Lean 4 formalization, and lists the ten worst cases. One note&rsquo;s security proof for ML-DSA rests on quantum reductions costing up to 2<sup>165</sup> field multiplications, more than breaking the scheme at its smallest parameter set (2<sup>112</sup>), and no Lean theorem bounds their running time. Others include a constant-time proof whose code leaks ML-KEM secrets on Apple M2 chips, and an 88-standard specification library with an estimated 80 to 170 undocumented omissions.</p>
+          <p>The review says some pure-math and complexity notes check out cleanly. Its argument is that a Lean proof guarantees only that a conclusion follows from its definitions and assumptions, and that 222 notes released at once outrun anyone&rsquo;s ability to check whether those match real systems. Symbolic Software sells audits and has made the same argument about other verified libraries.</p>
+          <div class="sources"><a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/">Symbolic Software</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
+        </article>
 
         <article class="story" id="openai-bsd-rank-conjecture">
           <span class="when">2026-12-19</span>
@@ -788,24 +805,24 @@
           <div class="sources"><a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026">OpenAI preprint</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/386.md">Lean scope</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
         </article>
 
-        <article class="story" id="epoch-inference-scaling-erdos">
-          <span class="when">2026-12-16</span>
-          <h4><a href="https://epoch.ai/publications/inference-scaling-research-mathematics">Epoch spends $4.5M of inference on 68 Erd&#337;s problems; returns do not plateau and six open problems fall</a></h4>
-          <p>Epoch AI gave GPT-6 Astra and GPT-6.2 Astra <strong>32&times;</strong> its FrontierMath Erd&#337;s benchmark&rsquo;s default $300 per problem, spent on more attempts, longer attempts or more agents working together, about $4.5 million at API prices in all. Returns did not plateau with each tenfold increase in budget.</p>
-          <p>The models solved <strong>six</strong> problems with no previously published solution, each verified in Lean.</p>
-          <div class="sources"><a href="https://epoch.ai/publications/inference-scaling-research-mathematics">Epoch AI</a> &middot; <span class="via">via TLDR AI (Dec 17)</span></div>
-        </article>
-
-        <article class="story" id="openai-beal-conjecture">
-          <span class="when">2026-12-14</span>
-          <h4><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">OpenAI posts a claimed proof of Beal&rsquo;s conjecture, with a separate Lean proof that takes a different route</a></h4>
-          <p>The conjecture, from 1993, says that if two whole-number powers add up to a third and every exponent is at least 3, the three bases share a prime factor. OpenAI&rsquo;s <strong>45-page manuscript</strong> by an unreleased internal model, claims a proof, with Fermat&rsquo;s Last Theorem as a special case.</p>
-          <p>OpenAI says Lean also proves the conjecture, by a different argument from the paper&rsquo;s, so the paper&rsquo;s own reasoning has not been formally checked. Outside mathematicians have yet to weigh in, and we did not run the Lean files.</p>
-          <div class="sources"><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">OpenAI preprint (PDF)</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/385.md">Lean scope</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (19)</summary>
+          <summary>Earlier in this section (21)</summary>
+
+          <article class="story" id="epoch-inference-scaling-erdos">
+            <span class="when">2026-12-16</span>
+            <h4><a href="https://epoch.ai/publications/inference-scaling-research-mathematics">Epoch spends $4.5M of inference on 68 Erd&#337;s problems; returns do not plateau and six open problems fall</a></h4>
+            <p>Epoch AI gave GPT-6 Astra and GPT-6.2 Astra <strong>32&times;</strong> its FrontierMath Erd&#337;s benchmark&rsquo;s default $300 per problem, spent on more attempts, longer attempts or more agents working together, about $4.5 million at API prices in all. Returns did not plateau with each tenfold increase in budget.</p>
+            <p>The models solved <strong>six</strong> problems with no previously published solution, each verified in Lean.</p>
+            <div class="sources"><a href="https://epoch.ai/publications/inference-scaling-research-mathematics">Epoch AI</a> &middot; <span class="via">via TLDR AI (Dec 17)</span></div>
+          </article>
+
+          <article class="story" id="openai-beal-conjecture">
+            <span class="when">2026-12-14</span>
+            <h4><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">OpenAI posts a claimed proof of Beal&rsquo;s conjecture, with a separate Lean proof that takes a different route</a></h4>
+            <p>The conjecture, from 1993, says that if two whole-number powers add up to a third and every exponent is at least 3, the three bases share a prime factor. OpenAI&rsquo;s <strong>45-page manuscript</strong> by an unreleased internal model, claims a proof, with Fermat&rsquo;s Last Theorem as a special case.</p>
+            <p>OpenAI says Lean also proves the conjecture, by a different argument from the paper&rsquo;s, so the paper&rsquo;s own reasoning has not been formally checked. Outside mathematicians have yet to weigh in, and we did not run the Lean files.</p>
+            <div class="sources"><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">OpenAI preprint (PDF)</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/385.md">Lean scope</a> &middot; <span class="via">via TLDR AI (Dec 16)</span></div>
+          </article>
 
           <article class="story" id="openai-extended-riemann">
             <span class="when">2026-12-12</span>
@@ -1079,6 +1096,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#symbolic-anthropic-notes-review">Symbolic Software reads all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and finds claims the proofs do not support</a></span></li>
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#golden-library-toolkit">David Jordan and Anthropic engineers formalize quantum topology in Lean with four tools that test definitions as well as proofs</a></span></li>
         <li><span class="date">2026-12-23</span><span class="label"><a href="#naam-lab-productivity-data">Ramez Naam: OpenAI, Anthropic and Google data agree that agents reliably finish research tasks measured in minutes</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#visual-guide-looped-transformers">Maarten Grootendorst&rsquo;s visual guide compares how Inkling 2 Mini and GLM-5.4 loop their layers without tripling the cache</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#hand-built-language-model">Agents write a 100M-parameter language model by hand in 73 hours, with no training, and it predicts Wikipedia better than 7-Zip</a></span></li>

@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Model releases &amp; updates</h1>
-      <div class="meta">Last updated: 2026-12-24</div>
+      <div class="meta">Last updated: 2026-12-25</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 24 cycle is mostly sound. OpenAI put a <a href="#openai-sound">text-to-sound model</a> into ChatGPT and Codex that makes effects, ambience, music and scripted speech, and cannot edit a recording you upload. <a href="#haas-ja-v1-5">Haas-ja-v1.5</a> is a 629M open Japanese recognizer at 5.11% character error rate. <a href="#voicestudio">VoiceStudio</a> wraps dozens of open speech models in one local app whose default weights are non-commercial.</p>
+        <p><a href="#glm-5-4">GLM-5.4</a>&rsquo;s open weights arrived a month after the model, as a 754B checkpoint of about 780 GB that needs several accelerators to run. Google&rsquo;s <a href="#google-gnm">GNM</a> releases parametric 3D models of the human head and body under Apache 2.0. <a href="#graft">Graft</a> teaches frozen forecasting models about the network their sensors sit on.</p>
         <p>The Dec 23 cycle is three small open models that run on your own machine or for your own research. <a href="#caramel-2">Caramel-2</a> is a 1.1B voice for Macs under Apache 2.0, strong in short exchanges and weak on numbers. Apple&rsquo;s <a href="#flito">FLiTo</a> makes a 3D object from a photo in one step, at lower quality than its slow teacher. Meta&rsquo;s <a href="#deformer">DeFormer</a> splits music into 12 tracks and does well on only some of them.</p>
         <p>The Dec 22 cycle has two labs raising the ceiling and handing it out differently. <a href="#claude-opus-5-6">Claude Opus 5.6</a> takes first place on the Artificial Analysis index at 65 for the same price as Opus 5.5, and is open to anyone who pays, with some research topics sent to older models. OpenAI&rsquo;s <a href="#gpt-ada">GPT-Ada</a> goes only to partners it picks. It designed a CPU core that simulates at five times the reference throughput and writes faster GPU kernels, on figures that are mostly OpenAI&rsquo;s own.</p>
         <p>Two smaller releases sit underneath. <a href="#kimi-k3-2-flash">Kimi K3.2 Flash</a> is built to work in parallel under a larger model at $0.30 and $1.20 per million tokens, with its weights still to come. <a href="#singularity-v3">Singularity V3</a> retunes MiniMax-H3 for motion and gives up some fidelity to get it.</p>
-        <p>The evening of Dec 21 adds a cheaper Google model and a stronger local one. <a href="#gemini-helium">Gemini Helium</a> costs the same per token as Hydrogen and needs over 40% fewer of them to match its best score. Meta&rsquo;s <a href="#muse-glimmer-1-5">Muse Glimmer 1.5</a> takes the same 30B design from 6 to 34 on the Artificial Analysis index and holds a 1M-token context in 32 GB of RAM. NVIDIA&rsquo;s <a href="#nemotron-labs-cascade-3">Cascade-3</a> spends nearly a million training environments on coding and stays weak elsewhere.</p>
-        <p>OpenAI&rsquo;s <a href="#gpt-live-1-2">GPT-Live-1.2</a> can now watch a camera or a shared screen while it talks. <a href="#surround-360-video">Surround</a>, a paper from Meta and Carnegie Mellon, makes steerable 360&deg; video from a handful of photos.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The evening of Dec 21 adds a cheaper Google model and a stronger local one. <a href="#gemini-helium">Gemini Helium</a> costs the same per token as Hydrogen and needs over 40% fewer of them to match its best score. Meta&rsquo;s <a href="#muse-glimmer-1-5">Muse Glimmer 1.5</a> takes the same 30B design from 6 to 34 on the Artificial Analysis index and holds a 1M-token context in 32 GB of RAM. NVIDIA&rsquo;s <a href="#nemotron-labs-cascade-3">Cascade-3</a> spends nearly a million training environments on coding and stays weak elsewhere.</p>
+          <p>OpenAI&rsquo;s <a href="#gpt-live-1-2">GPT-Live-1.2</a> can now watch a camera or a shared screen while it talks. <a href="#surround-360-video">Surround</a>, a paper from Meta and Carnegie Mellon, makes steerable 360&deg; video from a handful of photos.</p>
           <p>The Dec 18 to 20 cycle is Europe&rsquo;s turn at the open frontier, plus a crowd of real-time voice models. <a href="#mistral-5">Mistral 5 Flash</a> has 422B parameters with 24B active and scores 40.4 on the Artificial Analysis index, and Nano holds a 1M-token context on one H100. Both are previews under a modified MIT licence that excludes model hosts and large companies, and Flash trails DeepSeek&rsquo;s small model on terminal work.</p>
           <p>Three voice releases arrived within a week of Gemini Live Duplex 1. Thinking Machines&rsquo; <a href="#inkling-interaction">Inkling Interaction</a> stays on while it watches the screen, and forks background work without leaving the conversation. Meta&rsquo;s <a href="#muse-realtime-voice">Muse Realtime Voice</a> delegates to another model at $1.41 an hour, and Inworld&rsquo;s <a href="#inworld-realtime-stt-1-5">Realtime STT-1.5</a> transcribes for $0.10 an hour. Salesforce&rsquo;s <a href="#koa-decisions">Koa Decisions</a> took first place on the decision index at 81.</p>
           <p>Four older entries gained outside numbers. OpenRouter has <a href="#gpt-6-3-astra">GPT-6.3 Astra</a> at 7.4% of big-lab spend after a week, mostly taken from older OpenAI models. Sebastian Raschka timed <a href="#qwen4-35b-a3b">Qwen4-35B-A3B</a> at about 55 tokens a second on a DGX Spark, and each extra loop of <a href="#inkling-2-mini-base">Inkling 2 Mini Base</a> at about 5.9 ms a token. His figure for <a href="#deepseek-v4-1-flash-1214">DeepSeek-V4.1-Flash-1214</a> on the Artificial Analysis index is 40.6, which contradicts the 56 this page carried from The Code. A chart from Meta now backs the lower figure.</p>
@@ -164,12 +166,12 @@
           <li><a href="#alternative-decoding-architectures">Alternative decoding architectures <span class="n">43</span></a></li>
           <li><a href="#retrieval-embedding-models">Retrieval &amp; embedding models <span class="n">8</span></a></li>
           <li><a href="#document-parsing-models">Document parsing models <span class="n">6</span></a></li>
-          <li><a href="#speech-audio-models">Speech &amp; audio models <span class="n">68</span></a></li>
+          <li><a href="#speech-audio-models">Speech &amp; audio models <span class="n">71</span></a></li>
           <li><a href="#video-omni-modal-generation">Video &amp; omni-modal generation <span class="n">13</span></a></li>
           <li><a href="#image-generation-models">Image generation models <span class="n">15</span></a></li>
-          <li><a href="#time-series-forecasting-models">Time-series &amp; forecasting models <span class="n">3</span></a></li>
+          <li><a href="#time-series-forecasting-models">Time-series &amp; forecasting models <span class="n">4</span></a></li>
           <li><a href="#tabular-relational-models">Tabular &amp; relational models <span class="n">2</span></a></li>
-          <li><a href="#vision-robotics-embodied-models">Vision, robotics &amp; embodied models <span class="n">6</span></a></li>
+          <li><a href="#vision-robotics-embodied-models">Vision, robotics &amp; embodied models <span class="n">7</span></a></li>
           <li><a href="#models-built-as-research-instruments">Models built as research instruments <span class="n">2</span></a></li>
         </ul>
       </nav>
@@ -571,8 +573,8 @@
                     <span class="when">2026-11-23</span>
                     <h4><a href="https://z.ai/blog/glm-5.4">Z.ai&rsquo;s GLM-5.4 is a 750B Loop Transformer that runs the same 28 layers twice, with weights held for safety work</a></h4>
                     <p>Z.ai released <strong>GLM-5.4</strong>, its first flagship built as a Loop Transformer: a group of weight-shared layers runs more than once per forward pass, which deepens the network without adding parameters. AlphaSignal gives the shape as <strong>750B parameters</strong> with the same 28 layers run twice, a <strong>1M-token</strong> context and built-in vision; Z.ai claims it performs like models of 2T to 3T parameters, a vendor comparison with no harness named in the coverage.</p>
-                    <p>It is available only through the GLM Coding Plan (from $18 a month), ZCode and Z.ai Chat. Simon Willison found the Coding Plan key also works against the regular OpenAI-compatible API, and Z.ai says open weights follow once safety hardening is done. It is the second looped design in a week, after <a href="#inkling-2-mini">Inkling 2 Mini</a>. <em>Updated Dec 2:</em> The GLM-5.4 API is now generally available on Z.ai&rsquo;s API platform and through partners at GLM-5.3&rsquo;s prices, which The Code gives as $1.40 per million input tokens.</p>
-                    <div class="sources"><a href="https://z.ai/blog/glm-5.4">Z.ai</a> &middot; <a href="https://x.com/Zai_org/status/2127978422441767192">Z.ai on X (API launch)</a> &middot; <span class="via">via TLDR AI (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24), Simon Willison (Nov 24), The Code (Dec 2)</span></div>
+                    <p>It is available only through the GLM Coding Plan (from $18 a month), ZCode and Z.ai Chat. Simon Willison found the Coding Plan key also works against the regular OpenAI-compatible API, and Z.ai says open weights follow once safety hardening is done. It is the second looped design in a week, after <a href="#inkling-2-mini">Inkling 2 Mini</a>. <em>Updated Dec 2:</em> The GLM-5.4 API is now generally available on Z.ai&rsquo;s API platform and through partners at GLM-5.3&rsquo;s prices, which The Code gives as $1.40 per million input tokens. <em>Updated Dec 24:</em> The open weights are now on Hugging Face as a 754B checkpoint of about 780 GB (1.5 TB in BF16), served by SGLang, vLLM, TokenSpeed and Transformers. AlphaSignal gives the layout as 78 stored layers, with the 28-layer block run twice for 106 passes per token, and a KingBench 4 score of 55.3%, first among open-weight models and 7th of 19 overall. OpenRouter lists it at $1.40 and $4.40 per million tokens.</p>
+                    <div class="sources"><a href="https://z.ai/blog/glm-5.4">Z.ai</a> &middot; <a href="https://x.com/Zai_org/status/2127978422441767192">Z.ai on X (API launch)</a> &middot; <a href="https://huggingface.co/zai-org/GLM-5.4">Hugging Face (weights)</a> &middot; <a href="https://alphasignal.ai/news/z-ai-opens-glm-5-4-a-754b-model-that-loops-layers-to-beat-trillion-parameter">AlphaSignal write-up (open weights)</a> &middot; <span class="via">via TLDR AI (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24), Simon Willison (Nov 24), The Code (Dec 2), AlphaSignal (Dec 24)</span></div>
                   </article>
 
           <article class="story" id="qwen4-max">
@@ -1873,31 +1875,55 @@
         <h3>Speech &amp; audio models</h3>
         <p class="lead">The stitched ASR&rarr;LLM&rarr;TTS pipeline is being collapsed from both ends: some releases fuse the stages, others fuse the audio kinds. Accuracy has stopped being the argument now that the leading transcribers all sit under 4% word error rate, so judge entries on latency, price per audio hour and language coverage.</p>
 
-        <article class="story" id="caramel-2">
-          <span class="when">2026-12-22</span>
-          <h4><a href="https://github.com/naklecha/caramel-2">Caramel-2, a 1.1B Apache-licensed voice model, runs offline on a Mac and gets 3.6% of words wrong</a></h4>
-          <p><strong>Caramel-2</strong> speaks English in two voices and six tones, adds its own laughs and breaths, and starts talking in about 0.2 seconds on an M3 Pro. In the authors&rsquo; test of nearly 20,000 words, a speech recognizer heard 3.60% of them wrong. Long replies were worse at 8.5%, and numbers and letters at 10.2%.</p>
-          <p>The authors believe it is the most human-sounding model available and say they have not compared it side by side with any other. It has been tested only on Apple Silicon.</p>
-          <div class="sources"><a href="https://github.com/naklecha/caramel-2">GitHub</a> &middot; <a href="https://huggingface.co/naklecha/caramel-2">Hugging Face</a> &middot; <span class="via">via AlphaSignal (Dec 23)</span></div>
+        <article class="story" id="openai-sound">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://deploymentsafety.openai.com/sound">OpenAI adds a text-to-sound model to ChatGPT and Codex for effects, ambience, music and speech, with no editing of uploaded audio</a></h4>
+          <p>OpenAI put a new model, trained to generate audio from text, into ChatGPT and Codex on paid plans from Go upward. It makes sound effects, ambience, instrumental music and scripted speech, and a prompt can say when each sound should occur. AlphaSignal reports that pairing it with <a href="#gpt-6-3-astra">GPT-6.3 Astra</a> lines the sounds up with cues on screen.</p>
+          <p>It only generates new clips and cannot edit a recording you upload. The system card reports block rates from two classifiers, lowest for self-harm at 96.3% and sexual content at 96.6%. Each clip carries a SynthID watermark, which the card says is harder to detect in very short or mixed clips. The card names no model size, price or quality benchmark.</p>
+          <div class="sources"><a href="https://deploymentsafety.openai.com/sound">OpenAI system card</a> &middot; <a href="https://alphasignal.ai/news/openai-drops-audio-generation-into-chatgpt-turning-text-into-stereo-sound">AlphaSignal write-up</a> &middot; <span class="via">via TLDR AI (Dec 24), AlphaSignal (Dec 24)</span></div>
         </article>
 
-        <article class="story" id="deformer">
-          <span class="when">2026-12-22</span>
-          <h4><a href="https://github.com/facebookresearch/DeFormer">Meta&rsquo;s DeFormer splits a song into 12 instrument tracks instead of the usual four, for non-commercial use</a></h4>
-          <p><strong>DeFormer</strong> separates a stereo mix into drums, bass, vocals and nine other groups, including piano, two kinds of guitar, wind and strings. Four checkpoints from 46M to 155.8M parameters come with training code. The best averages 5.29 dB on the public MoisesDB test, against 4.40 for the version in the paper.</p>
-          <p>That average leans on the easy tracks: leaving out vocals, drums and bass it is 2.84 dB, and pitched percussion and sound effects are close to unusable. The licence is CC-BY-NC 4.0.</p>
-          <div class="sources"><a href="https://github.com/facebookresearch/DeFormer">GitHub</a> &middot; <a href="https://arxiv.org/abs/2612.27220">arXiv</a> &middot; <span class="via">via AlphaSignal (Dec 23)</span></div>
+        <article class="story" id="haas-ja-v1-5">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://huggingface.co/third-intelligence/Haas-ja-v1.5">Haas-ja-v1.5, a 629M open Japanese speech recognizer, reaches 5.11% character error rate and ranks fourth of 36 systems</a></h4>
+          <p>Third Intelligence released <strong>Haas-ja-v1.5</strong> under Apache 2.0. One set of weights handles offline, streaming (0.56 to 1.12 seconds of latency) and speaker-focused transcription. On asr-ja-bench v2.0 its weighted character error rate is <strong>5.11%</strong>, fourth among 36 open and commercial systems, with TEDx talks improving from 8.34% to 6.35%.</p>
+          <p>It transcribes at 23,217 times real time on one H200 at batch size 512, and ships Core ML, GGUF and ONNX builds down to 344 MB. The ranking is the developer&rsquo;s own, and AlphaSignal names no independent run.</p>
+          <div class="sources"><a href="https://huggingface.co/third-intelligence/Haas-ja-v1.5">Hugging Face (model card)</a> &middot; <a href="https://github.com/third-intelligence/Haas-ASR">GitHub</a> &middot; <a href="https://alphasignal.ai/model/third-intelligence-s-haas-ja-v1-5-ranks-fourth-among-36-japanese-speech-models">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 24)</span></div>
         </article>
 
-        <article class="story" id="inworld-realtime-stt-1-5">
-          <span class="when">2026-12-19</span>
-          <h4><a href="https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/">Inworld&rsquo;s Realtime STT-1.5 returns final transcripts in about 58 ms at $0.10 an audio hour</a></h4>
-          <p>Inworld AI&rsquo;s <strong>Realtime STT-1.5</strong> cuts word error rate on conversational English from 3.85% to 2.53% and returns final transcripts in about 58 ms on Coval&rsquo;s test, at $0.10 per audio hour. A 25.5M-parameter turn detector is built in. It runs only in Inworld&rsquo;s cloud, and the figures are MarkTechPost&rsquo;s summary of the release.</p>
-          <div class="sources"><a href="https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Dec 19)</span></div>
+        <article class="story" id="voicestudio">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://github.com/debpalash/VoiceStudio">VoiceStudio bundles open voice cloning, dubbing and transcription into one local app, with 646 languages across its model catalog</a></h4>
+          <p><strong>VoiceStudio</strong> is an AGPL-3.0 desktop app for macOS, Windows and Linux that puts a catalog of open speech models behind one interface, with a local API and MCP support. The default engine is k2-fsa OmniVoice, and a model manager swaps in dozens of others. It runs on Metal, CUDA, ROCm and Vulkan, and falls back to the CPU.</p>
+          <p>The 646-language figure spans the whole catalog, so coverage and quality vary by engine. The default OmniVoice weights are CC-BY-NC, which means commercial use depends on the engine you pick.</p>
+          <div class="sources"><a href="https://github.com/debpalash/VoiceStudio">GitHub (debpalash/VoiceStudio)</a> &middot; <a href="https://alphasignal.ai/repo/voicestudio-brings-elevenlabs-style-voice-cloning-to-local-hardware-for-free">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 24)</span></div>
         </article>
 
         <details>
-          <summary>Earlier in this section (65)</summary>
+          <summary>Earlier in this section (68)</summary>
+
+          <article class="story" id="caramel-2">
+            <span class="when">2026-12-22</span>
+            <h4><a href="https://github.com/naklecha/caramel-2">Caramel-2, a 1.1B Apache-licensed voice model, runs offline on a Mac and gets 3.6% of words wrong</a></h4>
+            <p><strong>Caramel-2</strong> speaks English in two voices and six tones, adds its own laughs and breaths, and starts talking in about 0.2 seconds on an M3 Pro. In the authors&rsquo; test of nearly 20,000 words, a speech recognizer heard 3.60% of them wrong. Long replies were worse at 8.5%, and numbers and letters at 10.2%.</p>
+            <p>The authors believe it is the most human-sounding model available and say they have not compared it side by side with any other. It has been tested only on Apple Silicon.</p>
+            <div class="sources"><a href="https://github.com/naklecha/caramel-2">GitHub</a> &middot; <a href="https://huggingface.co/naklecha/caramel-2">Hugging Face</a> &middot; <span class="via">via AlphaSignal (Dec 23)</span></div>
+          </article>
+
+          <article class="story" id="deformer">
+            <span class="when">2026-12-22</span>
+            <h4><a href="https://github.com/facebookresearch/DeFormer">Meta&rsquo;s DeFormer splits a song into 12 instrument tracks instead of the usual four, for non-commercial use</a></h4>
+            <p><strong>DeFormer</strong> separates a stereo mix into drums, bass, vocals and nine other groups, including piano, two kinds of guitar, wind and strings. Four checkpoints from 46M to 155.8M parameters come with training code. The best averages 5.29 dB on the public MoisesDB test, against 4.40 for the version in the paper.</p>
+            <p>That average leans on the easy tracks: leaving out vocals, drums and bass it is 2.84 dB, and pitched percussion and sound effects are close to unusable. The licence is CC-BY-NC 4.0.</p>
+            <div class="sources"><a href="https://github.com/facebookresearch/DeFormer">GitHub</a> &middot; <a href="https://arxiv.org/abs/2612.27220">arXiv</a> &middot; <span class="via">via AlphaSignal (Dec 23)</span></div>
+          </article>
+
+          <article class="story" id="inworld-realtime-stt-1-5">
+            <span class="when">2026-12-19</span>
+            <h4><a href="https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/">Inworld&rsquo;s Realtime STT-1.5 returns final transcripts in about 58 ms at $0.10 an audio hour</a></h4>
+            <p>Inworld AI&rsquo;s <strong>Realtime STT-1.5</strong> cuts word error rate on conversational English from 3.85% to 2.53% and returns final transcripts in about 58 ms on Coval&rsquo;s test, at $0.10 per audio hour. A 25.5M-parameter turn detector is built in. It runs only in Inworld&rsquo;s cloud, and the figures are MarkTechPost&rsquo;s summary of the release.</p>
+            <div class="sources"><a href="https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Dec 19)</span></div>
+          </article>
 
           <article class="story" id="gpt-live-1-2">
             <span class="when">2026-12-18</span>
@@ -2640,6 +2666,14 @@
         <h3>Time-series &amp; forecasting models</h3>
         <p class="lead">A category that had stayed outside the release cycle and has now entered it. The move to watch is the same one the <a href="#retrieval-embedding-models">retrieval tier</a> made: a pretrained backbone displaces per-dataset model fitting, and the question shifts from architecture to whether a zero-shot result beats the statistical baseline a team already has.</p>
 
+        <article class="story" id="graft">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://arxiv.org/abs/2612.27840">Graft adds a graph adapter to frozen time-series foundation models, so Chronos-2 can forecast across a sensor network</a></h4>
+          <p>Researchers at Southwest Jiaotong University and JD iCity built <strong>Graft</strong> for forecasts where one location depends on others, such as traffic flow or bike demand. It trains only small graph modules that correct a frozen backbone&rsquo;s latent forecast tokens, and was tested with Chronos-2 and Moirai-small. The evaluation covers seven benchmarks, including the PEMS sets, METR-LA and NYC-BIKE, using 10% of the training data.</p>
+          <p>AlphaSignal&rsquo;s headline gives 27% less error and its text reports competitive accuracy with much less GPU memory than full fine-tuning. The write-up does not reproduce the per-benchmark table.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.27840">arXiv</a> &middot; <a href="https://alphasignal.ai/paper/graft-plugs-graph-awareness-into-frozen-time-series-models-with-27-less-error">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 24)</span></div>
+        </article>
+
         <article class="story" id="chronos-3">
           <span class="when">2026-12-05</span>
           <h4><a href="https://huggingface.co/amazon/chronos-3-base">Amazon&rsquo;s Chronos-3 forecasts from 25M to 1.5B parameters under Apache 2.0, and can be steered with written notes</a></h4>
@@ -2657,13 +2691,17 @@
           <div class="sources"><a href="https://mistral.ai/news/timestral/">Mistral</a> &middot; <a href="https://www.marktechpost.com/2026/10/18/mistral-timestral-time-series-foundation-model/">MarkTechPost</a> &middot; <span class="via">via MarkTechPost (Oct 19), AlphaSignal (Nov 1)</span></div>
         </article>
 
-        <article class="story" id="timesfm-3">
-          <span class="when">2026-09-01</span>
-          <h4><a href="https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/">TimesFM-3 &mdash; a 330M-parameter time-series model pretrained on over a trillion time points</a></h4>
-          <p>Google released TimesFM-3, a <strong>330M-parameter</strong> foundation model for forecasting, pretrained on <strong>more than 1 trillion time points</strong>. It adds zero-shot forecasting across multiple targets at once and accepts both historical and known-future covariates without task-specific fine-tuning.</p>
-          <p>The size is the point: a third of a billion parameters is servable on commodity hardware, which is where demand forecasting, capacity planning and anomaly detection actually run &mdash; not on the GPU fleet reserved for the frontier tier.</p>
-          <div class="sources"><a href="https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/">Google Research</a> &middot; <span class="via">via TLDR AI (Sep 1)</span></div>
-        </article>
+        <details>
+          <summary>Earlier in this section (1)</summary>
+
+          <article class="story" id="timesfm-3">
+            <span class="when">2026-09-01</span>
+            <h4><a href="https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/">TimesFM-3 &mdash; a 330M-parameter time-series model pretrained on over a trillion time points</a></h4>
+            <p>Google released TimesFM-3, a <strong>330M-parameter</strong> foundation model for forecasting, pretrained on <strong>more than 1 trillion time points</strong>. It adds zero-shot forecasting across multiple targets at once and accepts both historical and known-future covariates without task-specific fine-tuning.</p>
+            <p>The size is the point: a third of a billion parameters is servable on commodity hardware, which is where demand forecasting, capacity planning and anomaly detection actually run &mdash; not on the GPU fleet reserved for the frontier tier.</p>
+            <div class="sources"><a href="https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/">Google Research</a> &middot; <span class="via">via TLDR AI (Sep 1)</span></div>
+          </article>
+        </details>
       </section>
 
       <section class="topic-section" id="tabular-relational-models">
@@ -2688,7 +2726,15 @@
 
       <section class="topic-section" id="vision-robotics-embodied-models">
         <h3>Vision, robotics &amp; embodied models</h3>
-        <p class="lead">The model-release lineage of physical AI &mdash; perception backbones, vision-language-action policies, world models and the segmentation stack &mdash; with the full landscape on the <a href="embodied-and-robotics.html">Embodied AI &amp; robotics</a> page. Judge entries on how many embodiments a policy covers and on whether it arrives as weights or as a metered endpoint.</p>
+        <p class="lead">The model-release lineage of physical AI &mdash; perception backbones, vision-language-action policies, world models, the segmentation stack and parametric body models &mdash; with the full landscape on the <a href="embodied-and-robotics.html">Embodied AI &amp; robotics</a> page. Judge entries on how many embodiments a policy covers and on whether it arrives as weights or as a metered endpoint.</p>
+
+        <article class="story" id="google-gnm">
+          <span class="when">2026-12-24</span>
+          <h4><a href="https://github.com/google/GNM">Google&rsquo;s GNM is an Apache 2.0 family of parametric 3D human models, with a head model and a full-body preview</a></h4>
+          <p>Google released <strong>GNM</strong>, a set of parametric 3D human models. The head model exposes skin, eyeballs, teeth and tongue as controllable parameters. A preview of the full-body model, added on Dec 21, separates skeletal identity from soft tissue and adds facial expression and articulated pose.</p>
+          <p>A separate package fits an expressive 3D head mesh from one photo or from monocular video. The shape models come with NumPy, JAX, PyTorch and TensorFlow backends on Python 3.12 or newer. TLDR AI&rsquo;s summary gives no accuracy figure for the fitting.</p>
+          <div class="sources"><a href="https://github.com/google/GNM">GitHub (google/GNM)</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
+        </article>
 
         <article class="story" id="nvidia-vflash">
           <span class="when">2026-11-06</span>
@@ -2706,15 +2752,15 @@
           <div class="sources"><a href="https://developer.meta.com/ai/models/sam-3-1/">Meta</a> &middot; <span class="via">via TLDR AI (Sep 21)</span></div>
         </article>
 
-        <article class="story unlinked" id="lingbot-world-infinity">
-          <span class="when">2026-07-11</span>
-          <h4>Robbyant completes its open embodied stack &mdash; LingBot-World-Infinity + LingBot-VA 2.0</h4>
-          <p>Ant Group&rsquo;s Robbyant added two more open models to complete a four-model embodied stack: <strong>LingBot-World-Infinity</strong>, a causal world model with an agentic harness of pilot and director agents reaching hour-level generation without drift on a single GPU (14B and 1.3B versions), and <strong>LingBot-VA 2.0</strong>, an autoregressive video-action policy that predicts while acting and reportedly beats &pi;0.5 on long-horizon manipulation. Full detail, timeline and the physical-AI landscape now live on the <a href="embodied-and-robotics.html">Embodied AI &amp; robotics</a> page.</p>
-          <div class="sources"><span class="via">via MarkTechPost AI (weekly, Jul 11), MarkTechPost AI (weekly, Jul 10) &mdash; no public URL given</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (3)</summary>
+          <summary>Earlier in this section (4)</summary>
+
+          <article class="story unlinked" id="lingbot-world-infinity">
+            <span class="when">2026-07-11</span>
+            <h4>Robbyant completes its open embodied stack &mdash; LingBot-World-Infinity + LingBot-VA 2.0</h4>
+            <p>Ant Group&rsquo;s Robbyant added two more open models to complete a four-model embodied stack: <strong>LingBot-World-Infinity</strong>, a causal world model with an agentic harness of pilot and director agents reaching hour-level generation without drift on a single GPU (14B and 1.3B versions), and <strong>LingBot-VA 2.0</strong>, an autoregressive video-action policy that predicts while acting and reportedly beats &pi;0.5 on long-horizon manipulation. Full detail, timeline and the physical-AI landscape now live on the <a href="embodied-and-robotics.html">Embodied AI &amp; robotics</a> page.</p>
+            <div class="sources"><span class="via">via MarkTechPost AI (weekly, Jul 11), MarkTechPost AI (weekly, Jul 10) &mdash; no public URL given</span></div>
+          </article>
 
           <article class="story unlinked" id="lingbot-vla-2">
             <span class="when">2026-07-09</span>
@@ -2762,6 +2808,11 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-24</span><span class="label"><a href="#google-gnm">Google&rsquo;s GNM is an Apache 2.0 family of parametric 3D human models, with a head model and a full-body preview</a></span></li>
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#graft">Graft adds a graph adapter to frozen time-series foundation models, so Chronos-2 can forecast across a sensor network</a></span></li>
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#voicestudio">VoiceStudio bundles open voice cloning, dubbing and transcription into one local app, with 646 languages across its model catalog</a></span></li>
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#haas-ja-v1-5">Haas-ja-v1.5, a 629M open Japanese speech recognizer, reaches 5.11% character error rate and ranks fourth of 36 systems</a></span></li>
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#openai-sound">OpenAI adds a text-to-sound model to ChatGPT and Codex for effects, ambience, music and speech, with no editing of uploaded audio</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#flito">Apple&rsquo;s FLiTo turns one photo into a 3D object in a single step: 0.2 seconds on a B200, 3.2 on a MacBook</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#caramel-2">Caramel-2, a 1.1B Apache-licensed voice model, runs offline on a Mac and gets 3.6% of words wrong</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#deformer">Meta&rsquo;s DeFormer splits a song into 12 instrument tracks instead of the usual four, for non-commercial use</a></span></li>

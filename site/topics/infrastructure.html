@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-24</div>
+      <div class="meta">Last updated: 2026-12-25</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 24 cycle measures the new hardware. Epoch estimates Nvidia sold about <a href="#epoch-rubin-buildout">200,000 Rubin GPUs</a> in the chip&rsquo;s first quarter. Each equals 8.8 H100s in 8-bit compute, but the lead over Blackwell shrinks to about 20% per dollar once memory is counted, and early benchmarks fall short of the specifications.</p>
+        <p>DeepSeek&rsquo;s <a href="#deepseek-3fs">3FS</a> file system now has erasure coding and a KVCache client. DeepSeek&rsquo;s own 100 PiB cache deployment reports hit rates of 95 to 97.6%.</p>
         <p>The Dec 23 cycle is cheaper inference for work nobody is waiting on. Fireworks&rsquo; <a href="#fireworks-flex-spot">Flex and Spot</a> cut prices by half each and make cached input free on one DeepSeek model, which matters because agents mostly resend what the model has already seen. Vercel&rsquo;s gateway now passes <a href="#vercel-ai-gateway-batch">batch jobs</a> to each provider at batch prices, but not with zero data retention switched on.</p>
         <p>Berkeley&rsquo;s <a href="#projection-healing">Projection Healing</a> deals with hardware that fails in place. It repairs a network&rsquo;s weights after radiation flips bits, and roughly doubles how long a small model lasts between memory clean-ups.</p>
         <p>The Dec 22 cycle adds one privacy control. OpenRouter&rsquo;s <a href="#openrouter-tee">:tee suffix</a> sends a request only to hardware that keeps the provider from reading it, and fails if none is free. OpenRouter itself still sees the prompt. The kernel gains OpenAI claims for its new partner-only model are under <a href="model-releases.html#gpt-ada">GPT-Ada</a>.</p>
-        <p>The Dec 18 to 21 cycle has agents writing low-level code for a chip they had never seen. OpenAI&rsquo;s models wrote a <a href="#openai-etched-sohu-kernels">kernel for Etched&rsquo;s Sohu chip</a> from its documentation and reached 97% of the estimated peak in 28 hours. A community <a href="#deepseek-1214-exl3">2.9-bit build</a> fits DeepSeek&rsquo;s small model on two DGX Sparks. OpenAI also explained how <a href="#chatgpt-intelligent-ui">ChatGPT streams a custom interface</a> with each answer, after first cutting the server cost that doubled in early tests.</p>
-        <p>The Dec 17 cycle is plumbing for models that hear and speak. <a href="#sglang-omni">SGLang-Omni</a> serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends, and Hugging Face&rsquo;s <a href="#tokenizers-1-0">tokenizers 1.0</a> runs up to 50 times faster while matching old token IDs 99.99% of the time. At the small end, Loyal fits a <a href="#loyal-27b-apple-watch">27B model into 6GB</a> with near-ternary weights and runs it on an Apple Watch, with no accuracy comparison against the full model.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 18 to 21 cycle has agents writing low-level code for a chip they had never seen. OpenAI&rsquo;s models wrote a <a href="#openai-etched-sohu-kernels">kernel for Etched&rsquo;s Sohu chip</a> from its documentation and reached 97% of the estimated peak in 28 hours. A community <a href="#deepseek-1214-exl3">2.9-bit build</a> fits DeepSeek&rsquo;s small model on two DGX Sparks. OpenAI also explained how <a href="#chatgpt-intelligent-ui">ChatGPT streams a custom interface</a> with each answer, after first cutting the server cost that doubled in early tests.</p>
+          <p>The Dec 17 cycle is plumbing for models that hear and speak. <a href="#sglang-omni">SGLang-Omni</a> serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends, and Hugging Face&rsquo;s <a href="#tokenizers-1-0">tokenizers 1.0</a> runs up to 50 times faster while matching old token IDs 99.99% of the time. At the small end, Loyal fits a <a href="#loyal-27b-apple-watch">27B model into 6GB</a> with near-ternary weights and runs it on an Apple Watch, with no accuracy comparison against the full model.</p>
           <p>The Dec 16 cycle removes work that used to sit between a model and its user. <a href="#infergen">InferGen</a> compiles an ordinary PyTorch model for vLLM or SGLang without hand-written support, and averages the same speed as native vLLM. Hugging Face&rsquo;s <a href="#diffusers-js">Diffusers.js</a> runs image, video and music models in the browser at about PyTorch&rsquo;s speed on a Mac. OpenRouter&rsquo;s <a href="#openrouter-decisions-api-v1">Decisions API v1</a> judges a document and extracts its fields in one call.</p>
           <p>The Dec 15 cycle strips one stack bare and adds a layer to another. <a href="#llm-asm">llm.asm</a> runs Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second by its author&rsquo;s measurements. Claude Enterprise gets <a href="#claude-enterprise-auto-router">Auto</a>, a router that picks the model from the first message. Anthropic says it is roughly cost neutral, which is a more modest claim than routers usually make; Perplexity&rsquo;s <a href="agents.html#collaboration-beats-routing">test of two others</a> found them dearer than the strong model alone.</p>
           <p>The Dec 13 cycle moves the KV cache off the GPU. MiniMax&rsquo;s <a href="#minimax-mflashkv">MFlashKV</a> keeps MiniMax-M4&rsquo;s cache on NVMe SSDs and reaches 99.3% of all-HBM throughput on 768 replayed agent sessions by fetching each layer&rsquo;s blocks two layers early. The condition is the interesting part: the model has to be co-trained for it, so this is a model-and-engine pair rather than a drop-in cache for any open model.</p>
@@ -135,9 +137,9 @@
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">12</span></a></li>
           <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">4</span></a></li>
-          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">38</span></a></li>
+          <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">39</span></a></li>
           <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">13</span></a></li>
-          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">16</span></a></li>
+          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">17</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
           <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">34</span></a></li>
@@ -799,6 +801,14 @@
         <h3>Compute &amp; AI factories</h3>
         <p class="lead">Compute is the easy part. What binds here is memory &mdash; on-chip, commodity, or absent from retail &mdash; then grid capacity, air-cooled floor space, and someone willing to carry the financing. At the far end sits the serving cost a crawled site pays for content it gave away. The constraint keeps moving off the die.</p>
 
+        <article class="story" id="epoch-rubin-buildout">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout">Epoch estimates Nvidia sold about 200,000 Rubin GPUs in the first quarter, each worth 8.8 H100s on paper and less in practice</a></h4>
+          <p>Epoch AI estimates that Nvidia sold roughly <strong>200,000 Rubin GPUs</strong> (interval 170,000 to 240,000) in the fiscal quarter ending Oct 25, 2026, equal to almost 1.8 million H100s in 8-bit compute. One Rubin matches 3.5 GB300s or 8.8 H100s on that measure. Nvidia&rsquo;s total shipments reached about 5.7 million H100-equivalents in the quarter, up almost 40%.</p>
+          <p>The gain is larger in raw compute than in memory and bandwidth. Epoch&rsquo;s inference index, which counts both, puts Rubin about 20% ahead of Blackwell per dollar, and Rubin has so far fallen short of its specifications in some real benchmarks. If that holds, compute shipped grows by nearer 2&times; over the next year than the 3&times; the on-paper figures suggest.</p>
+          <div class="sources"><a href="https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout">Epoch AI</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
+        </article>
+
         <article class="story" id="openai-etched-sohu-kernels">
           <span class="when">2026-12-18</span>
           <h4><a href="https://alphasignal.ai/news/openai-agents-write-etched-s-sohu-chip-to-97-peak-speed-in-28-hours">OpenAI&rsquo;s agents write a kernel for Etched&rsquo;s Sohu chip that reaches 97% of its estimated peak in 28 hours</a></h4>
@@ -815,15 +825,15 @@
           <div class="sources"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/">OpenAI</a> &middot; <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">Technical report</a> &middot; <a href="https://alphasignal.ai/news/openai-reveals-how-much-water-and-power-chatgpt-really-burns">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 10)</span></div>
         </article>
 
-        <article class="story" id="moore-threads-20000-gpus">
-          <span class="when">2026-12-07</span>
-          <h4><a href="https://wccftech.com/china-moore-threads-delivers-20000-mtt-s5000-gpus-single-ai-cluster/">Moore Threads says it delivered 20,000 of its MTT S5000 GPUs to a single Chinese AI cluster</a></h4>
-          <p>Beijing&rsquo;s <strong>Moore Threads</strong> reports its largest shipment yet, 20,000 MTT S5000 GPUs installed and running in one customer&rsquo;s cluster, built mainly to train large models. The filing names no customer and gives no contract value or training benchmark. Wccftech refused the fetch, so this follows Forward Future.</p>
-          <div class="sources"><a href="https://wccftech.com/china-moore-threads-delivers-20000-mtt-s5000-gpus-single-ai-cluster/">Wccftech</a> &middot; <span class="via">via Forward Future (Dec 7)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (35)</summary>
+          <summary>Earlier in this section (36)</summary>
+
+          <article class="story" id="moore-threads-20000-gpus">
+            <span class="when">2026-12-07</span>
+            <h4><a href="https://wccftech.com/china-moore-threads-delivers-20000-mtt-s5000-gpus-single-ai-cluster/">Moore Threads says it delivered 20,000 of its MTT S5000 GPUs to a single Chinese AI cluster</a></h4>
+            <p>Beijing&rsquo;s <strong>Moore Threads</strong> reports its largest shipment yet, 20,000 MTT S5000 GPUs installed and running in one customer&rsquo;s cluster, built mainly to train large models. The filing names no customer and gives no contract value or training benchmark. Wccftech refused the fetch, so this follows Forward Future.</p>
+            <div class="sources"><a href="https://wccftech.com/china-moore-threads-delivers-20000-mtt-s5000-gpus-single-ai-cluster/">Wccftech</a> &middot; <span class="via">via Forward Future (Dec 7)</span></div>
+          </article>
 
           <article class="story" id="nvidia-kyber-galaxy">
             <span class="when">2026-12-01</span>
@@ -1218,6 +1228,14 @@
         <h3>Cache &amp; context economics</h3>
         <p class="lead">For a long agent run the rate on the model card is nearly irrelevant: the bill is set by what gets re-read, at the cached rate or the fresh one. These entries make that visible, shrink it, route around it &mdash; and then point out that the hit is asserted by the party billing you.</p>
 
+        <article class="story" id="deepseek-3fs">
+          <span class="when">2026-12-24</span>
+          <h4><a href="https://github.com/deepseek-ai/3FS">DeepSeek&rsquo;s 3FS file system adds erasure coding and a KVCache client, with 95 to 97.6% hit rates on a 100 PiB deployment</a></h4>
+          <p><strong>3FS</strong> is DeepSeek&rsquo;s MIT-licensed distributed file system for training and inference, with disaggregated storage, CRAQ strong consistency and stateless metadata on FoundationDB. Its vnext branch, now the default, adds erasure coding. It also adds a KVCache client that reaches the storage service through its chunk API instead of storing cache entries as regular files.</p>
+          <p>The numbers are DeepSeek&rsquo;s own production figures. A 240-node cluster averages 0.96 TiB/s of read bandwidth and peaks at 4.67 TiB/s, and a separate 300-node KVCache deployment holding about 100 PiB runs at hit rates of 95.0 to 97.6%.</p>
+          <div class="sources"><a href="https://github.com/deepseek-ai/3FS">GitHub (deepseek-ai/3FS)</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
+        </article>
+
         <article class="story" id="fireworks-flex-spot">
           <span class="when">2026-12-22</span>
           <h4><a href="https://fireworks.ai/blog/flex-spot-generally-available">Fireworks halves prices for background agents with Flex and Spot, and stops charging for cached input on one DeepSeek model</a></h4>
@@ -1233,16 +1251,16 @@
           <div class="sources"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Google</a> &middot; <span class="via">via TLDR AI (Dec 4)</span></div>
         </article>
 
-        <article class="story" id="doordash-search-grounding">
-          <span class="when">2026-12-02</span>
-          <h4><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash cut LLM search-grounding costs 98%, from $7.90 to $0.11 per 1,000 queries, by moving search behind an MCP gateway</a></h4>
-          <p>DoorDash&rsquo;s query-intent model had used its provider&rsquo;s built-in search grounding at $7.90 per 1,000 queries, with no choice of search provider, no reuse of results and no per-query cost view. The team moved search behind a shared MCP gateway with cheaper providers added by YAML and automatic fallback, an exact cache and then a semantic cache in front of every paid search, one cache for all agents, and six results per query where ten had been used.</p>
-          <p>Search now costs $0.11 per 1,000 queries and accuracy rose from 93.4% to 93.9%, per DoorDash. The engineering post sat behind a bot check for this run, so these figures are The Code&rsquo;s reading of it.</p>
-          <div class="sources"><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash Engineering</a> &middot; <span class="via">via The Code (Dec 2)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (13)</summary>
+          <summary>Earlier in this section (14)</summary>
+
+          <article class="story" id="doordash-search-grounding">
+            <span class="when">2026-12-02</span>
+            <h4><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash cut LLM search-grounding costs 98%, from $7.90 to $0.11 per 1,000 queries, by moving search behind an MCP gateway</a></h4>
+            <p>DoorDash&rsquo;s query-intent model had used its provider&rsquo;s built-in search grounding at $7.90 per 1,000 queries, with no choice of search provider, no reuse of results and no per-query cost view. The team moved search behind a shared MCP gateway with cheaper providers added by YAML and automatic fallback, an exact cache and then a semantic cache in front of every paid search, one cache for all agents, and six results per query where ten had been used.</p>
+            <p>Search now costs $0.11 per 1,000 queries and accuracy rose from 93.4% to 93.9%, per DoorDash. The engineering post sat behind a bot check for this run, so these figures are The Code&rsquo;s reading of it.</p>
+            <div class="sources"><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash Engineering</a> &middot; <span class="via">via The Code (Dec 2)</span></div>
+          </article>
 
           <article class="story" id="apify-toon-removal">
             <span class="when">2026-11-05</span>
@@ -1805,6 +1823,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-24</span><span class="label"><a href="#deepseek-3fs">DeepSeek&rsquo;s 3FS file system adds erasure coding and a KVCache client, with 95 to 97.6% hit rates on a 100 PiB deployment</a></span></li>
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#epoch-rubin-buildout">Epoch estimates Nvidia sold about 200,000 Rubin GPUs in the first quarter, each worth 8.8 H100s on paper and less in practice</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#projection-healing">Berkeley&rsquo;s Projection Healing repairs a quantized network after radiation flips its bits, with no spare copy of the weights</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#vercel-ai-gateway-batch">Vercel&rsquo;s AI Gateway runs batch jobs across providers at their discounted rates, in beta</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#fireworks-flex-spot">Fireworks halves prices for background agents with Flex and Spot, and stops charging for cached input on one DeepSeek model</a></span></li>

@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-24</div>
+      <div class="meta">Last updated: 2026-12-25</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 24 cycle is about written instructions for agents. OpenAI published a <a href="#openai-code-review-agent">prebuilt code review agent</a> based on the prompts it uses on its own pull requests, which checks each change for a caller that could break. <a href="#acumen">Acumen</a> measured agent skills on one Python package: skills written in one pass did nothing, and skills revised against real failures raised task success from 54% to 93%.</p>
         <p>The Dec 23 cycle is two small steps in running several agents at once. <a href="#devin-ios">Devin&rsquo;s iPhone app</a> lets you review and merge a pull request away from your desk, a day after Google&rsquo;s Antigravity did much the same. <a href="#claude-projects-messaging">Claude projects</a> can now message each other, with your permission the first time.</p>
         <p>The Dec 22 cycle adds a third proof tool in ten days. <a href="#pdd-kit">PDD Kit</a>, from GitHub Next and Microsoft Research, has a coding agent write a spec, prove the code against it and keep the proof in CI, which leaves the human to check the spec. Google&rsquo;s <a href="#antigravity-mobile">Antigravity mobile app</a> puts approving an agent&rsquo;s commands on the phone.</p>
         <p>The evening of Dec 21 adds two answers to who checks agent-written code. Anthropic&rsquo;s <a href="#anthropic-rattle">Rattle</a> is a language in which the build proves a program meets its stated contract, down to the executable, though it is an unaudited preview with known holes. <a href="#snyk-software-factory">Snyk</a> uses ordinary independent checks: 56% of its merged pull requests are AI-signed, reverts fell, and human review became the bottleneck.</p>
         <p>The Dec 17 to 20 additions are about what agent-written code costs after it merges. <a href="#agent-pr-after-merge">Siddhant Khare&rsquo;s study</a> of 84,589 pull requests found 13.7% of agent ones reverted or fixed within 28 days against 7.0% of human ones, with most of the gap explained by size. Human review did not predict which went bad, and passing CI did, slightly. <a href="#vo-astra-overnight-cleanup">Claire Vo</a> let GPT-6.3 Astra delete nearly 250,000 lines overnight and still split the result into nine pull requests for review. <a href="#perplexity-for-engineering">Perplexity for Engineering</a> is a new coding agent that changes model provider mid-task.</p>
-        <p>The Dec 16 cycle is about staying in touch with agents that work for longer. Factory&rsquo;s <a href="#factory-workstreams">Workstreams</a> keeps a team of them on one goal for months. GitHub&rsquo;s <a href="#github-pr-artifacts">pull request artifacts</a> give them a place to attach proof of what they checked. Claude Code can now <a href="#claude-code-mcp-events">react to outside events</a> such as a finished build, and <a href="#claude-code-voice">talk a change through aloud</a> before starting. Three of the four are previews or betas.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 16 cycle is about staying in touch with agents that work for longer. Factory&rsquo;s <a href="#factory-workstreams">Workstreams</a> keeps a team of them on one goal for months. GitHub&rsquo;s <a href="#github-pr-artifacts">pull request artifacts</a> give them a place to attach proof of what they checked. Claude Code can now <a href="#claude-code-mcp-events">react to outside events</a> such as a finished build, and <a href="#claude-code-voice">talk a change through aloud</a> before starting. Three of the four are previews or betas.</p>
           <p>The Dec 15 cycle is about checking code that agents write. Meta&rsquo;s <a href="#meta-code-proof">code-proof</a> has an agent prove that code meets a safety rule for every input, with Lean checking the result. Claude Code&rsquo;s <a href="#claude-code-eval-builder">/eval-builder</a> replays the pull requests that introduced your past bugs and counts how many its reviewer would have caught.</p>
           <p>Two open releases came with them. <a href="#sakana-code">Sakana Code</a> is an Apache-licensed coding agent whose lead over Codex nearly vanishes when both run GPT-6.2 Sol. <a href="#datasette-llama-server">datasette-llama-server</a> lets Datasette&rsquo;s agent work on local models with no outside API.</p>
           <p>The Dec 14 cycle tests a plugin many coding agents run. <a href="#superpowers-plugin-study">Randal Olson&rsquo;s study</a> of 42 issues found that Superpowers, which forces a spec, a plan and tests before any code, lowered Codex solve rates on the two stronger models and raised Sol&rsquo;s median cost from $0.75 to $2.19, while the weakest model improved. The sample is small, and it agrees with what <a href="agents.html#unhobbling-agent-harnesses">Anthropic reported</a> about its own harness.</p>
@@ -145,7 +146,7 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#memory-and-configuration-patterns">Memory &amp; configuration patterns <span class="n">8</span></a></li>
-          <li><a href="#skills-vs-mcps-vs-custom-tools">Skills vs MCPs vs custom tools <span class="n">9</span></a></li>
+          <li><a href="#skills-vs-mcps-vs-custom-tools">Skills vs MCPs vs custom tools <span class="n">10</span></a></li>
           <li><a href="#token-economics-and-prompt-caching">Token economics &amp; prompt caching <span class="n">16</span></a></li>
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
           <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">53</span></a></li>
@@ -154,7 +155,7 @@
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">23</span></a></li>
           <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">24</span></a></li>
-          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">66</span></a></li>
+          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">67</span></a></li>
           <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">16</span></a></li>
         </ul>
       </nav>
@@ -234,6 +235,14 @@
         <h3>Skills vs MCPs vs custom tools</h3>
         <p class="lead">Skills are the lightweight default for a recurring workflow. MCPs are preferred when the extension has to handle nuance the skill abstraction cannot express. CLIs and custom tools remain valid for deterministic, distribution-friendly work. Judge entries on which mechanism a release picks and what it says about the boundary between them.</p>
 
+        <article class="story" id="acumen">
+          <span class="when">2026-12-22</span>
+          <h4><a href="https://arxiv.org/html/2612.27552v1">Acumen finds one-shot agent skills barely help, while skills tuned against real failures lift task success from 54% to 93%</a></h4>
+          <p>Researchers from Stanford, Helmholtz Munich and the scverse project built <strong>Acumen</strong>, an open-source framework that measures whether coding agents load a SKILL.md file and whether it helps, tested on the decoupler Python package. Skills drafted from the codebase in one prompt gave no significant gain. Skills that Claude Fable 5.1 revised against observed failures raised mean success on held-out tasks from <strong>54% to 93%</strong> across seven Anthropic and OpenAI models, and the rate at which agents loaded the skill rose from 45% to 85%.</p>
+          <p>With GPT-6.3 Astra doing the revising the result was 62%. A wiki-style long-term memory added cost and no gain, and a full optimization run costs about $200 to $440. The test covers one package.</p>
+          <div class="sources"><a href="https://arxiv.org/html/2612.27552v1">arXiv</a> &middot; <a href="https://github.com/scverse/acumen">GitHub (scverse/acumen)</a> &middot; <a href="https://alphasignal.ai/paper/stanford-builds-acumen-to-turn-coding-agents-into-self-improving-instruction">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 24)</span></div>
+        </article>
+
         <article class="story" id="uber-agent-skills">
           <span class="when">2026-11-24</span>
           <h4><a href="https://x.com/UberEng/status/2125008806249930999">Uber runs 5,000 agent skills a million times a month and turns agent-reported failures into eval cases</a></h4>
@@ -250,15 +259,15 @@
           <div class="sources"><a href="https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/">OpenRouter</a> &middot; <span class="via">via TLDR AI (Nov 12)</span></div>
         </article>
 
-        <article class="story" id="modern-web-guidance">
-          <span class="when">2026-11-11</span>
-          <h4><a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Modern Web Guidance 1.0 packages web-platform expertise as skills for coding agents, with Firefox and Edge joining Chrome</a></h4>
-          <p>Chrome&rsquo;s <strong>Modern Web Guidance</strong> reached 1.0: a set of skills that put web-platform best practices and browser-compatibility data directly into coding agents. The stable release adds a modernisation workflow, an expanded guide database, expert human review of every guide and evaluation coverage across all of them, and Firefox and Edge now contribute alongside Chrome.</p>
-          <div class="sources"><a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Chrome for Developers</a> &middot; <span class="via">via TLDR (Nov 11)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (6)</summary>
+          <summary>Earlier in this section (7)</summary>
+
+          <article class="story" id="modern-web-guidance">
+            <span class="when">2026-11-11</span>
+            <h4><a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Modern Web Guidance 1.0 packages web-platform expertise as skills for coding agents, with Firefox and Edge joining Chrome</a></h4>
+            <p>Chrome&rsquo;s <strong>Modern Web Guidance</strong> reached 1.0: a set of skills that put web-platform best practices and browser-compatibility data directly into coding agents. The stable release adds a modernisation workflow, an expanded guide database, expert human review of every guide and evaluation coverage across all of them, and Firefox and Edge now contribute alongside Chrome.</p>
+            <div class="sources"><a href="https://developer.chrome.com/blog/modern-web-guidance-v1">Chrome for Developers</a> &middot; <span class="via">via TLDR (Nov 11)</span></div>
+          </article>
 
           <article class="story" id="james-ward-mcp-tool-design">
             <span class="when">2026-10-22</span>
@@ -1702,6 +1711,14 @@
         <h3>Working when the agent writes the code</h3>
         <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. The large productivity numbers are organisations reporting on themselves. So were the first quality figures; one outside count across 200 public repositories now sits beside them.</p>
 
+        <article class="story" id="openai-code-review-agent">
+          <span class="when">2026-12-24</span>
+          <h4><a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review">OpenAI ships a prebuilt code review agent in its Agents API beta, built from the prompts it uses on its own pull requests</a></h4>
+          <p>The agent comes with a model, review instructions and read-only GitHub tools, drawn from OpenAI&rsquo;s internal review setup and offered as a template. It compares the head commit with the merge base and traces the same input through both versions to see what could break. For each possible regression it looks for a caller that could trigger it and a test or guard that rules it out, then ranks findings by impact and cites the code.</p>
+          <p>It runs without a sandbox and needs a fine-grained GitHub token with read access to contents and pull requests. The documentation gives no figure for how often its findings are right.</p>
+          <div class="sources"><a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review">OpenAI API docs</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
+        </article>
+
         <article class="story" id="pdd-kit">
           <span class="when">2026-12-22</span>
           <h4><a href="https://github.com/githubnext/pdd-kit">PDD Kit, from GitHub Next and Microsoft Research, has a coding agent write the spec, prove the code meets it and keep the proof in CI</a></h4>
@@ -1718,16 +1735,16 @@
           <div class="sources"><a href="https://github.com/anthropics/rattle">GitHub</a> &middot; <span class="via">via TLDR (Dec 21), Forward Future (Dec 21)</span></div>
         </article>
 
-        <article class="story" id="agent-pr-after-merge">
-          <span class="when">2026-12-17</span>
-          <h4><a href="https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges">13.7% of merged agent pull requests were reverted or fixed within 28 days, against 7.0% of human ones, and most of the gap is size</a></h4>
-          <p>Siddhant Khare traced every line added by 84,589 pull requests merged into 200 public repositories between Sept 1 and Oct 26, of which 66,767 carried an agent&rsquo;s marker. Within 28 days, 13.7% of agent pull requests had been reverted or had their lines fixed, against 7.0% of human ones. Inside the same repository the gap is 3.5 points. At the same size it is 1.1, with an interval that includes zero.</p>
-          <p>A human review made no difference to whether an agent pull request went bad, while passing CI went with about two fewer bad merges per 100. These are associations in public repositories, and Khare builds an agent-tracing tool.</p>
-          <div class="sources"><a href="https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges">Siddhant Khare</a> &middot; <span class="via">via TLDR AI (Dec 18)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (63)</summary>
+          <summary>Earlier in this section (64)</summary>
+
+          <article class="story" id="agent-pr-after-merge">
+            <span class="when">2026-12-17</span>
+            <h4><a href="https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges">13.7% of merged agent pull requests were reverted or fixed within 28 days, against 7.0% of human ones, and most of the gap is size</a></h4>
+            <p>Siddhant Khare traced every line added by 84,589 pull requests merged into 200 public repositories between Sept 1 and Oct 26, of which 66,767 carried an agent&rsquo;s marker. Within 28 days, 13.7% of agent pull requests had been reverted or had their lines fixed, against 7.0% of human ones. Inside the same repository the gap is 3.5 points. At the same size it is 1.1, with an interval that includes zero.</p>
+            <p>A human review made no difference to whether an agent pull request went bad, while passing CI went with about two fewer bad merges per 100. These are associations in public repositories, and Khare builds an agent-tracing tool.</p>
+            <div class="sources"><a href="https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges">Siddhant Khare</a> &middot; <span class="via">via TLDR AI (Dec 18)</span></div>
+          </article>
 
           <article class="story" id="snyk-software-factory">
             <span class="when">2026-12-16</span>
@@ -2362,6 +2379,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-24</span><span class="label"><a href="#openai-code-review-agent">OpenAI ships a prebuilt code review agent in its Agents API beta, built from the prompts it uses on its own pull requests</a></span></li>
+        <li><span class="date">2026-12-22</span><span class="label"><a href="#acumen">Acumen finds one-shot agent skills barely help, while skills tuned against real failures lift task success from 54% to 93%</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#devin-ios">Devin comes to iPhone and iPad, where you can start a session, review the pull request and merge it</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#claude-projects-messaging">Claude projects can now message each other, in beta on Pro, Max and Ultra plans</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#pdd-kit">PDD Kit, from GitHub Next and Microsoft Research, has a coding agent write the spec, prove the code meets it and keep the proof in CI</a></span></li>
