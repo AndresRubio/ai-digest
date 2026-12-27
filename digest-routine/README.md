@@ -24,7 +24,7 @@ Everything lives in `sources.json`.
 
 - **Tier A** — priority sources, each scanned with its own `from:` query. Entries marked
   `"status": "not-yet-arriving"` are subscriptions that don't reach Gmail yet
-  (MarkTechPost, the Substacks, Ona, TLDR AI…). They are queried anyway, so the day one
+  (MarkTechPost, the Substacks, Ona…). They are queried anyway, so the day one
   of them starts landing it is picked up with no change here.
 - **Tier B** — frontier-lab announcements. Kept only when the story clears the bar.
 - **Tier C** — vendor product newsletters. Kept only for a genuine release.

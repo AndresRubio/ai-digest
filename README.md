@@ -26,6 +26,12 @@ index, an over-long or self-contradicting lead, a story with neither a link nor 
 missing-source marker, or any mailbox identifier anywhere under `site/`, daily pages included. Its structural
 checks cover the eleven topic pages; its mailbox check covers everything published.
 
+## Checking a change
+
+`scripts/check.sh` runs the linter (ruff), the checker's tests, the structural gate and the
+mailbox scans (`digest-routine/leakscan.py`). `pages.yml` runs the same command before it
+deploys. It needs `python3` and either `uvx` or `pip install -r requirements-dev.txt`.
+
 ## Two rules the project does not bend
 
 **It never writes to Gmail.** No labels, no read-state changes, no archiving, no sending.
@@ -39,6 +45,6 @@ every push for a real Gmail address anywhere in the repo and a mailbox URL anywh
 `site/`, and fails the deploy rather than publish a violation. A bare mailbox local-part
 with no `@gmail.com` or `mail.google.com` attached is a different failure mode that CI
 cannot screen for without putting the actual local-parts in a tracked file — so that check
-runs locally only, in STEP 5.3, reading its patterns from the gitignored
+runs locally only (`leakscan.py`, STEP 5.3), reading its patterns from the gitignored
 `digest-routine/sources.json` immediately before every push. It is the sole line of
 defence for that failure mode, not a backstop for a CI gate.

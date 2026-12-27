@@ -8,35 +8,11 @@ import glob
 import re
 import sys
 
-TOPICS = "site/topics/*.html"
+from leakscan import SITE, check_no_mailbox_links
+
 # Every check but one is about the story-item structure, which only topic pages have.
-# check_no_mailbox_links is different: it protects the project's second unbendable rule,
-# and that rule is about the published site, so it scans everything deployed -- daily
-# pages and index.html included. Added 2026-09-22: the local STEP 5.3 grep covered all of
-# site/ but only for the Gmail patterns, and this script covered all patterns but only
-# topic pages, so an Outlook permalink on a daily page was caught by nothing until CI.
-SITE = "site/**/*.html"
-
-MAILBOX = re.compile(
-    r"mail\.google\.com|outlook\.office365\.com|outlook\.live\.com|/owa/\?ItemID"
-    r"|[A-Za-z0-9._%+-]+@gmail\.com"
-)
-
-
-def check_no_mailbox_links(paths):
-    """No mailbox URL or address may appear in any published page.
-
-    Ignores the topic-page `paths` it is handed and scans the whole published tree
-    instead -- see the SITE comment above.
-    """
-    out = []
-    for p in sorted(glob.glob(SITE, recursive=True)):
-        text = open(p, encoding="utf-8").read()
-        for i, line in enumerate(text.splitlines(), 1):
-            if MAILBOX.search(line):
-                out.append("%s:%d mailbox identifier in published page" % (p, i))
-    return out
-
+# check_no_mailbox_links (from leakscan.py) screens everything published.
+TOPICS = "site/topics/*.html"
 
 SECTION_RE = re.compile(r'<section class="topic-section" id="([^"]+)">(.*?)</section>', re.S)
 STORY_RE = re.compile(r'<article class="story([^"]*)" id="([^"]+)">(.*?)</article>', re.S)
@@ -61,11 +37,24 @@ def _converted(text):
     return '<section class="topic-section"' in text
 
 
+def _read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def _converted_pages(paths):
+    """(path, text) for each converted page. check_anchors_resolve reports the rest."""
+    for p in paths:
+        text = _read(p)
+        if _converted(text):
+            yield p, text
+
+
 def check_anchors_resolve(paths):
     """Every #fragment on a page points at an id on that same page, and ids are unique."""
     out = []
     for p in paths:
-        text = open(p, encoding="utf-8").read()
+        text = _read(p)
         if not _converted(text):
             out.append("%s not converted yet (no topic-section)" % p)
             continue
@@ -95,10 +84,7 @@ def check_flat_structure(paths):
     letting a truncated parse pass quietly.
     """
     out = []
-    for p in paths:
-        text = open(p, encoding="utf-8").read()
-        if not _converted(text):
-            continue
+    for p, text in _converted_pages(paths):
         for sid, body in SECTION_RE.findall(text):
             if "<section" in body:
                 out.append(
@@ -114,13 +100,33 @@ def check_flat_structure(paths):
     return out
 
 
+def _index_entry_problems(page, nav, real):
+    """Compare a section-index nav with the real story count of each section."""
+    out = []
+    listed = set()
+    for li in re.findall(r"<li>(.*?)</li>", nav, re.S):
+        m = INDEX_LINK_RE.search(li)
+        c = COUNT_RE.search(li)
+        if not m or not c:
+            out.append("%s section-index entry missing link or count" % page)
+            continue
+        sid, claimed = m.group(1), int(c.group(1))
+        listed.add(sid)
+        if sid not in real:
+            out.append("%s index points at unknown section #%s" % (page, sid))
+        elif real[sid] != claimed:
+            out.append("%s #%s index says %d stories, page has %d"
+                       % (page, sid, claimed, real[sid]))
+    for sid in real:
+        if sid not in listed:
+            out.append("%s section #%s missing from the index" % (page, sid))
+    return out
+
+
 def check_index_counts(paths):
     """Each section-index chip's count equals that section's real story count."""
     out = []
-    for p in paths:
-        text = open(p, encoding="utf-8").read()
-        if not _converted(text):
-            continue
+    for p, text in _converted_pages(paths):
         real = {}
         for sid, body in SECTION_RE.findall(text):
             real[sid] = len(STORY_RE.findall(body))
@@ -128,33 +134,14 @@ def check_index_counts(paths):
         if not nav:
             out.append("%s has sections but no section-index nav" % p)
             continue
-        listed = set()
-        for li in re.findall(r"<li>(.*?)</li>", nav.group(1), re.S):
-            m = INDEX_LINK_RE.search(li)
-            c = COUNT_RE.search(li)
-            if not m or not c:
-                out.append("%s section-index entry missing link or count" % p)
-                continue
-            sid, claimed = m.group(1), int(c.group(1))
-            listed.add(sid)
-            if sid not in real:
-                out.append("%s index points at unknown section #%s" % (p, sid))
-            elif real[sid] != claimed:
-                out.append("%s #%s index says %d stories, page has %d"
-                           % (p, sid, claimed, real[sid]))
-        for sid in real:
-            if sid not in listed:
-                out.append("%s section #%s missing from the index" % (p, sid))
+        out.extend(_index_entry_problems(p, nav.group(1), real))
     return out
 
 
 def check_lead_length(paths):
     """Every section lead is 60 words or fewer, and every section has exactly one."""
     out = []
-    for p in paths:
-        text = open(p, encoding="utf-8").read()
-        if not _converted(text):
-            continue
+    for p, text in _converted_pages(paths):
         for sid, body in SECTION_RE.findall(text):
             leads = LEAD_RE.findall(body)
             if len(leads) != 1:
@@ -198,10 +185,7 @@ def check_lead_counts(paths):
     changing at all.
     """
     out = []
-    for p in paths:
-        text = open(p, encoding="utf-8").read()
-        if not _converted(text):
-            continue
+    for p, text in _converted_pages(paths):
         for sid, body in SECTION_RE.findall(text):
             n = len(STORY_RE.findall(body))
             leads = LEAD_RE.findall(body)
@@ -221,10 +205,7 @@ def check_lead_counts(paths):
 def check_story_link_state(paths):
     """A story is either linked or explicitly marked unlinked. No silent third state."""
     out = []
-    for p in paths:
-        text = open(p, encoding="utf-8").read()
-        if not _converted(text):
-            continue
+    for p, text in _converted_pages(paths):
         for classes, sid, body in STORY_RE.findall(text):
             head = re.search(r"<h4>(.*?)</h4>", body, re.S)
             if not head:
@@ -246,10 +227,7 @@ def check_story_link_state(paths):
 def check_timeline_order(paths):
     """The timeline index is present, newest-first, and links only to real stories."""
     out = []
-    for p in paths:
-        text = open(p, encoding="utf-8").read()
-        if not _converted(text):
-            continue
+    for p, text in _converted_pages(paths):
         m = TIMELINE_INDEX_RE.search(text)
         if not m:
             out.append("%s has no <ul class=\"timeline index\">" % p)
@@ -272,7 +250,7 @@ def check_no_wall_of_text(paths):
     """No paragraph anywhere on a topic page runs past 350 words."""
     out = []
     for p in paths:
-        text = open(p, encoding="utf-8").read()
+        text = _read(p)
         for para in re.findall(r"<p[^>]*>(.*?)</p>", text, re.S):
             n = _words(para)
             if n > 350:
@@ -299,10 +277,7 @@ def check_no_legacy_prose(paths):
     per-page format detection in STEP 3.2, which is what used to stand here.
     """
     out = []
-    for p in paths:
-        text = open(p, encoding="utf-8").read()
-        if not _converted(text):
-            continue
+    for p, text in _converted_pages(paths):
         spans = [m.span() for m in SECTION_SPAN_RE.finditer(text)]
         for m in H3_RE.finditer(text):
             if not any(a <= m.start() < b for a, b in spans):
@@ -318,7 +293,7 @@ def check_sidebar_consistency(paths):
     """Topic pages link siblings bare and mark exactly their own entry active."""
     out = []
     for p in paths:
-        text = open(p, encoding="utf-8").read()
+        text = _read(p)
         own = p.split("/")[-1]
         aside = re.search(r"<aside class=\"sidebar\">(.*?)</aside>", text, re.S)
         if not aside:
