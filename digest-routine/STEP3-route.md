@@ -61,13 +61,6 @@ finished until S1 and S2 have run on it, and skipping them leaves the `Current s
 and the `Last updated` date wrong — which reads to a visitor as though the daily update
 stopped working.
 
-*(Label history, for anything citing older names. The original a–d sequence was split on
-2026-09-21 into three blocks: **a → L1**, **b → L2**, **c → S1**, **d → S2**. On 2026-09-22
-the legacy branch was deleted once the last page was converted, taking **L1** and **L2** with
-it, and `§3.2-new` / `§3.2-shared` became `§3.2-story` / `§3.2-page` — there is no longer an
-old form to contrast them with. Text elsewhere citing **a**–**d**, **L1**, **L2**,
-`§3.2-new` or `§3.2-shared` predates this and means the steps above.)*
-
 ### §3.2-story (N1–N9)
 
 Run **N1**–**N9** on every touched page, then continue into §3.2-page — these steps do not

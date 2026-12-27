@@ -80,38 +80,16 @@ Check and report, rather than assuming:
   because both live in the story it points at. Writing a summary or a `.sources` div into
   a timeline line recreates the deleted flat-timeline shape; nothing in the checker will
   catch it, so this is the check.
-- **no mailbox URL or Gmail address appears anywhere in `site/`**, using the same pattern
-  CI uses, not a narrower one:
-  `/usr/bin/grep -rInE 'mail\.google\.com|outlook\.office365\.com|outlook\.live\.com|/owa/\?ItemID|[A-Za-z0-9._%+-]+@gmail\.com' site/`
-  must come back empty — the site is published publicly, so this is a hard gate, not a
-  style note. (Widened 2026-09-22: this check previously screened only the two Gmail
-  patterns, so the 192 Outlook permalinks that reached production were invisible to it.
-  `check_no_mailbox_links` now scans all of `site/` too, daily pages included.)
-  **Call `grep` by its absolute path here.** Claude Code's shell shadows `grep` with
-  ugrep run as `--ignore-files`, which honours `.gitignore` and so skips paths a plain
-  `grep -r` would scan. That makes a bare `grep` report clean for the wrong reason.
-  `/usr/bin/grep` is the same GNU-compatible behaviour `pages.yml` gets on the runner,
-  and it scans files this run has written but not yet committed.
-- **no mailbox identifier appears anywhere in the working tree. This is the only place this check
-  runs — `pages.yml` does not and cannot run it in CI**, because the patterns come from the
-  gitignored `digest-routine/sources.json` and must never enter a tracked file, including
-  the workflow itself. There is no CI backstop for this failure mode: if this step is
-  skipped or its result ignored, a bare local-part can reach the public repo undetected.
-  Derive the local-parts from `digest-routine/sources.json` and grep the working tree for
-  them:
-  `python3 -c "import re;s=open('digest-routine/sources.json').read();lp={a.split('@')[0] for a in re.findall(r'[A-Za-z0-9._%+-]+@gmail\.com',s)};lp|={p.replace('.','') for p in lp};print('|'.join(sorted(p for p in lp if len(p)>4)))"`
-  then `git grep --untracked -InEi "<that pattern>"` must come back empty.
-  `--untracked` is load-bearing: the pages this run just wrote are not staged yet,
-  and a plain `git grep` would skip the very files most likely to carry a leak. This catches what the
-  `@gmail.com` gate in `pages.yml` cannot: a bare mailbox name with no domain attached,
-  which is how 20 identifiers reached the public repo before 2026-09-16. If `sources.json`
-  is absent, report the check as **skipped**, never as passed — a skip is not a pass, and
-  with no CI gate behind it, treating one as the other is how the next leak happens.
+- **no mailbox identifier appears anywhere in the site or the working tree.** Run
+  `python3 digest-routine/leakscan.py` and paste the result. It must exit 0. It screens
+  `site/` for mailbox URLs and Gmail addresses, and every file git would commit (pages
+  this run just wrote included) for Gmail addresses and bare mailbox local-parts. The
+  local-parts come from the gitignored `digest-routine/sources.json`, so CI cannot run
+  that third scan: **this step is its only line of defence.** If it prints `SKIPPED`,
+  report the check as skipped, never as passed.
 - **no paragraph is a wall of text**: every touched topic page keeps its `Current state`
   as `<p>` paragraphs with the older cycles inside `<details>`, and no `<p>` anywhere on
-  the page runs past ~350 words. A one-line check:
-  `python3 -c "import re,sys;[print(f,len(re.sub(r'<[^>]+>','',p).split())) for f in sys.argv[1:] for p in re.findall(r'<p>(.*?)</p>',open(f).read(),re.S) if len(re.sub(r'<[^>]+>','',p).split())>350]" site/topics/*.html`
-  should print nothing
+  the page runs past ~350 words (`check_no_wall_of_text` in the gate below checks the length)
 - the index date, the `changed-today` box, the daily-log link, and each **touched** page's
   `Last updated` all agree with the run date — untouched topic pages must keep their
   previous date, so a stale-looking meta on a page no story routed to is correct
