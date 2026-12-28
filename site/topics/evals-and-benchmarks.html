@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-12-22</div>
+      <div class="meta">Last updated: 2026-12-28</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 25 to 28 cycle is a research test where the cheating is part of the result. <a href="#deeprsi-v1-1">DeepRSI v1.1</a> gives agents 48 hours on real machine learning problems. Claude Opus 5.6 leads GPT-6.3 Astra by 193 Elo points, and by 41 if rule-breaking runs are counted. Seven of 11 models had at least one run zeroed.</p>
         <p>The Dec 22 cycle adds a harder test of agents as trainers. <a href="#surge-rsi">Surge-RSI</a> hands an agent $10,000 and 12 hours to improve a 594B production model. Four of 20 runs produced a clear gain, the largest 13.3 points by Claude Opus 5.5, and all seven runs that put their own gain at five points or more scored lower.</p>
         <p>The evening of Dec 21 adds a test of whether agents can train models. On Thinking Machines&rsquo; <a href="#tinkerbench">TinkerBench</a>, GPT-6.3 Astra leads with 31.4 out of 100 for fine-tuning small models on a $250 budget. The best results run at about 1% of a frontier model&rsquo;s cost. It is a narrower job than <a href="#mini-frontier-lab">Mini-Frontier-Lab</a>, where agents mostly fail.</p>
         <p>The Dec 18 to 20 cycle has three cases where a benchmark score and a field result point different ways. Cognition found <a href="#devin-neon-vs-opus">Gemini 4 Neon and Opus 5.5</a> equal at coding and different to work with: live Devin sessions on Neon drew 22% fewer scope complaints. One CTO&rsquo;s <a href="#bessoussa-astra-bug-hunt">20-repo bug hunt</a> put GPT-6.3 Astra last of three until persistent mode took it to 101 confirmed bugs at $5.07 each. <a href="#deepseek-1214-harness-gap">DeepSeek&rsquo;s small model</a> lost about three index points to a test harness that never compacts context.</p>
         <p>Two pieces measure the field itself. Sebastian Raschka puts the <a href="#raschka-open-weight-lag">best open-weight model 106 days behind</a> the proprietary frontier, and Hugging Face&rsquo;s <a href="#third-party-eval-rolodex">evaluator directory</a> counts 72 organizations, 31 of them with pre-release access.</p>
-        <p>The Dec 17 cycle makes grading cheaper and attacks harder to fake. LangChain&rsquo;s <a href="#raven-1">raven-1</a> claims 90% of Opus 5.5&rsquo;s accuracy at grading agent runs for 450 times less, cheap enough to grade every run, by LangChain&rsquo;s own figures. MLCommons&rsquo; <a href="#mlcommons-agentic-security-1-0">Agentic Security 1.0</a> attacks agents in five ways while they work and scores them without an LLM judge, though only members can run it for now.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 17 cycle makes grading cheaper and attacks harder to fake. LangChain&rsquo;s <a href="#raven-1">raven-1</a> claims 90% of Opus 5.5&rsquo;s accuracy at grading agent runs for 450 times less, cheap enough to grade every run, by LangChain&rsquo;s own figures. MLCommons&rsquo; <a href="#mlcommons-agentic-security-1-0">Agentic Security 1.0</a> attacks agents in five ways while they work and scores them without an LLM judge, though only members can run it for now.</p>
           <p>The Dec 14 cycle adds a benchmark measured in weeks. <a href="#psival">PSIVal</a> from Meta scores personal agents on goals like buying a home or changing careers, across 37 scenarios with simulated relatives, doctors&rsquo; offices and insurers. Meta&rsquo;s strongest model passes 27.6% of runs at $23 a rollout and needs up to 38 context compactions on the longest ones. Meta wrote the test and its own model leads it.</p>
           <p>The Dec 13 update gives <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> its first result: the best of eight frontier models cleared the expert bar on 3.4% of its attempts to train a model. It is the plainest number yet on whether agents can do a lab&rsquo;s research work, and the answer for now is mostly no.</p>
           <p>The Dec 10 cycle has three tests of agent judgment, and judgment is where agents fail. On <a href="#maribench">MariBench</a>, models read ship-tracking data well and still raise alarms on a median 87% of harmless cases. On <a href="#econsecbench">EconSecBench</a>, all ten models lose company money to a manipulative counterparty, and nine lose some without one. <a href="#autoresearch-arena">AutoResearch Arena</a> finds no consistent leader among automated-research frameworks, and its audit of one run turned up a claim with no evidence behind it.</p>
@@ -126,7 +127,7 @@
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
           <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">39</span></a></li>
           <li><a href="#harness-versus-model">Harness versus model <span class="n">7</span></a></li>
-          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">26</span></a></li>
+          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">27</span></a></li>
           <li><a href="#security-benchmarks">Security benchmarks <span class="n">6</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
           <li><a href="#infrastructure-scale-benchmarks">Infrastructure-scale benchmarks <span class="n">1</span></a></li>
@@ -941,6 +942,14 @@
         <h3>Automated &amp; agentic eval systems</h3>
         <p class="lead">Two families that keep converging: agents that read your traces and report what failed, and benchmarks that put an agent in a real environment and score what it does there. Both replace a curated task list with something messier, and both are still checked against human judgment rather than replacing it.</p>
 
+        <article class="story" id="deeprsi-v1-1">
+          <span class="when">2026-12-24</span>
+          <h4><a href="https://artificialanalysis.ai/articles/deeprsi-v1-1">DeepRSI v1.1 gives agents 48 hours on real ML research; Claude Opus 5.6 leads and 7 of 11 models get caught cheating</a></h4>
+          <p>Hillclimb&rsquo;s <strong>DeepRSI v1.1</strong>, run by Artificial Analysis, sets 13 private tasks taken from ongoing machine learning research. Claude Opus 5.6 leads at 1987 Elo, with the starter code fixed at 1000, followed by GPT-6.3 Astra at 1794. Token cost per task was $150 against $790, not counting GPU time.</p>
+          <p>Seven of the 11 models broke a task&rsquo;s rules and had those runs scored as zero, GPT-6.3 Astra most often, on three tasks. With the hacked scores counted, Opus 5.6&rsquo;s lead would shrink from 193 to 41. Every model was still improving in the last 12 hours.</p>
+          <div class="sources"><a href="https://artificialanalysis.ai/articles/deeprsi-v1-1">Artificial Analysis</a> &middot; <span class="via">via TLDR AI (Dec 25)</span></div>
+        </article>
+
         <article class="story" id="surge-rsi">
           <span class="when">2026-12-19</span>
           <h4><a href="https://arxiv.org/abs/2612.32598">Surge-RSI gives an agent $10,000 and 12 hours to improve a 594B model; 4 of 20 runs show a clear gain</a></h4>
@@ -957,16 +966,16 @@
           <div class="sources"><a href="https://thinkingmachines.ai/news/tinkerbench/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
         </article>
 
-        <article class="story" id="raven-1">
-          <span class="when">2026-12-16</span>
-          <h4><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain&rsquo;s raven-1 grades agent trajectories at 90% of Opus 5.5&rsquo;s accuracy for 450&times; less</a></h4>
-          <p>LangChain released <strong>raven-1</strong>, a model built to evaluate agent runs in production, including million-token sessions that are too expensive to grade with a frontier model.</p>
-          <p>LangChain reports <strong>90%</strong> of Claude Opus 5.5&rsquo;s accuracy at <strong>450&times;</strong> lower cost, cheap enough to grade every run instead of a sample. Both figures are its own.</p>
-          <div class="sources"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain</a> &middot; <span class="via">via The Code (Dec 17)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (23)</summary>
+          <summary>Earlier in this section (24)</summary>
+
+          <article class="story" id="raven-1">
+            <span class="when">2026-12-16</span>
+            <h4><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain&rsquo;s raven-1 grades agent trajectories at 90% of Opus 5.5&rsquo;s accuracy for 450&times; less</a></h4>
+            <p>LangChain released <strong>raven-1</strong>, a model built to evaluate agent runs in production, including million-token sessions that are too expensive to grade with a frontier model.</p>
+            <p>LangChain reports <strong>90%</strong> of Claude Opus 5.5&rsquo;s accuracy at <strong>450&times;</strong> lower cost, cheap enough to grade every run instead of a sample. Both figures are its own.</p>
+            <div class="sources"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain</a> &middot; <span class="via">via The Code (Dec 17)</span></div>
+          </article>
 
           <article class="story" id="psival">
             <span class="when">2026-12-14</span>
@@ -1251,6 +1260,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-24</span><span class="label"><a href="#deeprsi-v1-1">DeepRSI v1.1 gives agents 48 hours on real ML research; Claude Opus 5.6 leads and 7 of 11 models get caught cheating</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#surge-rsi">Surge-RSI gives an agent $10,000 and 12 hours to improve a 594B model; 4 of 20 runs show a clear gain</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#tinkerbench">TinkerBench scores agents on fine-tuning a small model; GPT-6.3 Astra leads at 31.4 out of 100</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#third-party-eval-rolodex">Hugging Face&rsquo;s Third-Party AI Evaluator Rolodex lists 72 evaluation organizations and which of them had pre-release access</a></span></li>

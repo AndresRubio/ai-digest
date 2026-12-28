@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-25</div>
+      <div class="meta">Last updated: 2026-12-28</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 25 to 28 addition is a trend line. Epoch finds that open models fit <a href="#epoch-context-cache-efficiency">2.3 times more context</a> into each GB of memory per layer every year, from 2,048 bytes a token in Llama 2 to about 81 in DeepSeek V4. Epoch says this cuts serving costs significantly, since context memory limits how many requests a chip can hold.</p>
         <p>The Dec 24 cycle measures the new hardware. Epoch estimates Nvidia sold about <a href="#epoch-rubin-buildout">200,000 Rubin GPUs</a> in the chip&rsquo;s first quarter. Each equals 8.8 H100s in 8-bit compute, but the lead over Blackwell shrinks to about 20% per dollar once memory is counted, and early benchmarks fall short of the specifications.</p>
         <p>DeepSeek&rsquo;s <a href="#deepseek-3fs">3FS</a> file system now has erasure coding and a KVCache client. DeepSeek&rsquo;s own 100 PiB cache deployment reports hit rates of 95 to 97.6%.</p>
         <p>The Dec 23 cycle is cheaper inference for work nobody is waiting on. Fireworks&rsquo; <a href="#fireworks-flex-spot">Flex and Spot</a> cut prices by half each and make cached input free on one DeepSeek model, which matters because agents mostly resend what the model has already seen. Vercel&rsquo;s gateway now passes <a href="#vercel-ai-gateway-batch">batch jobs</a> to each provider at batch prices, but not with zero data retention switched on.</p>
         <p>Berkeley&rsquo;s <a href="#projection-healing">Projection Healing</a> deals with hardware that fails in place. It repairs a network&rsquo;s weights after radiation flips bits, and roughly doubles how long a small model lasts between memory clean-ups.</p>
-        <p>The Dec 22 cycle adds one privacy control. OpenRouter&rsquo;s <a href="#openrouter-tee">:tee suffix</a> sends a request only to hardware that keeps the provider from reading it, and fails if none is free. OpenRouter itself still sees the prompt. The kernel gains OpenAI claims for its new partner-only model are under <a href="model-releases.html#gpt-ada">GPT-Ada</a>.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 22 cycle adds one privacy control. OpenRouter&rsquo;s <a href="#openrouter-tee">:tee suffix</a> sends a request only to hardware that keeps the provider from reading it, and fails if none is free. OpenRouter itself still sees the prompt. The kernel gains OpenAI claims for its new partner-only model are under <a href="model-releases.html#gpt-ada">GPT-Ada</a>.</p>
           <p>The Dec 18 to 21 cycle has agents writing low-level code for a chip they had never seen. OpenAI&rsquo;s models wrote a <a href="#openai-etched-sohu-kernels">kernel for Etched&rsquo;s Sohu chip</a> from its documentation and reached 97% of the estimated peak in 28 hours. A community <a href="#deepseek-1214-exl3">2.9-bit build</a> fits DeepSeek&rsquo;s small model on two DGX Sparks. OpenAI also explained how <a href="#chatgpt-intelligent-ui">ChatGPT streams a custom interface</a> with each answer, after first cutting the server cost that doubled in early tests.</p>
           <p>The Dec 17 cycle is plumbing for models that hear and speak. <a href="#sglang-omni">SGLang-Omni</a> serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends, and Hugging Face&rsquo;s <a href="#tokenizers-1-0">tokenizers 1.0</a> runs up to 50 times faster while matching old token IDs 99.99% of the time. At the small end, Loyal fits a <a href="#loyal-27b-apple-watch">27B model into 6GB</a> with near-ternary weights and runs it on an Apple Watch, with no accuracy comparison against the full model.</p>
           <p>The Dec 16 cycle removes work that used to sit between a model and its user. <a href="#infergen">InferGen</a> compiles an ordinary PyTorch model for vLLM or SGLang without hand-written support, and averages the same speed as native vLLM. Hugging Face&rsquo;s <a href="#diffusers-js">Diffusers.js</a> runs image, video and music models in the browser at about PyTorch&rsquo;s speed on a Mac. OpenRouter&rsquo;s <a href="#openrouter-decisions-api-v1">Decisions API v1</a> judges a document and extracts its fields in one call.</p>
@@ -131,7 +132,7 @@
       <nav class="section-index">
         <h2>On this page</h2>
         <ul>
-          <li><a href="#long-context-serving">Long-context serving <span class="n">12</span></a></li>
+          <li><a href="#long-context-serving">Long-context serving <span class="n">13</span></a></li>
           <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">30</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">5</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
@@ -153,6 +154,14 @@
         <h3>Long-context serving</h3>
         <p class="lead">Every lever here buys long-context throughput by refusing to store or attend to everything: sparse attention, a flat cache, a compressed cache, a draft model. They compose across layers of the stack, but each speedup is quoted against a different baseline on different hardware &mdash; read the comparator before the multiple.</p>
 
+        <article class="story" id="epoch-context-cache-efficiency">
+          <span class="when">2026-12-10</span>
+          <h4><a href="https://epoch.ai/data-insights/context-cache-efficiency-open-models">Epoch: open models fit 2.3 times more context into each GB of memory per layer every year</a></h4>
+          <p>Epoch AI compared 79 large open-weight models released since July 2023. The memory each layer needs to remember one token fell from 2,048 bytes in Llama 2 70B to about <strong>81</strong> in DeepSeek V4, thanks to compressed and sparse attention and hybrid designs. That lets one chip hold more requests at once.</p>
+          <p>The measure is per layer at 8-bit precision, so a model with more layers still needs more memory in total. Progress is uneven: Mistral Medium 3.5, from April 2026, uses as much per layer as Llama 2 did.</p>
+          <div class="sources"><a href="https://epoch.ai/data-insights/context-cache-efficiency-open-models">Epoch AI</a> &middot; <span class="via">via AlphaSignal (Dec 27)</span></div>
+        </article>
+
         <article class="story" id="minimax-mflashkv">
           <span class="when">2026-12-09</span>
           <h4><a href="https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/">MiniMax&rsquo;s MFlashKV keeps MiniMax-M4&rsquo;s KV cache on NVMe SSDs at 99.3% of all-HBM throughput</a></h4>
@@ -168,17 +177,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2611.34776">arXiv</a> &middot; <a href="https://github.com/Tencent/AngelSpec">GitHub</a> &middot; <a href="https://www.marktechpost.com/2026/11/26/tencent-dfly2-speculative-decoding-sparse-models/">MarkTechPost</a> (write-up) &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
         </article>
 
-        <article class="story" id="nvidia-sparse-attention-codesign">
-                  <span class="when">2026-11-18</span>
-                  <h4><a href="https://developer.nvidia.com/blog/co-designing-sparse-attention-for-efficient-long-context-inference/">NVIDIA: the sparse-attention indexer and Top-k take 47% of a DeepSeek V3.2 prefill layer at 128K tokens</a></h4>
-                  <p>NVIDIA&rsquo;s post argues sparse attention moves cost rather than removing it: the indexer still scores every key, and at a 128K-token input the indexer and Top-k take <strong>47%</strong> of a DeepSeek V3.2 prefill layer. Its guidelines keep group size times speculative draft length within one Tensor Core tile of about 200 rows and run the indexer epilogue in FP16, and its Guess-Verify-Refine Top-k in TensorRT-LLM is <strong>2.1&ndash;2.4&times;</strong> faster than a standard radix select on DeepSeek V3.2 and V4 decode.</p>
-                  <p>All figures are NVIDIA&rsquo;s, measured on its own GPUs.</p>
-                  <div class="sources"><a href="https://developer.nvidia.com/blog/co-designing-sparse-attention-for-efficient-long-context-inference/">NVIDIA Developer</a> &middot; <span class="via">via TLDR AI (Nov 18)</span></div>
-                </article>
-
-
         <details>
-          <summary>Earlier in this section (9)</summary>
+          <summary>Earlier in this section (10)</summary>
+
+          <article class="story" id="nvidia-sparse-attention-codesign">
+                    <span class="when">2026-11-18</span>
+                    <h4><a href="https://developer.nvidia.com/blog/co-designing-sparse-attention-for-efficient-long-context-inference/">NVIDIA: the sparse-attention indexer and Top-k take 47% of a DeepSeek V3.2 prefill layer at 128K tokens</a></h4>
+                    <p>NVIDIA&rsquo;s post argues sparse attention moves cost rather than removing it: the indexer still scores every key, and at a 128K-token input the indexer and Top-k take <strong>47%</strong> of a DeepSeek V3.2 prefill layer. Its guidelines keep group size times speculative draft length within one Tensor Core tile of about 200 rows and run the indexer epilogue in FP16, and its Guess-Verify-Refine Top-k in TensorRT-LLM is <strong>2.1&ndash;2.4&times;</strong> faster than a standard radix select on DeepSeek V3.2 and V4 decode.</p>
+                    <p>All figures are NVIDIA&rsquo;s, measured on its own GPUs.</p>
+                    <div class="sources"><a href="https://developer.nvidia.com/blog/co-designing-sparse-attention-for-efficient-long-context-inference/">NVIDIA Developer</a> &middot; <span class="via">via TLDR AI (Nov 18)</span></div>
+                  </article>
 
           <article class="story" id="tokengate">
                     <span class="when">2026-10-25</span>
@@ -1840,6 +1848,7 @@
         <li><span class="date">2026-12-15</span><span class="label"><a href="#llm-asm">llm.asm boots Qwen4-35B-A3B on an RTX 3090 with no operating system or NVIDIA driver, at 145 to 150 tokens per second</a></span></li>
         <li><span class="date">2026-12-14</span><span class="label"><a href="#claude-enterprise-auto-router">Claude Enterprise&rsquo;s Auto picks Haiku, Sonnet or Opus from the first message, and Anthropic calls it roughly cost neutral</a></span></li>
         <li><span class="date">2026-12-11</span><span class="label"><a href="#infergen">InferGen compiles an unmodified PyTorch model to run on vLLM, SGLang or Transformers in under 30 seconds</a></span></li>
+        <li><span class="date">2026-12-10</span><span class="label"><a href="#epoch-context-cache-efficiency">Epoch: open models fit 2.3 times more context into each GB of memory per layer every year</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#tinker-serving">Tinker Serving puts a fine-tuned open model into production from the same place it was trained</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#openai-query-footprint">OpenAI measures a typical ChatGPT or Codex query at 0.33 watt-hours, with the average nearly nine times higher</a></span></li>
         <li><span class="date">2026-12-09</span><span class="label"><a href="#minimax-mflashkv">MiniMax&rsquo;s MFlashKV keeps MiniMax-M4&rsquo;s KV cache on NVMe SSDs at 99.3% of all-HBM throughput</a></span></li>
