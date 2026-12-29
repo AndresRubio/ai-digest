@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-28</div>
+      <div class="meta">Last updated: 2026-12-29</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 29 cycle moves more of the job to the agent, from hosting to accepting changes. Google&rsquo;s <a href="#antigravity-apps">Antigravity Apps</a> puts a generated web app online with a database and sign-in, free for up to 10 apps on paid personal plans. Steve Krouse&rsquo;s <a href="#krouse-fabric">Fabric</a> lets a stranger&rsquo;s agent propose a change to your app in plain words, and nothing runs until you have looked.</p>
+        <p><a href="#diffkind">Diffkind</a> checks pull requests against each API provider&rsquo;s own documentation. Anthropic closed its plugin repository to outsiders, so <a href="#claude-plugin-portal">the portal</a> is now the only way in.</p>
         <p>The Dec 25 to 28 cycle has one number to keep in mind. An <a href="#nber-writing-vs-shipping">NBER study</a> of more than 500,000 developers found that AI tools raised commits by 240% and releases by 30%. The authors blame the human steps in between.</p>
         <p>The rest is agents building and checking. <a href="#blood-language">Blood</a>, a pre-alpha language meant for agents to write, had working apps within five days. <a href="#t3os">t3os</a> gives each agent on a spare PC its own screen, which nearly halved the time in one test. Nolan Lawson had Claude <a href="#indexeddb-lean-spec">formalize a browser spec</a> and filed nine bugs, and he suspects the generated tests did more than the proofs.</p>
         <p>The Dec 24 cycle is about written instructions for agents. OpenAI published a <a href="#openai-code-review-agent">prebuilt code review agent</a> based on the prompts it uses on its own pull requests, which checks each change for a caller that could break. <a href="#acumen">Acumen</a> measured agent skills on one Python package: skills written in one pass did nothing, and skills revised against real failures raised task success from 54% to 93%.</p>
-        <p>The Dec 23 cycle is two small steps in running several agents at once. <a href="#devin-ios">Devin&rsquo;s iPhone app</a> lets you review and merge a pull request away from your desk, a day after Google&rsquo;s Antigravity did much the same. <a href="#claude-projects-messaging">Claude projects</a> can now message each other, with your permission the first time.</p>
-        <p>The Dec 22 cycle adds a third proof tool in ten days. <a href="#pdd-kit">PDD Kit</a>, from GitHub Next and Microsoft Research, has a coding agent write a spec, prove the code against it and keep the proof in CI, which leaves the human to check the spec. Google&rsquo;s <a href="#antigravity-mobile">Antigravity mobile app</a> puts approving an agent&rsquo;s commands on the phone.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 23 cycle is two small steps in running several agents at once. <a href="#devin-ios">Devin&rsquo;s iPhone app</a> lets you review and merge a pull request away from your desk, a day after Google&rsquo;s Antigravity did much the same. <a href="#claude-projects-messaging">Claude projects</a> can now message each other, with your permission the first time.</p>
+          <p>The Dec 22 cycle adds a third proof tool in ten days. <a href="#pdd-kit">PDD Kit</a>, from GitHub Next and Microsoft Research, has a coding agent write a spec, prove the code against it and keep the proof in CI, which leaves the human to check the spec. Google&rsquo;s <a href="#antigravity-mobile">Antigravity mobile app</a> puts approving an agent&rsquo;s commands on the phone.</p>
           <p>The evening of Dec 21 adds two answers to who checks agent-written code. Anthropic&rsquo;s <a href="#anthropic-rattle">Rattle</a> is a language in which the build proves a program meets its stated contract, down to the executable, though it is an unaudited preview with known holes. <a href="#snyk-software-factory">Snyk</a> uses ordinary independent checks: 56% of its merged pull requests are AI-signed, reverts fell, and human review became the bottleneck.</p>
           <p>The Dec 17 to 20 additions are about what agent-written code costs after it merges. <a href="#agent-pr-after-merge">Siddhant Khare&rsquo;s study</a> of 84,589 pull requests found 13.7% of agent ones reverted or fixed within 28 days against 7.0% of human ones, with most of the gap explained by size. Human review did not predict which went bad, and passing CI did, slightly. <a href="#vo-astra-overnight-cleanup">Claire Vo</a> let GPT-6.3 Astra delete nearly 250,000 lines overnight and still split the result into nine pull requests for review. <a href="#perplexity-for-engineering">Perplexity for Engineering</a> is a new coding agent that changes model provider mid-task.</p>
           <p>The Dec 16 cycle is about staying in touch with agents that work for longer. Factory&rsquo;s <a href="#factory-workstreams">Workstreams</a> keeps a team of them on one goal for months. GitHub&rsquo;s <a href="#github-pr-artifacts">pull request artifacts</a> give them a place to attach proof of what they checked. Claude Code can now <a href="#claude-code-mcp-events">react to outside events</a> such as a finished build, and <a href="#claude-code-voice">talk a change through aloud</a> before starting. Three of the four are previews or betas.</p>
@@ -151,13 +153,13 @@
           <li><a href="#skills-vs-mcps-vs-custom-tools">Skills vs MCPs vs custom tools <span class="n">10</span></a></li>
           <li><a href="#token-economics-and-prompt-caching">Token economics &amp; prompt caching <span class="n">16</span></a></li>
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
-          <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">54</span></a></li>
+          <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">55</span></a></li>
           <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">23</span></a></li>
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">20</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">24</span></a></li>
-          <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">24</span></a></li>
-          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">69</span></a></li>
+          <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">25</span></a></li>
+          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">70</span></a></li>
           <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">16</span></a></li>
         </ul>
       </nav>
@@ -515,6 +517,14 @@
         <h3>Agent-native tooling</h3>
         <p class="lead">Developer tools shipped with agents as the primary reader, not only humans: a skill file instead of a README, a structured handle instead of a screenshot, a deterministic artifact instead of a reconstruction. Judge entries on whether the agent operates the real target, and on what limit the author publishes alongside the demo.</p>
 
+        <article class="story" id="krouse-fabric">
+          <span class="when">2026-12-26</span>
+          <h4><a href="https://stevekrouse.com/fabric">Steve Krouse&rsquo;s Fabric lets a stranger&rsquo;s agent copy your web app and send changes back as a written request</a></h4>
+          <p>Fabric is a prototype from the founder of Val Town for apps that people and agents keep editing while they use them. Any app exposes an address for copying it to your own hosting and another for proposing a change in plain words, which the owner&rsquo;s agent can read and merge. The protocol is 79 lines of English and the core about 660 lines of JavaScript.</p>
+          <p>Nothing a stranger sends runs before the owner has looked at it. Krouse&rsquo;s own apps now run on it and one other developer has adopted it. Plugins are copied into each app, which Krouse says may need rethinking.</p>
+          <div class="sources"><a href="https://stevekrouse.com/fabric">Steve Krouse</a> &middot; <span class="via">via TLDR (Dec 28)</span></div>
+        </article>
+
         <article class="story" id="blood-language">
           <span class="when">2026-12-22</span>
           <h4><a href="https://github.com/anomalyco/blood">Blood is a programming language made for agents to write, and people shipped working apps in it within five days</a></h4>
@@ -531,15 +541,15 @@
           <div class="sources"><a href="https://devin.ai/blog/red-teaming">Cognition</a> &middot; <span class="via">via The Code (Dec 8)</span></div>
         </article>
 
-        <article class="story" id="anthropic-terraform-provider">
-          <span class="when">2026-12-03</span>
-          <h4><a href="https://alphasignal.ai/news/anthropic-drops-a-terraform-provider-to-manage-claude-agents-like-infrastructure">Anthropic&rsquo;s Terraform provider manages Claude agents, workspaces and keys as code, in public beta</a></h4>
-          <p>The official <strong>Terraform provider</strong> declares Claude Managed Agents, environments, vaults, skills and memory stores, plus workspaces and service accounts, so changes go through pull requests and <code>terraform plan</code>. It also covers Managed Agents on Amazon Bedrock. It needs Terraform 1.11 or later, and the schema may change during the beta.</p>
-          <div class="sources"><a href="https://alphasignal.ai/news/anthropic-drops-a-terraform-provider-to-manage-claude-agents-like-infrastructure">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 4)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (51)</summary>
+          <summary>Earlier in this section (52)</summary>
+
+          <article class="story" id="anthropic-terraform-provider">
+            <span class="when">2026-12-03</span>
+            <h4><a href="https://alphasignal.ai/news/anthropic-drops-a-terraform-provider-to-manage-claude-agents-like-infrastructure">Anthropic&rsquo;s Terraform provider manages Claude agents, workspaces and keys as code, in public beta</a></h4>
+            <p>The official <strong>Terraform provider</strong> declares Claude Managed Agents, environments, vaults, skills and memory stores, plus workspaces and service accounts, so changes go through pull requests and <code>terraform plan</code>. It also covers Managed Agents on Amazon Bedrock. It needs Terraform 1.11 or later, and the schema may change during the beta.</p>
+            <div class="sources"><a href="https://alphasignal.ai/news/anthropic-drops-a-terraform-provider-to-manage-claude-agents-like-infrastructure">AlphaSignal</a> &middot; <span class="via">via AlphaSignal (Dec 4)</span></div>
+          </article>
 
           <article class="story" id="devin-gpu">
             <span class="when">2026-12-02</span>
@@ -1042,7 +1052,8 @@
             <span class="when">2026-09-27</span>
             <h4><a href="https://claude.com/blog/build-plugins-for-claude">Anthropic opens a submission portal for Claude plugins, with safety scans and usage analytics</a></h4>
             <p>Anthropic opened a developer portal for submitting plugins to its Claude directory, covering validation, safety scans, review feedback, publishing and post-launch usage analytics. It turns the directory into a reviewed channel with a defined intake, which answers half of this section&rsquo;s question &mdash; who checks what gets added &mdash; and says nothing about central removal.</p>
-            <div class="sources"><a href="https://claude.com/blog/build-plugins-for-claude">Anthropic</a> &middot; <span class="via">via Unwind AI (Sep 27)</span></div>
+            <p><em>Updated Dec 29:</em> Anthropic&rsquo;s GitHub repository for Claude Code plugins now keeps only its own. Outside plugins must go through the portal, pull requests are no longer monitored, and the repository&rsquo;s marketplace file is being cut back over time. The README says Anthropic cannot verify that a listed plugin works as intended or will not change.</p>
+            <div class="sources"><a href="https://claude.com/blog/build-plugins-for-claude">Anthropic</a> &middot; <a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a> &middot; <span class="via">via Unwind AI (Sep 27), AlphaSignal (Dec 28)</span></div>
           </article>
 
           <article class="story" id="claude-plugin-eval">
@@ -1530,6 +1541,14 @@
         <h3>The agentic harness: build vs buy</h3>
         <p class="lead">The harness is a discrete, standardizable component, commoditizing into a few batteries-included frameworks. The durable test for harness code is whether it helps inspect, verify, recover or merge the model&rsquo;s work. Buying one increasingly means buying the surrounding development platform; the <a href="agents.html">Agents</a> page carries this argument from the framework side.</p>
 
+        <article class="story" id="antigravity-apps">
+          <span class="when">2026-12-24</span>
+          <h4><a href="https://antigravity.google/docs/apps">Antigravity Apps takes a web app from a chat prompt to a live address, with up to 10 hosted free</a></h4>
+          <p>Google&rsquo;s coding agent now sets up the hosting as well as the code: Cloud Run, a Firestore database and Google sign-in, ending in a public <code>.cloud.run</code> link. Before this it stopped at a local preview, by AlphaSignal&rsquo;s account.</p>
+          <p>Free hosting needs a personal Google AI Pro or Ultra account; work and school accounts are excluded, and others can deploy to a billed Google Cloud project. It runs only in Antigravity&rsquo;s cloud agents, so a local project has to be uploaded or pushed to GitHub first.</p>
+          <div class="sources"><a href="https://antigravity.google/docs/apps">Google Antigravity docs</a> &middot; <a href="https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps/">Google&rsquo;s example</a> &middot; <span class="via">via AlphaSignal (Dec 28), The Code (Dec 28)</span></div>
+        </article>
+
         <article class="story" id="sakana-code">
           <span class="when">2026-12-15</span>
           <h4><a href="https://sakana.ai/sakana-code-release/">Sakana Code is an open coding agent under Apache 2.0 that averages 75.4% across five benchmarks with Sakana&rsquo;s own model</a></h4>
@@ -1546,16 +1565,16 @@
           <div class="sources"><a href="https://github.com/MiniMax-AI/minimax-code">GitHub</a> &middot; <a href="https://arxiv.org/abs/2612.13801">arXiv</a> &middot; <span class="via">via TLDR AI (Dec 10)</span></div>
         </article>
 
-        <article class="story" id="cursor-becomes-grok-build">
-          <span class="when">2026-11-30</span>
-          <h4><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Cursor becomes Grok Build after a ground-up rewrite SpaceX says runs 3 to 10&times; faster</a></h4>
-          <p>SpaceX renamed <strong>Cursor</strong>, which it acquired in August, to <strong>Grok Build</strong>, and says the app was rewritten from scratch to run 3 to 10&times; faster with less memory. SpaceX&rsquo;s own terminal tool keeps its interface but now runs Cursor&rsquo;s software to coordinate coding agents, and supports models from Anthropic, Google and some open-weight families.</p>
-          <p>Users must tag @Build instead of @Cursor in Slack and GitHub from December 7. OpenAI, which had planned to cut Cursor&rsquo;s access on November 12, ran on a temporary extension until a new agreement with SpaceX on December 2 kept the whole GPT-6 family in Grok Build, Astra and Sol 6.2 included, with stronger protections on how model outputs can be used.</p>
-          <div class="sources"><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Engadget</a> &middot; <a href="https://x.com/build/status/2127470300136964424">Grok Build on X</a> &middot; <a href="https://x.com/OpenAI/status/2128275305320399293">OpenAI on X</a> &middot; <a href="https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 1), Forward Future (Dec 1), TLDR (Dec 3), The Code (Dec 3)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (21)</summary>
+          <summary>Earlier in this section (22)</summary>
+
+          <article class="story" id="cursor-becomes-grok-build">
+            <span class="when">2026-11-30</span>
+            <h4><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Cursor becomes Grok Build after a ground-up rewrite SpaceX says runs 3 to 10&times; faster</a></h4>
+            <p>SpaceX renamed <strong>Cursor</strong>, which it acquired in August, to <strong>Grok Build</strong>, and says the app was rewritten from scratch to run 3 to 10&times; faster with less memory. SpaceX&rsquo;s own terminal tool keeps its interface but now runs Cursor&rsquo;s software to coordinate coding agents, and supports models from Anthropic, Google and some open-weight families.</p>
+            <p>Users must tag @Build instead of @Cursor in Slack and GitHub from December 7. OpenAI, which had planned to cut Cursor&rsquo;s access on November 12, ran on a temporary extension until a new agreement with SpaceX on December 2 kept the whole GPT-6 family in Grok Build, Astra and Sol 6.2 included, with stronger protections on how model outputs can be used.</p>
+            <div class="sources"><a href="https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified/">Engadget</a> &middot; <a href="https://x.com/build/status/2127470300136964424">Grok Build on X</a> &middot; <a href="https://x.com/OpenAI/status/2128275305320399293">OpenAI on X</a> &middot; <a href="https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/">TechCrunch</a> &middot; <span class="via">via TLDR AI (Dec 1), Forward Future (Dec 1), TLDR (Dec 3), The Code (Dec 3)</span></div>
+          </article>
 
           <article class="story" id="cursor-live-apps">
             <span class="when">2026-11-06</span>
@@ -1729,6 +1748,14 @@
         <h3>Working when the agent writes the code</h3>
         <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. Most large productivity and quality numbers are organisations reporting on themselves; two outside studies, of 200 repositories and 500,000 developers, now sit beside them.</p>
 
+        <article class="story" id="diffkind">
+          <span class="when">2026-12-28</span>
+          <h4><a href="https://diffkind.com/">Diffkind reviews pull requests against the API provider&rsquo;s own docs, and caught six of ten old bugs in its maker&rsquo;s test</a></h4>
+          <p>Diffkind checks calls to services such as Stripe, Twilio and OpenAI for missing pages, unsafe retries, unverified webhooks and retired endpoints, then suggests a fix. One example: Stripe returns 10 customers unless asked for more, so a sync quietly skips the rest.</p>
+          <p>The makers fed it the old code from ten bugs that public projects had already fixed. It caught six, and they added rules for the other four afterwards, so the test says little about new bugs. Pull-request reviews are free during early access.</p>
+          <div class="sources"><a href="https://diffkind.com/">Diffkind</a> &middot; <span class="via">via The Code (Dec 28)</span></div>
+        </article>
+
         <article class="story" id="nber-writing-vs-shipping">
           <span class="when">2026-12-27</span>
           <h4><a href="https://www.nber.org/papers/w35275">NBER study: AI coding tools raise commits by 240% and actual releases by 30%</a></h4>
@@ -1745,16 +1772,16 @@
           <div class="sources"><a href="https://nolanlawson.com/2026/12/24/can-we-prove-a-browser-spec/">Nolan Lawson</a> &middot; <span class="via">via TLDR (Dec 25)</span></div>
         </article>
 
-        <article class="story" id="openai-code-review-agent">
-          <span class="when">2026-12-24</span>
-          <h4><a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review">OpenAI ships a prebuilt code review agent in its Agents API beta, built from the prompts it uses on its own pull requests</a></h4>
-          <p>The agent comes with a model, review instructions and read-only GitHub tools, drawn from OpenAI&rsquo;s internal review setup and offered as a template. It compares the head commit with the merge base and traces the same input through both versions to see what could break. For each possible regression it looks for a caller that could trigger it and a test or guard that rules it out, then ranks findings by impact and cites the code.</p>
-          <p>It runs without a sandbox and needs a fine-grained GitHub token with read access to contents and pull requests. The documentation gives no figure for how often its findings are right.</p>
-          <div class="sources"><a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review">OpenAI API docs</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (66)</summary>
+          <summary>Earlier in this section (67)</summary>
+
+          <article class="story" id="openai-code-review-agent">
+            <span class="when">2026-12-24</span>
+            <h4><a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review">OpenAI ships a prebuilt code review agent in its Agents API beta, built from the prompts it uses on its own pull requests</a></h4>
+            <p>The agent comes with a model, review instructions and read-only GitHub tools, drawn from OpenAI&rsquo;s internal review setup and offered as a template. It compares the head commit with the merge base and traces the same input through both versions to see what could break. For each possible regression it looks for a caller that could trigger it and a test or guard that rules it out, then ranks findings by impact and cites the code.</p>
+            <p>It runs without a sandbox and needs a fine-grained GitHub token with read access to contents and pull requests. The documentation gives no figure for how often its findings are right.</p>
+            <div class="sources"><a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review">OpenAI API docs</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
+          </article>
 
           <article class="story" id="pdd-kit">
             <span class="when">2026-12-22</span>
@@ -2413,8 +2440,11 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-28</span><span class="label"><a href="#diffkind">Diffkind reviews pull requests against the API provider&rsquo;s own docs, and caught six of ten old bugs in its maker&rsquo;s test</a></span></li>
         <li><span class="date">2026-12-27</span><span class="label"><a href="#nber-writing-vs-shipping">NBER study: AI coding tools raise commits by 240% and actual releases by 30%</a></span></li>
+        <li><span class="date">2026-12-26</span><span class="label"><a href="#krouse-fabric">Steve Krouse&rsquo;s Fabric lets a stranger&rsquo;s agent copy your web app and send changes back as a written request</a></span></li>
         <li><span class="date">2026-12-25</span><span class="label"><a href="#t3os">t3os turns a spare PC into an always-on box for coding agents, each with its own screen</a></span></li>
+        <li><span class="date">2026-12-24</span><span class="label"><a href="#antigravity-apps">Antigravity Apps takes a web app from a chat prompt to a live address, with up to 10 hosted free</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#indexeddb-lean-spec">Nolan Lawson has Claude formalize the IndexedDB spec in Lean and files nine browser bugs</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#openai-code-review-agent">OpenAI ships a prebuilt code review agent in its Agents API beta, built from the prompts it uses on its own pull requests</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#blood-language">Blood is a programming language made for agents to write, and people shipped working apps in it within five days</a></span></li>

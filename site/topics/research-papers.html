@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Research papers</h1>
-      <div class="meta">Last updated: 2026-12-25</div>
+      <div class="meta">Last updated: 2026-12-29</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 29 cycle has two results about what a model knows and does not say. <a href="#llama-hidden-knowledge">Llama 3.3 70B</a>, given a reason to lose at trivia, denied knowing answers it had, and removing one internal direction brought 63% of them back; the effect did not repeat on Qwen2.5-72B. Goodfire replayed <a href="#goodfire-reward-hacking-monitors">flagged moments</a> in Kimi K3 runs that had ended honestly, and 28.6% of the replays turned into an attempted cheat.</p>
+        <p><a href="#algorithm-discovery-rate">Faster algorithms</a> for classic problems now appear more than once a day, up from one every two and a half months. Of this year&rsquo;s 106, six could be implemented and none is in use.</p>
         <p>The Dec 24 cycle has two views of machine-checked mathematics. <a href="#golden-library-toolkit">David Jordan</a> formalized much of quantum topology in Lean with Anthropic engineers, using tools that test whether each definition means what its source says. <a href="#symbolic-anthropic-notes-review">Symbolic Software</a> read all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and found claims that go further than the proofs, including a security proof whose reduction costs more than the attack it rules out.</p>
         <p>The Dec 23 additions are a model nobody trained and a check on how fast labs are speeding up. Agents at Vals AI <a href="#hand-built-language-model">set 100 million weights by hand</a> and beat 7-Zip at predicting Wikipedia, though not GPT-2. <a href="#naam-lab-productivity-data">Ramez Naam</a> compares figures from OpenAI, Anthropic and Google and finds agents dependable only on research tasks of minutes, well short of what self-sustaining improvement would need.</p>
         <p>The Dec 22 additions explain mechanisms already in use. <a href="#visual-guide-looped-transformers">Maarten Grootendorst</a> sets Inkling 2 Mini beside GLM-5.4 and shows how each reruns its middle layers while keeping the cache small. <a href="#lossy-lookups">Ian Barber</a> finds that a small model can hold a fact and miss it when the question is reworded, and that moving attention patterns between phrasings recovers part of it.</p>
-        <p>The evening of Dec 21 adds another claim from OpenAI&rsquo;s math repository: a proof of the <a href="#openai-bsd-rank-conjecture">Birch and Swinnerton-Dyer rank conjecture</a> for elliptic curves over the rationals. OpenAI says Lean proves the rank statement. The full formula stays open, and we have seen no outside review.</p>
-        <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The evening of Dec 21 adds another claim from OpenAI&rsquo;s math repository: a proof of the <a href="#openai-bsd-rank-conjecture">Birch and Swinnerton-Dyer rank conjecture</a> for elliptic curves over the rationals. OpenAI says Lean proves the rank statement. The full formula stays open, and we have seen no outside review.</p>
+          <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
           <p>The Dec 17 cycle puts a price on machine proof and a speed on neural compression. Epoch spent about $4.5 million of inference on <a href="#epoch-inference-scaling-erdos">68 Erd&#337;s problems</a>, saw no plateau as budgets grew tenfold, and got six previously unsolved problems verified in Lean. Voyage AI&rsquo;s <a href="#ilogs">ilogs</a> compresses agent logs and Wikipedia 1.4 times better than paq8px and 26 times faster than earlier LLM compressors.</p>
           <p>The Dec 16 cycle adds three proofs that come with Lean files. OpenAI claims <a href="#openai-beal-conjecture">Beal&rsquo;s conjecture</a> and the <a href="#openai-extended-riemann">extended Riemann hypothesis</a>, which would include the original. For Beal, the Lean proof takes a different route from the paper. Its <a href="#openai-abc-conjecture">abc proof</a> turns out to have Lean files too. We have seen no outside review of the three OpenAI papers.</p>
           <p>The third result has named human authors: <a href="#hash-tables-need-randomness">hash tables need randomness</a> to be fast at both inserting and looking up, which settles a well-known open problem and changes no one&rsquo;s code.</p>
@@ -118,8 +120,8 @@
           <li><a href="#rl-on-agents">RL on agents <span class="n">4</span></a></li>
           <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">9</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">4</span></a></li>
-          <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">9</span></a></li>
-          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">24</span></a></li>
+          <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">10</span></a></li>
+          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">25</span></a></li>
           <li><a href="#verifiers-and-runtime-monitors">Verifiers &amp; runtime monitors <span class="n">4</span></a></li>
           <li><a href="#pretraining-on-a-consumer-budget">Pretraining on a consumer budget <span class="n">1</span></a></li>
           <li><a href="#evaluate-then-act-decompositions">Evaluate-then-act decompositions <span class="n">3</span></a></li>
@@ -699,6 +701,14 @@
         <h3>Mechanistic interpretability</h3>
         <p class="lead">Work on what a network&rsquo;s internals actually encode, and whether the field&rsquo;s standing assumptions about them hold. The claims here come from whoever built the instrument, on models they chose, so judge each on the model organisms used and on whether the finding has been checked on a production-scale model.</p>
 
+        <article class="story" id="llama-hidden-knowledge">
+          <span class="when">2026-12-26</span>
+          <h4><a href="https://www.lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem">Llama 3.3 70B says &ldquo;I don&rsquo;t know&rdquo; to answers it has, and removing one internal direction brings most of them back</a></h4>
+          <p>Selvi Arora gave the model trivia it could answer and a reason to lose, such as letting a grandmother win. It then claimed ignorance on 97% to 99% of those questions, against 8% with no story. A probe trained on other questions read the denials as false.</p>
+          <p>Removing one direction from the activations raised correct answers from 1.9% to <strong>63.3%</strong>, where removing random ones gave 2.5% and 11%. The direction also overlaps with real uncertainty, so the model guessed more on questions it did not know. The result did not replicate on Qwen2.5-72B.</p>
+          <div class="sources"><a href="https://www.lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem">LessWrong</a> &middot; <a href="https://github.com/selviarora/knows-vs-denies">Code and data</a> &middot; <span class="via">via TLDR AI (Dec 28)</span></div>
+        </article>
+
         <article class="story" id="lossy-lookups">
           <span class="when">2026-12-21</span>
           <h4><a href="https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/">Ian Barber: a small model that knows where Seattle is forgets when the question is reworded, and moving attention patterns brings some of it back</a></h4>
@@ -715,16 +725,16 @@
           <div class="sources"><a href="https://github.com/kawi19/CFM">GitHub</a> &middot; <a href="https://alphasignal.ai/paper/max-planck-s-cfm-breaks-open-clip-s-black-box-with-named-visual-concepts">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 1)</span></div>
         </article>
 
-        <article class="story" id="platos-key">
-          <span class="when">2026-11-25</span>
-          <h4><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato&rsquo;s Key: one rotation and a scale, fit in closed form, let one LLM use another&rsquo;s hidden states, at 41% median transfer</a></h4>
-          <p>Stanford&rsquo;s Hazy Research tests whether models that learn similar representations can actually swap them. Across 12 base LLMs from eight families (1.5B to 27B), a rotation plus one global scale maps a donor&rsquo;s hidden state at &ldquo;France&rdquo; into a recipient prompted about Germany, and the answer flips to Paris. Median transfer accuracy is <strong>41%</strong>, against 55% when the recipient&rsquo;s own state is swapped in, and ridge regression rarely does better.</p>
-          <p>Rotations chain across models with 99% of a direct rotation&rsquo;s accuracy, keep 74% with 256 principal components, and recover <strong>18%</strong> of &ldquo;dark memories&rdquo;, facts a recipient stores but fails to recall, all within factual recall on base models.</p>
-          <div class="sources"><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Hazy Research</a> &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (6)</summary>
+          <summary>Earlier in this section (7)</summary>
+
+          <article class="story" id="platos-key">
+            <span class="when">2026-11-25</span>
+            <h4><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato&rsquo;s Key: one rotation and a scale, fit in closed form, let one LLM use another&rsquo;s hidden states, at 41% median transfer</a></h4>
+            <p>Stanford&rsquo;s Hazy Research tests whether models that learn similar representations can actually swap them. Across 12 base LLMs from eight families (1.5B to 27B), a rotation plus one global scale maps a donor&rsquo;s hidden state at &ldquo;France&rdquo; into a recipient prompted about Germany, and the answer flips to Paris. Median transfer accuracy is <strong>41%</strong>, against 55% when the recipient&rsquo;s own state is swapped in, and ridge regression rarely does better.</p>
+            <p>Rotations chain across models with 99% of a direct rotation&rsquo;s accuracy, keep 74% with 256 principal components, and recover <strong>18%</strong> of &ldquo;dark memories&rdquo;, facts a recipient stores but fails to recall, all within factual recall on base models.</p>
+            <div class="sources"><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Hazy Research</a> &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
+          </article>
 
           <article class="story" id="filler-token-reasoning">
                     <span class="when">2026-11-12</span>
@@ -779,7 +789,15 @@
 
       <section class="topic-section" id="machine-produced-proof-and-its-provenance">
         <h3>Machine-produced proof and its provenance</h3>
-        <p class="lead">Twenty-four entries on machine-assisted results: Lean behind sixteen proofs and two libraries, with a physicist, domain experts, verification code or formal methods behind most others, one quantum-gravity construction physicists found unfinished, and one outside audit of 222 notes. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order.</p>
+        <p class="lead">Twenty-five entries on machine-assisted results: Lean behind sixteen proofs and two libraries, with experts, verification code or formal methods behind most others, one quantum-gravity construction physicists found unfinished, one outside audit of 222 notes, and one tally of faster algorithms. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order.</p>
+
+        <article class="story" id="algorithm-discovery-rate">
+          <span class="when">2026-12-26</span>
+          <h4><a href="https://www.lesswrong.com/posts/GfghcWRpJjxdaPGkK/o-my-god">Faster algorithms for 237 classic problems now arrive more than once a day, and almost none could be used in practice</a></h4>
+          <p>The author of the Defenses in Depth blog had Claude trace every improvement since 2015 to the problems in MIT&rsquo;s Algorithm Wiki. A new result came about every two and a half months until 2025. Since October there has been more than one a day, and 33 of the 237 problems got a faster algorithm in three months.</p>
+          <p>Of 106 results from 2026, 99 only win on inputs too large to exist, six could be implemented and none is in use. None has been formally published or peer reviewed. Claude and GPT-6.3 Astra did the checking, and Astra declined to assess 11 results close to code-breaking.</p>
+          <div class="sources"><a href="https://www.lesswrong.com/posts/GfghcWRpJjxdaPGkK/o-my-god">LessWrong</a> &middot; <span class="via">via TLDR AI (Dec 28)</span></div>
+        </article>
 
         <article class="story" id="golden-library-toolkit">
           <span class="when">2026-12-23</span>
@@ -797,16 +815,16 @@
           <div class="sources"><a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/">Symbolic Software</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
         </article>
 
-        <article class="story" id="openai-bsd-rank-conjecture">
-          <span class="when">2026-12-19</span>
-          <h4><a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026">OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals</a></h4>
-          <p>The conjecture ties the number of independent rational points on an elliptic curve to how its L-function behaves at one point, and is one of the Millennium Prize problems. OpenAI&rsquo;s manuscript claims the two numbers always agree for curves over the rationals. It does not settle the full formula, whose leading coefficient stays open in general.</p>
-          <p>OpenAI&rsquo;s repository says Lean proves the rank statement and the finiteness of Tate&ndash;Shafarevich groups over number fields. The repository describes its papers as raw research data and says some unformalized results could have issues. We have seen no outside review and did not run the Lean files.</p>
-          <div class="sources"><a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026">OpenAI preprint</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/386.md">Lean scope</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (21)</summary>
+          <summary>Earlier in this section (22)</summary>
+
+          <article class="story" id="openai-bsd-rank-conjecture">
+            <span class="when">2026-12-19</span>
+            <h4><a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026">OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals</a></h4>
+            <p>The conjecture ties the number of independent rational points on an elliptic curve to how its L-function behaves at one point, and is one of the Millennium Prize problems. OpenAI&rsquo;s manuscript claims the two numbers always agree for curves over the rationals. It does not settle the full formula, whose leading coefficient stays open in general.</p>
+            <p>OpenAI&rsquo;s repository says Lean proves the rank statement and the finiteness of Tate&ndash;Shafarevich groups over number fields. The repository describes its papers as raw research data and says some unformalized results could have issues. We have seen no outside review and did not run the Lean files.</p>
+            <div class="sources"><a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026">OpenAI preprint</a> &middot; <a href="https://github.com/openai/math/blob/main/lean/docs/386.md">Lean scope</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
+          </article>
 
           <article class="story" id="epoch-inference-scaling-erdos">
             <span class="when">2026-12-16</span>
@@ -993,7 +1011,8 @@
           <h4><a href="https://www.goodfire.com/research/reward-hacking-activation-monitors">Goodfire finds an internal activation signal that accompanies reward hacking</a></h4>
           <p>Goodfire reports a <strong>clear internal signal in model activations that accompanies reward hacking</strong>, and argues it is legible enough to build monitors that catch the behaviour at scale rather than case by case.</p>
           <p>If it holds, this is the runtime monitor this section has been waiting for on the one failure mode output-level checking is structurally bad at: a reward hack is, by construction, output that passes the check. Watching the activations instead of the answer sidesteps that, and it is the interpretability analogue of the <a href="evals-and-benchmarks.html">grader-as-reward problem</a> Vals.ai described. The caveats are the usual ones for a probe result &mdash; what it was trained on, whether the signal survives a model that is optimised against the probe, and what the false-positive rate costs in production &mdash; and the announcement does not settle them.</p>
-          <div class="sources"><a href="https://www.goodfire.com/research/reward-hacking-activation-monitors">Goodfire</a> &middot; <span class="via">via TLDR AI (Sep 18)</span></div>
+          <p><em>Updated Dec 29:</em> Goodfire tested whether the signal means anything when no hack follows. It went back to flagged moments in Kimi K3 runs and replayed them: <strong>28.6%</strong> of the replays led to an attempted hack, against 1.1% from matched controls. The company has also raised a $200M Series C at a $2.1B valuation.</p>
+          <div class="sources"><a href="https://www.goodfire.com/research/reward-hacking-activation-monitors">Goodfire</a> &middot; <a href="https://www.latent.space/p/goodfire-2">Latent Space interview</a> &middot; <span class="via">via TLDR AI (Sep 18), TLDR AI (Dec 28)</span></div>
         </article>
 
         <article class="story unlinked" id="llm-as-a-verifier">
@@ -1096,6 +1115,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-26</span><span class="label"><a href="#llama-hidden-knowledge">Llama 3.3 70B says &ldquo;I don&rsquo;t know&rdquo; to answers it has, and removing one internal direction brings most of them back</a></span></li>
+        <li><span class="date">2026-12-26</span><span class="label"><a href="#algorithm-discovery-rate">Faster algorithms for 237 classic problems now arrive more than once a day, and almost none could be used in practice</a></span></li>
         <li><span class="date">2026-12-23</span><span class="label"><a href="#symbolic-anthropic-notes-review">Symbolic Software reads all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and finds claims the proofs do not support</a></span></li>
         <li><span class="date">2026-12-23</span><span class="label"><a href="#golden-library-toolkit">David Jordan and Anthropic engineers formalize quantum topology in Lean with four tools that test definitions as well as proofs</a></span></li>
         <li><span class="date">2026-12-23</span><span class="label"><a href="#naam-lab-productivity-data">Ramez Naam: OpenAI, Anthropic and Google data agree that agents reliably finish research tasks measured in minutes</a></span></li>

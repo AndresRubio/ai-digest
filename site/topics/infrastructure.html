@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-28</div>
+      <div class="meta">Last updated: 2026-12-29</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 29 addition is a router that respects the cache. Vercel&rsquo;s <a href="#vercel-auto-routing">Auto Routing</a> rates each request&rsquo;s difficulty and picks a model, but keeps a conversation where it is while the cached context is still cheap to reuse. Vercel publishes no savings figure.</p>
         <p>The Dec 25 to 28 addition is a trend line. Epoch finds that open models fit <a href="#epoch-context-cache-efficiency">2.3 times more context</a> into each GB of memory per layer every year, from 2,048 bytes a token in Llama 2 to about 81 in DeepSeek V4. Epoch says this cuts serving costs significantly, since context memory limits how many requests a chip can hold.</p>
         <p>The Dec 24 cycle measures the new hardware. Epoch estimates Nvidia sold about <a href="#epoch-rubin-buildout">200,000 Rubin GPUs</a> in the chip&rsquo;s first quarter. Each equals 8.8 H100s in 8-bit compute, but the lead over Blackwell shrinks to about 20% per dollar once memory is counted, and early benchmarks fall short of the specifications.</p>
         <p>DeepSeek&rsquo;s <a href="#deepseek-3fs">3FS</a> file system now has erasure coding and a KVCache client. DeepSeek&rsquo;s own 100 PiB cache deployment reports hit rates of 95 to 97.6%.</p>
         <p>The Dec 23 cycle is cheaper inference for work nobody is waiting on. Fireworks&rsquo; <a href="#fireworks-flex-spot">Flex and Spot</a> cut prices by half each and make cached input free on one DeepSeek model, which matters because agents mostly resend what the model has already seen. Vercel&rsquo;s gateway now passes <a href="#vercel-ai-gateway-batch">batch jobs</a> to each provider at batch prices, but not with zero data retention switched on.</p>
-        <p>Berkeley&rsquo;s <a href="#projection-healing">Projection Healing</a> deals with hardware that fails in place. It repairs a network&rsquo;s weights after radiation flips bits, and roughly doubles how long a small model lasts between memory clean-ups.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>Berkeley&rsquo;s <a href="#projection-healing">Projection Healing</a> deals with hardware that fails in place. It repairs a network&rsquo;s weights after radiation flips bits, and roughly doubles how long a small model lasts between memory clean-ups.</p>
           <p>The Dec 22 cycle adds one privacy control. OpenRouter&rsquo;s <a href="#openrouter-tee">:tee suffix</a> sends a request only to hardware that keeps the provider from reading it, and fails if none is free. OpenRouter itself still sees the prompt. The kernel gains OpenAI claims for its new partner-only model are under <a href="model-releases.html#gpt-ada">GPT-Ada</a>.</p>
           <p>The Dec 18 to 21 cycle has agents writing low-level code for a chip they had never seen. OpenAI&rsquo;s models wrote a <a href="#openai-etched-sohu-kernels">kernel for Etched&rsquo;s Sohu chip</a> from its documentation and reached 97% of the estimated peak in 28 hours. A community <a href="#deepseek-1214-exl3">2.9-bit build</a> fits DeepSeek&rsquo;s small model on two DGX Sparks. OpenAI also explained how <a href="#chatgpt-intelligent-ui">ChatGPT streams a custom interface</a> with each answer, after first cutting the server cost that doubled in early tests.</p>
           <p>The Dec 17 cycle is plumbing for models that hear and speak. <a href="#sglang-omni">SGLang-Omni</a> serves speech, audio, image and video models behind OpenAI-compatible APIs on six hardware backends, and Hugging Face&rsquo;s <a href="#tokenizers-1-0">tokenizers 1.0</a> runs up to 50 times faster while matching old token IDs 99.99% of the time. At the small end, Loyal fits a <a href="#loyal-27b-apple-watch">27B model into 6GB</a> with near-ternary weights and runs it on an Apple Watch, with no accuracy comparison against the full model.</p>
@@ -143,7 +144,7 @@
           <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">17</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
-          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">34</span></a></li>
+          <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">35</span></a></li>
           <li><a href="#moe-training-infrastructure">MoE training infrastructure <span class="n">8</span></a></li>
           <li><a href="#tokenization-throughput">Tokenization throughput <span class="n">2</span></a></li>
           <li><a href="#gpu-programming-references">GPU programming references <span class="n">1</span></a></li>
@@ -1457,6 +1458,14 @@
         <h3>Enterprise deployment patterns</h3>
         <p class="lead">An AI bill is engineered down rather than negotiated down. Routing, a gateway that can refuse, an hour-long cache and a cheaper tier appear here, beside agents that generate their own retries and quintuple an invoice. Under them sit the deployment choices (self-host, call, or call a host that cannot read the request) and what each hop costs in latency.</p>
 
+        <article class="story" id="vercel-auto-routing">
+          <span class="when">2026-12-26</span>
+          <h4><a href="https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway">Vercel&rsquo;s Auto Routing picks a model by difficulty, but stays put while the prompt cache is warm</a></h4>
+          <p>Setting the model to <code>vercel/auto</code> has a small decision model rate each request in one of four tiers and send it to the strongest suitable model, with price second. While a conversation&rsquo;s cache is warm it keeps the same model, and moves up only if the gain outweighs re-reading the context. Every choice is logged, and users can ask for a stronger model in plain words.</p>
+          <p>It is in public beta with no surcharge beyond the decision call, and does not work with your own provider keys. Vercel gives no savings or quality figure, and Perplexity&rsquo;s <a href="agents.html#collaboration-beats-routing">test of two other routers</a> found them dearer than the strong model alone.</p>
+          <div class="sources"><a href="https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway">Vercel</a> &middot; <span class="via">via TLDR AI (Dec 28)</span></div>
+        </article>
+
         <article class="story" id="vercel-ai-gateway-batch">
           <span class="when">2026-12-22</span>
           <h4><a href="https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway">Vercel&rsquo;s AI Gateway runs batch jobs across providers at their discounted rates, in beta</a></h4>
@@ -1472,16 +1481,16 @@
           <div class="sources"><a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">OpenRouter</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
         </article>
 
-        <article class="story" id="chatgpt-intelligent-ui">
-          <span class="when">2026-12-18</span>
-          <h4><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI explains how ChatGPT streams a custom interface for each answer, using JSX compiled on the server</a></h4>
-          <p>Markdown was limited to text, and HTML was slow to generate and awkward inside mobile apps. <strong>Intelligent UI</strong> has the model write Markdown, JSX and small blocks of JavaScript. A server-side compiler closes unfinished tags so a component shows while it is still being written, and native renderers draw it on each platform. The model&rsquo;s code runs in an isolated sandbox.</p>
-          <p>In early load tests the new stack more than doubled server CPU use. OpenAI says Codex agents helped its engineers bring the added cost down to a low single-digit percentage by launch. It gives no figure for how much faster answers appear.</p>
-          <div class="sources"><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (31)</summary>
+          <summary>Earlier in this section (32)</summary>
+
+          <article class="story" id="chatgpt-intelligent-ui">
+            <span class="when">2026-12-18</span>
+            <h4><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI explains how ChatGPT streams a custom interface for each answer, using JSX compiled on the server</a></h4>
+            <p>Markdown was limited to text, and HTML was slow to generate and awkward inside mobile apps. <strong>Intelligent UI</strong> has the model write Markdown, JSX and small blocks of JavaScript. A server-side compiler closes unfinished tags so a component shows while it is still being written, and native renderers draw it on each platform. The model&rsquo;s code runs in an isolated sandbox.</p>
+            <p>In early load tests the new stack more than doubled server CPU use. OpenAI says Codex agents helped its engineers bring the added cost down to a low single-digit percentage by launch. It gives no figure for how much faster answers appear.</p>
+            <div class="sources"><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
+          </article>
 
           <article class="story" id="openrouter-decisions-api-v1">
             <span class="when">2026-12-15</span>
@@ -1831,6 +1840,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-26</span><span class="label"><a href="#vercel-auto-routing">Vercel&rsquo;s Auto Routing picks a model by difficulty, but stays put while the prompt cache is warm</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#deepseek-3fs">DeepSeek&rsquo;s 3FS file system adds erasure coding and a KVCache client, with 95 to 97.6% hit rates on a 100 PiB deployment</a></span></li>
         <li><span class="date">2026-12-23</span><span class="label"><a href="#epoch-rubin-buildout">Epoch estimates Nvidia sold about 200,000 Rubin GPUs in the first quarter, each worth 8.8 H100s on paper and less in practice</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#projection-healing">Berkeley&rsquo;s Projection Healing repairs a quantized network after radiation flips its bits, with no spare copy of the weights</a></span></li>

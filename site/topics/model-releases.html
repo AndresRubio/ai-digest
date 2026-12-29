@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Model releases &amp; updates</h1>
-      <div class="meta">Last updated: 2026-12-28</div>
+      <div class="meta">Last updated: 2026-12-29</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 29 cycle is one release and one licence. Ant Group&rsquo;s <a href="#ling-3-3-flash">Ling-3.3-flash</a> keeps its predecessor&rsquo;s size, 560B with 25B active, and gains 11 points on the Artificial Analysis index while writing 27% fewer tokens per task. The <a href="#glm-5-4">GLM-5.4 weights</a> are free to use, but a hosting company whose group earns over $1 billion a year must pass a Z.ai security review first.</p>
         <p>The Dec 25 to 28 cycle is open weights with conditions attached. Tencent&rsquo;s <a href="#tencent-hy4-1-flash">Hy4.1 flash</a> puts 12B of 220B parameters to work per token, under Tencent&rsquo;s own licence. Prime Intellect&rsquo;s <a href="#intellect-4">INTELLECT-4</a> is the exception, MIT-licensed and cheap to run. It acts by writing Python and does best in the harness it was trained in.</p>
         <p>Two smaller ones are for a single machine or a single job. <a href="#neutrino-2">Neutrino-2</a> squeezes Inkling 2 Mini into 4.8 GB for a MacBook Air, losing about one point on average and nearly seven on hard science questions. Sakana&rsquo;s <a href="#longtail-tts">LongTail-TTS</a> reads rare Japanese words correctly 92.3% of the time, for non-commercial use.</p>
         <p>The Dec 24 cycle is mostly sound. OpenAI put a <a href="#openai-sound">text-to-sound model</a> into ChatGPT and Codex that makes effects, ambience, music and scripted speech, and cannot edit a recording you upload. <a href="#haas-ja-v1-5">Haas-ja-v1.5</a> is a 629M open Japanese recognizer at 5.11% character error rate. <a href="#voicestudio">VoiceStudio</a> wraps dozens of open speech models in one local app whose default weights are non-commercial.</p>
         <p><a href="#glm-5-4">GLM-5.4</a>&rsquo;s open weights arrived a month after the model, as a 754B checkpoint of about 780 GB that needs several accelerators to run. Google&rsquo;s <a href="#google-gnm">GNM</a> releases parametric 3D models of the human head and body under Apache 2.0. <a href="#graft">Graft</a> teaches frozen forecasting models about the network their sensors sit on.</p>
-        <p>The Dec 23 cycle is three small open models that run on your own machine or for your own research. <a href="#caramel-2">Caramel-2</a> is a 1.1B voice for Macs under Apache 2.0, strong in short exchanges and weak on numbers. Apple&rsquo;s <a href="#flito">FLiTo</a> makes a 3D object from a photo in one step, at lower quality than its slow teacher. Meta&rsquo;s <a href="#deformer">DeFormer</a> splits music into 12 tracks and does well on only some of them.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 23 cycle is three small open models that run on your own machine or for your own research. <a href="#caramel-2">Caramel-2</a> is a 1.1B voice for Macs under Apache 2.0, strong in short exchanges and weak on numbers. Apple&rsquo;s <a href="#flito">FLiTo</a> makes a 3D object from a photo in one step, at lower quality than its slow teacher. Meta&rsquo;s <a href="#deformer">DeFormer</a> splits music into 12 tracks and does well on only some of them.</p>
           <p>The Dec 22 cycle has two labs raising the ceiling and handing it out differently. <a href="#claude-opus-5-6">Claude Opus 5.6</a> takes first place on the Artificial Analysis index at 65 for the same price as Opus 5.5, and is open to anyone who pays, with some research topics sent to older models. OpenAI&rsquo;s <a href="#gpt-ada">GPT-Ada</a> goes only to partners it picks. It designed a CPU core that simulates at five times the reference throughput and writes faster GPU kernels, on figures that are mostly OpenAI&rsquo;s own.</p>
           <p>Two smaller releases sit underneath. <a href="#kimi-k3-2-flash">Kimi K3.2 Flash</a> is built to work in parallel under a larger model at $0.30 and $1.20 per million tokens, with its weights still to come. <a href="#singularity-v3">Singularity V3</a> retunes MiniMax-H3 for motion and gives up some fidelity to get it.</p>
           <p>The evening of Dec 21 adds a cheaper Google model and a stronger local one. <a href="#gemini-helium">Gemini Helium</a> costs the same per token as Hydrogen and needs over 40% fewer of them to match its best score. Meta&rsquo;s <a href="#muse-glimmer-1-5">Muse Glimmer 1.5</a> takes the same 30B design from 6 to 34 on the Artificial Analysis index and holds a 1M-token context in 32 GB of RAM. NVIDIA&rsquo;s <a href="#nemotron-labs-cascade-3">Cascade-3</a> spends nearly a million training environments on coding and stays weak elsewhere.</p>
@@ -164,7 +165,7 @@
           <li><a href="#open-efficient-frontier-challengers">Open / efficient frontier challengers <span class="n">27</span></a></li>
           <li><a href="#open-weights-releases">Open-weights releases <span class="n">38</span></a></li>
           <li><a href="#on-device-quantized-weights">On-device &amp; quantized weights <span class="n">16</span></a></li>
-          <li><a href="#large-scale-efficient-moes">Large-scale efficient MoEs <span class="n">28</span></a></li>
+          <li><a href="#large-scale-efficient-moes">Large-scale efficient MoEs <span class="n">29</span></a></li>
           <li><a href="#alternative-decoding-architectures">Alternative decoding architectures <span class="n">43</span></a></li>
           <li><a href="#retrieval-embedding-models">Retrieval &amp; embedding models <span class="n">8</span></a></li>
           <li><a href="#document-parsing-models">Document parsing models <span class="n">6</span></a></li>
@@ -577,7 +578,8 @@
                     <h4><a href="https://z.ai/blog/glm-5.4">Z.ai&rsquo;s GLM-5.4 is a 750B Loop Transformer that runs the same 28 layers twice, with weights held for safety work</a></h4>
                     <p>Z.ai released <strong>GLM-5.4</strong>, its first flagship built as a Loop Transformer: a group of weight-shared layers runs more than once per forward pass, which deepens the network without adding parameters. AlphaSignal gives the shape as <strong>750B parameters</strong> with the same 28 layers run twice, a <strong>1M-token</strong> context and built-in vision; Z.ai claims it performs like models of 2T to 3T parameters, a vendor comparison with no harness named in the coverage.</p>
                     <p>It is available only through the GLM Coding Plan (from $18 a month), ZCode and Z.ai Chat. Simon Willison found the Coding Plan key also works against the regular OpenAI-compatible API, and Z.ai says open weights follow once safety hardening is done. It is the second looped design in a week, after <a href="#inkling-2-mini">Inkling 2 Mini</a>. <em>Updated Dec 2:</em> The GLM-5.4 API is now generally available on Z.ai&rsquo;s API platform and through partners at GLM-5.3&rsquo;s prices, which The Code gives as $1.40 per million input tokens. <em>Updated Dec 24:</em> The open weights are now on Hugging Face as a 754B checkpoint of about 780 GB (1.5 TB in BF16), served by SGLang, vLLM, TokenSpeed and Transformers. AlphaSignal gives the layout as 78 stored layers, with the 28-layer block run twice for 106 passes per token, and a KingBench 4 score of 55.3%, first among open-weight models and 7th of 19 overall. OpenRouter lists it at $1.40 and $4.40 per million tokens.</p>
-                    <div class="sources"><a href="https://z.ai/blog/glm-5.4">Z.ai</a> &middot; <a href="https://x.com/Zai_org/status/2127978422441767192">Z.ai on X (API launch)</a> &middot; <a href="https://huggingface.co/zai-org/GLM-5.4">Hugging Face (weights)</a> &middot; <a href="https://alphasignal.ai/news/z-ai-opens-glm-5-4-a-754b-model-that-loops-layers-to-beat-trillion-parameter">AlphaSignal write-up (open weights)</a> &middot; <span class="via">via TLDR AI (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24), Simon Willison (Nov 24), The Code (Dec 2), AlphaSignal (Dec 24)</span></div>
+                    <p><em>Updated Dec 29:</em> The weights carry a custom licence. A company that sells access to hosted models, and whose group revenue passes <strong>$1 billion</strong> over any 12 months, must pass a Z.ai security review before any commercial use. Products that only embed the model are exempt. Tech AI Latest reports that the line was $10 billion for a few hours on release day.</p>
+                    <div class="sources"><a href="https://z.ai/blog/glm-5.4">Z.ai</a> &middot; <a href="https://x.com/Zai_org/status/2127978422441767192">Z.ai on X (API launch)</a> &middot; <a href="https://huggingface.co/zai-org/GLM-5.4">Hugging Face (weights)</a> &middot; <a href="https://alphasignal.ai/news/z-ai-opens-glm-5-4-a-754b-model-that-loops-layers-to-beat-trillion-parameter">AlphaSignal write-up (open weights)</a> &middot; <a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE">GLM-5.4 licence</a> &middot; <a href="https://techailatest.news/open-source-ai/zhipu-glm-5-4-open-weights-754b-license">Tech AI Latest</a> &middot; <span class="via">via TLDR AI (Nov 24), AlphaSignal (Nov 24), The Code (Nov 24), Simon Willison (Nov 24), The Code (Dec 2), AlphaSignal (Dec 24), Forward Future (Dec 28)</span></div>
                   </article>
 
           <article class="story" id="qwen4-max">
@@ -1055,7 +1057,8 @@
           <h4><a href="https://www.fermionresearch.com/research/neutrino-2/">Neutrino-2 squeezes Inkling 2 Mini into 4.8 GB and runs at 44 to 102 tokens per second on a MacBook Air</a></h4>
           <p>Fermion Research compressed the 26.4B <a href="#inkling-2-mini">Inkling 2 Mini</a> to a quarter of its official 19.5 GB. Across nine benchmarks it averages 87.0% against 88.0% for the original. On a fanless 16 GB M5 MacBook Air it generates 44 tokens per second, or up to <strong>102</strong> on structured output with a small drafting model.</p>
           <p>The average hides an uneven loss: graduate-level science questions (GPQA-Diamond) drop from 85.6% to 78.8%. All figures are Fermion&rsquo;s own. The weights are free for personal use and for companies under $1M in both revenue and funding, and larger ones need a paid licence.</p>
-          <div class="sources"><a href="https://www.fermionresearch.com/research/neutrino-2/">Fermion Research</a> &middot; <span class="via">via TLDR AI (Dec 25)</span></div>
+          <p><em>Updated Dec 29:</em> AlphaSignal says early users report the model getting stuck in repetition loops, and advises treating it as a developer tool for now. It gives no count.</p>
+          <div class="sources"><a href="https://www.fermionresearch.com/research/neutrino-2/">Fermion Research</a> &middot; <span class="via">via TLDR AI (Dec 25), AlphaSignal (Dec 28)</span></div>
         </article>
 
         <article class="story" id="visionpsy2">
@@ -1185,6 +1188,14 @@
         <h3>Large-scale efficient MoEs</h3>
         <p class="lead">Sparsity, hybrid attention and aggressive low-precision quantization are how the open frontier is decoupling parameter count from serving cost. Total parameters rise, active parameters fall, and quality holds. The figure that decides whether a release is usable is the active count and the decode speed at long context, not the headline size.</p>
 
+        <article class="story" id="ling-3-3-flash">
+          <span class="when">2026-12-26</span>
+          <h4><a href="https://developer.ant-ling.com/en/blogs/ling-3.3-flash">Ling-3.3-flash keeps the 560B/25B-active size, reads images and video, and rises from 30 to 41 on the Artificial Analysis index</a></h4>
+          <p>Ant Group&rsquo;s inclusionAI released <strong>Ling-3.3-flash</strong> under an MIT licence, with 560B parameters, 25B active per token and a 1M-token context. Its Artificial Analysis score is 11 points above Ling-3.2-flash, and it uses 27% fewer output tokens per task. Terminal-Bench 4.1 goes from 35.4% to 61.1%.</p>
+          <p>New sparse attention raises peak throughput 2.75 times on code generation with 128K to 256K input tokens, by Ant&rsquo;s own test. On factual recall (AA-Omniscience) it is right 34.0% of the time, and made-up answers fell from 34.7% to 20.8%.</p>
+          <div class="sources"><a href="https://developer.ant-ling.com/en/blogs/ling-3.3-flash">Ant Group</a> &middot; <a href="https://huggingface.co/inclusionAI/Ling-3.3-flash">Hugging Face</a> &middot; <span class="via">via TLDR AI (Dec 28)</span></div>
+        </article>
+
         <article class="story" id="tencent-hy4-1-flash">
           <span class="when">2026-12-25</span>
           <h4><a href="https://github.com/Tencent-Hunyuan/Hy4.1-flash">Tencent&rsquo;s Hy4.1 flash opens its weights: 220B parameters with 12B active, a 1M context and Hy4 flash&rsquo;s price</a></h4>
@@ -1202,16 +1213,16 @@
           <div class="sources"><a href="https://mistral.ai/news/mistral-5/">Mistral</a> &middot; <a href="https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html">Sebastian Raschka</a> &middot; <a href="https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/">MarkTechPost write-up</a> &middot; <span class="via">via TLDR AI (Dec 18, 21), AlphaSignal (Dec 18, 21), The Code (Dec 18), Forward Future (Dec 18), MarkTechPost (Dec 19)</span></div>
         </article>
 
-        <article class="story" id="minimax-m4">
-          <span class="when">2026-12-04</span>
-          <h4><a href="https://www.minimax.io/blog/m4">MiniMax M4 is a 2.74T-parameter multimodal model that keeps most of its KV cache on SSDs, at $0.80 per million input tokens</a></h4>
-          <p><strong>MiniMax M4</strong> has 2.74T parameters with 66B active per token and a 1M-token context, priced at <strong>$0.80 input, $3.10 output and $0.05 cached</strong> per million tokens. A new sparse attention, MSA2, cuts KV cache per token fourfold, and a companion system moves most of that cache to SSD so the model runs on Huawei 950DT and T-Head chips.</p>
-          <p>The weights are promised within a few weeks, after safety evaluations. MiniMax says a substantial gap remains to the best models outside China.</p>
-          <div class="sources"><a href="https://www.minimax.io/blog/m4">MiniMax</a> &middot; <span class="via">via TLDR AI (Dec 4), The Code (Dec 4)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (25)</summary>
+          <summary>Earlier in this section (26)</summary>
+
+          <article class="story" id="minimax-m4">
+            <span class="when">2026-12-04</span>
+            <h4><a href="https://www.minimax.io/blog/m4">MiniMax M4 is a 2.74T-parameter multimodal model that keeps most of its KV cache on SSDs, at $0.80 per million input tokens</a></h4>
+            <p><strong>MiniMax M4</strong> has 2.74T parameters with 66B active per token and a 1M-token context, priced at <strong>$0.80 input, $3.10 output and $0.05 cached</strong> per million tokens. A new sparse attention, MSA2, cuts KV cache per token fourfold, and a companion system moves most of that cache to SSD so the model runs on Huawei 950DT and T-Head chips.</p>
+            <p>The weights are promised within a few weeks, after safety evaluations. MiniMax says a substantial gap remains to the best models outside China.</p>
+            <div class="sources"><a href="https://www.minimax.io/blog/m4">MiniMax</a> &middot; <span class="via">via TLDR AI (Dec 4), The Code (Dec 4)</span></div>
+          </article>
 
           <article class="story" id="ovh-olala-mini">
             <span class="when">2026-11-17</span>
@@ -2843,6 +2854,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-26</span><span class="label"><a href="#ling-3-3-flash">Ling-3.3-flash keeps the 560B/25B-active size, reads images and video, and rises from 30 to 41 on the Artificial Analysis index</a></span></li>
         <li><span class="date">2026-12-25</span><span class="label"><a href="#longtail-tts">Sakana&rsquo;s LongTail-TTS reads rare Japanese words correctly 92.3% of the time from plain text</a></span></li>
         <li><span class="date">2026-12-25</span><span class="label"><a href="#tencent-hy4-1-flash">Tencent&rsquo;s Hy4.1 flash opens its weights: 220B parameters with 12B active, a 1M context and Hy4 flash&rsquo;s price</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#google-gnm">Google&rsquo;s GNM is an Apache 2.0 family of parametric 3D human models, with a head model and a full-body preview</a></span></li>

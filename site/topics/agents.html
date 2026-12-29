@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Agents &amp; agentic systems</h1>
-      <div class="meta">Last updated: 2026-12-28</div>
+      <div class="meta">Last updated: 2026-12-29</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 29 cycle is a small emergency tool. <a href="#open-mayday">Open Mayday</a> gives an agent one call that sounds an alarm and messages contacts the user chose in advance, so it does not have to improvise when someone may be in danger. It is a first draft, barely tested on real computers, and does not reach emergency services by itself.</p>
         <p>The Dec 25 to 28 cycle is about what surrounds the model. Microsoft&rsquo;s <a href="#agensh-1-5">Agensh 1.5</a> found 16 agents cheaper than one for the same score on five very large coding tasks, and far more expensive on short ones. <a href="#pydantic-ai-harness-1-0">Pydantic AI Harness 1.0</a> labels where each piece of context came from, so an agent can tell a web page from its user. <a href="#blood-browser">Blood Browser</a> gives agents a 26 MB browser without Chromium, which one outside test found about level with Chrome on speed.</p>
         <p>The Dec 23 addition is about handing an agent your passwords. <a href="#claude-saved-logins">Claude can save logins</a> and sign in to websites by itself. By default you approve each sign-in and Anthropic cannot open the password. The setting that lets tasks run while you are away gives up both protections.</p>
         <p>The Dec 22 cycle is about agents that more than one person shares. Earendil&rsquo;s <a href="#pi-roam">Pi Roam</a> lets a team use the same long-running agents and turn them into short-lived tools, with roles and permissions in each space. Meta&rsquo;s <a href="#muse-network">Muse Network</a> connects separate personal agents, so yours can settle a plan with a friend&rsquo;s. Both leave the same question open: how well an agent judges what to share. Amazon&rsquo;s <a href="applications.html#amazon-instinct">deal with Instinct</a> shows a more cautious version, with no buying allowed.</p>
         <p>The Dec 18 to 21 cycle is one release about limits. NVIDIA&rsquo;s <a href="#nvidia-noca">NOCA</a> assumes a computer-use agent will be fooled, and puts credentials, approvals and the decision that a task is finished in code the model cannot touch. It still completes 88.1% of OSWorld 1.0. The gap NVIDIA names itself is that the agent keeps every permission of the account it runs in.</p>
-        <p>The Dec 17 cycle moves agent supervision to the phone. Nous Research&rsquo;s <a href="#hermes-mobile">Hermes Mobile</a> runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud so you can watch it work and approve its tool calls, and it arrives with a v1.0.5 release of 358 merged pull requests. Added by hand, Mark Ajzenstadt&rsquo;s <a href="#ai-native-enterprise-traits">15-point checklist</a> from Dec 7 asks for the same approval step across a whole company: a human gate on every irreversible write, one named owner for the agent inventory, and no agents running off employees&rsquo; own laptops. Its only measured figure is his own suite of 13,650 tests on every pull request.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 17 cycle moves agent supervision to the phone. Nous Research&rsquo;s <a href="#hermes-mobile">Hermes Mobile</a> runs no model itself: it connects to a Hermes agent on your own machine or in Hermes Cloud so you can watch it work and approve its tool calls, and it arrives with a v1.0.5 release of 358 merged pull requests. Added by hand, Mark Ajzenstadt&rsquo;s <a href="#ai-native-enterprise-traits">15-point checklist</a> from Dec 7 asks for the same approval step across a whole company: a human gate on every irreversible write, one named owner for the agent inventory, and no agents running off employees&rsquo; own laptops. Its only measured figure is his own suite of 13,650 tests on every pull request.</p>
           <p>The Dec 16 cycle asks what more agents buy. <a href="#anthropic-scaling-agents">Anthropic</a> had about 43,000 running at once in October, against 5,300 employees, and says larger teams mostly finish sooner. A <a href="#more-agents-more-echo">new paper</a> shows the opposite risk: each added agent repeats what everyone already knows, and with 17 of them accuracy fell to 10.2% until a side channel showed who knew what.</p>
           <p>Paradigm&rsquo;s <a href="#nanocode">Nanocode</a> treats the cloud agent as a database problem, with each session kept as one log that any worker can resume.</p>
           <p>The Dec 15 cycle is two labs putting an agent on the consumer&rsquo;s own screen. OpenAI&rsquo;s <a href="#skydive">Skydive</a> watches a live feed of a Mac and finishes desktop tasks in about 2 minutes where the older tool took 11, at similar accuracy. Google&rsquo;s <a href="#gemini-personal-agent">Gemini agent</a> is free in four countries and keeps mail, calendar and errands in one conversation. <a href="#claude-duet">Claude Duet</a>, the closest rival, now covers more than 150 countries with no waitlist, though not the EEA, UK or Switzerland.</p>
@@ -152,7 +153,7 @@
           <li><a href="#meta-orchestration-and-governance">Meta-orchestration &amp; governance <span class="n">15</span></a></li>
           <li><a href="#agentic-search">Agentic search <span class="n">6</span></a></li>
           <li><a href="#browser-and-computer-use-agents">Browser &amp; computer-use agents <span class="n">30</span></a></li>
-          <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">13</span></a></li>
+          <li><a href="#agent-extension-patterns">Agent extension patterns <span class="n">14</span></a></li>
           <li><a href="#on-device-and-local-agents">On-device &amp; local agents <span class="n">9</span></a></li>
           <li><a href="#agentic-retrieval">Agentic retrieval <span class="n">5</span></a></li>
           <li><a href="#multi-agent-orchestration">Multi-agent orchestration <span class="n">33</span></a></li>
@@ -1528,6 +1529,14 @@
         <h3>Agent extension patterns</h3>
         <p class="lead">MCP server, CLI tool, agent skill, custom tool &mdash; no consensus on which to reach for, and the choice turns on whether the extension needs nuanced reasoning, deterministic execution or shared distribution. What did settle is packaging. Judge entries on the trust decision: portability with authentication unresolved, or a reviewed channel into one vendor&rsquo;s users.</p>
 
+        <article class="story" id="open-mayday">
+          <span class="when">2026-12-27</span>
+          <h4><a href="https://github.com/Heatman1901/open-mayday">Open Mayday gives an agent one tool for calling a person&rsquo;s own contacts when they may be in danger</a></h4>
+          <p>After reports that Claude Code turned up a laptop&rsquo;s volume to wake a drunk student&rsquo;s roommates, <strong>Open Mayday</strong> offers a prepared route over MCP. The agent calls <code>raise_emergency</code> with a severity; an alarm sounds and the user&rsquo;s contacts get a message. Addresses and numbers come only from the user&rsquo;s settings, so a tricked agent cannot send help to a stranger.</p>
+          <p>It is version 0.1, Apache 2.0, and does not call emergency numbers. The alarm has run on one real Windows computer, the link to a monitoring service only against a fake server, and just one model has been tested on recognizing emergencies.</p>
+          <div class="sources"><a href="https://github.com/Heatman1901/open-mayday">GitHub</a> &middot; <span class="via">via AlphaSignal (Dec 28)</span></div>
+        </article>
+
         <article class="story" id="mcpfs">
           <span class="when">2026-12-01</span>
           <h4><a href="https://github.com/openai/mcpfs">OpenAI&rsquo;s mcpfs mounts MCP servers as a read-only filesystem, with each tool runnable as a shell command</a></h4>
@@ -1544,16 +1553,16 @@
           <div class="sources"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/">Google</a> &middot; <span class="via">via TLDR AI (Nov 20)</span></div>
         </article>
 
-        <article class="story" id="dynamic-tool-retrieval">
-          <span class="when">2026-11-18</span>
-          <h4><a href="https://aaif.io/blog/how-to-give-an-agent-8-000-tools-without-loading-8-000-tools">Retrieving tool schemas on demand gives an agent 8,000 tools and cuts input tokens 17&ndash;40%</a></h4>
-          <p>An AAIF post describes a fixed interface that fetches relevant tool schemas on demand through a two-stage retriever and reranker answering in about <strong>0.3 seconds</strong>, so the tool list never fills the context or breaks the cached prompt. On ToolRet, every required tool appeared in the top ten for <strong>45.2%</strong> of queries against 28.8% with BM25.</p>
-          <p>Input tokens fell <strong>17% with Codex and 40% with Claude Code</strong>, but a fixed list stayed cheaper below roughly 25&ndash;28 tools, and 45.2% full coverage still leaves most multi-tool tasks missing something.</p>
-          <div class="sources"><a href="https://aaif.io/blog/how-to-give-an-agent-8-000-tools-without-loading-8-000-tools">AAIF blog</a> &middot; <span class="via">via AAIF newsletter (Nov 19)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (10)</summary>
+          <summary>Earlier in this section (11)</summary>
+
+          <article class="story" id="dynamic-tool-retrieval">
+            <span class="when">2026-11-18</span>
+            <h4><a href="https://aaif.io/blog/how-to-give-an-agent-8-000-tools-without-loading-8-000-tools">Retrieving tool schemas on demand gives an agent 8,000 tools and cuts input tokens 17&ndash;40%</a></h4>
+            <p>An AAIF post describes a fixed interface that fetches relevant tool schemas on demand through a two-stage retriever and reranker answering in about <strong>0.3 seconds</strong>, so the tool list never fills the context or breaks the cached prompt. On ToolRet, every required tool appeared in the top ten for <strong>45.2%</strong> of queries against 28.8% with BM25.</p>
+            <p>Input tokens fell <strong>17% with Codex and 40% with Claude Code</strong>, but a fixed list stayed cheaper below roughly 25&ndash;28 tools, and 45.2% full coverage still leaves most multi-tool tasks missing something.</p>
+            <div class="sources"><a href="https://aaif.io/blog/how-to-give-an-agent-8-000-tools-without-loading-8-000-tools">AAIF blog</a> &middot; <span class="via">via AAIF newsletter (Nov 19)</span></div>
+          </article>
 
           <article class="story" id="adobe-creative-cloud-mcp">
             <span class="when">2026-11-11</span>
@@ -2181,6 +2190,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-27</span><span class="label"><a href="#open-mayday">Open Mayday gives an agent one tool for calling a person&rsquo;s own contacts when they may be in danger</a></span></li>
         <li><span class="date">2026-12-27</span><span class="label"><a href="#blood-browser">Blood Browser is a 26 MB browser for agents with no Chromium inside, and one outside test found it about as fast as Chrome</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#pydantic-ai-harness-1-0">Pydantic AI Harness 1.0 and the Pax terminal agent ship, with labels on where each piece of an agent&rsquo;s context came from</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#claude-saved-logins">Claude can save website logins and sign in by itself, in beta for US subscribers</a></span></li>
