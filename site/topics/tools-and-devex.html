@@ -34,13 +34,14 @@
 
       <h2>Current state</h2>
       <div class="current-state">
-        <p>The Dec 29 cycle moves more of the job to the agent, from hosting to accepting changes. Google&rsquo;s <a href="#antigravity-apps">Antigravity Apps</a> puts a generated web app online with a database and sign-in, free for up to 10 apps on paid personal plans. Steve Krouse&rsquo;s <a href="#krouse-fabric">Fabric</a> lets a stranger&rsquo;s agent propose a change to your app in plain words, and nothing runs until you have looked.</p>
+        <p>The Dec 29 cycle takes local setup out of the way. Codex Cloud shows a <a href="#codex-cloud-ios-previews">live iPhone preview</a> of the app it is building, though releasing it still needs a Mac. <a href="#sourcefs-git">SourceFS</a> checks out Android&rsquo;s source 26 times faster by fetching files only when they are opened, by the vendor&rsquo;s count.</p>
+        <p>The morning&rsquo;s tools move more of the job to the agent, from hosting to accepting changes. Google&rsquo;s <a href="#antigravity-apps">Antigravity Apps</a> puts a generated web app online with a database and sign-in, free for up to 10 apps on paid personal plans. Steve Krouse&rsquo;s <a href="#krouse-fabric">Fabric</a> lets a stranger&rsquo;s agent propose a change to your app in plain words, and nothing runs until you have looked.</p>
         <p><a href="#diffkind">Diffkind</a> checks pull requests against each API provider&rsquo;s own documentation. Anthropic closed its plugin repository to outsiders, so <a href="#claude-plugin-portal">the portal</a> is now the only way in.</p>
         <p>The Dec 25 to 28 cycle has one number to keep in mind. An <a href="#nber-writing-vs-shipping">NBER study</a> of more than 500,000 developers found that AI tools raised commits by 240% and releases by 30%. The authors blame the human steps in between.</p>
         <p>The rest is agents building and checking. <a href="#blood-language">Blood</a>, a pre-alpha language meant for agents to write, had working apps within five days. <a href="#t3os">t3os</a> gives each agent on a spare PC its own screen, which nearly halved the time in one test. Nolan Lawson had Claude <a href="#indexeddb-lean-spec">formalize a browser spec</a> and filed nine bugs, and he suspects the generated tests did more than the proofs.</p>
-        <p>The Dec 24 cycle is about written instructions for agents. OpenAI published a <a href="#openai-code-review-agent">prebuilt code review agent</a> based on the prompts it uses on its own pull requests, which checks each change for a caller that could break. <a href="#acumen">Acumen</a> measured agent skills on one Python package: skills written in one pass did nothing, and skills revised against real failures raised task success from 54% to 93%.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 24 cycle is about written instructions for agents. OpenAI published a <a href="#openai-code-review-agent">prebuilt code review agent</a> based on the prompts it uses on its own pull requests, which checks each change for a caller that could break. <a href="#acumen">Acumen</a> measured agent skills on one Python package: skills written in one pass did nothing, and skills revised against real failures raised task success from 54% to 93%.</p>
           <p>The Dec 23 cycle is two small steps in running several agents at once. <a href="#devin-ios">Devin&rsquo;s iPhone app</a> lets you review and merge a pull request away from your desk, a day after Google&rsquo;s Antigravity did much the same. <a href="#claude-projects-messaging">Claude projects</a> can now message each other, with your permission the first time.</p>
           <p>The Dec 22 cycle adds a third proof tool in ten days. <a href="#pdd-kit">PDD Kit</a>, from GitHub Next and Microsoft Research, has a coding agent write a spec, prove the code against it and keep the proof in CI, which leaves the human to check the spec. Google&rsquo;s <a href="#antigravity-mobile">Antigravity mobile app</a> puts approving an agent&rsquo;s commands on the phone.</p>
           <p>The evening of Dec 21 adds two answers to who checks agent-written code. Anthropic&rsquo;s <a href="#anthropic-rattle">Rattle</a> is a language in which the build proves a program meets its stated contract, down to the executable, though it is an unaudited preview with known holes. <a href="#snyk-software-factory">Snyk</a> uses ordinary independent checks: 56% of its merged pull requests are AI-signed, reverts fell, and human review became the bottleneck.</p>
@@ -153,7 +154,7 @@
           <li><a href="#skills-vs-mcps-vs-custom-tools">Skills vs MCPs vs custom tools <span class="n">10</span></a></li>
           <li><a href="#token-economics-and-prompt-caching">Token economics &amp; prompt caching <span class="n">16</span></a></li>
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
-          <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">55</span></a></li>
+          <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">57</span></a></li>
           <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">23</span></a></li>
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">20</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
@@ -517,6 +518,22 @@
         <h3>Agent-native tooling</h3>
         <p class="lead">Developer tools shipped with agents as the primary reader, not only humans: a skill file instead of a README, a structured handle instead of a screenshot, a deterministic artifact instead of a reconstruction. Judge entries on whether the agent operates the real target, and on what limit the author publishes alongside the demo.</p>
 
+        <article class="story" id="sourcefs-git">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://www.source.dev/journal/beyond-the-git-bottleneck">SourceFS checks out Android&rsquo;s source 26 times faster by downloading files only when something opens them</a></h4>
+          <p>Source.dev&rsquo;s virtual filesystem shows every file at once and fetches contents on first use, from a cache shared across checkouts. For the Android Open Source Project it reports 99.9% less network traffic and 307 MB on disk instead of 120 GB. The Git server and client stay as they are.</p>
+          <p>It is aimed at teams whose agents and CI jobs clone constantly. The numbers are the vendor&rsquo;s, for one very large codebase, and a job that reads most files would save less.</p>
+          <div class="sources"><a href="https://www.source.dev/journal/beyond-the-git-bottleneck">Source.dev</a> &middot; <span class="via">via TLDR (Dec 29)</span></div>
+        </article>
+
+        <article class="story" id="codex-cloud-ios-previews">
+          <span class="when">2026-12-28</span>
+          <h4><a href="https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446">Codex Cloud shows a live iPhone or iPad preview of the app it is building, with no Mac needed until release</a></h4>
+          <p>You describe an app in Codex, tap through the preview beside the chat and ask for changes, from a phone or a desktop. It is available on ChatGPT Plus, Pro and Business.</p>
+          <p>The preview runs in a browser and supports only part of SwiftUI, so it is not Apple&rsquo;s simulator. Building, signing and installing the real app still takes a Mac with Xcode, and Apple Watch previews are not supported.</p>
+          <div class="sources"><a href="https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446">OpenAI</a> &middot; <a href="https://alphasignal.ai/news/openai-s-codex-cloud-lets-developers-build-ios-apps-without-a-mac">AlphaSignal (write-up)</a> &middot; <span class="via">via TLDR (Dec 29), TLDR AI (Dec 29), AlphaSignal (Dec 29)</span></div>
+        </article>
+
         <article class="story" id="krouse-fabric">
           <span class="when">2026-12-26</span>
           <h4><a href="https://stevekrouse.com/fabric">Steve Krouse&rsquo;s Fabric lets a stranger&rsquo;s agent copy your web app and send changes back as a written request</a></h4>
@@ -525,24 +542,24 @@
           <div class="sources"><a href="https://stevekrouse.com/fabric">Steve Krouse</a> &middot; <span class="via">via TLDR (Dec 28)</span></div>
         </article>
 
-        <article class="story" id="blood-language">
-          <span class="when">2026-12-22</span>
-          <h4><a href="https://github.com/anomalyco/blood">Blood is a programming language made for agents to write, and people shipped working apps in it within five days</a></h4>
-          <p>The OpenCode team opened <strong>Blood</strong> under the MIT licence. It compiles to small native programs, checks memory safety without a garbage collector, and makes every function declare whether it touches files or the network. The repository includes a skill file for coding agents. Unwind AI reports that agents wrote most of the 3.6-million-line compiler in about two months.</p>
-          <p>Unwind AI tried a <a href="agents.html#blood-browser">browser</a>, a design canvas, a film tool, a screen recorder and a dictation app built with it, and most worked. Blood is pre-alpha. Its README lists known gaps in the ownership checker and unaudited cryptography, and says not to use those in production.</p>
-          <div class="sources"><a href="https://github.com/anomalyco/blood">GitHub</a> &middot; <a href="https://www.theunwindai.com/p/everyone-s-rebuilding-apps-in-blood-your-agent-can-too">Unwind AI&rsquo;s test</a> &middot; <span class="via">via Unwind AI (Dec 27)</span></div>
-        </article>
-
-        <article class="story" id="devin-red-teaming">
-          <span class="when">2026-12-07</span>
-          <h4><a href="https://devin.ai/blog/red-teaming">Devin Red Teaming has agents attack your live system, prove each finding on video and open a fix</a></h4>
-          <p>Cognition&rsquo;s <strong>Devin Red Teaming</strong> sends a swarm of agents, running on cyber models such as Claude Mythos and SWE-2.1 Cyber, at systems you own. Each flaw comes with a video and reproduction steps, and Devin traces it to the repository, opens a pull request and retests the live target.</p>
-          <p>Every organization gets one free test through January 2027. The zero-false-positive claim is a customer quote in the announcement.</p>
-          <div class="sources"><a href="https://devin.ai/blog/red-teaming">Cognition</a> &middot; <span class="via">via The Code (Dec 8)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (52)</summary>
+          <summary>Earlier in this section (54)</summary>
+
+          <article class="story" id="blood-language">
+            <span class="when">2026-12-22</span>
+            <h4><a href="https://github.com/anomalyco/blood">Blood is a programming language made for agents to write, and people shipped working apps in it within five days</a></h4>
+            <p>The OpenCode team opened <strong>Blood</strong> under the MIT licence. It compiles to small native programs, checks memory safety without a garbage collector, and makes every function declare whether it touches files or the network. The repository includes a skill file for coding agents. Unwind AI reports that agents wrote most of the 3.6-million-line compiler in about two months.</p>
+            <p>Unwind AI tried a <a href="agents.html#blood-browser">browser</a>, a design canvas, a film tool, a screen recorder and a dictation app built with it, and most worked. Blood is pre-alpha. Its README lists known gaps in the ownership checker and unaudited cryptography, and says not to use those in production.</p>
+            <div class="sources"><a href="https://github.com/anomalyco/blood">GitHub</a> &middot; <a href="https://www.theunwindai.com/p/everyone-s-rebuilding-apps-in-blood-your-agent-can-too">Unwind AI&rsquo;s test</a> &middot; <span class="via">via Unwind AI (Dec 27)</span></div>
+          </article>
+
+          <article class="story" id="devin-red-teaming">
+            <span class="when">2026-12-07</span>
+            <h4><a href="https://devin.ai/blog/red-teaming">Devin Red Teaming has agents attack your live system, prove each finding on video and open a fix</a></h4>
+            <p>Cognition&rsquo;s <strong>Devin Red Teaming</strong> sends a swarm of agents, running on cyber models such as Claude Mythos and SWE-2.1 Cyber, at systems you own. Each flaw comes with a video and reproduction steps, and Devin traces it to the repository, opens a pull request and retests the live target.</p>
+            <p>Every organization gets one free test through January 2027. The zero-false-positive claim is a customer quote in the announcement.</p>
+            <div class="sources"><a href="https://devin.ai/blog/red-teaming">Cognition</a> &middot; <span class="via">via The Code (Dec 8)</span></div>
+          </article>
 
           <article class="story" id="anthropic-terraform-provider">
             <span class="when">2026-12-03</span>
@@ -2440,6 +2457,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#sourcefs-git">SourceFS checks out Android&rsquo;s source 26 times faster by downloading files only when something opens them</a></span></li>
+        <li><span class="date">2026-12-28</span><span class="label"><a href="#codex-cloud-ios-previews">Codex Cloud shows a live iPhone or iPad preview of the app it is building, with no Mac needed until release</a></span></li>
         <li><span class="date">2026-12-28</span><span class="label"><a href="#diffkind">Diffkind reviews pull requests against the API provider&rsquo;s own docs, and caught six of ten old bugs in its maker&rsquo;s test</a></span></li>
         <li><span class="date">2026-12-27</span><span class="label"><a href="#nber-writing-vs-shipping">NBER study: AI coding tools raise commits by 240% and actual releases by 30%</a></span></li>
         <li><span class="date">2026-12-26</span><span class="label"><a href="#krouse-fabric">Steve Krouse&rsquo;s Fabric lets a stranger&rsquo;s agent copy your web app and send changes back as a written request</a></span></li>

@@ -34,7 +34,7 @@
 
       <h2>Current state</h2>
       <div class="current-state">
-        <p>The Dec 29 cycle has two results about what a model knows and does not say. <a href="#llama-hidden-knowledge">Llama 3.3 70B</a>, given a reason to lose at trivia, denied knowing answers it had, and removing one internal direction brought 63% of them back; the effect did not repeat on Qwen2.5-72B. Goodfire replayed <a href="#goodfire-reward-hacking-monitors">flagged moments</a> in Kimi K3 runs that had ended honestly, and 28.6% of the replays turned into an attempted cheat.</p>
+        <p>The Dec 29 cycle has three results about what a model says and what is going on inside it. Steering one direction in <a href="#gemma-stated-preferences">Gemma-3-27B</a> flipped both the task it said it preferred and the one it chose in over 80% of cases, so its self-reports seem tied to its behaviour. <a href="#llama-hidden-knowledge">Llama 3.3 70B</a>, given a reason to lose at trivia, denied knowing answers it had, and removing one internal direction brought 63% of them back; the effect did not repeat on Qwen2.5-72B. Goodfire replayed <a href="#goodfire-reward-hacking-monitors">flagged moments</a> in Kimi K3 runs that had ended honestly, and 28.6% of the replays turned into an attempted cheat.</p>
         <p><a href="#algorithm-discovery-rate">Faster algorithms</a> for classic problems now appear more than once a day, up from one every two and a half months. Of this year&rsquo;s 106, six could be implemented and none is in use.</p>
         <p>The Dec 24 cycle has two views of machine-checked mathematics. <a href="#golden-library-toolkit">David Jordan</a> formalized much of quantum topology in Lean with Anthropic engineers, using tools that test whether each definition means what its source says. <a href="#symbolic-anthropic-notes-review">Symbolic Software</a> read all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and found claims that go further than the proofs, including a security proof whose reduction costs more than the attack it rules out.</p>
         <p>The Dec 23 additions are a model nobody trained and a check on how fast labs are speeding up. Agents at Vals AI <a href="#hand-built-language-model">set 100 million weights by hand</a> and beat 7-Zip at predicting Wikipedia, though not GPT-2. <a href="#naam-lab-productivity-data">Ramez Naam</a> compares figures from OpenAI, Anthropic and Google and finds agents dependable only on research tasks of minutes, well short of what self-sustaining improvement would need.</p>
@@ -120,7 +120,7 @@
           <li><a href="#rl-on-agents">RL on agents <span class="n">4</span></a></li>
           <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">9</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">4</span></a></li>
-          <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">10</span></a></li>
+          <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">11</span></a></li>
           <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">25</span></a></li>
           <li><a href="#verifiers-and-runtime-monitors">Verifiers &amp; runtime monitors <span class="n">4</span></a></li>
           <li><a href="#pretraining-on-a-consumer-budget">Pretraining on a consumer budget <span class="n">1</span></a></li>
@@ -701,6 +701,14 @@
         <h3>Mechanistic interpretability</h3>
         <p class="lead">Work on what a network&rsquo;s internals actually encode, and whether the field&rsquo;s standing assumptions about them hold. The claims here come from whoever built the instrument, on models they chose, so judge each on the model organisms used and on whether the finding has been checked on a production-scale model.</p>
 
+        <article class="story" id="gemma-stated-preferences">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://www.lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want">Steering one internal direction in Gemma-3-27B changes both the task it says it prefers and the one it picks</a></h4>
+          <p>Pranav Viswanath gave the model 150 pairs of tasks. What it said it preferred matched what it then did over 75% of the time. Pushing against that choice along a known &ldquo;preference direction&rdquo; flipped both the words and the action in over 80% of cases, against under 10% for a random push.</p>
+          <p>That suggests self-reports and behaviour share a cause, which matters for anyone interviewing models about themselves. Gemma also rewrote its reasons to fit the new choice. It is one model, and the author calls it work in progress.</p>
+          <div class="sources"><a href="https://www.lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want">LessWrong</a> &middot; <span class="via">via TLDR AI (Dec 29)</span></div>
+        </article>
+
         <article class="story" id="llama-hidden-knowledge">
           <span class="when">2026-12-26</span>
           <h4><a href="https://www.lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem">Llama 3.3 70B says &ldquo;I don&rsquo;t know&rdquo; to answers it has, and removing one internal direction brings most of them back</a></h4>
@@ -717,16 +725,16 @@
           <div class="sources"><a href="https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/">Ian Barber</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
         </article>
 
-        <article class="story" id="cfm-concept-foundation-model">
-          <span class="when">2026-12-01</span>
-          <h4><a href="https://github.com/kawi19/CFM">CFM decomposes a frozen CLIP into named, patch-grounded concepts that explain classification, segmentation and captioning</a></h4>
-          <p>Researchers at the Max Planck Institute for Informatics released <strong>CFM</strong>, the Concept Foundation Model, which wraps a frozen CLIP backbone with a Matryoshka sparse autoencoder and names the concepts it finds, each tied to image patches. One shared concept set explains classification, segmentation and captioning, and suppressing a concept such as &ldquo;cake&rdquo; removes it from the generated caption.</p>
-          <p>Linear probes on CFM concepts are competitive with opaque CLIP baselines on ImageNet and Places365, per AlphaSignal&rsquo;s write-up. The model organism is CLIP; no production-scale multimodal LLM is tested.</p>
-          <div class="sources"><a href="https://github.com/kawi19/CFM">GitHub</a> &middot; <a href="https://alphasignal.ai/paper/max-planck-s-cfm-breaks-open-clip-s-black-box-with-named-visual-concepts">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 1)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (7)</summary>
+          <summary>Earlier in this section (8)</summary>
+
+          <article class="story" id="cfm-concept-foundation-model">
+            <span class="when">2026-12-01</span>
+            <h4><a href="https://github.com/kawi19/CFM">CFM decomposes a frozen CLIP into named, patch-grounded concepts that explain classification, segmentation and captioning</a></h4>
+            <p>Researchers at the Max Planck Institute for Informatics released <strong>CFM</strong>, the Concept Foundation Model, which wraps a frozen CLIP backbone with a Matryoshka sparse autoencoder and names the concepts it finds, each tied to image patches. One shared concept set explains classification, segmentation and captioning, and suppressing a concept such as &ldquo;cake&rdquo; removes it from the generated caption.</p>
+            <p>Linear probes on CFM concepts are competitive with opaque CLIP baselines on ImageNet and Places365, per AlphaSignal&rsquo;s write-up. The model organism is CLIP; no production-scale multimodal LLM is tested.</p>
+            <div class="sources"><a href="https://github.com/kawi19/CFM">GitHub</a> &middot; <a href="https://alphasignal.ai/paper/max-planck-s-cfm-breaks-open-clip-s-black-box-with-named-visual-concepts">AlphaSignal write-up</a> &middot; <span class="via">via AlphaSignal (Dec 1)</span></div>
+          </article>
 
           <article class="story" id="platos-key">
             <span class="when">2026-11-25</span>
@@ -1115,6 +1123,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#gemma-stated-preferences">Steering one internal direction in Gemma-3-27B changes both the task it says it prefers and the one it picks</a></span></li>
         <li><span class="date">2026-12-26</span><span class="label"><a href="#llama-hidden-knowledge">Llama 3.3 70B says &ldquo;I don&rsquo;t know&rdquo; to answers it has, and removing one internal direction brings most of them back</a></span></li>
         <li><span class="date">2026-12-26</span><span class="label"><a href="#algorithm-discovery-rate">Faster algorithms for 237 classic problems now arrive more than once a day, and almost none could be used in practice</a></span></li>
         <li><span class="date">2026-12-23</span><span class="label"><a href="#symbolic-anthropic-notes-review">Symbolic Software reads all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and finds claims the proofs do not support</a></span></li>

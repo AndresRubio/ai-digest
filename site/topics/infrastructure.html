@@ -34,13 +34,14 @@
 
       <h2>Current state</h2>
       <div class="current-state">
-        <p>The Dec 29 addition is a router that respects the cache. Vercel&rsquo;s <a href="#vercel-auto-routing">Auto Routing</a> rates each request&rsquo;s difficulty and picks a model, but keeps a conversation where it is while the cached context is still cheap to reuse. Vercel publishes no savings figure.</p>
+        <p>The Dec 29 cycle fits more into the memory you have. <a href="#kvbits">KVBits</a> shrinks the attention cache 64 to 128 times and holds 169 long conversations on a 24 GB GPU, with little loss on the author&rsquo;s tests; its licence shuts out Anthropic&rsquo;s products. <a href="#atomic-engine">Atomic Engine</a> runs a 35B model at about 60 tokens a second on a laptop with 8 GB of video memory, using a 2-bit file.</p>
+        <p>The morning&rsquo;s addition is a router that respects the cache. Vercel&rsquo;s <a href="#vercel-auto-routing">Auto Routing</a> rates each request&rsquo;s difficulty and picks a model, but keeps a conversation where it is while the cached context is still cheap to reuse. Vercel publishes no savings figure.</p>
         <p>The Dec 25 to 28 addition is a trend line. Epoch finds that open models fit <a href="#epoch-context-cache-efficiency">2.3 times more context</a> into each GB of memory per layer every year, from 2,048 bytes a token in Llama 2 to about 81 in DeepSeek V4. Epoch says this cuts serving costs significantly, since context memory limits how many requests a chip can hold.</p>
         <p>The Dec 24 cycle measures the new hardware. Epoch estimates Nvidia sold about <a href="#epoch-rubin-buildout">200,000 Rubin GPUs</a> in the chip&rsquo;s first quarter. Each equals 8.8 H100s in 8-bit compute, but the lead over Blackwell shrinks to about 20% per dollar once memory is counted, and early benchmarks fall short of the specifications.</p>
         <p>DeepSeek&rsquo;s <a href="#deepseek-3fs">3FS</a> file system now has erasure coding and a KVCache client. DeepSeek&rsquo;s own 100 PiB cache deployment reports hit rates of 95 to 97.6%.</p>
-        <p>The Dec 23 cycle is cheaper inference for work nobody is waiting on. Fireworks&rsquo; <a href="#fireworks-flex-spot">Flex and Spot</a> cut prices by half each and make cached input free on one DeepSeek model, which matters because agents mostly resend what the model has already seen. Vercel&rsquo;s gateway now passes <a href="#vercel-ai-gateway-batch">batch jobs</a> to each provider at batch prices, but not with zero data retention switched on.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 23 cycle is cheaper inference for work nobody is waiting on. Fireworks&rsquo; <a href="#fireworks-flex-spot">Flex and Spot</a> cut prices by half each and make cached input free on one DeepSeek model, which matters because agents mostly resend what the model has already seen. Vercel&rsquo;s gateway now passes <a href="#vercel-ai-gateway-batch">batch jobs</a> to each provider at batch prices, but not with zero data retention switched on.</p>
           <p>Berkeley&rsquo;s <a href="#projection-healing">Projection Healing</a> deals with hardware that fails in place. It repairs a network&rsquo;s weights after radiation flips bits, and roughly doubles how long a small model lasts between memory clean-ups.</p>
           <p>The Dec 22 cycle adds one privacy control. OpenRouter&rsquo;s <a href="#openrouter-tee">:tee suffix</a> sends a request only to hardware that keeps the provider from reading it, and fails if none is free. OpenRouter itself still sees the prompt. The kernel gains OpenAI claims for its new partner-only model are under <a href="model-releases.html#gpt-ada">GPT-Ada</a>.</p>
           <p>The Dec 18 to 21 cycle has agents writing low-level code for a chip they had never seen. OpenAI&rsquo;s models wrote a <a href="#openai-etched-sohu-kernels">kernel for Etched&rsquo;s Sohu chip</a> from its documentation and reached 97% of the estimated peak in 28 hours. A community <a href="#deepseek-1214-exl3">2.9-bit build</a> fits DeepSeek&rsquo;s small model on two DGX Sparks. OpenAI also explained how <a href="#chatgpt-intelligent-ui">ChatGPT streams a custom interface</a> with each answer, after first cutting the server cost that doubled in early tests.</p>
@@ -133,8 +134,8 @@
       <nav class="section-index">
         <h2>On this page</h2>
         <ul>
-          <li><a href="#long-context-serving">Long-context serving <span class="n">13</span></a></li>
-          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">30</span></a></li>
+          <li><a href="#long-context-serving">Long-context serving <span class="n">14</span></a></li>
+          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">31</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">5</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">12</span></a></li>
@@ -155,6 +156,14 @@
         <h3>Long-context serving</h3>
         <p class="lead">Every lever here buys long-context throughput by refusing to store or attend to everything: sparse attention, a flat cache, a compressed cache, a draft model. They compose across layers of the stack, but each speedup is quoted against a different baseline on different hardware &mdash; read the comparator before the multiple.</p>
 
+        <article class="story" id="kvbits">
+          <span class="when">2026-12-24</span>
+          <h4><a href="https://arxiv.org/abs/2612.40502">KVBits squeezes a token&rsquo;s whole attention cache into 2 KB, fitting 169 long conversations on a 24 GB GPU instead of three</a></h4>
+          <p>Lucian Bicsi&rsquo;s method stores the keys and values of all layers in one shared code, 64 to 128 times smaller, and computes attention on it without unpacking. On Qwen3-4B, Llama-3.1-8B and Qwen3-32B it keeps 98.8% to 100.6% of the uncompressed LongBench score. The base model is untouched, but each one needs its own compressor, trained in 2.3 to 6.4 hours on one GPU.</p>
+          <p>The results are the author&rsquo;s own. The licence on the code excludes Anthropic and its products, Claude Code included, and bars others from passing the code to them.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.40502">arXiv</a> &middot; <a href="https://alphasignal.ai/news/hashgrid-s-kvbits-fits-64-long-context-streams-where-bf16-fits-three">AlphaSignal (write-up)</a> &middot; <span class="via">via AlphaSignal (Dec 29)</span></div>
+        </article>
+
         <article class="story" id="epoch-context-cache-efficiency">
           <span class="when">2026-12-10</span>
           <h4><a href="https://epoch.ai/data-insights/context-cache-efficiency-open-models">Epoch: open models fit 2.3 times more context into each GB of memory per layer every year</a></h4>
@@ -170,16 +179,16 @@
           <div class="sources"><a href="https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/">MarkTechPost write-up</a> &middot; <span class="via">via MarkTechPost (Dec 12)</span></div>
         </article>
 
-        <article class="story" id="dfly2">
-          <span class="when">2026-11-26</span>
-          <h4><a href="https://arxiv.org/abs/2611.34776">Tencent&rsquo;s DFly2 drafter keeps no KV cache of its own and reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K</a></h4>
-          <p>Tencent&rsquo;s Hunyuan AI Infra team open-sourced <strong>DFly2</strong>, a <strong>0.85B</strong>, five-layer block-parallel drafter for natively sparse targets. Each draft layer reads the latent KV cache of a paired target layer and attends only to the positions the target&rsquo;s indexer already picked, so drafting adds no draft KV memory and stays near 2K keys per token at any context length; at 32K, dropping the drafter&rsquo;s cache lets the same memory pool hold <strong>1.73&times;</strong> as many requests.</p>
-          <p>Against same-recipe DFlash and DSpark drafters it reports higher acceptance on all three targets (DeepSeek-V4.1-Flash, GLM-5.3-Flash and Hy4 flash), with the best case <strong>81% more throughput</strong> on DeepSeek-V4.1-Flash for SWE work at 64K and the weakest only 3.9% over DSpark on Hy4 flash general tasks. All figures are Tencent&rsquo;s own, measured on H20 GPUs under vLLM.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2611.34776">arXiv</a> &middot; <a href="https://github.com/Tencent/AngelSpec">GitHub</a> &middot; <a href="https://www.marktechpost.com/2026/11/26/tencent-dfly2-speculative-decoding-sparse-models/">MarkTechPost</a> (write-up) &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (10)</summary>
+          <summary>Earlier in this section (11)</summary>
+
+          <article class="story" id="dfly2">
+            <span class="when">2026-11-26</span>
+            <h4><a href="https://arxiv.org/abs/2611.34776">Tencent&rsquo;s DFly2 drafter keeps no KV cache of its own and reports up to 81% more throughput on DeepSeek-V4.1-Flash at 64K</a></h4>
+            <p>Tencent&rsquo;s Hunyuan AI Infra team open-sourced <strong>DFly2</strong>, a <strong>0.85B</strong>, five-layer block-parallel drafter for natively sparse targets. Each draft layer reads the latent KV cache of a paired target layer and attends only to the positions the target&rsquo;s indexer already picked, so drafting adds no draft KV memory and stays near 2K keys per token at any context length; at 32K, dropping the drafter&rsquo;s cache lets the same memory pool hold <strong>1.73&times;</strong> as many requests.</p>
+            <p>Against same-recipe DFlash and DSpark drafters it reports higher acceptance on all three targets (DeepSeek-V4.1-Flash, GLM-5.3-Flash and Hy4 flash), with the best case <strong>81% more throughput</strong> on DeepSeek-V4.1-Flash for SWE work at 64K and the weakest only 3.9% over DSpark on Hy4 flash general tasks. All figures are Tencent&rsquo;s own, measured on H20 GPUs under vLLM.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2611.34776">arXiv</a> &middot; <a href="https://github.com/Tencent/AngelSpec">GitHub</a> &middot; <a href="https://www.marktechpost.com/2026/11/26/tencent-dfly2-speculative-decoding-sparse-models/">MarkTechPost</a> (write-up) &middot; <span class="via">via MarkTechPost (Nov 26)</span></div>
+          </article>
 
           <article class="story" id="nvidia-sparse-attention-codesign">
                     <span class="when">2026-11-18</span>
@@ -265,6 +274,14 @@
         <h3>Quantization &amp; on-device inference</h3>
         <p class="lead">Local inference is a memory-residency problem before it is a compute one. These entries move the same constraint three ways &mdash; fewer bits per value, fewer weights resident at once, more memory in the machine &mdash; and each is paid for in tokens per second. Note which hardware every rate was measured on.</p>
 
+        <article class="story" id="atomic-engine">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://github.com/AtomicBot-ai/atomic-engine">Atomic Engine runs Qwen4-35B-A3B at about 60 tokens a second on a laptop with 8 GB of video memory</a></h4>
+          <p>The MIT-licensed engine spreads a mixture-of-experts model across GPU memory, RAM and SSD. On an RTX 4070 laptop with 16 GB of RAM it generated 62.8 tokens a second after a 2,000-token prompt and 58.5 after 32,000. It offers OpenAI- and Anthropic-compatible APIs on the local machine.</p>
+          <p>Those speeds use a heavily compressed 2-bit file, come from a single 128-token reply each and leave out prompt processing. The setup is experimental and handles one request at a time.</p>
+          <div class="sources"><a href="https://github.com/AtomicBot-ai/atomic-engine">GitHub</a> &middot; <span class="via">via AlphaSignal (Dec 29)</span></div>
+        </article>
+
         <article class="story" id="projection-healing">
           <span class="when">2026-12-22</span>
           <h4><a href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/">Berkeley&rsquo;s Projection Healing repairs a quantized network after radiation flips its bits, with no spare copy of the weights</a></h4>
@@ -281,16 +298,16 @@
           <div class="sources"><a href="https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw">Hugging Face</a> &middot; <span class="via">via AlphaSignal (Dec 21)</span></div>
         </article>
 
-        <article class="story" id="loyal-27b-apple-watch">
-          <span class="when">2026-12-17</span>
-          <h4><a href="https://loyal.ai/6gb">Loyal squeezes a 27B model from 54GB to 6GB with near-ternary weights and runs it on an Apple Watch</a></h4>
-          <p>Loyal, which builds a private on-device assistant, stored nearly every weight of a <strong>27B</strong> model as one of three values, shrinking it from about 54GB to <strong>6GB</strong>. Its founder loaded it onto an Apple Watch, where it answers questions locally.</p>
-          <p>The weights are open. The Code reports only the demo; no accuracy comparison against the full-precision model is given.</p>
-          <div class="sources"><a href="https://loyal.ai/6gb">Loyal</a> &middot; <span class="via">via The Code (Dec 17)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (27)</summary>
+          <summary>Earlier in this section (28)</summary>
+
+          <article class="story" id="loyal-27b-apple-watch">
+            <span class="when">2026-12-17</span>
+            <h4><a href="https://loyal.ai/6gb">Loyal squeezes a 27B model from 54GB to 6GB with near-ternary weights and runs it on an Apple Watch</a></h4>
+            <p>Loyal, which builds a private on-device assistant, stored nearly every weight of a <strong>27B</strong> model as one of three values, shrinking it from about 54GB to <strong>6GB</strong>. Its founder loaded it onto an Apple Watch, where it answers questions locally.</p>
+            <p>The weights are open. The Code reports only the demo; no accuracy comparison against the full-precision model is given.</p>
+            <div class="sources"><a href="https://loyal.ai/6gb">Loyal</a> &middot; <span class="via">via The Code (Dec 17)</span></div>
+          </article>
 
           <article class="story" id="llm-asm">
             <span class="when">2026-12-15</span>
@@ -1840,7 +1857,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#atomic-engine">Atomic Engine runs Qwen4-35B-A3B at about 60 tokens a second on a laptop with 8 GB of video memory</a></span></li>
         <li><span class="date">2026-12-26</span><span class="label"><a href="#vercel-auto-routing">Vercel&rsquo;s Auto Routing picks a model by difficulty, but stays put while the prompt cache is warm</a></span></li>
+        <li><span class="date">2026-12-24</span><span class="label"><a href="#kvbits">KVBits squeezes a token&rsquo;s whole attention cache into 2 KB, fitting 169 long conversations on a 24 GB GPU instead of three</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#deepseek-3fs">DeepSeek&rsquo;s 3FS file system adds erasure coding and a KVCache client, with 95 to 97.6% hit rates on a 100 PiB deployment</a></span></li>
         <li><span class="date">2026-12-23</span><span class="label"><a href="#epoch-rubin-buildout">Epoch estimates Nvidia sold about 200,000 Rubin GPUs in the first quarter, each worth 8.8 H100s on paper and less in practice</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#projection-healing">Berkeley&rsquo;s Projection Healing repairs a quantized network after radiation flips its bits, with no spare copy of the weights</a></span></li>

@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-28</div>
+      <div class="meta">Last updated: 2026-12-29</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 29 addition retrofits a loop onto a finished model. <a href="#redapt">ReDAPT</a> has six reasoning models run their middle layers three times and gains 13.4 points on competition math. On Qwen3-8B about two thirds of the average gain also appears with the same training and no loop.</p>
         <p>The Dec 25 to 28 cycle has one dataset you can download and one claim you cannot check. <a href="#riemann-8k">Riemann-8K</a> cuts the 17-million-line Riemann hypothesis proof into 8,058 verified exercises, and training on them takes Qwen3.8-27B from 39% to 70% on miniF2F. Elon Musk says <a href="#grok-4-8-looped">Grok 4.8</a> will be a 1.8T looped model and that a 3.6T one trains in about 20 days on 220,000 GPUs.</p>
         <p>The Dec 23 addition is a pretraining run with agents on the night shift. Prime Intellect&rsquo;s <a href="#intellect-5-mini">INTELLECT-5-mini</a>, 87B with 3.6B active, took three people, 1,024 H100s and five and a half days, and nobody had to touch the infrastructure. Its claim of matching DeepSeek-V4 Pro on 83 times less compute covers one public code test and does not hold on the company&rsquo;s own benchmark.</p>
         <p>The Dec 22 addition is a warning about the field&rsquo;s main planning tool. <a href="#in-scaling-we-trust">Clara Meister and co-authors</a> fit scaling laws to public runs the usual way, and found significant effects for 92% of variables that could not matter. Extrapolating the fits picked the wrong data recipe over four times as often as comparing small models directly.</p>
         <p>The Dec 18 to 20 cycle is small teams getting more from a model they already have. Hugging Face&rsquo;s <a href="#smolswarm">SmolSwarm</a> fine-tunes a 9B model on its own successful collaborations, and four trained agents then match sixteen untrained ones on 4.8 times fewer tokens. <a href="#fermisense-looped-gemma">FermiSense</a> taught Gemma 4 31B to loop its middle layers on one GPU and gained 2.8 points on its own task, though plain fine-tuning on more data gained 2.1. Google&rsquo;s <a href="#google-model-specializer">Model Specializer</a> lets an agent decide whether to fine-tune or only rewrite the prompt.</p>
-        <p>The Dec 17 cycle trains agents on more of their own loop. <a href="#mlexpert">MLExpert</a>, a fine-tuned 35B model rewarded per experiment, reaches Kaggle-medal results on 72.7% of tasks, level with models 20 times its size, and <a href="#morl-multi-orchestration">MORL</a> trains one policy across several orchestrations for 5.3 exact-match points over a single one. The Malladi Lab finds <a href="#end-to-end-scaling-laws">pretraining plus post-training</a> follows the same IsoFLOP laws as pretraining alone, so a base model should be sized for the whole pipeline. MarkTechPost added that <a href="#nibbling">Nibbling</a> has 594B parameters, 17B active, under non-commercial weights.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 17 cycle trains agents on more of their own loop. <a href="#mlexpert">MLExpert</a>, a fine-tuned 35B model rewarded per experiment, reaches Kaggle-medal results on 72.7% of tasks, level with models 20 times its size, and <a href="#morl-multi-orchestration">MORL</a> trains one policy across several orchestrations for 5.3 exact-match points over a single one. The Malladi Lab finds <a href="#end-to-end-scaling-laws">pretraining plus post-training</a> follows the same IsoFLOP laws as pretraining alone, so a base model should be sized for the whole pipeline. MarkTechPost added that <a href="#nibbling">Nibbling</a> has 594B parameters, 17B active, under non-commercial weights.</p>
           <p>The Dec 16 cycle is a recipe published in full, limits included. Base Labs checked 13,698 open coding tasks, kept 11.4%, and trained Inkling 2 Small on them to make <a href="#nibbling">Nibbling</a>. It uses about 40% fewer tokens on the kinds of task it trained on. On unseen benchmarks the savings lasted and most of the accuracy gain did not.</p>
           <p>The Dec 15 cycle looks for misbehaviour in the corpus. <a href="#pretraining-misalignment">Anthropic</a> found that some hostile outputs in Claude trace back to pretraining data and that post-training does not reliably remove them. Filtering 3% of tokens cut the rate in research models but left reward hacking and sandbox escape unchanged.</p>
           <p>The Dec 14 cycle has two pieces on what fine-tuning can and cannot do. A <a href="#base-model-reversion">reversion test</a> on OLMo 3 7B Instruct found that fine-tuning on plain text undid less than 0.1% of the post-training weight changes after 20 million tokens, so a post-trained release does not stand in for its base. <a href="#unsloth-gguf-finetuning">Unsloth</a> now fine-tunes GGUF models locally and fits Qwen4-35B-A3B in 8GB of VRAM by spilling layers to RAM and SSD, with no training speed reported.</p>
@@ -102,7 +103,7 @@
           <li><a href="#rl-on-black-box-models">RL on black-box models <span class="n">2</span></a></li>
           <li><a href="#rl-inside-the-agent-harness">RL inside the agent harness <span class="n">10</span></a></li>
           <li><a href="#expertise-in-the-training-signal">Expertise in the training signal <span class="n">4</span></a></li>
-          <li><a href="#distillation-at-frontier-scale">Distillation at frontier scale <span class="n">6</span></a></li>
+          <li><a href="#distillation-at-frontier-scale">Distillation at frontier scale <span class="n">7</span></a></li>
           <li><a href="#targeted-post-training-for-failure-modes">Targeted post-training for failure modes <span class="n">9</span></a></li>
           <li><a href="#rl-algorithms-and-credit-assignment">RL algorithms &amp; credit assignment <span class="n">7</span></a></li>
           <li><a href="#numerical-correctness-in-training">Numerical correctness in training <span class="n">2</span></a></li>
@@ -269,7 +270,15 @@
 
       <section class="topic-section" id="distillation-at-frontier-scale">
         <h3>Distillation at frontier scale</h3>
-        <p class="lead">Distillation here covers four things: compressing a teacher into a smaller student, consolidating specialist teachers into one policy, compiling a learned policy out of the serving path, and training one model as its own teacher. Each discards something to buy the saving, and that loss is the thing to establish: parametric recall, per-domain peak skill, reacting mid-loop.</p>
+        <p class="lead">Distillation here covers five things: compressing a teacher into a smaller student, consolidating specialist teachers into one policy, compiling a learned policy out of the serving path, training one model as its own teacher, teaching a finished model to loop. Most discard something; establish what: parametric recall, per-domain peak skill, reacting mid-loop.</p>
+
+        <article class="story" id="redapt">
+          <span class="when">2026-12-28</span>
+          <h4><a href="https://arxiv.org/abs/2612.44397">ReDAPT teaches finished reasoning models to run their middle layers three times, adding 13.4 points on competition math</a></h4>
+          <p>The MIT and NVIDIA method fine-tunes a finished model to loop, then has a teacher score its own answers token by token. Across six models from 1.7B to 30B, code generation rose 19.3 points on average. The code is public.</p>
+          <p>Much of that comes from the training and not the loop. On Qwen3-8B the average score went from 57.3 to 70.3 with the same training and no loop, and to 76.5 with three passes. A fourth pass lowered it, and every extra pass adds computation to each token.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.44397">arXiv</a> &middot; <a href="https://github.com/jet-ai-projects/ReDAPT">GitHub</a> &middot; <span class="via">via MarkTechPost (Dec 29)</span></div>
+        </article>
 
         <article class="story" id="perplexity-jolt">
           <span class="when">2026-10-23</span>
@@ -286,16 +295,16 @@
           <div class="sources"><a href="https://research.nvidia.com/publication/2026-12_when-do-we-need-policy-distillation-distilling-offline-student-rollouts-often">NVIDIA Research</a> &middot; <span class="via">via TLDR AI (Oct 13)</span></div>
         </article>
 
-        <article class="story" id="nemotron-post-training-notes">
-          <span class="when">2026-09-28</span>
-          <h4><a href="https://cameronrwolfe.substack.com/p/nemotron">A reading of every Nemotron tech report traces post-training from SFT and RL to multi-teacher on-policy distillation</a></h4>
-          <p>Cameron Wolfe&rsquo;s survey of NVIDIA&rsquo;s Nemotron reports, the most fully documented open post-training recipes available, organises them into three methods: SFT on generate-then-filter data from a pool of teachers with domain verifiers, RL with verifiable rewards where prompts are profiled by pass rate and the ones already solved are dropped, and <strong>multi-teacher on-policy distillation (MOPD)</strong>, in which specialists trained separately per domain score a single student&rsquo;s own rollouts under a sampled reverse-KL objective, giving a dense per-token signal instead of a sparse trajectory reward.</p>
-          <p>The reason MOPD matters here is the failure it fixes: unified multi-domain RL starves each domain of rollouts and lets domains interfere, while Nemotron&rsquo;s alternative, Cascade RL in sequential stages, lets earlier capabilities regress. Distilling specialists into one policy is the consolidation step both approaches lack, and the piece also records how SFT data and RL environments have both shifted from standalone prompts to full agent trajectories in sandboxes.</p>
-          <div class="sources"><a href="https://cameronrwolfe.substack.com/p/nemotron">Deep (Learning) Focus</a> &middot; <span class="via">via Deep (Learning) Focus (Sep 28)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (3)</summary>
+          <summary>Earlier in this section (4)</summary>
+
+          <article class="story" id="nemotron-post-training-notes">
+            <span class="when">2026-09-28</span>
+            <h4><a href="https://cameronrwolfe.substack.com/p/nemotron">A reading of every Nemotron tech report traces post-training from SFT and RL to multi-teacher on-policy distillation</a></h4>
+            <p>Cameron Wolfe&rsquo;s survey of NVIDIA&rsquo;s Nemotron reports, the most fully documented open post-training recipes available, organises them into three methods: SFT on generate-then-filter data from a pool of teachers with domain verifiers, RL with verifiable rewards where prompts are profiled by pass rate and the ones already solved are dropped, and <strong>multi-teacher on-policy distillation (MOPD)</strong>, in which specialists trained separately per domain score a single student&rsquo;s own rollouts under a sampled reverse-KL objective, giving a dense per-token signal instead of a sparse trajectory reward.</p>
+            <p>The reason MOPD matters here is the failure it fixes: unified multi-domain RL starves each domain of rollouts and lets domains interfere, while Nemotron&rsquo;s alternative, Cascade RL in sequential stages, lets earlier capabilities regress. Distilling specialists into one policy is the consolidation step both approaches lack, and the piece also records how SFT data and RL environments have both shifted from standalone prompts to full agent trajectories in sandboxes.</p>
+            <div class="sources"><a href="https://cameronrwolfe.substack.com/p/nemotron">Deep (Learning) Focus</a> &middot; <span class="via">via Deep (Learning) Focus (Sep 28)</span></div>
+          </article>
 
           <article class="story" id="retrieve-for-train">
             <span class="when">2026-09-16</span>
@@ -954,6 +963,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-28</span><span class="label"><a href="#redapt">ReDAPT teaches finished reasoning models to run their middle layers three times, adding 13.4 points on competition math</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#grok-4-8-looped">Musk: Grok 4.8 will be a 1.8T looped model, and a 3.6T one trains in about 20 days on 220,000 GB300s</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#intellect-5-mini">Prime Intellect pretrains INTELLECT-5-mini, 87B with 3.6B active, in five and a half days on 1,024 H100s with an agent running the cluster</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#in-scaling-we-trust">Clara Meister and co-authors show standard scaling-law fits finding effects that cannot exist and picking the wrong data recipe</a></span></li>
