@@ -35,6 +35,10 @@ stories, so it says nothing about the digest. It does show that a small model mi
 the rule about missing details, and that an answer runs to about 1,450 tokens with the
 reasoning. The cost estimate now assumes 1,500.
 
+The first label set is drawn and loaded into axial: 80 stories, 71 of them with a
+readable source. None is labelled yet. The steps are under
+[Label the set](#label-the-set).
+
 ## Run it
 
 ```bash
@@ -134,7 +138,10 @@ sh scripts/faithfulness.sh labelset
 ```
 
 On 2026-12-30 that drew 140 stories, of which 124 had a readable source, and planted 65
-errors: 19 written by hand and 46 changed numbers.
+errors: 19 written by hand and 46 changed numbers. With `--n 80`, the size of the first
+round, it drew 80 stories, of which 71 had a readable source, and planted 38: the same 19
+by hand and 19 changed numbers. Those 71 are among the 124, with the same text and the
+same planted errors.
 
 The hand-written errors (a swapped name, a reversed claim, a wrong date or scope, a
 dropped qualifier, a false "none" claim) are in `faithfulness/plant_edits.jsonl`, one edit per
@@ -159,7 +166,8 @@ story alone. The set is drawn from stories dated up to 2026-12-30, the default o
 relabelling. A story with that date or an earlier one that is published later can still
 take a place near the end of the set.
 
-The command writes three files under `faithfulness/.work/labelset-n140-seed2/`. The
+The command writes three files under `faithfulness/.work/labelset-n140-seed2/`, or
+`labelset-n80-seed2/` with `--n 80`. The
 traces to label are in `traces.jsonl`, in the order of their names. What was planted is
 in `planted.jsonl`, to be read after the labelling. The number check's answer for each
 story is in `numbers.jsonl`, apart from the traces, because it lists a planted number as
@@ -168,6 +176,57 @@ not found.
 The number check finds every number the script plants, because the script uses the same
 rule to choose them. Its catch rate on those says nothing, and the comparison with the
 judge has to be made on real errors and on the hand-written edits.
+
+## Label the set
+
+On 2026-12-30 the owner chose 80 drawn stories for the first round. Four commands build
+the set and open it in axial's labelling page at http://127.0.0.1:8000. The first three
+have run and the session they made is tracked, so the last one is all that is left:
+
+```bash
+sh scripts/faithfulness.sh labelset --n 80
+axial ingest faithfulness/.work/labelset-n80-seed2/traces.jsonl --repo faithfulness
+axial sample --name labelset-80 --n 1000 --repo faithfulness
+axial annotate --name labelset-80 --repo faithfulness
+```
+
+`axial` is the command from [AndresRubio/ai-evals](https://github.com/AndresRubio/ai-evals),
+here at commit `f3a403c`. `--n 1000` is more than the set holds, so the session takes all
+71 stories, in the order of their names. A fresh checkout has the session and no traces,
+because the traces hold page text and stay out of git. There the first two commands run
+again before the last, and a page fetched again may have changed since the labelling.
+
+The page shows the cited pages under Input and the story under Output. Fail means the
+story states something as fact and a cited page says otherwise, as the judge definition
+puts it. A detail the pages lack is a pass, and so is a figure rounded the way a reader
+would. Every verdict needs a line in the critique box, a pass too. The page saves a
+verdict without one, and `label-from-reviews` then refuses it. For a fail, give the
+story's words and the page's words that conflict. The session file is tracked in a
+public repository, so keep quotations short.
+
+Each verdict is written to `faithfulness/.axial/reviews/labelset-80.jsonl` as it is
+given. The page reopens at the first story without one, and saving a story again
+replaces its verdict.
+
+The page at that commit gets in the way twice. A shortcut still counts with Cmd or Ctrl
+held, so Cmd+F records a fail, Cmd+P records a pass, and the page moves to the next
+story. That does not happen while the cursor is in one of the two text boxes, so click
+into one before searching. And the source text sits above the story with no limit on
+its height, so the story and the buttons are several screens down: 6,484 pixels on the
+first story.
+
+When the stories are labelled, this turns the reviews into labels under
+`faithfulness/.axial/datasets/`:
+
+```bash
+axial label-from-reviews contradicts_source labelset-80 --repo faithfulness
+```
+
+It can run again as more stories are labelled. `axial split` is different: it fixes the
+test split for good, so it waits until the set has its final size. To grow the set, the
+first two commands run with a larger `--n`. `axial sample` would then offer every story
+again, the labelled ones too, so the second session needs a file that lists the new ones
+alone.
 
 ## What waits for the owner
 
@@ -179,16 +238,17 @@ These are his to settle, in this order:
    $0.08 there and $0.24 with `DeepSeek-V4.1-Flash-1017`, and a pass over the label set
    at about $0.17 and $0.53. The prices are in [prices.json](prices.json) with the day they
    were read.
-2. The size of the label set. 140 drawn stories give 124 to label. axial's default bar
-   of 30 real failures and 30 real passes in the test split needs about 140 labelled,
-   which is `--n 160`. The other choice is 80 drawn, about 70 to label, with the bar lowered.
-3. The labelling itself.
+2. The final size of the label set. He chose 80 drawn stories for the first round,
+   which gives 71 to label. axial's default bar of 30 real failures and 30 real passes
+   in the test split needs about 140 labelled, which is `--n 160`. So after the first
+   round either the set grows or the bar is lowered.
+3. The labelling itself, with the steps under [Label the set](#label-the-set).
 4. The axial version to pin. Its `v0.1.0` tag is 80 commits behind `main`.
 5. A results table in the top-level README, once the pull request that rewrites that
    file has merged.
 
 After that the remaining commands are axial's own, run with `--repo faithfulness`:
-`ingest`, `label-import`, `split`, `judge`, `align`, `promote` and `measure`.
+`label-from-reviews`, `split`, `judge`, `align`, `promote` and `measure`.
 
 ## Files
 
@@ -204,7 +264,7 @@ After that the remaining commands are axial's own, run with `--repo faithfulness
 | `run.py` | The command |
 | `prices.json` | Judge prices per million tokens, with the date they were read |
 | `runs/` | One summary per `check`, without page or story text |
-| `.axial/` | The axial project: for now, the judge definition |
+| `.axial/` | The axial project: its settings, the judge definition and the review sessions |
 | `.work/` | Fetched pages and traces. Ignored by git |
 
 The design and the reasons behind it are in

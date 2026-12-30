@@ -1,0 +1,14 @@
+# axial configuration. See docs for where each default comes from.
+# The model `axial taxonomy` calls, and the one written into a judge that axial creates.
+# The judge under judges/ names its own model, and that file decides what grades.
+judge_model = "ovhcloud/gpt-oss-120b"
+annotator = "AndresRubio"      # recorded on every label you create
+min_open_codes = 30            # before a taxonomy may be proposed
+split_fractions = [0.15, 0.42, 0.43]
+
+[thresholds]
+min_tpr = 0.85                 # a judge below this misses real failures
+min_tnr = 0.85                 # a judge below this cries wolf
+max_gap = 0.10                 # dev -> test generalisation gap
+min_test_positives = 30        # real failures the test split must contain before a rate means anything
+min_test_negatives = 30        # real passes the test split must contain before a rate means anything
