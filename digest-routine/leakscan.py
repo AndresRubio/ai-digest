@@ -6,8 +6,9 @@ Run:  python3 digest-routine/leakscan.py
 Exit: 0 = nothing found (a skipped scan is printed as SKIPPED), 1 = at least one hit.
 
 No mailbox identifier gets published (the project's second unbendable rule):
-  * site/ -- no mailbox URL (Gmail or Outlook Web) and no Gmail address. The Outlook
-    patterns were added 2026-09-20 after 192 OWA permalinks were found live.
+  * site/ -- no mailbox URL (Gmail or Outlook Web), no Gmail address and no mail
+    connector id. The Outlook patterns were added 2026-09-20 after 192 OWA permalinks
+    were found live, the connector id 2026-12-30 after three June pages printed one.
   * whole repo -- no real Gmail address. A bare mailbox domain is allowed outside
     site/, because the routine docs name the patterns they screen for.
   * whole repo -- no bare mailbox local-part. The local-parts come from the gitignored
@@ -45,9 +46,12 @@ ALLOWLIST = "digest-routine/sources.example.json"
 TIERS = ("tierA_priority", "tierB_labs", "tierC_vendor")
 
 ADDRESS = re.compile(r"[A-Za-z0-9._%+-]+@gmail\.com")
+# A connector's tool id carries the id of the mail account's connection. A tool name
+# with no such id, as a story might quote one, is left alone.
+CONNECTOR = r"mcp__[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 MAILBOX = re.compile(
     r"mail\.google\.com|outlook\.office365\.com|outlook\.live\.com|/owa/\?ItemID|"
-    + ADDRESS.pattern
+    + CONNECTOR + "|" + ADDRESS.pattern
 )
 TAG = re.compile(r"<[^>]+>")
 OTHER_MAIL = re.compile(

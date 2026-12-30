@@ -88,7 +88,8 @@ Check and report, rather than assuming:
   catch it, so this is the check.
 - **no mailbox identifier appears anywhere in the site or the working tree.** Run
   `python3 digest-routine/leakscan.py` and paste the result. It must exit 0. It screens
-  `site/` for mailbox URLs and Gmail addresses, and every file git would commit (pages
+  `site/` for mailbox URLs, Gmail addresses and mail connector ids, and every file git
+  would commit (pages
   this run just wrote included) for Gmail addresses and bare mailbox local-parts. The
   local-parts come from the gitignored `digest-routine/sources.json`, so CI cannot run
   that third scan: **this step is its only line of defence.** If it prints `SKIPPED`,

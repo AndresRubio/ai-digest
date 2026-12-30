@@ -86,6 +86,17 @@ class LeakScanTest(unittest.TestCase):
         self.write("site/daily/a.html", url)
         self.assertEqual(len(leakscan.check_no_mailbox_links()), 1)
 
+    def test_mail_connector_id_counts_in_site_only(self):
+        tool = "mcp__01234567-89ab-cdef-0123-456789abcdef__search_threads"
+        self.write("digest-routine/archive/step1.txt", tool + "\n")
+        self.assertEqual(leakscan.check_no_mailbox_links(), [])
+        self.write("site/daily/a.html", "<code>" + tool + "</code>\n")
+        self.assertEqual(len(leakscan.check_no_mailbox_links()), 1)
+
+    def test_a_tool_name_without_a_connector_id_is_not_an_identifier(self):
+        self.write("site/daily/a.html", "<code>mcp__github__create_issue</code>\n")
+        self.assertEqual(leakscan.check_no_mailbox_links(), [])
+
     def test_address_anywhere_in_repo_is_reported_without_echoing_it(self):
         self.write("notes.md", "someone@%s\n" % DOMAIN)
         found = leakscan.check_no_gmail_address()

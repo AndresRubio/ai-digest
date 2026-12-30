@@ -108,7 +108,10 @@ The first `<li>` is where the run is honest about itself. Record:
 - which Gmail account each source arrived at, once more than one account is connected
 - whether any account ran on a backfill window rather than the normal one, and whether
   that backfill finished or carries a remainder into the next run
-- any account listed in `sources.json` whose connector was missing (de-authorized)
+- any account listed in `sources.json` whose connector was missing (de-authorized).
+  Name a connector or a tool in plain words, such as "the Gmail search tool". Its tool
+  id carries the id of the mail account's connection, and `leakscan.py` fails a page
+  that prints one.
 - any newsletter that reached more than one inbox, cited once
 
 ## 4.4 Themes paragraph
