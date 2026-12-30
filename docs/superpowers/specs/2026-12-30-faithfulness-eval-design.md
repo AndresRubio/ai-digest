@@ -98,16 +98,23 @@ do not fail a story. The digest's own commentary is ignored. The failure mode is
 The judge is validated in axial against hand labels: tuned on the dev split, scored once
 on test, with the share of real failures it catches and the share of real passes it lets
 through. Because real failures are rare, about half the labelled set carries one planted
-error per story. Number errors are planted by script from a seed. Other kinds (a swapped
-name, a dropped qualifier, a false "none" claim) come from a reviewed list of edits. The
-catch rate is reported for planted and natural errors separately.
+error per story. Number errors are planted by script. Other kinds (a swapped name, a
+dropped qualifier, a false "none" claim) come from a list of edits written by hand, and a
+story with such an edit is always in the label set. The catch rate is reported for
+planted and natural errors separately.
+
+Labels are expensive, so nothing about a labelled story may change when the set grows or
+is built again later. The sample order and each planted number are drawn story by story
+from the seed, which keeps one story's draw independent of the others. The label set is
+drawn from stories dated up to 2026-12-30. A story with that date or an earlier one can
+still be published later and take a place near the end of the set.
 
 The number check finds every number the script plants, because the script chooses them
 by the same rule. So the baseline is compared with the judge on real errors and on the
 hand-written edits only.
 
-Tracked files hold the hand labels, the judge definition, the agreement report and one
-summary per run, as JSON Lines and JSON. Source text stays in a gitignored folder, and
+Tracked files hold the hand labels, the judge definition, the agreement report, the
+hand-written edits and one summary per run, as JSON Lines and JSON. Source text stays in a gitignored folder, and
 only its URL, fetch date and hash are tracked.
 
 ## Parked until the free work is done
@@ -117,8 +124,8 @@ any money is spent. These wait for him:
 
 - The judge host. The pick is OVHcloud AI Endpoints, with `gpt-oss-120b` as the first
   candidate and `DeepSeek-V4.1-Flash-1017` as the stronger one, chosen on the dev split.
-  A 200-story run costs about $0.12 and $0.39 at the prices on OVHcloud's catalogue that
-  day. Scaleway serves the same two at about €0.19 and €0.72. Confirm the host with him
+  A 200-story run costs about $0.28 and $0.86 at the prices on OVHcloud's catalogue that
+  day. Scaleway serves the same two at about €0.41 and €1.48. Confirm the host with him
   before the first paid call. He has no key for either yet.
 - The labels. axial refuses machine labels, so he labels: 140 stories for axial's default
   bar of 30 failures and 30 passes in the test split, or 80 with the bar lowered.

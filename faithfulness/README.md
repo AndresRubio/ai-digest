@@ -9,17 +9,31 @@ here.
 
 ## Where it stands
 
-The parts that cost nothing are built and have run on real stories. No model has judged
-anything yet, so there is no faithfulness score to report.
+The parts that cost nothing are built and have run on real stories. No hosted model has
+judged anything yet, so there is no faithfulness score to report.
 
 | Date | Sample | Checked by | Result |
 |---|---|---|---|
-| 2026-12-30 | 60 stories, seed 1 | Number check, no model | 53 stories had a readable source. 33 of the 190 numbers they state are not on the cited pages, in 16 stories. |
+| 2026-12-30 | 60 stories, seed 1 | Number check, no model | 56 stories had a readable source. 42 of the 245 numbers they state are not on the cited pages, in 10 stories. |
 
-A number that is not on the page is not an error. Most of those 33 come from the
-newsletter and say so in the story ("AlphaSignal reports", "according to The Code"). The
-list tells a person which stories to read first. The full record of that run, without
-any page text, is in [runs/2026-12-30-n60-seed1.json](runs/2026-12-30-n60-seed1.json).
+A number that is not on the page is not an error. 33 of those 42 are in six stories where
+one of the cited pages could not be read, a MarkTechPost article in three of them. Six
+are in a story whose source is a file inside a GitHub repository, read here as a web page
+of 326 words. The other three are the digest's own total or a figure carried over from
+another story. The list tells a person which stories to read first. The full record of
+that run, without any page text, is in
+[runs/2026-12-30-n60-seed1.json](runs/2026-12-30-n60-seed1.json).
+
+The judge has also run once for free, on a small model on this machine, to find the
+faults in the plumbing before a paid run does. Gemma 4 (8B) graded 17 stories through
+axial's own grading function, at about 73 seconds a story. Every answer parsed once the
+answer limit was raised to 4,096 tokens. At axial's default of 1,024, two of the first
+three were cut off. It failed 5 of the 8 stories that carried a planted number and 4 of
+the 9 that carried none. In two of those four it treated a detail missing from the page
+as a contradiction, which the definition rules out. That is a small model on unlabelled
+stories, so it says nothing about the digest. It does show that a small model misreads
+the rule about missing details, and that an answer runs to about 1,450 tokens with the
+reasoning. The cost estimate now assumes 1,500.
 
 ## Run it
 
@@ -28,18 +42,22 @@ sh scripts/faithfulness.sh
 ```
 
 That draws 60 linked stories dated 2026-09-01 or later, fetches the pages they cite and
-prints what it found. `--n` and `--seed` change the draw, and the same seed always draws
-the same stories. It needs Python 3.9 or later, nothing else, and the network.
+prints what it found. It needs Python 3.9 or later, nothing else, and the network.
+
+`--n` and `--seed` change the draw, and `--until` sets the last story date to draw from.
+The order of the draw is set story by story, so the same seed gives the same stories, a
+larger sample starts with the smaller one, and a story published later takes its own
+place without moving the others.
 
 Fetched pages are cached in `faithfulness/.work/`, which git ignores, so a second run of
 the same sample makes almost no requests. The run leaves one file inside git, a summary
-in `faithfulness/runs/`.
+in `faithfulness/runs/`. A run that could read no page at all keeps nothing.
 
 GitHub allows 60 unauthenticated API requests an hour, and each repository link takes
 two. About one story in seven links a repository, so a sample of a few hundred can run
 out. A repository refused that way is read as it is today and looked up again on the
 next run. To avoid it, export a `GITHUB_TOKEN` first. It is sent to `api.github.com` and
-nowhere else.
+nowhere else, and it is dropped if that host redirects to another.
 
 The tests run with:
 
@@ -68,8 +86,8 @@ Two checks apply to a story that has a readable page.
 
 The number check is free and has no model in it. It lists the standalone numbers in the
 story and looks for each in the page text, allowing for rounding at the precision the
-story uses (22% matches 22.1%). Numbers inside a name such as GPT-5.5, years, and days of
-the month are left out.
+story uses (22% matches 22.1%). Numbers glued to a name such as GPT-5.5, years, and days
+of the month are left out.
 
 The judge is a model that fails a story when a page contradicts something the story
 states. A statement that is only missing from the pages does not fail a story, and the
@@ -80,17 +98,25 @@ validated, and the model it names has not been called.
 
 ## What it cannot see
 
-- Some pages cannot be read by a script. In the first run that was 11 of 69 links: three
-  each on marktechpost.com and x.com, one each on bloomberg.com and venturebeat.com, two
-  Google documentation pages and a DeepSeek page that is gone. Seven of the 60 stories
-  had no other page and went unchecked.
-- A page on a host with no history may have changed since the story was written. In the
-  first run the story `evals-and-benchmarks#autorlbench`, dated 2026-10-24, says 13 tasks
-  and the page now lists 76 issue tasks. The story
-  `industry-and-business#llm-gateway-ai-usage-2026`, dated 2026-12-09, says 70% of tokens
-  and the page, updated on December 28, says 68%. Neither is an error in the story.
-- The number check reads digits. It reports a number the page spells out ("seven"), and
-  a round figure that stands for a more exact one ("more than 1,200" for 1,214).
+- Some pages cannot be read by a script. In the run above that was 11 of 80 links: five
+  on marktechpost.com, two on x.com, one each on axios.com, inc.com and ai.nejm.org, and
+  a DeepSeek page that is gone. Four of the 60 stories had no other page and went
+  unchecked.
+- A page on a host with no history may have changed since the story was written. The
+  story `evals-and-benchmarks#autorlbench`, dated 2026-10-24, says 13 tasks and the page
+  now lists 76 issue tasks. The story `industry-and-business#llm-gateway-ai-usage-2026`,
+  dated 2026-12-09, says 70% of tokens and the page, updated on December 28, says 68%.
+  Neither is an error in the story.
+- A paragraph added to a story later ("Updated Oct 19") can describe a newer version of
+  the page than the one read, which is the version from the story's newsletter date.
+- A link to a file inside a GitHub repository is read as a web page, which holds little
+  of the file. Only a link to the repository itself is read through the API.
+- The number check reads digits. It reports a number the page spells out ("seven"), a
+  round figure that stands for a more exact one ("more than 1,200" for 1,214), and a
+  figure written at another scale (1,500 against 1.5K). It takes a four-digit count
+  between 1900 and 2099 for a year and skips it.
+- Four stories in the run above cite more than 20,000 words, and the judge is given
+  20,000 of them.
 - Details that only the newsletter carried cannot be checked at all.
 
 ## The label set and planted errors
@@ -100,23 +126,44 @@ hand-labelled stories and refuses labels made by a model, so the labels have to 
 owner's.
 
 A hand check of 14 stories found one real contradiction and one dropped qualifier, which
-is too few to measure how many a judge catches. So about half the stories in the label set carry one planted
-error:
+is too few to measure how many a judge catches. So about half the stories in the label
+set carry one planted error:
 
 ```bash
-sh scripts/faithfulness.sh labelset --n 140
+sh scripts/faithfulness.sh labelset
 ```
 
-The command changes one number that the page states into one it does not state, in
-stories chosen by the seed. Other kinds of error (a swapped name, a dropped qualifier, a
-false "none" claim) come from `faithfulness/plant_edits.jsonl`, one hand-written edit
-per line with the keys `trace_id`, `kind`, `find`, `replace` and `why`. That file does not
-exist yet.
+On 2026-12-30 that drew 140 stories, of which 124 had a readable source, and planted 65
+errors: 19 written by hand and 46 changed numbers.
 
-A planted story keeps its id, so the person labelling cannot tell it from an untouched
-one. What was planted is written to `planted.jsonl` beside the traces, to be read after
-the labelling. A larger label set with the same seed starts with the smaller one, so 80
-stories can grow to 140 without relabelling.
+The hand-written errors (a swapped name, a reversed claim, a wrong date or scope, a
+dropped qualifier, a false "none" claim) are in `faithfulness/plant_edits.jsonl`, one edit per
+line with the keys `trace_id`, `kind`, `find`, `replace` and `why`. Claude wrote them and
+checked each against the page it contradicts. Nobody else has reviewed them. A story
+with an edit is always in the label set, and a story takes one edit at most.
+
+Whoever labels should not open that file first. The repository's `.gitattributes` asks
+GitHub to fold it in a diff for that reason.
+
+In about seven in ten of the other stories that can take one, the command changes a
+number that the page states into one it does not state, everywhere the story states it.
+It leaves alone a number that is part of a name (RTX 4070, 1080p), a position (3rd), an
+end of a range, and a story whose source was cut for length. A percentage stays at or
+under 100. A changed number can still disagree with another figure in the same story,
+such as a total it was part of.
+
+Labels are slow to make, so nothing about a story changes when the set grows or is built
+again. Whether a story gets a changed number, and which, depends on the seed and that
+story alone. The set is drawn from stories dated up to 2026-12-30, the default of
+`--until` for this command. So 80 stories can grow to 140, or 140 to 160, without
+relabelling. A story with that date or an earlier one that is published later can still
+take a place near the end of the set.
+
+The command writes three files under `faithfulness/.work/labelset-n140-seed2/`. The
+traces to label are in `traces.jsonl`, in the order of their names. What was planted is
+in `planted.jsonl`, to be read after the labelling. The number check's answer for each
+story is in `numbers.jsonl`, apart from the traces, because it lists a planted number as
+not found.
 
 The number check finds every number the script plants, because the script uses the same
 rule to choose them. Its catch rate on those says nothing, and the comparison with the
@@ -128,11 +175,13 @@ On 2026-12-30 he asked for everything free to be finished before any money is sp
 These are his to settle, in this order:
 
 1. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
-   open-weight candidate found. A judge pass over 60 stories is estimated at $0.03 there
-   and $0.10 with `DeepSeek-V4.1-Flash-1017`. The prices are in
-   [prices.json](prices.json) with the day they were read.
-2. The size of the label set: 140 stories for axial's default bar of 30 real failures
-   and 30 real passes in the test split, or 80 with the bar lowered.
+   open-weight candidate found. A judge pass over the 60-story sample is estimated at
+   $0.08 there and $0.24 with `DeepSeek-V4.1-Flash-1017`, and a pass over the label set
+   at about $0.17 and $0.53. The prices are in [prices.json](prices.json) with the day they
+   were read.
+2. The size of the label set. 140 drawn stories give 124 to label. axial's default bar
+   of 30 real failures and 30 real passes in the test split needs about 140 labelled,
+   which is `--n 160`. The other choice is 80 drawn, about 70 to label, with the bar lowered.
 3. The labelling itself.
 4. The axial version to pin. Its `v0.1.0` tag is 80 commits behind `main`.
 5. A results table in the top-level README, once the pull request that rewrites that
@@ -150,6 +199,7 @@ After that the remaining commands are axial's own, run with `--repo faithfulness
 | `numbers_check.py` | Which numbers a story states and which the page lacks |
 | `traces.py` | The seeded sample, and a story paired with its source text |
 | `planted.py` | Plants one known error in a story |
+| `plant_edits.jsonl` | The hand-written errors for the label set. Not to be read before labelling |
 | `report.py` | Counts over a sample, and the cost estimate |
 | `run.py` | The command |
 | `prices.json` | Judge prices per million tokens, with the date they were read |
