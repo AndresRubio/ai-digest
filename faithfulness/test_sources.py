@@ -1,0 +1,256 @@
+"""Tests for sources.py: reading a story's cited pages, dated where the host allows."""
+import datetime
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import sources  # noqa: E402
+
+AS_OF = datetime.date(2026, 11, 27)
+TODAY = datetime.date(2026, 12, 30)
+LONG = " ".join(f"word{n}" for n in range(200))
+PAGE = f"<html><head><title>T</title></head><body><p>{LONG}</p></body></html>"
+
+
+def html(body="", status=200, content_type="text/html; charset=utf-8"):
+    return sources.Response(status, content_type, body)
+
+
+def as_json(value):
+    return sources.Response(200, "application/json", json.dumps(value))
+
+
+class Web:
+    """A fake web: answers from a dict and records what was asked."""
+
+    def __init__(self, pages):
+        self.pages = pages
+        self.calls = []
+
+    def __call__(self, url, headers):
+        self.calls.append((url, dict(headers)))
+        answer = self.pages.get(url, html(status=404))
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    @property
+    def urls(self):
+        return [url for url, _ in self.calls]
+
+
+class ReaderCase(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.cache = folder.name
+
+    def reader(self, pages, **kwargs):
+        self.web = Web(pages)
+        return sources.Reader(self.cache, get=self.web, today=TODAY, **kwargs)
+
+
+class HtmlToText(unittest.TestCase):
+    def test_keeps_visible_text_and_drops_scripts_styles_and_the_head(self):
+        text = sources.html_to_text(
+            "<head><title>Title</title><style>p{}</style></head>"
+            "<body><script>var x = 1;</script><p>Seen &amp; kept</p><noscript>no</noscript></body>"
+        )
+        self.assertEqual(text, "Seen & kept")
+
+    def test_puts_block_elements_on_their_own_lines(self):
+        text = sources.html_to_text("<h1>Head</h1><p>One <b>bold</b> line</p><ul><li>a</li><li>b</li></ul>")
+        self.assertEqual(text, "Head\nOne bold line\na\nb")
+
+    def test_table_cells_stay_on_one_line_separated_by_bars(self):
+        text = sources.html_to_text("<table><tr><td>large</td><td>57.0</td></tr><tr><td>base</td><td>56.5</td></tr></table>")
+        self.assertEqual(text, "large | 57.0\nbase | 56.5")
+
+
+class PlainPage(ReaderCase):
+    def test_reads_a_page_as_it_is_today(self):
+        page = self.reader({"https://example.com/post": html(PAGE)}).read("https://example.com/post", AS_OF)
+        self.assertEqual((page.status, page.text, page.read_as_of), ("ok", LONG, ""))
+        self.assertEqual(page.fetched, "2026-12-30")
+        self.assertTrue(page.readable)
+
+    def test_a_refusal_is_reported_with_its_status_and_is_not_readable(self):
+        page = self.reader({"https://example.com/post": html(status=403)}).read("https://example.com/post", AS_OF)
+        self.assertEqual((page.status, page.text), ("http 403", ""))
+        self.assertFalse(page.readable)
+
+    def test_a_page_with_almost_no_text_is_an_empty_shell(self):
+        shell = "<html><body><div id='root'></div><p>Enable JavaScript</p></body></html>"
+        page = self.reader({"https://x.com/a/status/1": html(shell)}).read("https://x.com/a/status/1", AS_OF)
+        self.assertEqual(page.status, "empty")
+        self.assertFalse(page.readable)
+
+    def test_a_file_that_is_not_text_is_not_read(self):
+        page = self.reader({"https://example.com/p.pdf": html("%PDF", content_type="application/pdf")}).read(
+            "https://example.com/p.pdf", AS_OF
+        )
+        self.assertEqual(page.status, "not text")
+
+    def test_a_network_failure_is_reported_and_not_raised(self):
+        page = self.reader({"https://example.com/post": OSError("timed out")}).read("https://example.com/post", AS_OF)
+        self.assertEqual(page.status, "error: timed out")
+        self.assertFalse(page.readable)
+
+
+class GitHubRepository(ReaderCase):
+    COMMITS = "https://api.github.com/repos/acme/tool/commits?until=2026-11-27T00:00:00Z&per_page=1"
+    README = "https://api.github.com/repos/acme/tool/readme?ref=abc123"
+
+    def pages(self):
+        return {
+            self.COMMITS: as_json([{"sha": "abc123", "commit": {"committer": {"date": "2026-11-26T21:39:18Z"}}}]),
+            self.README: html("# Tool\nrecords up to 500 real calls", content_type="text/plain"),
+            "https://github.com/acme/tool": html(PAGE),
+        }
+
+    def test_reads_the_readme_as_it_stood_before_the_as_of_date(self):
+        page = self.reader(self.pages()).read("https://github.com/acme/tool", AS_OF)
+        self.assertEqual(page.text, "# Tool\nrecords up to 500 real calls")
+        self.assertEqual((page.status, page.read_as_of), ("ok", "2026-11-26"))
+        self.assertEqual(self.web.urls, [self.COMMITS, self.README])
+
+    def test_markup_inside_the_readme_is_dropped_and_its_lines_are_kept(self):
+        pages = self.pages()
+        pages[self.README] = html(
+            '<p align="center"><img src="logo.png" alt="logo"></p>\n<!-- badges -->\n# Tool\n\n\n\n| a | b |\n',
+            content_type="text/plain",
+        )
+        page = self.reader(pages).read("https://github.com/acme/tool", AS_OF)
+        self.assertEqual(page.text, "# Tool\n\n| a | b |")
+
+    def test_a_short_readme_is_still_readable(self):
+        self.assertTrue(self.reader(self.pages()).read("https://github.com/acme/tool", AS_OF).readable)
+
+    def test_falls_back_to_the_page_as_it_is_today_when_the_api_refuses(self):
+        pages = self.pages()
+        pages[self.COMMITS] = html(status=403)
+        pages["https://github.com/acme/tool/"] = html(PAGE)
+        page = self.reader(pages).read("https://github.com/acme/tool/", AS_OF)
+        self.assertEqual((page.status, page.text, page.read_as_of), ("ok", LONG, ""))
+
+    def test_falls_back_when_the_repository_has_no_commit_that_early(self):
+        pages = self.pages()
+        pages[self.COMMITS] = as_json([])
+        page = self.reader(pages).read("https://github.com/acme/tool", AS_OF)
+        self.assertEqual(page.read_as_of, "")
+
+    def test_a_link_deeper_than_the_repository_is_read_as_a_plain_page(self):
+        url = "https://github.com/acme/tool/blob/main/docs/guide.md"
+        page = self.reader({url: html(PAGE)}).read(url, AS_OF)
+        self.assertEqual(self.web.urls, [url])
+        self.assertEqual(page.read_as_of, "")
+
+    def test_sends_a_token_to_the_github_api_and_nowhere_else(self):
+        pages = self.pages()
+        pages["https://example.com/post"] = html(PAGE)
+        reader = self.reader(pages, github_token="t0ken")
+        reader.read("https://github.com/acme/tool", AS_OF)
+        reader.read("https://example.com/post", AS_OF)
+        sent = {url: headers.get("Authorization") for url, headers in self.web.calls}
+        self.assertEqual(sent[self.COMMITS], "Bearer t0ken")
+        self.assertEqual(sent[self.README], "Bearer t0ken")
+        self.assertIsNone(sent["https://example.com/post"])
+
+
+class HuggingFaceCard(ReaderCase):
+    COMMITS = "https://huggingface.co/api/models/amazon/chronos-3-base/commits/main"
+    HISTORY = [
+        {"id": "b65dbfd2", "date": "2026-12-18T15:35:09.000Z"},
+        {"id": "82143e8c", "date": "2026-12-04T23:14:02.000Z"},
+        {"id": "7e3774d7", "date": "2026-12-03T14:12:38.000Z"},
+    ]
+
+    def test_reads_the_card_at_the_last_commit_before_the_as_of_date(self):
+        card = "https://huggingface.co/amazon/chronos-3-base/raw/82143e8c/README.md"
+        reader = self.reader({self.COMMITS: as_json(self.HISTORY), card: html("large 56.9", content_type="text/plain")})
+        page = reader.read("https://huggingface.co/amazon/chronos-3-base", datetime.date(2026, 12, 11))
+        self.assertEqual((page.text, page.read_as_of), ("large 56.9", "2026-12-04"))
+
+    def test_a_dataset_card_is_read_through_the_dataset_paths(self):
+        commits = "https://huggingface.co/api/datasets/acme/set/commits/main"
+        card = "https://huggingface.co/datasets/acme/set/raw/aaa/README.md"
+        reader = self.reader(
+            {commits: as_json([{"id": "aaa", "date": "2026-11-01T00:00:00.000Z"}]), card: html("rows", content_type="text/plain")}
+        )
+        page = reader.read("https://huggingface.co/datasets/acme/set", AS_OF)
+        self.assertEqual((page.text, page.read_as_of), ("rows", "2026-11-01"))
+
+    def test_falls_back_to_today_when_every_commit_is_later(self):
+        url = "https://huggingface.co/amazon/chronos-3-base"
+        reader = self.reader({self.COMMITS: as_json(self.HISTORY), url: html(PAGE)})
+        page = reader.read(url, datetime.date(2026, 12, 1))
+        self.assertEqual((page.text, page.read_as_of), (LONG, ""))
+
+    def test_a_space_or_a_blog_post_is_read_as_a_plain_page(self):
+        for url in ("https://huggingface.co/spaces/acme/demo", "https://huggingface.co/blog/some-post"):
+            reader = self.reader({url: html(PAGE)})
+            reader.read(url, AS_OF)
+            self.assertEqual(self.web.urls, [url])
+
+
+class ArxivAbstract(ReaderCase):
+    def test_is_read_as_the_full_text_of_the_paper(self):
+        full = f"<p>Affiliation and table: 77.3 {LONG}</p>"
+        reader = self.reader({"https://arxiv.org/html/2610.22344": html(full)})
+        page = reader.read("https://arxiv.org/abs/2610.22344", AS_OF)
+        self.assertIn("77.3", page.text)
+        self.assertEqual(page.status, "ok")
+
+    def test_falls_back_to_the_abstract_page_when_there_is_no_html_version(self):
+        reader = self.reader({"https://arxiv.org/abs/2610.22344v2": html(PAGE)})
+        page = reader.read("https://arxiv.org/abs/2610.22344v2", AS_OF)
+        self.assertEqual(self.web.urls, ["https://arxiv.org/html/2610.22344v2", "https://arxiv.org/abs/2610.22344v2"])
+        self.assertEqual(page.text, LONG)
+
+
+class Cache(ReaderCase):
+    def test_a_second_read_of_a_page_asks_the_web_nothing(self):
+        reader = self.reader({"https://example.com/post": html(PAGE)})
+        first = reader.read("https://example.com/post", AS_OF)
+        again = sources.Reader(self.cache, get=self.web, today=datetime.date(2027, 1, 5)).read(
+            "https://example.com/post", datetime.date(2026, 12, 1)
+        )
+        self.assertEqual(len(self.web.calls), 1)
+        self.assertEqual(again, first)
+
+    def test_a_refusal_is_remembered_too(self):
+        reader = self.reader({"https://example.com/post": html(status=403)})
+        reader.read("https://example.com/post", AS_OF)
+        reader.read("https://example.com/post", AS_OF)
+        self.assertEqual(len(self.web.calls), 1)
+
+    def test_a_dated_source_is_kept_per_as_of_date(self):
+        pages = GitHubRepository().pages()
+        later = "https://api.github.com/repos/acme/tool/commits?until=2026-12-20T00:00:00Z&per_page=1"
+        pages[later] = as_json([{"sha": "def456", "commit": {"committer": {"date": "2026-12-19T08:00:00Z"}}}])
+        pages["https://api.github.com/repos/acme/tool/readme?ref=def456"] = html("Fast Anything V4", content_type="text/plain")
+        reader = self.reader(pages)
+        old = reader.read("https://github.com/acme/tool", AS_OF)
+        new = reader.read("https://github.com/acme/tool", datetime.date(2026, 12, 20))
+        self.assertNotEqual(old.text, new.text)
+
+    def test_a_network_failure_is_tried_again_next_time(self):
+        reader = self.reader({"https://example.com/post": OSError("timed out")})
+        reader.read("https://example.com/post", AS_OF)
+        self.web.pages["https://example.com/post"] = html(PAGE)
+        self.assertTrue(reader.read("https://example.com/post", AS_OF).readable)
+
+    def test_a_server_error_is_tried_again_next_time(self):
+        reader = self.reader({"https://example.com/post": html(status=503)})
+        reader.read("https://example.com/post", AS_OF)
+        self.web.pages["https://example.com/post"] = html(PAGE)
+        self.assertTrue(reader.read("https://example.com/post", AS_OF).readable)
+
+
+if __name__ == "__main__":
+    unittest.main()
