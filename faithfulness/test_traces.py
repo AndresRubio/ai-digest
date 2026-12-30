@@ -44,6 +44,40 @@ class Sample(unittest.TestCase):
     def test_asking_for_more_than_there_are_returns_them_all(self):
         self.assertEqual(len(traces.sample(self.stories, 500, seed=1)), 40)
 
+    def test_stories_published_later_do_not_reorder_the_ones_already_there(self):
+        before = traces.sample(self.stories, 40, seed=7)
+        later = [story(f"new{n}", date="2027-01-02") for n in range(40)]
+        after = traces.sample(self.stories + later, 80, seed=7)
+        self.assertEqual([s for s in after if s in before], before)
+
+    def test_leaves_out_stories_dated_after_the_last_day(self):
+        pool = [story("early", date="2026-12-30"), story("late", date="2026-12-31")]
+        self.assertEqual([s.story_id for s in traces.sample(pool, 10, seed=1, until="2026-12-30")], ["early"])
+
+    def test_a_story_that_is_always_wanted_comes_first(self):
+        drawn = traces.sample(self.stories, 10, seed=7)
+        wanted = next(s for s in self.stories if s not in drawn)
+        with_it = traces.sample(self.stories, 10, seed=7, always={wanted.key})
+        self.assertEqual(with_it, [wanted] + drawn[:9])
+
+    def test_a_wanted_story_outside_the_dates_is_not_drawn(self):
+        pool = [story("old", date="2026-08-31"), story("kept")]
+        self.assertEqual([s.story_id for s in traces.sample(pool, 10, seed=1, always={"model-releases#old"})], ["kept"])
+
+
+class Draw(unittest.TestCase):
+    def test_is_a_fraction_that_depends_on_the_seed_the_key_and_the_purpose(self):
+        first = traces.draw(1, "models#a", "sample")
+        self.assertTrue(0 <= first < 1)
+        self.assertEqual(first, traces.draw(1, "models#a", "sample"))
+        others = {traces.draw(2, "models#a", "sample"), traces.draw(1, "models#b", "sample"), traces.draw(1, "models#a", "plant")}
+        self.assertEqual(len(others | {first}), 4)
+
+    def test_spreads_evenly(self):
+        draws = [traces.draw(3, f"models#s{n}", "sample") for n in range(2000)]
+        self.assertTrue(0.45 < sum(draws) / len(draws) < 0.55)
+        self.assertTrue(min(draws) < 0.01 and max(draws) > 0.99)
+
 
 class SourceText(unittest.TestCase):
     def test_names_each_source_and_the_version_that_was_read(self):
@@ -61,22 +95,42 @@ class SourceText(unittest.TestCase):
         text, _ = traces.source_text([page("https://example.com/blocked", status="http 403"), page()])
         self.assertEqual(text, "SOURCE 1: https://example.com/a (as fetched on 2026-12-30)\nlarge scores 56.9")
 
-    def test_cuts_a_long_page_at_a_line_end_and_says_so(self):
+    def test_cuts_a_long_page_at_the_word_limit_and_says_so(self):
         long_page = page(text="one two three\nfour five six\nseven eight nine")
         text, cut = traces.source_text([long_page], max_words=7)
         self.assertEqual(
             text,
             "SOURCE 1: https://example.com/a (as fetched on 2026-12-30)\n"
-            "one two three\nfour five six\n[the page continues; cut here]",
+            "one two three\nfour five six\nseven\n[the page continues; cut here]",
         )
         self.assertTrue(cut)
+
+    def test_a_page_that_ends_at_the_limit_is_not_cut(self):
+        text, cut = traces.source_text([page(text="one two three\nfour five six")], max_words=6)
+        self.assertTrue(text.endswith("four five six"))
+        self.assertFalse(cut)
+
+    def test_keeps_the_start_of_one_very_long_line(self):
+        text, _ = traces.source_text([page(text="Title\n" + " ".join(["w"] * 30))], max_words=5)
+        self.assertTrue(text.endswith("Title\nw w w w\n[the page continues; cut here]"))
 
     def test_shares_the_word_budget_between_sources(self):
         pages = [page(text="a b c\nd e f"), page("https://example.com/b", text="g h i\nj k l")]
         text, cut = traces.source_text(pages, max_words=8)
-        self.assertIn("a b c\n[the page continues; cut here]", text)
-        self.assertIn("g h i\n[the page continues; cut here]", text)
+        self.assertIn("a b c\nd\n[the page continues; cut here]", text)
+        self.assertIn("g h i\nj\n[the page continues; cut here]", text)
         self.assertTrue(cut)
+
+    def test_a_short_page_leaves_its_unused_words_to_a_long_one(self):
+        pages = [page(text=" ".join(["w"] * 30)), page("https://example.com/b", text="x y")]
+        text, _ = traces.source_text(pages, max_words=20)
+        self.assertEqual(text.count("w"), 18)
+        self.assertIn("x y", text)
+
+    def test_a_page_that_could_not_be_read_takes_no_share_of_the_words(self):
+        pages = [page(text=" ".join(["w"] * 30)), page("https://example.com/b", status="http 403")]
+        text, _ = traces.source_text(pages, max_words=20)
+        self.assertEqual(text.count("w"), 20)
 
 
 class ShownPages(unittest.TestCase):
@@ -85,6 +139,10 @@ class ShownPages(unittest.TestCase):
             [page(), page("https://github.com/a/b", text="# Tool\n500 calls", read_as_of="2026-11-26")]
         )
         self.assertEqual(traces.shown_pages(text), "large scores 56.9\n\n# Tool\n500 calls")
+
+    def test_drops_the_line_of_a_source_whose_address_holds_a_space(self):
+        text, _ = traces.source_text([page("https://example.com/a b/54", text="scores 56.9")])
+        self.assertEqual(traces.shown_pages(text), "scores 56.9")
 
 
 class Trace(unittest.TestCase):

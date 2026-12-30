@@ -6,7 +6,6 @@ other people's pages, so a trace file is never committed; the same row without
 `input` and `output` is what a run keeps.
 """
 import hashlib
-import random
 import re
 
 import numbers_check
@@ -17,30 +16,53 @@ SINCE = "2026-09-01"
 # 64,000-token context. One story in sixty cites more than this.
 MAX_SOURCE_WORDS = 20_000
 CUT_MARK = "[the page continues; cut here]"
-HEADER_RE = re.compile(r"^SOURCE \d+: \S+ \(as (?:it stood|fetched) on \d{4}-\d{2}-\d{2}\)\n", re.M)
+HEADER_RE = re.compile(r"^SOURCE \d+: .+ \(as (?:it stood|fetched) on \d{4}-\d{2}-\d{2}\)\n", re.M)
 
 
-def sample(stories, n, seed):
-    """`n` linked stories dated SINCE or later, drawn with `seed`. The draw depends on
-    the stories and the seed alone, so anyone can repeat it, and a larger sample starts
-    with the smaller one."""
-    pool = sorted((s for s in stories if s.linked and s.date >= SINCE), key=lambda s: s.key)
-    random.Random(seed).shuffle(pool)
-    return pool[:n]
+def draw(seed, key, purpose):
+    """A number from 0 up to 1 that depends on the seed, the story and the purpose
+    alone. What is drawn for one story stays the same when other stories come or go."""
+    digest = hashlib.sha256(f"{seed}:{key}:{purpose}".encode("utf-8")).digest()
+    return int.from_bytes(digest[:8], "big") / 2**64
+
+
+def pool(stories, until=None):
+    """The linked stories dated from SINCE to `until`, the ones a sample is drawn from."""
+    return [s for s in stories if s.linked and s.date >= SINCE and (until is None or s.date <= until)]
+
+
+def sample(stories, n, seed, until=None, always=()):
+    """`n` stories from the pool: first those whose key is in `always`, then the rest,
+    each group in an order that `seed` sets story by story. Anyone can repeat the draw,
+    a larger sample starts with the smaller one, and a story published later takes its
+    own place in the order without moving the others."""
+    ordered = sorted(pool(stories, until), key=lambda s: (s.key not in always, draw(seed, s.key, "sample")))
+    return ordered[:n]
 
 
 def _cut(text, budget):
-    """`text` up to `budget` words, ending on a line end where one fits."""
-    kept, used = [], 0
+    """`text` up to `budget` words, and whether anything was left out."""
+    kept, left = [], budget
     for line in text.split("\n"):
-        words = len(line.split())
-        if used + words > budget:
-            if not kept:
-                kept.append(" ".join(line.split()[:budget]))
+        words = line.split()
+        if len(words) > left:
+            if left:
+                kept.append(" ".join(words[:left]))
             return "\n".join(kept + [CUT_MARK]), True
         kept.append(line)
-        used += words
+        left -= len(words)
     return text, False
+
+
+def _budgets(lengths, total):
+    """How many words each page may keep out of `total`: an even share, with what a
+    short page leaves unused passed on to the longer ones."""
+    budgets, left = [0] * len(lengths), total
+    shortest_first = sorted(range(len(lengths)), key=lambda i: lengths[i])
+    for position, i in enumerate(shortest_first):
+        budgets[i] = min(lengths[i], left // (len(lengths) - position))
+        left -= budgets[i]
+    return budgets
 
 
 def _version(page):
@@ -53,9 +75,10 @@ def source_text(pages, max_words=MAX_SOURCE_WORDS):
     """The readable pages as one labelled block, and whether any of them was cut to
     stay inside `max_words`."""
     readable = [p for p in pages if p.readable]
+    budgets = _budgets([len(p.text.split()) for p in readable], max_words)
     blocks, any_cut = [], False
-    for number, page in enumerate(readable, start=1):
-        text, cut = _cut(page.text, max_words // len(readable))
+    for number, (page, budget) in enumerate(zip(readable, budgets), start=1):
+        text, cut = _cut(page.text, budget)
         any_cut = any_cut or cut
         blocks.append(f"SOURCE {number}: {page.url} ({_version(page)})\n{text}")
     return "\n\n".join(blocks), any_cut

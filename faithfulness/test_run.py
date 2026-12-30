@@ -1,4 +1,5 @@
 """Tests for run.py: the command, from the topic pages to the files it leaves."""
+import contextlib
 import datetime
 import io
 import json
@@ -50,6 +51,16 @@ def get(url, headers):
     return WEB.get(url, sources.Response(404, "", ""))
 
 
+def get_any(url, headers):
+    """A web where every page can be read."""
+    return WEB["https://example.com/a"]
+
+
+def get_none(url, headers):
+    """A web that is out of reach."""
+    return sources.Response(503, "", "")
+
+
 class CommandCase(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -71,7 +82,7 @@ class CommandCase(unittest.TestCase):
                 f,
             )
 
-    def run_command(self, *argv):
+    def run_command(self, *argv, get=get):
         out = io.StringIO()
         code = run.main(list(argv), layout=self.layout, get=get, today=TODAY, out=out, progress=io.StringIO())
         return code, out.getvalue()
@@ -79,6 +90,14 @@ class CommandCase(unittest.TestCase):
     def read_lines(self, *parts):
         with open(os.path.join(*parts), encoding="utf-8") as f:
             return [json.loads(line) for line in f]
+
+    def add_stories(self, *articles):
+        with open(os.path.join(self.layout.site, "topics", "models.html"), "a", encoding="utf-8") as f:
+            f.write("\n".join(articles))
+
+    def write_edits(self, *edits):
+        with open(self.layout.edits, "w", encoding="utf-8") as f:
+            f.writelines(json.dumps(edit) + "\n" for edit in edits)
 
 
 class Check(CommandCase):
@@ -106,7 +125,7 @@ class Check(CommandCase):
         with open(os.path.join(self.layout.runs, f"{self.NAME}.json"), encoding="utf-8") as f:
             kept = json.load(f)
         self.assertEqual(kept["run_on"], "2026-12-30")
-        self.assertEqual(kept["sample"], {"n": 10, "seed": 1, "since": "2026-09-01"})
+        self.assertEqual(kept["sample"], {"n": 10, "seed": 1, "since": "2026-09-01", "until": "2026-12-30"})
         self.assertEqual((kept["summary"]["stories"], kept["summary"]["scorable"]), (2, 1))
         self.assertEqual(sorted(s["trace_id"] for s in kept["stories"]), ["models#blocked", "models#read"])
         for story in kept["stories"]:
@@ -120,8 +139,28 @@ class Check(CommandCase):
         self.assertIn(os.path.join(self.layout.work, self.NAME, "traces.jsonl"), text)
 
     def test_a_sample_smaller_than_the_pool_takes_that_many(self):
-        _, text = self.run_command("check", "--n", "1", "--seed", "1")
+        _, text = self.run_command("check", "--n", "1", "--seed", "1", get=get_any)
         self.assertTrue(text.startswith("Sample 2026-12-30-n1-seed1: 1 story,"))
+
+    def test_check_is_what_runs_when_no_command_is_named(self):
+        _, text = self.run_command("--n", "1", get=get_any)
+        self.assertTrue(text.startswith("Sample 2026-12-30-n1-seed1: 1 story,"))
+        _, text = self.run_command()
+        self.assertTrue(text.startswith("Sample 2026-12-30-n60-seed1: 2 stories,"))
+
+    def test_leaves_out_stories_dated_after_the_last_day_asked_for(self):
+        _, text = self.run_command("check", "--until", "2026-12-05")
+        self.assertTrue(text.startswith("Sample 2026-12-30-n60-seed1: 1 story,"))
+
+    def test_refuses_a_sample_of_no_stories(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            self.run_command("check", "--n", "0")
+
+    def test_keeps_no_summary_when_no_cited_page_could_be_read(self):
+        code, text = self.run_command("check", get=get_none)
+        self.assertEqual(code, 1)
+        self.assertIn("No cited page could be read", text)
+        self.assertFalse(os.path.exists(self.layout.runs))
 
 
 class NoStories(CommandCase):
@@ -130,6 +169,15 @@ class NoStories(CommandCase):
         code, text = self.run_command("check")
         self.assertEqual(code, 1)
         self.assertIn("No linked stories", text)
+
+
+EDIT = {
+    "trace_id": "models#read",
+    "kind": "dropped qualifier",
+    "find": "7 more than before",
+    "replace": "more than any model before",
+    "why": "The page compares it with one earlier version only.",
+}
 
 
 class LabelSet(CommandCase):
@@ -148,11 +196,25 @@ class LabelSet(CommandCase):
         self.assertIn(record["now"], row["output"])
         self.assertNotIn("planted", row)
 
-    def test_lists_the_planted_number_among_those_the_source_lacks(self):
+    def test_keeps_the_number_check_apart_so_a_trace_does_not_point_at_what_was_planted(self):
         self.planted_run()
         (row,) = self.read_lines(self.layout.work, self.NAME, "traces.jsonl")
         (record,) = self.read_lines(self.layout.work, self.NAME, "planted.jsonl")
-        self.assertIn(record["now"], row["numbers_unfound"])
+        (numbers,) = self.read_lines(self.layout.work, self.NAME, "numbers.jsonl")
+        self.assertNotIn("numbers_unfound", row)
+        self.assertNotIn("numbers_stated", row)
+        self.assertEqual(numbers["trace_id"], "models#read")
+        self.assertIn(record["now"], numbers["numbers_unfound"])
+
+    def test_lists_the_traces_by_name_whatever_was_planted(self):
+        self.add_stories(
+            article("b", "2026-12-08", "It scores 56.9 again.", "https://example.com/a"),
+            article("a", "2026-12-09", "It scores 56.9 once more.", "https://example.com/a"),
+        )
+        self.write_edits({**EDIT, "trace_id": "models#b", "find": "again", "replace": "at last"})
+        self.run_command("labelset", "--n", "10", "--seed", "1")
+        rows = self.read_lines(self.layout.work, self.NAME, "traces.jsonl")
+        self.assertEqual([row["trace_id"] for row in rows], ["models#a", "models#b", "models#read"])
 
     def test_says_how_many_errors_it_planted_without_saying_which(self):
         text = self.planted_run()
@@ -166,20 +228,47 @@ class LabelSet(CommandCase):
         self.assertFalse(os.path.exists(self.layout.runs))
 
     def test_applies_the_listed_edits(self):
-        edit = {
-            "trace_id": "models#read",
-            "kind": "dropped qualifier",
-            "find": "7 more than before",
-            "replace": "more than any model before",
-            "why": "The page compares it with one earlier version only.",
-        }
-        with open(self.layout.edits, "w", encoding="utf-8") as f:
-            f.write(json.dumps(edit) + "\n")
+        self.write_edits(EDIT)
         self.run_command("labelset", "--n", "10", "--seed", "1", "--plant-share", "1")
         (row,) = self.read_lines(self.layout.work, self.NAME, "traces.jsonl")
         (record,) = self.read_lines(self.layout.work, self.NAME, "planted.jsonl")
         self.assertTrue(row["output"].endswith("on 108 tasks, more than any model before."))
         self.assertEqual(record["kind"], "dropped qualifier")
+
+    def test_a_story_with_a_listed_edit_is_in_the_set_whatever_the_draw(self):
+        self.write_edits(EDIT)
+        for seed in range(8):
+            self.run_command("labelset", "--n", "1", "--seed", str(seed), "--plant-share", "0")
+            (row,) = self.read_lines(self.layout.work, f"labelset-n1-seed{seed}", "traces.jsonl")
+            self.assertEqual(row["trace_id"], "models#read")
+
+    def test_an_edit_for_a_story_that_cannot_be_drawn_is_an_error(self):
+        for story_id in ("nowhere", "early", "unlinked"):
+            self.write_edits({**EDIT, "trace_id": f"models#{story_id}"})
+            code, text = self.run_command("labelset", "--n", "10", "--seed", "1")
+            self.assertEqual(code, 1)
+            self.assertIn(f"models#{story_id}", text)
+            self.assertFalse(os.path.exists(os.path.join(self.layout.work, self.NAME)))
+
+    def test_an_edit_whose_text_the_story_lacks_is_an_error(self):
+        self.write_edits({**EDIT, "find": "8 more than before"})
+        code, text = self.run_command("labelset", "--n", "10", "--seed", "1")
+        self.assertEqual(code, 1)
+        self.assertIn("not in the story", text)
+
+    def test_says_when_an_edit_was_left_out_because_its_story_has_no_readable_page(self):
+        self.write_edits({**EDIT, "trace_id": "models#blocked", "find": "40 dollars", "replace": "60 dollars"})
+        code, text = self.run_command("labelset", "--n", "10", "--seed", "1", "--plant-share", "0")
+        self.assertEqual(code, 0)
+        self.assertIn("Planted 0 errors", text)
+        self.assertIn("1 hand-written error was left out", text)
+
+    def test_draws_from_stories_up_to_a_fixed_day_so_the_set_stays_the_same_later(self):
+        self.add_stories(article("later", "2026-12-31", "It scores 56.9 again.", "https://example.com/a"))
+        _, text = self.run_command("labelset", "--n", "10", "--seed", "1")
+        self.assertTrue(text.startswith(f"Sample {self.NAME}: 2 stories,"), text)
+        _, text = self.run_command("labelset", "--n", "10", "--seed", "1", "--until", "2026-12-31")
+        self.assertTrue(text.startswith(f"Sample {self.NAME}: 3 stories,"), text)
 
 
 if __name__ == "__main__":

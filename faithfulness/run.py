@@ -1,6 +1,6 @@
 """The command. `check` compares a sample of published stories with the pages they
-cite. `labelset` builds the stories a person labels to validate a judge, some of them
-with one planted error.
+cite, and is what runs when no command is named. `labelset` builds the stories a
+person labels to validate a judge, some of them with one planted error.
 
 Stdlib only, Python 3.9 compatible. Page text goes under the work folder, which git
 ignores. The one file `check` leaves inside git is a summary that holds no text.
@@ -19,6 +19,14 @@ import stories
 import traces
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The label set is drawn from stories dated up to this day, so that drawing it again
+# after more stories are published gives the same set.
+LABELSET_UNTIL = "2026-12-30"
+# About a third of the stories state no number the script can change, so this share
+# of the others, with the hand-written errors, puts an error in about half the set.
+PLANT_SHARE = 0.7
+TEXT_FIELDS = ("input", "output")
+NUMBER_FIELDS = ("numbers_stated", "numbers_unfound")
 
 
 class Layout(NamedTuple):
@@ -54,12 +62,22 @@ def _write_jsonl(path, rows):
     return path
 
 
-def _draw(args, layout, out):
-    """The sample the arguments ask for. Says so when the site holds no story to draw."""
-    sample = traces.sample(stories.load_stories(layout.site), args.n, args.seed)
-    if not sample:
-        print(f"No linked stories dated {traces.SINCE} or later under {layout.site}.", file=out)
-    return sample
+class Problem(Exception):
+    """Something the person running the command has to put right."""
+
+
+def _draw(args, layout, until, always=()):
+    """The sample the arguments ask for, with the stories named in `always` among it."""
+    everything = stories.load_stories(layout.site)
+    pool = {story.key for story in traces.pool(everything, until)}
+    if not pool:
+        raise Problem(f"No linked stories dated {traces.SINCE} to {until} under {layout.site}.")
+    missing = sorted(set(always) - pool)
+    if missing:
+        raise Problem(
+            f"{layout.edits} names what is not a linked story dated {traces.SINCE} to {until}: {', '.join(missing)}"
+        )
+    return traces.sample(everything, args.n, args.seed, until, always)
 
 
 def _read_sources(sample, reader, progress):
@@ -79,18 +97,18 @@ def _write_traces(layout, name, rows):
     return _write_jsonl(path, [row for row in rows if row["scorable"]])
 
 
-def _without_text(row):
-    return {key: value for key, value in row.items() if key not in ("input", "output")}
+def _without(row, fields):
+    return {key: value for key, value in row.items() if key not in fields}
 
 
 def check(args, layout, reader, today, out, progress):
     """Compare a sample with its sources and keep a summary of what was found."""
     name = f"{today.isoformat()}-n{args.n}-seed{args.seed}"
-    sample = _draw(args, layout, out)
-    if not sample:
-        return 1
-    rows, _ = _read_sources(sample, reader, progress)
+    until = args.until or today.isoformat()
+    rows, _ = _read_sources(_draw(args, layout, until), reader, progress)
     summary = report.summarise(rows)
+    if not summary["scorable"]:
+        raise Problem("No cited page could be read, so nothing was kept. Is the network reachable?")
     with open(layout.prices, encoding="utf-8") as f:
         prices = json.load(f)
     traces_path = _write_traces(layout, name, rows)
@@ -100,9 +118,9 @@ def check(args, layout, reader, today, out, progress):
         kept = {
             "name": name,
             "run_on": today.isoformat(),
-            "sample": {"n": args.n, "seed": args.seed, "since": traces.SINCE},
+            "sample": {"n": args.n, "seed": args.seed, "since": traces.SINCE, "until": until},
             "summary": summary,
-            "stories": [_without_text(row) for row in rows],
+            "stories": [_without(row, TEXT_FIELDS) for row in rows],
         }
         json.dump(kept, f, ensure_ascii=False, indent=1)
         f.write("\n")
@@ -114,40 +132,79 @@ def check(args, layout, reader, today, out, progress):
     return 0
 
 
-def labelset(args, layout, reader, today, out, progress):
-    """Build the stories a person labels, with one planted error in a share of them."""
-    name = f"labelset-n{args.n}-seed{args.seed}"
-    sample = _draw(args, layout, out)
-    if not sample:
-        return 1
-    rows, pages_of = _read_sources(sample, reader, progress)
-    summary = report.summarise(rows)
-    rows, records = planted.plant(rows, _read_jsonl(layout.edits), args.plant_share, args.seed)
+def _plant(rows, pages_of, edits, args, layout):
+    """The rows with errors planted, each planted row's numbers checked again, and one
+    record per planted error."""
+    try:
+        rows, records = planted.plant(rows, edits, args.plant_share, args.seed)
+    except ValueError as problem:
+        raise Problem(f"{layout.edits}: {problem}") from None
     by_id = {row["trace_id"]: row for row in rows}
     for record in records:
         row = by_id[record["trace_id"]]
         row.update(traces.number_fields(row["output"], pages_of[row["trace_id"]]))
-    traces_path = _write_traces(layout, name, rows)
-    planted_path = _write_jsonl(os.path.join(layout.work, name, "planted.jsonl"), records)
-    errors = "1 error" if len(records) == 1 else f"{len(records)} errors"
+    return rows, records
+
+
+def labelset(args, layout, reader, today, out, progress):
+    """Build the stories a person labels, with one planted error in a share of them."""
+    name = f"labelset-n{args.n}-seed{args.seed}"
+    edits = _read_jsonl(layout.edits)
+    sample = _draw(args, layout, args.until or LABELSET_UNTIL, always={edit["trace_id"] for edit in edits})
+    rows, pages_of = _read_sources(sample, reader, progress)
+    summary = report.summarise(rows)
+    rows, records = _plant(rows, pages_of, edits, args, layout)
+    # A trace shows a labeller nothing that tells a planted story from an untouched
+    # one: the traces go in the order of their names, and the number check, which
+    # lists a planted number as not found, goes in a file of its own.
+    scorable = sorted((row for row in rows if row["scorable"]), key=lambda row: row["trace_id"])
+    folder = os.path.join(layout.work, name)
+    traces_path = _write_jsonl(os.path.join(folder, "traces.jsonl"), [_without(row, NUMBER_FIELDS) for row in scorable])
+    numbers = [{key: row[key] for key in ("trace_id",) + NUMBER_FIELDS} for row in scorable]
+    _write_jsonl(os.path.join(folder, "numbers.jsonl"), numbers)
+    planted_path = _write_jsonl(os.path.join(folder, "planted.jsonl"), records)
+    by_hand = sum(1 for record in records if record["kind"] != "number")
     print(report.coverage(name, summary), file=out)
-    print("", f"Planted {errors} in {report.stories(summary['scorable'])} with a readable source.", sep="\n", file=out)
+    print("", report.planted(len(records), len(edits) - by_hand, summary["scorable"]), sep="\n", file=out)
     print(f"What was planted is in {planted_path}. Label before you read it.", file=out)
     print(f"Traces to label in {traces_path}", file=out)
     return 0
 
 
+def _count(text):
+    count = int(text)
+    if count < 1:
+        raise argparse.ArgumentTypeError("has to be 1 or more")
+    return count
+
+
+def _day(text):
+    return datetime.date.fromisoformat(text).isoformat()
+
+
 def _arguments(argv):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, function, n, seed in (("check", check, 60, 1), ("labelset", labelset, 140, 2)):
+    for name, function, n, seed, last_day in (
+        ("check", check, 60, 1, "today"),
+        ("labelset", labelset, 140, 2, LABELSET_UNTIL),
+    ):
         command = commands.add_parser(name, help=function.__doc__)
-        command.add_argument("--n", type=int, default=n, help=f"stories to draw (default {n})")
+        command.add_argument("--n", type=_count, default=n, help=f"stories to draw (default {n})")
         command.add_argument("--seed", type=int, default=seed, help=f"seed of the draw (default {seed})")
+        command.add_argument(
+            "--until", type=_day, metavar="YYYY-MM-DD", help=f"last story date to draw from (default {last_day})"
+        )
         command.set_defaults(function=function)
     commands.choices["labelset"].add_argument(
-        "--plant-share", type=float, default=0.5, help="share of stories given one planted error (default 0.5)"
+        "--plant-share",
+        type=float,
+        default=PLANT_SHARE,
+        help=f"share of the stories without a hand-written error that get a number changed (default {PLANT_SHARE})",
     )
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv[0] not in (*commands.choices, "-h", "--help"):
+        argv.insert(0, "check")
     return parser.parse_args(argv)
 
 
@@ -161,7 +218,12 @@ def main(argv=None, *, layout=None, get=None, today=None, out=None, progress=Non
         today=today,
         github_token=os.environ.get("GITHUB_TOKEN"),
     )
-    return args.function(args, layout, reader, today, out or sys.stdout, progress or sys.stderr)
+    out = out or sys.stdout
+    try:
+        return args.function(args, layout, reader, today, out, progress or sys.stderr)
+    except Problem as problem:
+        print(problem, file=out)
+        return 1
 
 
 if __name__ == "__main__":

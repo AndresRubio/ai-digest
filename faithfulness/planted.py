@@ -6,60 +6,114 @@ shown source states becomes one it does not state. Other kinds of error come fro
 list of edits written by hand. A planted row keeps its trace id, so the person
 labelling cannot tell it from an untouched story; what was planted is recorded apart.
 """
-import random
+import re
 from decimal import Decimal
 
 import numbers_check
 import traces
 
-# Each changes the number by at least two fifths, far more than a rounding difference.
+# Each moves a number by a third or more once it is rounded to the places it was
+# written with, far more than a rounding difference.
 FACTORS = (Decimal("0.5"), Decimal("0.6"), Decimal("1.5"), Decimal("2"))
+# Letters that may follow a number as a unit of size, or none. Any others make a name
+# of it: 3D, 1080p, 2FA, 3rd.
+UNITS = frozenset(" B M K k T GB MB TB x ms s m kW GW bn cm mm px".split(" "))
+LETTERS_RE = re.compile(r"[A-Za-z]*")
+# A capitalised word just before a number says what the number is a version of.
+NAME_BEFORE_RE = re.compile(r"[A-Z]\S*\s$")
+# A number joined to another by a dash or by "to" is one end of a range.
+JOIN = r"(?:\s?[-\u2011\u2013\u2014]\s?| to )\$?"
+RANGE_BEFORE_RE = re.compile(rf"\d[^\s\d]*{JOIN}$")
+RANGE_AFTER_RE = re.compile(rf"[^\s\d]*{JOIN}\d")
+PERCENT_AFTER_RE = re.compile(r"%| ?percent\b")
+
+
+def _fits_a_change(text, start, number):
+    """Whether another value can stand where this number does and still read as
+    something a writer might have got wrong. It cannot in a name (RTX 4070, 1080p,
+    3rd), in one number over another (24/7), or at an end of a range (10 to 13),
+    where the change would show without a look at the source."""
+    end = start + len(number.written)
+    before, after = text[max(0, start - 40) : start], text[end : end + 12]
+    if before.endswith("/") or after.startswith("/") or LETTERS_RE.match(after).group() not in UNITS:
+        return False
+    if NAME_BEFORE_RE.search(before):
+        return False
+    return not (RANGE_BEFORE_RE.search(before) or RANGE_AFTER_RE.match(after))
+
+
+def _figures(text):
+    """The story's numbers that can take a change, by value: each value with the places
+    that state it. A value written two ways, 57 and 57.0, is one figure, and a value
+    that cannot change in one of its places is left out, since it would then differ
+    from itself."""
+    figures, fixed = {}, set()
+    for start, number in numbers_check.number_spans(text):
+        figures.setdefault(number.value, []).append((start, number))
+        if not _fits_a_change(text, start, number):
+            fixed.add(number.value)
+    return {value: spans for value, spans in figures.items() if value not in fixed}
 
 
 def _written_like(number, value):
     """`value` in the form `number` was written in."""
-    return f"{value:,}" if "," in number.written else f"{value}"
+    separator = "," if "," in number.written else ""
+    return f"{value:{separator}.{number.places}f}"
 
 
-def _replacements(number, values):
-    """Other values for `number` that the source does not state, as written."""
-    unit = Decimal(1).scaleb(-number.places)
+def _other_values(spans, text, values):
+    """Values that could replace a figure: above zero, not stated by the source, and no
+    more than 100 for a share of a whole."""
+    coarsest = min((number for _, number in spans), key=lambda number: number.places)
+    old, unit = coarsest.value, Decimal(1).scaleb(-coarsest.places)
+    a_share = old <= 100 and any(
+        PERCENT_AFTER_RE.match(text, start + len(number.written)) for start, number in spans
+    )
     found = []
     for factor in FACTORS:
-        value = (number.value * factor).quantize(unit)
-        other = numbers_check.Number(_written_like(number, value), value, number.places)
-        if value > 0 and value != number.value and not numbers_check.stated(other, values):
-            found.append(other.written)
+        new = (old * factor).quantize(unit)
+        other = numbers_check.Number(_written_like(coarsest, new), new, coarsest.places)
+        if new > 0 and not (a_share and new > 100) and not numbers_check.stated(other, values):
+            found.append(new)
     return list(dict.fromkeys(found))
 
 
-def _rewrite(text, written, replacement):
-    """`text` with every standalone `written` number replaced."""
+def _pick(options, seed, trace_id, purpose):
+    """One of `options`, set by the seed and the story alone."""
+    return options[int(traces.draw(seed, trace_id, purpose) * len(options))]
+
+
+def _rewrite(text, spans, value):
+    """`text` with each number in `spans` replaced by `value`, written as that number was."""
     pieces, end = [], 0
-    for start, number in numbers_check.number_spans(text):
-        if number.written == written:
-            pieces += [text[end:start], replacement]
-            end = start + len(written)
+    for start, number in spans:
+        pieces += [text[end:start], _written_like(number, value)]
+        end = start + len(number.written)
     return "".join(pieces + [text[end:]])
 
 
-def plant_number(row, rng):
-    """`row` with one number the shown source states changed to one it does not state,
-    and a record of the change. None when the story states no such number."""
-    shown = traces.shown_pages(row["input"])
-    values = numbers_check.source_values(row["input"])
-    candidates = {
-        number.written: _replacements(number, values)
-        for number in numbers_check.story_numbers(row["output"])
-        if numbers_check.stated(number, numbers_check.source_values(shown))
-    }
-    plantable = sorted(written for written, others in candidates.items() if others)
-    if not plantable:
+def plant_number(row, seed):
+    """`row` with one number the source states changed, wherever the story states it,
+    to one the source does not state, and a record of the change. Which number and
+    which new value depend on the seed and the story alone. None when the story states
+    no such number, or when the source was cut, since the part left out may state the
+    new value."""
+    if row["cut"]:
         return None
-    was = rng.choice(plantable)
-    now = rng.choice(candidates[was])
-    planted_row = {**row, "output": _rewrite(row["output"], was, now)}
-    return planted_row, {"trace_id": row["trace_id"], "kind": "number", "was": was, "now": now}
+    values = numbers_check.source_values(traces.shown_pages(row["input"]))
+    options = {}
+    for value, spans in _figures(row["output"]).items():
+        finest = max((number for _, number in spans), key=lambda number: number.places)
+        others = _other_values(spans, row["output"], values) if numbers_check.stated(finest, values) else []
+        if others:
+            options[value] = (spans, others)
+    if not options:
+        return None
+    spans, others = options[_pick(sorted(options), seed, row["trace_id"], "number")]
+    value = _pick(others, seed, row["trace_id"], "value")
+    first = spans[0][1]
+    record = {"trace_id": row["trace_id"], "kind": "number", "was": first.written, "now": _written_like(first, value)}
+    return {**row, "output": _rewrite(row["output"], spans, value)}, record
 
 
 def apply_edit(row, edit):
@@ -80,25 +134,31 @@ def apply_edit(row, edit):
     return planted_row, record
 
 
-def plant(rows, edits, share, seed):
-    """Plant one error in about `share` of the rows that have a readable source: every
-    listed edit whose story is among them, then number changes drawn with `seed`.
-    Returns the rows in the order they came and one record per planted error."""
-    scorable = {row["trace_id"]: row for row in rows if row["scorable"]}
-    planted, records = {}, []
+def _one_edit_per_story(edits):
+    by_story = {}
     for edit in edits:
-        if edit["trace_id"] in scorable:
-            planted[edit["trace_id"]], record = apply_edit(scorable[edit["trace_id"]], edit)
+        if edit["trace_id"] in by_story:
+            raise ValueError(f"{edit['trace_id']}: two edits are listed, and a story takes one error")
+        by_story[edit["trace_id"]] = edit
+    return by_story
+
+
+def plant(rows, edits, share, seed):
+    """Plant one error in stories that have a readable source: the listed edit where a
+    story has one, and a number change in about `share` of the others. What happens to
+    a story depends on the seed and the story alone, so stories added to the set later
+    leave the earlier ones as they were. Returns the rows in the order they came and
+    one record per planted error."""
+    edit_for = _one_edit_per_story(edits)
+    new_rows, records = [], []
+    for row in rows:
+        result = None
+        if row["scorable"] and row["trace_id"] in edit_for:
+            result = apply_edit(row, edit_for[row["trace_id"]])
+        elif row["scorable"] and traces.draw(seed, row["trace_id"], "plant") < share:
+            result = plant_number(row, seed)
+        new_row, record = result or (row, None)
+        new_rows.append(new_row)
+        if record:
             records.append(record)
-    rng = random.Random(seed)
-    waiting = sorted(set(scorable) - set(planted))
-    rng.shuffle(waiting)
-    wanted = round(share * len(scorable))
-    for trace_id in waiting:
-        if len(records) >= wanted:
-            break
-        result = plant_number(scorable[trace_id], rng)
-        if result:
-            planted[trace_id], record = result
-            records.append(record)
-    return [planted.get(row["trace_id"], row) for row in rows], records
+    return new_rows, records

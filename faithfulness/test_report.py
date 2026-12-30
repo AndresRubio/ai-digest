@@ -108,6 +108,17 @@ class Text(unittest.TestCase):
     def test_numbers_lists_the_stories_with_numbers_not_found(self):
         self.assertIn("a#one: 56.9", report.numbers(self.summary, ROWS))
 
+    def test_planted_says_how_many_errors_went_into_how_many_stories(self):
+        self.assertEqual(report.planted(62, 0, 123), "Planted 62 errors in 123 stories with a readable source.")
+        self.assertEqual(report.planted(1, 0, 1), "Planted 1 error in 1 story with a readable source.")
+
+    def test_planted_says_when_hand_written_errors_were_left_out(self):
+        self.assertEqual(
+            report.planted(0, 1, 5).splitlines()[1],
+            "1 hand-written error was left out: no page its story cites could be read.",
+        )
+        self.assertIn("2 hand-written errors were left out", report.planted(0, 2, 5))
+
     def test_costs_prices_the_judge_pass_and_dates_the_prices(self):
         text = report.costs(report.estimate_costs(self.summary, Costs.PRICES), "2026-12-30")
         self.assertIn("prices read on 2026-12-30", text)

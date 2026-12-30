@@ -7,11 +7,12 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 # Estimates, used only to price a run in advance. English prose runs at about 1.4
-# tokens per word; the judge's instructions and examples take about 1,200 tokens per
-# story, its reasoned verdict about 270.
+# tokens per word, and the judge's instructions and the story take about 1,200 tokens
+# per story. A local run of 17 stories on 2026-12-30 came within 2% of that. Its
+# answers, reasoning included, averaged 1,445 tokens.
 TOKENS_PER_WORD = 1.4
 PROMPT_TOKENS = 1_200
-ANSWER_TOKENS = 270
+ANSWER_TOKENS = 1_500
 
 
 def _host(url):
@@ -78,6 +79,15 @@ def estimate_costs(summary, prices):
 def stories(count, kind=""):
     """A count of stories in words: "1 story", "3 checked stories"."""
     return f"{count} {kind}{'story' if count == 1 else 'stories'}"
+
+
+def planted(count, left_out, scorable):
+    """How many errors went into the label set, and how many listed ones could not."""
+    lines = [f"Planted {count} {'error' if count == 1 else 'errors'} in {stories(scorable)} with a readable source."]
+    if left_out:
+        were = "error was" if left_out == 1 else "errors were"
+        lines.append(f"{left_out} hand-written {were} left out: no page its story cites could be read.")
+    return "\n".join(lines)
 
 
 def coverage(name, summary):
