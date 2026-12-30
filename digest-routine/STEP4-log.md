@@ -6,7 +6,7 @@ If STEP 2 produced zero stories, **do not create a page.** Append one line to
 `state/run-log.md`:
 
 ```
-2026-09-05  0 stories  |  4 messages scanned, all dropped (3 promo, 1 receipt)  |  no pages touched
+2026-09-05  0 stories  |  3 newsletter messages scanned, all dropped (2 promo, 1 essay)  |  no pages touched
 ```
 
 The daily index then lists only days that have content, which matters because the
@@ -43,11 +43,11 @@ the themes:
             topic deliberately left untouched.</li>
         <li><strong>New topic pages created: none</strong> (or: the new sub-section and
             why it was opened).</li>
-        <li><strong>Backlog:</strong> messages matched, fetched, capped, carried.</li>
+        <li><strong>Backlog:</strong> newsletter messages matched, fetched, capped,
+            carried.</li>
       </ul>
       <h2>Scan notes</h2>
       <h3>Sources</h3>              <!-- editions, new senders, sources.json decisions -->
-      <h3>Handled without fetching</h3>
       <h3>Dropped</h3>              <!-- a <ul>, grouped by reason -->
       <h3>De-duplication</h3>
       <h3>Link discipline</h3>
@@ -57,6 +57,12 @@ the themes:
 ```
 
 Then the standard `<footer>Generated automatically by the AI digest task.</footer>`.
+
+**The log covers newsletter mail only** (STEP 1.4a). The page has no section for mail
+that was skipped and no sentence about what else the inbox held. An issue judged from
+its snippet alone goes under Dropped with its reason. Other mail is not mentioned at
+all, and it is not counted in the Backlog bullet. On a day when no newsletter had
+arrived, say that and stop.
 
 **Readability is a hard requirement here, not a preference** (user instruction
 2026-09-21: *"when I click on the log entry the block of text is terrible"*). The log is

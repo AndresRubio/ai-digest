@@ -32,7 +32,7 @@ checks cover the eleven topic pages; its mailbox check covers everything publish
 mailbox scans (`digest-routine/leakscan.py`). `pages.yml` runs the same command before it
 deploys. It needs `python3` and either `uvx` or `pip install -r requirements-dev.txt`.
 
-## Two rules the project does not bend
+## Three rules the project does not bend
 
 **It never writes to Gmail.** No labels, no read-state changes, no archiving, no sending.
 De-duplication is local, via `digest-routine/state/processed.json`. This is enforced at the
@@ -48,3 +48,11 @@ cannot screen for without putting the actual local-parts in a tracked file — s
 runs locally only (`leakscan.py`, STEP 5.3), reading its patterns from the gitignored
 `digest-routine/sources.json` immediately before every push. It is the sole line of
 defence for that failure mode, not a backstop for a CI gate.
+
+**Only newsletter mail is on the record.** The mailbox holds much more than newsletters.
+The daily pages, the ledger and the run log cover mail from sources, which are the
+senders the allowlist names and the ones the digest has taken a story from. Personal
+mail, job-search mail, account notifications, receipts and retail promotions are never
+fetched, counted or described. `leakscan.py` compares every ledger row with the published
+allowlist and screens the logs for the wording earlier leaks used. The wording screen
+only knows those phrases, so the routine's own instructions (STEP 1.4a) carry the rule.

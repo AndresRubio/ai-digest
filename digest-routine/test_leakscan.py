@@ -1,4 +1,5 @@
 """Tests for leakscan.py, each in a throwaway git repository."""
+import json
 import os
 import subprocess
 import tempfile
@@ -8,6 +9,47 @@ import leakscan
 
 # Assembled at run time: a literal address here would fail the scan of this repository.
 DOMAIN = "gmail" + ".com"
+
+# One note per kind of mail the log must never describe, in the wording past runs used.
+OTHER_MAIL_NOTES = [
+    "Five LinkedIn job alerts and one recruiting-agency vacancy mail (Dec 3).",
+    "One recruiting-agency vacancy mail.",
+    "Two job-match digests, not opened.",
+    "Six personal messages across three threads, four received and two sent.",
+    "Two messages in a personal thread, one received and one sent.",
+    "One consumer retail promotion and two pieces of personal correspondence.",
+    "The last 24 hours otherwise held only personal/work mail.",
+    "A GitHub Actions failure notice for one of the user&rsquo;s repositories.",
+    "One GitHub notification, opened only to see what it was.",
+    "Nothing had arrived at scan time except three sale mails and a CI notice.",
+    "The inbox held only LinkedIn and Teams notifications.",
+    "A course email and a calendar decline, both dropped.",
+    "A personal calendar invitation.",
+    "A Claude account security alert.",
+    "Invoices and receipts (two vendors), dropped without being opened.",
+    "Three Hugging Face discussion notifications on a watched model repository.",
+    "Two LinkedIn mails and one LinkedIn updates mail, not fetched.",
+    "One personal sent thread, excluded entirely.",
+    "A job application reply, left alone.",
+    "A message from a mailing list, recorded as personal and not opened.",
+    "A Discord account notice, which is on the drop list.",
+    "A billing notice from a newsletter sender.",
+    "Routine personal/internal email.",
+    "Course marketing and work tickets, all filtered out.",
+]
+
+# What a day's log does say: stories and dropped items about the same companies.
+NEWS_NOTES = [
+    "<li>Dropped: the Bank of America advisory and a LinkedIn post on agent teams.</li>",
+    "<li>GitHub&rsquo;s storage rewrite, 1Password for Agents, the Personal Agent Protocol.</li>",
+    "<li>A personal practitioner essay, an agent posting bank balances to Slack.</li>",
+    "<li>An unusually literal set of invoices: a team&rsquo;s bill up fivefold.</li>",
+    '<li><a href="https://github.com/acme/notification-hub">Acme hub</a> at snippet level.</li>',
+    "<li>DeepLearning.AI course promo, read at snippet level and dropped.</li>",
+    "<li>Oracle&rsquo;s force-majeure notice and a &ldquo;Built with&rdquo; notice.</li>",
+    "<li>Warp Sciences links a LinkedIn post; TLDR&rsquo;s own job postings were dropped.</li>",
+    "<li>The GitLab, Node.js and Railway alerts were named in one story.</li>",
+]
 
 
 class LeakScanTest(unittest.TestCase):
@@ -24,6 +66,13 @@ class LeakScanTest(unittest.TestCase):
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
+
+    def ledger(self, *rows):
+        """Write a ledger of (sender, outcome) rows beside an allowlist naming one source."""
+        allowlist = {"tierA_priority": [{"name": "TLDR AI", "match": ["tldrnewsletter.com"]}]}
+        self.write(leakscan.ALLOWLIST, json.dumps(allowlist))
+        messages = [{"sender": sender, "outcome": outcome} for sender, outcome in rows]
+        self.write(leakscan.LEDGER, json.dumps({"messages": messages}))
 
     def test_clean_repo_passes_and_local_parts_are_skipped_without_sources(self):
         self.assertEqual(leakscan.check_no_mailbox_links(), [])
@@ -50,6 +99,65 @@ class LeakScanTest(unittest.TestCase):
     def test_sources_without_a_usable_name_fails(self):
         self.write("digest-routine/sources.json", "{}")
         self.assertEqual(len(leakscan.check_no_local_parts()), 1)
+
+    def test_other_mail_in_a_daily_page_is_reported_without_echoing_it(self):
+        self.write("site/daily/a.html", "<p>clean</p>\n<li>Five LinkedIn job alerts.</li>\n")
+        self.assertEqual(leakscan.check_logs_name_no_other_mail(),
+                         ["site/daily/a.html:2 mail other than newsletters in the log"])
+
+    def test_other_mail_in_the_run_log_is_reported(self):
+        self.write(leakscan.RUN_LOG, "2026-01-02  0 stories  |  two personal threads skipped\n")
+        self.assertEqual(len(leakscan.check_logs_name_no_other_mail()), 1)
+
+    def test_each_kind_of_other_mail_is_caught(self):
+        for note in OTHER_MAIL_NOTES:
+            with self.subTest(note=note):
+                self.write("site/daily/a.html", "<li>%s</li>\n" % note)
+                self.assertEqual(len(leakscan.check_logs_name_no_other_mail()), 1)
+
+    def test_news_about_the_same_companies_is_not_other_mail(self):
+        for note in NEWS_NOTES:
+            with self.subTest(note=note):
+                self.write("site/daily/a.html", note + "\n")
+                self.assertEqual(leakscan.check_logs_name_no_other_mail(), [])
+
+    def test_topic_pages_are_not_screened_for_wording(self):
+        self.write("site/topics/a.html", "<p>LinkedIn rebuilt its job alerts on a new model.</p>\n")
+        self.assertEqual(leakscan.check_logs_name_no_other_mail(), [])
+
+    def test_no_ledger_is_nothing_to_report(self):
+        self.assertEqual(leakscan.check_ledger_holds_sources_only(), [])
+
+    def test_rows_from_an_allowlisted_sender_pass_whatever_they_yielded(self):
+        self.ledger(("dan@tldrnewsletter.com", "5 stories"),
+                    ("dan@tldrnewsletter.com", "dropped: sponsor issue (unfetched)"))
+        self.assertEqual(leakscan.check_ledger_holds_sources_only(), [])
+
+    def test_a_sender_the_site_took_a_story_from_is_a_source(self):
+        self.ledger(("new@example.org", "dropped: teasers, nothing new"),
+                    ("new@example.org", "0 new stories; 1 update"))
+        self.assertEqual(leakscan.check_ledger_holds_sources_only(), [])
+
+    def test_a_row_from_any_other_sender_is_reported_by_position(self):
+        self.ledger(("dan@tldrnewsletter.com", "5 stories"),
+                    ("alerts@jobs.example", "dropped: no AI news"),
+                    ("(a placeholder)", "0 stories"))
+        self.assertEqual(leakscan.check_ledger_holds_sources_only(), [
+            "digest-routine/state/processed.json row 2 sender is not a source",
+            "digest-routine/state/processed.json row 3 sender is not a source",
+        ])
+
+    def test_a_source_row_whose_outcome_names_other_mail_is_reported(self):
+        for outcome in ("dropped: receipt (unfetched)", "excluded: personal mail",
+                        "dropped: notification, no AI news", "dropped: job alert"):
+            with self.subTest(outcome=outcome):
+                self.ledger(("dan@tldrnewsletter.com", outcome))
+                self.assertEqual(leakscan.check_ledger_holds_sources_only(), [
+                    "digest-routine/state/processed.json row 1 outcome names other mail"])
+
+    def test_story_names_in_an_outcome_are_not_screened(self):
+        self.ledger(("dan@tldrnewsletter.com", "3 stories (Personal Agent Protocol, job market)"))
+        self.assertEqual(leakscan.check_ledger_holds_sources_only(), [])
 
 
 if __name__ == "__main__":

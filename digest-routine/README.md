@@ -29,7 +29,8 @@ Everything lives in `sources.json`.
 - **Tier B** — frontier-lab announcements. Kept only when the story clears the bar.
 - **Tier C** — vendor product newsletters. Kept only for a genuine release.
 - **`drop`** — checked before anything else: invoices, security alerts, GitHub app
-  permission mails, Discord pings, event promotion. Matches here are never even fetched.
+  permission mails, Discord pings, event promotion. Matches here are never fetched and
+  never recorded.
 
 To add a newsletter, add it to the right tier. To stop one, remove it or move it to
 `drop.senders`.
@@ -54,6 +55,21 @@ published as `sources.example.json` with the account identity redacted from both
 `accounts[].email` field and the prose `note` fields, so the routine stays reviewable.
 Until 2026-09-16 the notes still named the mailboxes; that is what the identity gate in
 STEP 5.3 and the `pages.yml` guard now exist to prevent recurring.
+
+## Only newsletter mail is on the record
+
+The mailbox holds much more than newsletters, and this repository is as public as the
+site. The daily page, `state/processed.json`, `state/run-log.md` and the commit message
+cover mail from sources: senders named in a tier of `sources.json`, and senders the
+digest has taken a story from. Personal mail, job-search mail, account notifications,
+receipts and retail promotions are never fetched, counted, named or described, and they
+get no ledger row. STEP 1.4a has the full rule.
+
+`leakscan.py` checks it in STEP 5.3 and in CI. It compares every ledger row with the
+tiers in `sources.example.json`, so a tier change in `sources.json` has to be mirrored
+there. It also screens the daily pages and the run log for the wording earlier leaks
+used. That screen only knows those phrases, so the instructions in STEP 1.4a carry the
+rule and the check is a backstop.
 
 ## Which inbox this reads
 
@@ -116,10 +132,11 @@ context.
 
 ## State
 
-- `state/processed.json` — every message id already dealt with, and what became of it.
-  Delete it and the routine will re-ingest; if it goes missing the routine falls back to
+- `state/processed.json`: every newsletter message already dealt with, and what became
+  of it. Mail that is not from a source never gets a row (STEP 1.4a). Delete the file
+  and the routine will re-ingest; if it goes missing the routine falls back to
   de-duplicating against the last 14 days of published timeline entries.
-- `state/run-log.md` — one line per run, including quiet days that produced no page.
+- `state/run-log.md`: one line per run, including quiet days that produced no page.
 
 ## Conventions the site depends on
 
@@ -155,6 +172,7 @@ context.
   miss worth chasing within the issue that carried it.
 - Historical entry text is never touched.
 - **No `mail.google.com` URL and no Gmail address appears anywhere in `site/`.**
+- No daily page describes mail that is not newsletter mail (STEP 1.4a).
 - A day with no qualifying stories gets a `run-log.md` line and no page.
 
 ## History
