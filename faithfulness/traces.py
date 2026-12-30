@@ -20,11 +20,11 @@ CUT_MARK = "[the page continues; cut here]"
 HEADER_RE = re.compile(r"^SOURCE \d+: \S+ \(as (?:it stood|fetched) on \d{4}-\d{2}-\d{2}\)\n", re.M)
 
 
-def sample(stories, n, seed, since=SINCE):
-    """`n` linked stories dated `since` or later, drawn with `seed`. The draw depends on
+def sample(stories, n, seed):
+    """`n` linked stories dated SINCE or later, drawn with `seed`. The draw depends on
     the stories and the seed alone, so anyone can repeat it, and a larger sample starts
     with the smaller one."""
-    pool = sorted((s for s in stories if s.linked and s.date >= since), key=lambda s: s.key)
+    pool = sorted((s for s in stories if s.linked and s.date >= SINCE), key=lambda s: s.key)
     random.Random(seed).shuffle(pool)
     return pool[:n]
 

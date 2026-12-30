@@ -54,6 +54,14 @@ def _write_jsonl(path, rows):
     return path
 
 
+def _draw(args, layout, out):
+    """The sample the arguments ask for. Says so when the site holds no story to draw."""
+    sample = traces.sample(stories.load_stories(layout.site), args.n, args.seed)
+    if not sample:
+        print(f"No linked stories dated {traces.SINCE} or later under {layout.site}.", file=out)
+    return sample
+
+
 def _read_sources(sample, reader, progress):
     """A trace row per story, and the pages each story cites."""
     rows, pages_of = [], {}
@@ -78,9 +86,8 @@ def _without_text(row):
 def check(args, layout, reader, today, out, progress):
     """Compare a sample with its sources and keep a summary of what was found."""
     name = f"{today.isoformat()}-n{args.n}-seed{args.seed}"
-    sample = traces.sample(stories.load_stories(layout.site), args.n, args.seed)
+    sample = _draw(args, layout, out)
     if not sample:
-        print(f"No linked stories dated {traces.SINCE} or later under {layout.site}.", file=out)
         return 1
     rows, _ = _read_sources(sample, reader, progress)
     summary = report.summarise(rows)
@@ -110,9 +117,8 @@ def check(args, layout, reader, today, out, progress):
 def labelset(args, layout, reader, today, out, progress):
     """Build the stories a person labels, with one planted error in a share of them."""
     name = f"labelset-n{args.n}-seed{args.seed}"
-    sample = traces.sample(stories.load_stories(layout.site), args.n, args.seed)
+    sample = _draw(args, layout, out)
     if not sample:
-        print(f"No linked stories dated {traces.SINCE} or later under {layout.site}.", file=out)
         return 1
     rows, pages_of = _read_sources(sample, reader, progress)
     summary = report.summarise(rows)

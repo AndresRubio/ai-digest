@@ -102,6 +102,10 @@ error per story. Number errors are planted by script from a seed. Other kinds (a
 name, a dropped qualifier, a false "none" claim) come from a reviewed list of edits. The
 catch rate is reported for planted and natural errors separately.
 
+The number check finds every number the script plants, because the script chooses them
+by the same rule. So the baseline is compared with the judge on real errors and on the
+hand-written edits only.
+
 Tracked files hold the hand labels, the judge definition, the agreement report and one
 summary per run, as JSON Lines and JSON. Source text stays in a gitignored folder, and
 only its URL, fetch date and hash are tracked.
