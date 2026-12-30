@@ -1,9 +1,11 @@
 """Tests for sources.py: reading a story's cited pages, dated where the host allows."""
 import datetime
+import http.server
 import json
 import os
 import sys
 import tempfile
+import threading
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -258,6 +260,68 @@ class Cache(ReaderCase):
         reader.read("https://example.com/post", AS_OF)
         self.web.pages["https://example.com/post"] = html(PAGE)
         self.assertTrue(reader.read("https://example.com/post", AS_OF).readable)
+
+
+class _Site(http.server.BaseHTTPRequestHandler):
+    """A local site: a page, a page in Latin-1, a permanent redirect and a missing page."""
+
+    seen = []
+
+    def do_GET(self):
+        self.seen.append((self.path, dict(self.headers)))
+        if self.path == "/moved":
+            self.send_response(308)
+            self.send_header("Location", "/page")
+            self.end_headers()
+        elif self.path == "/page":
+            self._send("text/html; charset=utf-8", "<p>caf\u00e9</p>".encode())
+        elif self.path == "/latin":
+            self._send("text/html; charset=iso-8859-1", "<p>caf\u00e9</p>".encode("iso-8859-1"))
+        else:
+            self.send_error(404)
+
+    def _send(self, content_type, body):
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+class HttpGet(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Site)
+        cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def test_returns_the_status_the_content_type_and_the_text(self):
+        answer = sources.http_get(f"{self.base}/page", {})
+        self.assertEqual(answer, sources.Response(200, "text/html; charset=utf-8", "<p>caf\u00e9</p>"))
+
+    def test_decodes_the_text_in_the_charset_the_server_names(self):
+        self.assertEqual(sources.http_get(f"{self.base}/latin", {}).body, "<p>caf\u00e9</p>")
+
+    def test_follows_a_permanent_redirect(self):
+        answer = sources.http_get(f"{self.base}/moved", {})
+        self.assertEqual((answer.status, answer.body), (200, "<p>caf\u00e9</p>"))
+
+    def test_an_error_status_comes_back_as_an_answer(self):
+        self.assertEqual(sources.http_get(f"{self.base}/nowhere", {}).status, 404)
+
+    def test_names_a_generic_client_and_sends_the_headers_it_was_given(self):
+        sources.http_get(f"{self.base}/page", {"Authorization": "Bearer t0ken"})
+        _, headers = _Site.seen[-1]
+        self.assertEqual(headers["User-Agent"], "Mozilla/5.0 (compatible; faithfulness-eval/0.1)")
+        self.assertEqual(headers["Authorization"], "Bearer t0ken")
 
 
 class Paced(unittest.TestCase):

@@ -65,6 +65,18 @@ class Page(NamedTuple):
         return self.status == "ok"
 
 
+class _Redirects(urllib.request.HTTPRedirectHandler):
+    """Follows a 308 the way urllib follows a 307. urllib learnt 308 in Python 3.11."""
+
+    http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, 307 if code == 308 else code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_Redirects)
+
+
 def http_get(url, headers):
     """One GET. An HTTP error status comes back as a Response; a network failure raises."""
     request = urllib.request.Request(
@@ -72,7 +84,7 @@ def http_get(url, headers):
         headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8", **headers},
     )
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as reply:
+        with _OPENER.open(request, timeout=TIMEOUT_SECONDS) as reply:
             raw = reply.read(MAX_BYTES)
             charset = reply.headers.get_content_charset() or "utf-8"
             try:

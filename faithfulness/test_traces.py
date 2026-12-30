@@ -44,11 +44,6 @@ class Sample(unittest.TestCase):
     def test_asking_for_more_than_there_are_returns_them_all(self):
         self.assertEqual(len(traces.sample(self.stories, 500, seed=1)), 40)
 
-    def test_stories_to_leave_out_are_never_drawn(self):
-        drawn = traces.sample(self.stories, 40, seed=1, leave_out={"model-releases#s03"})
-        self.assertNotIn("s03", [s.story_id for s in drawn])
-        self.assertEqual(len(drawn), 39)
-
 
 class SourceText(unittest.TestCase):
     def test_names_each_source_and_the_version_that_was_read(self):

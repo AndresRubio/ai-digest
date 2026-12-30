@@ -75,15 +75,16 @@ def estimate_costs(summary, prices):
     ]
 
 
-def _stories(count):
-    return "1 story" if count == 1 else f"{count} stories"
+def stories(count, kind=""):
+    """A count of stories in words: "1 story", "3 checked stories"."""
+    return f"{count} {kind}{'story' if count == 1 else 'stories'}"
 
 
-def render(name, summary, costs, rows):
-    """The summary as the text the command prints."""
+def coverage(name, summary):
+    """How much of the sample could be read."""
     not_checked = summary["stories"] - summary["scorable"]
     lines = [
-        f"Sample {name}: {_stories(summary['stories'])}, {summary['scorable']} with a "
+        f"Sample {name}: {stories(summary['stories'])}, {summary['scorable']} with a "
         f"readable source, {not_checked} not checked.",
         f"Links: {summary['links_read']} of {summary['links']} read, {summary['links_read_dated']} of "
         "them as the page stood when the story was written.",
@@ -93,17 +94,25 @@ def render(name, summary, costs, rows):
         hosts = ", ".join(f"{host} {count}" for host, count in summary["unread_hosts"])
         lines += [f"Not read: {reasons}.", f"Hosts not read: {hosts}."]
     if summary["cut"]:
-        lines.append(f"{_stories(summary['cut'])} had a source too long to give the judge whole.")
-    lines += [
-        "",
+        lines.append(f"{stories(summary['cut'])} had a source too long to give the judge whole.")
+    return "\n".join(lines)
+
+
+def numbers(summary, rows):
+    """Which numbers the cited pages lack, story by story."""
+    lines = [
         f"{summary['numbers_unfound']} of {summary['numbers_stated']} numbers stated in the "
-        f"{summary['scorable']} checked stories are not in the cited pages "
-        f"({_stories(summary['stories_with_unfound'])}).",
+        f"{stories(summary['scorable'], 'checked ')} are not in the cited pages "
+        f"({stories(summary['stories_with_unfound'])}).",
         "A number that is not found is not an error: it can come from the newsletter, or be",
         "written another way on the page. These are the stories to read first.",
     ]
     lines += [f"  {r['trace_id']}: {', '.join(r['numbers_unfound'])}" for r in rows if r["numbers_unfound"]]
-    if costs:
-        lines += ["", "One judge pass over this sample, estimated:"]
-        lines += [f"  {c['host']} {c['model']}: {c['currency']} {c['cost']:.2f}" for c in costs]
+    return "\n".join(lines)
+
+
+def costs(estimates, read_on):
+    """What a judge pass would cost, host by host."""
+    lines = [f"One judge pass over this sample, estimated at prices read on {read_on}:"]
+    lines += [f"  {c['host']} {c['model']}: {c['currency']} {c['cost']:.2f}" for c in estimates]
     return "\n".join(lines)

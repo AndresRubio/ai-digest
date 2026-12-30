@@ -20,14 +20,11 @@ CUT_MARK = "[the page continues; cut here]"
 HEADER_RE = re.compile(r"^SOURCE \d+: \S+ \(as (?:it stood|fetched) on \d{4}-\d{2}-\d{2}\)\n", re.M)
 
 
-def sample(stories, n, seed, since=SINCE, leave_out=()):
+def sample(stories, n, seed, since=SINCE):
     """`n` linked stories dated `since` or later, drawn with `seed`. The draw depends on
     the stories and the seed alone, so anyone can repeat it, and a larger sample starts
     with the smaller one."""
-    pool = sorted(
-        (s for s in stories if s.linked and s.date >= since and s.key not in leave_out),
-        key=lambda s: s.key,
-    )
+    pool = sorted((s for s in stories if s.linked and s.date >= since), key=lambda s: s.key)
     random.Random(seed).shuffle(pool)
     return pool[:n]
 
@@ -80,21 +77,29 @@ def _source_record(page):
     }
 
 
+def number_fields(output, pages):
+    """How many numbers a story states, and which of them no readable page states. The
+    whole of each page is searched, including what a trace leaves out for length."""
+    readable = [p.text for p in pages if p.readable]
+    found, unfound = numbers_check.compare(output, "\n".join(readable))
+    return {
+        "numbers_stated": len(found) + len(unfound),
+        "numbers_unfound": unfound if readable else [],
+    }
+
+
 def trace(story, pages, max_words=MAX_SOURCE_WORDS):
     """One story with its sources, as a row axial can ingest."""
     text, cut = source_text(pages, max_words)
-    stated = f"{story.headline}\n{story.body}"
-    whole_source = "\n".join(p.text for p in pages if p.readable)
-    found, unfound = numbers_check.compare(stated, whole_source)
+    output = f"HEADLINE: {story.headline}\n\n{story.body}"
     return {
         "trace_id": story.key,
         "input": text,
-        "output": f"HEADLINE: {story.headline}\n\n{story.body}",
+        "output": output,
         "topic": story.topic,
         "date": story.date,
         "scorable": bool(text),
         "cut": cut,
         "sources": [_source_record(p) for p in pages],
-        "numbers_stated": len(found) + len(unfound),
-        "numbers_unfound": unfound if text else [],
+        **number_fields(output, pages),
     }

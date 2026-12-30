@@ -86,25 +86,32 @@ class Costs(unittest.TestCase):
         self.assertEqual((cost["host"], cost["model"], cost["currency"]), ("H", "m", "USD"))
 
 
-class Render(unittest.TestCase):
+class Text(unittest.TestCase):
     def setUp(self):
-        summary = report.summarise(ROWS)
-        self.text = report.render("demo", summary, report.estimate_costs(summary, Costs.PRICES), ROWS)
+        self.summary = report.summarise(ROWS)
 
-    def test_opens_with_how_many_stories_can_be_checked(self):
-        self.assertEqual(
-            self.text.splitlines()[0], "Sample demo: 3 stories, 2 with a readable source, 1 not checked."
-        )
+    def test_coverage_opens_with_how_many_stories_can_be_checked(self):
+        lines = report.coverage("demo", self.summary).splitlines()
+        self.assertEqual(lines[0], "Sample demo: 3 stories, 2 with a readable source, 1 not checked.")
+        self.assertIn("Links: 2 of 5 read, 1 of them as the page stood when the story was written.", lines)
+        self.assertIn("Hosts not read: marktechpost.com 2, x.com 1.", lines)
 
-    def test_says_a_number_not_found_is_not_an_error(self):
-        self.assertIn("1 of 7 numbers stated in the 2 checked stories are not in the cited pages (1 story).", self.text)
-        self.assertIn("not an error", self.text)
+    def test_numbers_says_a_number_not_found_is_not_an_error(self):
+        text = report.numbers(self.summary, ROWS)
+        self.assertIn("1 of 7 numbers stated in the 2 checked stories are not in the cited pages (1 story).", text)
+        self.assertIn("not an error", text)
 
-    def test_lists_the_stories_with_numbers_not_found(self):
-        self.assertIn("a#one: 56.9", self.text)
+    def test_numbers_counts_one_checked_story_in_the_singular(self):
+        text = report.numbers(report.summarise(ROWS[:1]), ROWS[:1])
+        self.assertIn("1 of 4 numbers stated in the 1 checked story are not in the cited pages (1 story).", text)
 
-    def test_prices_the_judge_run(self):
-        self.assertIn("H m: USD 0.00", self.text)
+    def test_numbers_lists_the_stories_with_numbers_not_found(self):
+        self.assertIn("a#one: 56.9", report.numbers(self.summary, ROWS))
+
+    def test_costs_prices_the_judge_pass_and_dates_the_prices(self):
+        text = report.costs(report.estimate_costs(self.summary, Costs.PRICES), "2026-12-30")
+        self.assertIn("prices read on 2026-12-30", text)
+        self.assertIn("H m: USD 0.00", text)
 
 
 if __name__ == "__main__":
