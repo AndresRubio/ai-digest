@@ -23,10 +23,6 @@ MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 # "(Dec 10)" and "(Dec 17, 18)": a month, then one or more days.
 VIA_DATE_RE = re.compile(rf"\b({'|'.join(MONTHS)}) (\d{{1,2}}(?:, \d{{1,2}})*)\b")
 
-# A newsletter can reach the inbox a little before the date a story carries, never
-# months before, so a date further back than this belongs to the following year.
-EARLIEST_VIA_BEFORE_STORY = datetime.timedelta(days=31)
-
 
 class Story(NamedTuple):
     topic: str
@@ -59,7 +55,7 @@ def _first(pattern, text):
 def _story(topic, story_id, inner):
     headline = _first(HEADLINE_RE, inner)
     sources = _first(SOURCES_RE, inner)
-    urls = ABS_HREF_RE.findall(headline) + ABS_HREF_RE.findall(sources)
+    urls = [html.unescape(url) for url in ABS_HREF_RE.findall(headline) + ABS_HREF_RE.findall(sources)]
     return Story(
         topic=topic,
         story_id=story_id,
@@ -86,15 +82,26 @@ def load_stories(site_dir):
     return found
 
 
+def _nearest(written, month, day):
+    """The date with this month and day that lies nearest the day a story was written,
+    since a newsletter line gives no year. None when the month has no such day."""
+    dates = []
+    for year in (written.year - 1, written.year, written.year + 1):
+        try:
+            dates.append(datetime.date(year, month, day))
+        except ValueError:
+            pass
+    return min(dates, key=lambda date: abs(date - written), default=None)
+
+
 def _via_dates(story):
     """The newsletter dates in a story's .sources line, with the year worked out."""
     written = datetime.date.fromisoformat(story.date)
     for month, days in VIA_DATE_RE.findall(story.via):
         for day in days.split(", "):
-            date = datetime.date(written.year, MONTHS.index(month) + 1, int(day))
-            if date < written - EARLIEST_VIA_BEFORE_STORY:
-                date = date.replace(year=written.year + 1)
-            yield date
+            date = _nearest(written, MONTHS.index(month) + 1, int(day))
+            if date:
+                yield date
 
 
 def as_of_date(story):

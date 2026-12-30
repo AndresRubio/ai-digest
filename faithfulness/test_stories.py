@@ -62,6 +62,11 @@ class ParsePage(unittest.TestCase):
         (story,) = stories.parse_page(LINKED, "model-releases")
         self.assertNotIn("https://example.com/blog", story.source_urls)
 
+    def test_an_ampersand_in_a_link_is_read_as_the_browser_reads_it(self):
+        page = LINKED.replace("https://example.org/write-up", "https://example.org/w?a=1&amp;b=2")
+        (story,) = stories.parse_page(page, "model-releases")
+        self.assertEqual(story.source_urls[-1], "https://example.org/w?a=1&b=2")
+
     def test_an_unlinked_story_has_no_source_urls(self):
         (story,) = stories.parse_page(UNLINKED, "agents")
         self.assertEqual(story.source_urls, ())
@@ -92,6 +97,18 @@ class AsOfDate(unittest.TestCase):
     def test_a_january_newsletter_for_a_december_story_is_the_next_year(self):
         story = story_with_via("2026-12-30", "via The Batch (Jan 2)")
         self.assertEqual(stories.as_of_date(story), datetime.date(2027, 1, 3))
+
+    def test_a_december_newsletter_for_a_january_story_is_the_year_before(self):
+        story = story_with_via("2027-01-02", "via The Batch (Dec 31)")
+        self.assertEqual(stories.as_of_date(story), datetime.date(2027, 1, 1))
+
+    def test_a_newsletter_a_month_before_the_story_stays_in_the_same_year(self):
+        story = story_with_via("2026-12-30", "via The Batch (Nov 28)")
+        self.assertEqual(stories.as_of_date(story), datetime.date(2026, 11, 29))
+
+    def test_ignores_a_day_the_month_does_not_have(self):
+        story = story_with_via("2026-03-02", "via The Batch (Feb 30)")
+        self.assertEqual(stories.as_of_date(story), datetime.date(2026, 3, 3))
 
     def test_ignores_brackets_that_hold_no_date(self):
         story = story_with_via("2026-11-03", "The Guardian (press report) \u00b7 via AAIF (Nov 4)")

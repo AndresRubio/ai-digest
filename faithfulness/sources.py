@@ -26,6 +26,9 @@ TIMEOUT_SECONDS = 30
 MAX_BYTES = 5_000_000
 # A page with less text than this is a shell that fills itself in with JavaScript.
 MIN_WORDS = 150
+# Part of every cache key. Raise it when html_to_text or markdown_text change what
+# they return, so that pages remembered as the old text are read again.
+CACHE_VERSION = 2
 # Seconds between two requests to one host. arXiv asks automated readers for three.
 GAP_SECONDS = 1.0
 HOST_GAP_SECONDS = {"arxiv.org": 3.0}
@@ -37,9 +40,14 @@ HUGGINGFACE_PAGES = frozenset(
     "api blog chat collections datasets docs join learn login models organizations "
     "papers posts pricing spaces tasks".split()
 )
-MARKUP_RE = re.compile(r"<!--.*?-->|<[^>]+>", re.S)
+# Markup inside Markdown: a run of comments and tags. "< 5" is a comparison, not a tag.
+MARKUP_RE = re.compile(r"(?:<!--.*?-->|</?[A-Za-z][^>]*>)+", re.S)
+# "<![if ...]>" and its kind. Python 3.9's parser raises on the ones it does not know.
+MARKED_SECTION_RE = re.compile(r"<!\[[^>]*>")
 
-SKIPPED_TAGS = frozenset("head script style noscript template svg".split())
+# "annotation" holds a formula a second time, as TeX.
+SKIPPED_TAGS = frozenset("head script style noscript template svg annotation annotation-xml".split())
+SPACED_TAGS = frozenset(("sup", "sub"))
 BLOCK_TAGS = frozenset(
     "address article aside blockquote br dd div dl dt figcaption footer h1 h2 h3 h4 h5 h6 "
     "header hr li main nav ol p pre section table tr ul".split()
@@ -71,7 +79,11 @@ class _Redirects(urllib.request.HTTPRedirectHandler):
     http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return super().redirect_request(req, fp, 307 if code == 308 else code, msg, headers, newurl)
+        new = super().redirect_request(req, fp, 307 if code == 308 else code, msg, headers, newurl)
+        if new is not None and urlsplit(newurl)[:2] != urlsplit(req.full_url)[:2]:
+            # A token is for the host it was sent to. urllib would hand it to the next one.
+            new.remove_header("Authorization")
+        return new
 
 
 _OPENER = urllib.request.build_opener(_Redirects)
@@ -126,8 +138,12 @@ class _TextExtractor(HTMLParser):
         self.row_has_a_cell = False
 
     def handle_starttag(self, tag, attrs):
-        if tag in SKIPPED_TAGS:
+        if tag == "body":
+            self.skipping = 0  # a page may leave its head open
+        elif tag in SKIPPED_TAGS:
             self.skipping += 1
+        elif tag in SPACED_TAGS:
+            self.pieces.append(" ")
         elif tag in BLOCK_TAGS:
             self.pieces.append("\n")
             self.row_has_a_cell = False
@@ -139,6 +155,8 @@ class _TextExtractor(HTMLParser):
     def handle_endtag(self, tag):
         if tag in SKIPPED_TAGS:
             self.skipping = max(0, self.skipping - 1)
+        elif tag in SPACED_TAGS:
+            self.pieces.append(" ")
         elif tag in BLOCK_TAGS:
             self.pieces.append("\n")
 
@@ -150,15 +168,41 @@ class _TextExtractor(HTMLParser):
 def html_to_text(markup):
     """The visible text of an HTML page: one line per block, table cells split by bars."""
     extractor = _TextExtractor()
-    extractor.feed(markup)
+    extractor.feed(MARKED_SECTION_RE.sub("", markup))
     lines = (" ".join(line.split()) for line in "".join(extractor.pieces).split("\n"))
     return "\n".join(line for line in lines if line)
 
 
-def _markdown_text(markdown):
+def _markup_gap(match):
+    """What a run of markup leaves behind: a space where it sat between two pieces of
+    text with nothing else to part them, as in "56.9<br>57.0"."""
+    text, start, end = match.string, match.start(), match.end()
+    glued = 0 < start and end < len(text) and not text[start - 1].isspace() and not text[end].isspace()
+    return " " if glued else ""
+
+
+def markdown_text(markdown):
     """A README or model card with its embedded HTML removed and its lines kept."""
-    lines = [line.rstrip() for line in MARKUP_RE.sub("", markdown).splitlines()]
+    lines = [line.rstrip() for line in MARKUP_RE.sub(_markup_gap, markdown).splitlines()]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def _github_commit(answer):
+    """(sha, date) of the latest commit in an API answer, or None when it holds none."""
+    try:
+        sha, date = answer[0]["sha"], answer[0]["commit"]["committer"]["date"]
+    except (KeyError, IndexError, TypeError):
+        return None
+    return (sha, date) if isinstance(sha, str) and isinstance(date, str) else None
+
+
+def _huggingface_commit(answer, as_of):
+    """(id, date) of the latest commit before `as_of` in an API answer, or None."""
+    try:
+        earlier = [(c["id"], c["date"]) for c in answer if c["date"][:10] < as_of.isoformat()]
+    except (KeyError, TypeError):
+        return None
+    return earlier[0] if earlier else None
 
 
 def _huggingface_repo(url):
@@ -174,17 +218,28 @@ def _huggingface_repo(url):
     return None
 
 
+def _passing(status):
+    """Whether an error status may be gone on a later try: a rate limit, which GitHub
+    also answers with 403, a time-out, or a fault at the server's end."""
+    return status in (403, 408, 429) or status >= 500
+
+
 def _is_text(content_type):
     kind = content_type.split(";")[0].strip().lower()
     return kind == "" or kind.startswith("text/") or kind.endswith(("html", "xml"))
 
 
 def _worth_remembering(page):
-    """A page read, or refused in a way that will not change on a retry."""
+    """A page read, or refused in a way that will not change on a retry. A site that
+    answers a reader with 403 keeps doing so, unlike a history API counting requests."""
     if page.status in ("ok", "empty", "not text"):
         return True
-    match = re.fullmatch(r"http (4\d\d)", page.status)
-    return bool(match) and match.group(1) not in ("408", "429")
+    match = re.fullmatch(r"http (\d+)", page.status)
+    return bool(match) and (match.group(1) == "403" or not _passing(int(match.group(1))))
+
+
+class _Refused(Exception):
+    """A history API turned the request away in a way that may pass."""
 
 
 class Reader:
@@ -202,23 +257,33 @@ class Reader:
         key = f"{url} @ {as_of.isoformat()}" if dated else url
         page = self._remembered(key)
         if page is None:
-            page = self._read(url, as_of)
-            # A dated source that came back as today's page may only have been rate
-            # limited, so it is looked up again next time.
-            fell_back = bool(dated) and not page.read_as_of
-            if _worth_remembering(page) and not fell_back:
+            page, settled = self._read(url, as_of)
+            if settled and _worth_remembering(page):
                 self._remember(key, page)
         return page
 
     def _read(self, url, as_of):
+        """The page, and whether a later read would give the same answer. It would not
+        when a history API refused for now and the page was read as it is today."""
+        settled = True
         try:
-            for attempt in (self._github_readme, self._huggingface_card, self._arxiv_full_text):
-                page = attempt(url, as_of)
-                if page is not None:
-                    return page
-            return self._from_response(url, self.get(url, {}))
+            try:
+                page = self._with_history(url, as_of)
+            except _Refused:
+                page, settled = None, False
+            if page is None:
+                page = self._from_response(url, self.get(url, {}))
         except (OSError, http.client.HTTPException, ValueError) as exc:
-            return self._page(url, f"error: {exc}")
+            page = self._page(url, f"error: {exc}")
+        return page, settled
+
+    def _with_history(self, url, as_of):
+        """The page as a host with history has it, or None for any other page."""
+        for attempt in (self._github_readme, self._huggingface_card, self._arxiv_full_text):
+            page = attempt(url, as_of)
+            if page is not None:
+                return page
+        return None
 
     def _page(self, url, status, text="", read_as_of=""):
         return Page(url, status, text, read_as_of, self.today.isoformat())
@@ -233,18 +298,23 @@ class Reader:
             return self._page(url, "empty")
         return self._page(url, "ok", text)
 
-    def _json(self, url, headers):
+    def _api(self, url, headers):
+        """A history API's answer, or None when it has none for this request."""
         response = self.get(url, headers)
-        if response.status != 200:
-            return None
+        if _passing(response.status):
+            raise _Refused(url)
+        return response if response.status == 200 else None
+
+    def _json(self, url, headers):
+        response = self._api(url, headers)
         try:
-            return json.loads(response.body)
+            return json.loads(response.body) if response else None
         except ValueError:
             return None
 
     def _dated_markdown(self, url, raw_url, headers, commit_date):
-        raw = self.get(raw_url, headers)
-        text = _markdown_text(raw.body) if raw.status == 200 else ""
+        raw = self._api(raw_url, headers)
+        text = markdown_text(raw.body) if raw else ""
         return self._page(url, "ok", text, commit_date[:10]) if text else None
 
     def _github_readme(self, url, as_of):
@@ -253,28 +323,28 @@ class Reader:
             return None
         owner, repository = match.groups()
         api = f"https://api.github.com/repos/{owner}/{repository}"
-        commits = self._json(
-            f"{api}/commits?until={as_of.isoformat()}T00:00:00Z&per_page=1", self.github_headers
+        commit = _github_commit(
+            self._json(f"{api}/commits?until={as_of.isoformat()}T00:00:00Z&per_page=1", self.github_headers)
         )
-        if not commits:
+        if not commit:
             return None
+        sha, date = commit
         headers = {**self.github_headers, "Accept": "application/vnd.github.raw"}
-        return self._dated_markdown(
-            url, f"{api}/readme?ref={commits[0]['sha']}", headers, commits[0]["commit"]["committer"]["date"]
-        )
+        return self._dated_markdown(url, f"{api}/readme?ref={sha}", headers, date)
 
     def _huggingface_card(self, url, as_of):
         repo = _huggingface_repo(url)
         if not repo:
             return None
         kind, name = repo
-        commits = self._json(f"https://huggingface.co/api/{kind}/{name}/commits/main", {}) or []
-        earlier = [c for c in commits if c["date"][:10] < as_of.isoformat()]
-        if not earlier:
+        commit = _huggingface_commit(
+            self._json(f"https://huggingface.co/api/{kind}/{name}/commits/main", {}), as_of
+        )
+        if not commit:
             return None
+        commit_id, date = commit
         prefix = "datasets/" if kind == "datasets" else ""
-        raw_url = f"https://huggingface.co/{prefix}{name}/raw/{earlier[0]['id']}/README.md"
-        return self._dated_markdown(url, raw_url, {}, earlier[0]["date"])
+        return self._dated_markdown(url, f"https://huggingface.co/{prefix}{name}/raw/{commit_id}/README.md", {}, date)
 
     def _arxiv_full_text(self, url, as_of):
         match = ARXIV_ABS_RE.match(url)
@@ -284,7 +354,8 @@ class Reader:
         return page if page.readable else None
 
     def _path(self, key):
-        return os.path.join(self.cache_dir, hashlib.sha256(key.encode("utf-8")).hexdigest()[:32] + ".json")
+        name = hashlib.sha256(f"{CACHE_VERSION} {key}".encode("utf-8")).hexdigest()[:32]
+        return os.path.join(self.cache_dir, f"{name}.json")
 
     def _remembered(self, key):
         try:

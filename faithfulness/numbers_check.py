@@ -13,10 +13,14 @@ TOKEN_RE = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)*")
 # An ASCII or non-breaking hyphen joins a number to the name before it (GPT-5.5).
 # A dash does not: it separates the ends of a range.
 JOINING_HYPHENS = "-\u2011"
+# A number standing alone just before a hyphen: the first end of a range such as 12-20.
+RANGE_START_RE = re.compile(r"(?<![\w.,\-\u2011])\d+(?:,\d{3})*(?:\.\d+)?$")
 MONTH_BEFORE_RE = re.compile(
-    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? $"
+    r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?"
+    r"|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? $"
 )
 YEARS = range(1900, 2100)
+DAYS = range(1, 32)
 HALF = Decimal("0.5")
 
 
@@ -31,18 +35,34 @@ def _number(written):
     return Number(written, Decimal(plain), len(plain.partition(".")[2]))
 
 
+def _whole(number):
+    """The number as an int when it is written with digits alone, else None."""
+    return int(number.value) if number.written.isdigit() else None
+
+
+def _starts_a_range(text, hyphen):
+    """Whether the hyphen at `hyphen` follows a number that stands alone, as in 12-20.
+    A year there starts a date such as 2026-12-30."""
+    match = RANGE_START_RE.search(text[max(0, hyphen - 24) : hyphen])
+    return bool(match) and _whole(_number(match.group())) not in YEARS
+
+
 def _part_of_a_name(text, start):
     """Whether the number starting at `start` is glued to a word: Qwen3.6, GPT-5.5."""
     before = text[start - 1 : start]
     if before.isalnum() or before in ("_", "."):
         return True
-    return before != "" and before in JOINING_HYPHENS and text[start - 2 : start - 1].isalnum()
+    if before == "" or before not in JOINING_HYPHENS:
+        return False
+    return text[start - 2 : start - 1].isalnum() and not _starts_a_range(text, start - 1)
 
 
 def _is_a_date_part(text, start, number):
-    if number.places == 0 and "," not in number.written and int(number.value) in YEARS:
+    """Whether the number is a year, or the day after the name of a month."""
+    whole = _whole(number)
+    if whole in YEARS:
         return True
-    return bool(MONTH_BEFORE_RE.search(text[max(0, start - 12) : start]))
+    return whole in DAYS and bool(MONTH_BEFORE_RE.search(text[max(0, start - 12) : start]))
 
 
 def number_spans(text):

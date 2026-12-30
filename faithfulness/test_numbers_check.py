@@ -52,6 +52,21 @@ class StoryNumbers(unittest.TestCase):
     def test_skips_a_day_that_follows_a_month(self):
         self.assertEqual(written("Updated Oct 9 and September 24: the score is 66.1"), ["66.1"])
 
+    def test_keeps_a_number_after_a_word_that_only_starts_like_a_month(self):
+        self.assertEqual(written("Gemini Decision 1.1 beat Mark 2 and Juniper 7"), ["1.1", "2", "7"])
+
+    def test_keeps_a_count_after_a_month_that_cannot_be_a_day(self):
+        self.assertEqual(written("In November 96 reviews ran, and in May 5.5 hours were saved"), ["96", "5.5"])
+
+    def test_skips_a_day_after_a_shortened_month(self):
+        self.assertEqual(written("On Sept. 9 and Dec 31 it scored 4"), ["4"])
+
+    def test_keeps_both_ends_of_a_range_written_with_a_hyphen(self):
+        self.assertEqual(written("between 12-20 tokens and 0.5-1.5 seconds"), ["12", "20", "0.5", "1.5"])
+
+    def test_skips_the_parts_of_a_date_written_with_hyphens(self):
+        self.assertEqual(written("released 2026-12-30 with 5 models"), ["5"])
+
     def test_keeps_both_ends_of_a_range_written_with_a_dash(self):
         self.assertEqual(written("between 13\u201317 and 6\u201414 words"), ["13", "17", "6", "14"])
 
@@ -92,6 +107,9 @@ class Unfound(unittest.TestCase):
 
     def test_a_trailing_zero_does_not_matter(self):
         self.assertEqual(numbers_check.unfound("scores 57.0", "scores 57"), [])
+
+    def test_a_figure_exactly_half_a_unit_away_counts_as_rounded(self):
+        self.assertEqual(numbers_check.unfound("about 2 or 3 points", "2.5 points"), [])
 
     def test_rounding_does_not_stretch_past_half_a_unit(self):
         self.assertEqual(numbers_check.unfound("about 23%", "22.1%"), ["23"])

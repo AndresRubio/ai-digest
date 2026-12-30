@@ -1,5 +1,6 @@
 """Tests for sources.py: reading a story's cited pages, dated where the host allows."""
 import datetime
+import http.client
 import http.server
 import json
 import os
@@ -7,6 +8,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -74,6 +76,36 @@ class HtmlToText(unittest.TestCase):
         self.assertEqual(text, "large | 57.0\nbase | 56.5")
 
 
+    def test_a_formula_is_read_once_and_not_again_from_its_annotation(self):
+        text = sources.html_to_text(
+            "<p>up to <math><semantics><mn>8192</mn>"
+            '<annotation encoding="application/x-tex">8192</annotation></semantics></math> tokens</p>'
+        )
+        self.assertEqual(text, "up to 8192 tokens")
+
+    def test_a_superscript_is_kept_apart_from_the_number_it_follows(self):
+        self.assertEqual(sources.html_to_text("<p>108<sup>2</sup> runs</p>"), "108 2 runs")
+
+    def test_a_page_that_never_closes_its_head_still_has_a_body(self):
+        self.assertEqual(sources.html_to_text("<head><title>T</title><body><p>Seen</p></body>"), "Seen")
+
+    def test_a_marked_section_the_parser_does_not_know_is_dropped(self):
+        self.assertEqual(sources.html_to_text("<p>before</p><![foo bar]><p>after</p>"), "before\nafter")
+
+
+class MarkdownText(unittest.TestCase):
+    def test_markup_glued_between_two_figures_leaves_a_space(self):
+        self.assertEqual(sources.markdown_text("56.9<br>57.0"), "56.9 57.0")
+        self.assertEqual(sources.markdown_text("<td>108</td><td>200</td>"), "108 200")
+
+    def test_a_comparison_sign_is_not_markup(self):
+        text = "latency < 5 ms at throughput > 200"
+        self.assertEqual(sources.markdown_text(text), text)
+
+    def test_indentation_is_kept(self):
+        self.assertEqual(sources.markdown_text("code:\n    x = 1\n"), "code:\n    x = 1")
+
+
 class PlainPage(ReaderCase):
     def test_reads_a_page_as_it_is_today(self):
         page = self.reader({"https://example.com/post": html(PAGE)}).read("https://example.com/post", AS_OF)
@@ -97,6 +129,11 @@ class PlainPage(ReaderCase):
             "https://example.com/p.pdf", AS_OF
         )
         self.assertEqual(page.status, "not text")
+
+    def test_a_broken_connection_is_reported_and_not_raised(self):
+        broken = http.client.IncompleteRead(b"")
+        page = self.reader({"https://example.com/post": broken}).read("https://example.com/post", AS_OF)
+        self.assertTrue(page.status.startswith("error: "))
 
     def test_a_network_failure_is_reported_and_not_raised(self):
         page = self.reader({"https://example.com/post": OSError("timed out")}).read("https://example.com/post", AS_OF)
@@ -146,6 +183,13 @@ class GitHubRepository(ReaderCase):
         page = self.reader(pages).read("https://github.com/acme/tool", AS_OF)
         self.assertEqual(page.read_as_of, "")
 
+    def test_falls_back_when_the_api_answers_in_another_shape(self):
+        for answer in ({"message": "x"}, [{}], [{"sha": "abc123", "commit": {"committer": None}}]):
+            pages = self.pages()
+            pages[self.COMMITS] = as_json(answer)
+            page = self.reader(pages).read("https://github.com/acme/tool", AS_OF)
+            self.assertEqual((page.status, page.text, page.read_as_of), ("ok", LONG, ""), answer)
+
     def test_a_link_deeper_than_the_repository_is_read_as_a_plain_page(self):
         url = "https://github.com/acme/tool/blob/main/docs/guide.md"
         page = self.reader({url: html(PAGE)}).read(url, AS_OF)
@@ -192,6 +236,12 @@ class HuggingFaceCard(ReaderCase):
         reader = self.reader({self.COMMITS: as_json(self.HISTORY), url: html(PAGE)})
         page = reader.read(url, datetime.date(2026, 12, 1))
         self.assertEqual((page.text, page.read_as_of), (LONG, ""))
+
+    def test_falls_back_when_the_api_answers_in_another_shape(self):
+        url = "https://huggingface.co/amazon/chronos-3-base"
+        for answer in ({"error": "x"}, [{"id": "b65dbfd2"}]):
+            page = self.reader({self.COMMITS: as_json(answer), url: html(PAGE)}).read(url, AS_OF)
+            self.assertEqual((page.status, page.text, page.read_as_of), ("ok", LONG, ""), answer)
 
     def test_a_space_or_a_blog_post_is_read_as_a_plain_page(self):
         for url in ("https://huggingface.co/spaces/acme/demo", "https://huggingface.co/blog/some-post"):
@@ -242,12 +292,44 @@ class Cache(ReaderCase):
         self.assertNotEqual(old.text, new.text)
 
     def test_a_dated_source_read_as_of_today_is_looked_up_again_next_time(self):
+        for status in (403, 429, 503):
+            self.setUp()  # a cache of its own for each status
+            pages = GitHubRepository().pages()
+            pages[GitHubRepository.COMMITS] = html(status=status)
+            reader = self.reader(pages)
+            self.assertEqual(reader.read("https://github.com/acme/tool", AS_OF).read_as_of, "", status)
+            self.web.pages[GitHubRepository.COMMITS] = GitHubRepository().pages()[GitHubRepository.COMMITS]
+            self.assertEqual(reader.read("https://github.com/acme/tool", AS_OF).read_as_of, "2026-11-26", status)
+
+    def test_a_repository_with_no_history_that_early_is_remembered_as_it_is_today(self):
         pages = GitHubRepository().pages()
-        pages[GitHubRepository.COMMITS] = html(status=403)
+        pages[GitHubRepository.COMMITS] = as_json([])
         reader = self.reader(pages)
-        self.assertEqual(reader.read("https://github.com/acme/tool", AS_OF).read_as_of, "")
-        self.web.pages[GitHubRepository.COMMITS] = GitHubRepository().pages()[GitHubRepository.COMMITS]
-        self.assertEqual(reader.read("https://github.com/acme/tool", AS_OF).read_as_of, "2026-11-26")
+        first = reader.read("https://github.com/acme/tool", AS_OF)
+        asked = len(self.web.calls)
+        self.assertEqual(reader.read("https://github.com/acme/tool", AS_OF), first)
+        self.assertEqual(len(self.web.calls), asked)
+
+    def test_a_repository_that_is_gone_is_remembered(self):
+        reader = self.reader({})
+        self.assertEqual(reader.read("https://github.com/acme/gone", AS_OF).status, "http 404")
+        asked = len(self.web.calls)
+        reader.read("https://github.com/acme/gone", AS_OF)
+        self.assertEqual(len(self.web.calls), asked)
+
+    def test_a_page_that_asks_to_slow_down_is_tried_again_next_time(self):
+        reader = self.reader({"https://example.com/post": html(status=429)})
+        reader.read("https://example.com/post", AS_OF)
+        self.web.pages["https://example.com/post"] = html(PAGE)
+        self.assertTrue(reader.read("https://example.com/post", AS_OF).readable)
+
+    def test_a_page_remembered_before_the_text_was_read_differently_is_read_again(self):
+        reader = self.reader({"https://example.com/post": html(PAGE)})
+        with mock.patch.object(sources, "CACHE_VERSION", sources.CACHE_VERSION - 1):
+            reader.read("https://example.com/post", AS_OF)
+        asked = len(self.web.calls)
+        reader.read("https://example.com/post", AS_OF)
+        self.assertEqual(len(self.web.calls), asked + 1)
 
     def test_a_network_failure_is_tried_again_next_time(self):
         reader = self.reader({"https://example.com/post": OSError("timed out")})
@@ -263,22 +345,32 @@ class Cache(ReaderCase):
 
 
 class _Site(http.server.BaseHTTPRequestHandler):
-    """A local site: a page, a page in Latin-1, a permanent redirect and a missing page."""
+    """A local site: a page, a page in Latin-1, redirects and a missing page."""
 
     seen = []
+    elsewhere = ""
 
     def do_GET(self):
-        self.seen.append((self.path, dict(self.headers)))
+        self.seen.append((self.server.server_address[1], self.path, dict(self.headers)))
         if self.path == "/moved":
-            self.send_response(308)
-            self.send_header("Location", "/page")
-            self.end_headers()
+            self._redirect(308, "/page")
+        elif self.path == "/elsewhere":
+            self._redirect(302, f"{self.elsewhere}/page")
         elif self.path == "/page":
             self._send("text/html; charset=utf-8", "<p>caf\u00e9</p>".encode())
         elif self.path == "/latin":
             self._send("text/html; charset=iso-8859-1", "<p>caf\u00e9</p>".encode("iso-8859-1"))
+        elif self.path == "/odd":
+            self._send("text/html; charset=x-no-such-charset", "<p>caf\u00e9</p>".encode())
+        elif self.path == "/long":
+            self._send("text/html; charset=utf-8", b"0123456789" * 10)
         else:
             self.send_error(404)
+
+    def _redirect(self, status, location):
+        self.send_response(status)
+        self.send_header("Location", location)
+        self.end_headers()
 
     def _send(self, content_type, body):
         self.send_response(200)
@@ -294,14 +386,21 @@ class _Site(http.server.BaseHTTPRequestHandler):
 class HttpGet(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Site)
-        cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
-        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.servers = [http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Site) for _ in range(2)]
+        cls.port, cls.other_port = (server.server_address[1] for server in cls.servers)
+        cls.base = f"http://127.0.0.1:{cls.port}"
+        _Site.elsewhere = f"http://127.0.0.1:{cls.other_port}"
+        for server in cls.servers:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
 
     @classmethod
     def tearDownClass(cls):
-        cls.server.shutdown()
-        cls.server.server_close()
+        for server in cls.servers:
+            server.shutdown()
+            server.server_close()
+
+    def setUp(self):
+        del _Site.seen[:]
 
     def test_returns_the_status_the_content_type_and_the_text(self):
         answer = sources.http_get(f"{self.base}/page", {})
@@ -309,6 +408,13 @@ class HttpGet(unittest.TestCase):
 
     def test_decodes_the_text_in_the_charset_the_server_names(self):
         self.assertEqual(sources.http_get(f"{self.base}/latin", {}).body, "<p>caf\u00e9</p>")
+
+    def test_reads_a_charset_it_does_not_know_as_utf8(self):
+        self.assertEqual(sources.http_get(f"{self.base}/odd", {}).body, "<p>caf\u00e9</p>")
+
+    def test_stops_reading_a_page_at_the_size_limit(self):
+        with mock.patch.object(sources, "MAX_BYTES", 25):
+            self.assertEqual(len(sources.http_get(f"{self.base}/long", {}).body), 25)
 
     def test_follows_a_permanent_redirect(self):
         answer = sources.http_get(f"{self.base}/moved", {})
@@ -319,9 +425,20 @@ class HttpGet(unittest.TestCase):
 
     def test_names_a_generic_client_and_sends_the_headers_it_was_given(self):
         sources.http_get(f"{self.base}/page", {"Authorization": "Bearer t0ken"})
-        _, headers = _Site.seen[-1]
+        _, _, headers = _Site.seen[-1]
         self.assertEqual(headers["User-Agent"], "Mozilla/5.0 (compatible; faithfulness-eval/0.1)")
         self.assertEqual(headers["Authorization"], "Bearer t0ken")
+
+    def test_a_token_follows_a_redirect_on_the_same_host(self):
+        sources.http_get(f"{self.base}/moved", {"Authorization": "Bearer t0ken"})
+        port, path, headers = _Site.seen[-1]
+        self.assertEqual((port, path, headers.get("Authorization")), (self.port, "/page", "Bearer t0ken"))
+
+    def test_a_token_does_not_follow_a_redirect_to_another_host(self):
+        answer = sources.http_get(f"{self.base}/elsewhere", {"Authorization": "Bearer t0ken"})
+        port, path, headers = _Site.seen[-1]
+        self.assertEqual((answer.status, port, path), (200, self.other_port, "/page"))
+        self.assertNotIn("Authorization", headers)
 
 
 class Paced(unittest.TestCase):
