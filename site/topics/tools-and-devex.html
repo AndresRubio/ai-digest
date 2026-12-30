@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-29</div>
+      <div class="meta">Last updated: 2026-12-30</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 30 run read one newsletter, Simon Willison&rsquo;s, and its three entries are about work passing to the agent. Willison had Codex and Claude Code <a href="#willison-agents-edit-video">edit the last of his 25 Datasette videos</a> and rates the result about equal to his own editing. Boris Cherny says Claude now writes <a href="#cherny-software-singularity">nearly 100% of the code merged at Anthropic</a>, which is the company&rsquo;s figure about itself. <a href="#datasette-edit">Datasette Edit</a> cleans a SQLite file inside the browser and adds an agent only if you connect your own OpenRouter account.</p>
         <p>The Dec 29 cycle takes local setup out of the way. Codex Cloud shows a <a href="#codex-cloud-ios-previews">live iPhone preview</a> of the app it is building, though releasing it still needs a Mac. <a href="#sourcefs-git">SourceFS</a> checks out Android&rsquo;s source 26 times faster by fetching files only when they are opened, by the vendor&rsquo;s count.</p>
         <p>The morning&rsquo;s tools move more of the job to the agent, from hosting to accepting changes. Google&rsquo;s <a href="#antigravity-apps">Antigravity Apps</a> puts a generated web app online with a database and sign-in, free for up to 10 apps on paid personal plans. Steve Krouse&rsquo;s <a href="#krouse-fabric">Fabric</a> lets a stranger&rsquo;s agent propose a change to your app in plain words, and nothing runs until you have looked.</p>
         <p><a href="#diffkind">Diffkind</a> checks pull requests against each API provider&rsquo;s own documentation. Anthropic closed its plugin repository to outsiders, so <a href="#claude-plugin-portal">the portal</a> is now the only way in.</p>
-        <p>The Dec 25 to 28 cycle has one number to keep in mind. An <a href="#nber-writing-vs-shipping">NBER study</a> of more than 500,000 developers found that AI tools raised commits by 240% and releases by 30%. The authors blame the human steps in between.</p>
-        <p>The rest is agents building and checking. <a href="#blood-language">Blood</a>, a pre-alpha language meant for agents to write, had working apps within five days. <a href="#t3os">t3os</a> gives each agent on a spare PC its own screen, which nearly halved the time in one test. Nolan Lawson had Claude <a href="#indexeddb-lean-spec">formalize a browser spec</a> and filed nine bugs, and he suspects the generated tests did more than the proofs.</p>
-        <details>
+        
+<details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 25 to 28 cycle has one number to keep in mind. An <a href="#nber-writing-vs-shipping">NBER study</a> of more than 500,000 developers found that AI tools raised commits by 240% and releases by 30%. The authors blame the human steps in between.</p>
+          <p>The rest is agents building and checking. <a href="#blood-language">Blood</a>, a pre-alpha language meant for agents to write, had working apps within five days. <a href="#t3os">t3os</a> gives each agent on a spare PC its own screen, which nearly halved the time in one test. Nolan Lawson had Claude <a href="#indexeddb-lean-spec">formalize a browser spec</a> and filed nine bugs, and he suspects the generated tests did more than the proofs.</p>
           <p>The Dec 24 cycle is about written instructions for agents. OpenAI published a <a href="#openai-code-review-agent">prebuilt code review agent</a> based on the prompts it uses on its own pull requests, which checks each change for a caller that could break. <a href="#acumen">Acumen</a> measured agent skills on one Python package: skills written in one pass did nothing, and skills revised against real failures raised task success from 54% to 93%.</p>
           <p>The Dec 23 cycle is two small steps in running several agents at once. <a href="#devin-ios">Devin&rsquo;s iPhone app</a> lets you review and merge a pull request away from your desk, a day after Google&rsquo;s Antigravity did much the same. <a href="#claude-projects-messaging">Claude projects</a> can now message each other, with your permission the first time.</p>
           <p>The Dec 22 cycle adds a third proof tool in ten days. <a href="#pdd-kit">PDD Kit</a>, from GitHub Next and Microsoft Research, has a coding agent write a spec, prove the code against it and keep the proof in CI, which leaves the human to check the spec. Google&rsquo;s <a href="#antigravity-mobile">Antigravity mobile app</a> puts approving an agent&rsquo;s commands on the phone.</p>
@@ -158,9 +160,9 @@
           <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">23</span></a></li>
           <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">20</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
-          <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">24</span></a></li>
+          <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">25</span></a></li>
           <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">25</span></a></li>
-          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">70</span></a></li>
+          <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">72</span></a></li>
           <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">16</span></a></li>
         </ul>
       </nav>
@@ -1374,6 +1376,14 @@
           <div class="sources"><a href="https://github.com/pingdotgg/t3os">GitHub</a> &middot; <a href="https://www.theunwindai.com/p/theo-built-an-os-for-his-agents-and-said-it-s-not-for-you-i-tested-it-anyway">Unwind AI&rsquo;s test</a> &middot; <span class="via">via Unwind AI (Dec 26)</span></div>
         </article>
 
+        <article class="story" id="datasette-edit">
+          <span class="when">2026-12-23</span>
+          <h4><a href="https://datasette.io/videos/day-23-datasette-edit">Datasette Edit cleans and reshapes SQLite files entirely in the browser, with an optional agent paid from your own OpenRouter account</a></h4>
+          <p><strong>Datasette Edit</strong> imports a CSV, splits columns out into linked tables and exports a SQLite file. It runs on WebAssembly and Pyodide, so the data stays on your machine.</p>
+          <p>Connecting an OpenRouter account adds Datasette Agent, which queries the in-browser database through tool calls and asks before it deletes rows; the key in the demo is capped at $3 and expires in a day. It was the last of ten Datasette features Willison shipped in December, among them a <code>&lt;datasette-lite&gt;</code> web component that embeds the same runtime in any page.</p>
+          <div class="sources"><a href="https://datasette.io/videos/day-23-datasette-edit">Datasette</a> (video transcript) &middot; <a href="https://edit.datasette.io/">edit.datasette.io</a> &middot; <a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#big-feature-launches">Simon Willison</a> &middot; <span class="via">via Simon Willison (Dec 29)</span></div>
+        </article>
+
         <article class="story" id="datasette-llama-server">
           <span class="when">2026-12-09</span>
           <h4><a href="https://github.com/datasette/datasette-llama-server">datasette-llama-server runs local models inside Datasette, so its agent can query data with no outside API</a></h4>
@@ -1382,16 +1392,16 @@
           <div class="sources"><a href="https://github.com/datasette/datasette-llama-server">GitHub</a> &middot; <span class="via">via Simon Willison (Dec 16)</span></div>
         </article>
 
-        <article class="story" id="cloudflare-security-audit">
-          <span class="when">2026-12-09</span>
-          <h4><a href="https://blog.cloudflare.com/new-security-audit-skill">Cloudflare rebuilds its open-source security-audit skill, at about $15 to $100 for a full audit</a></h4>
-          <p>The new <strong>security-audit</strong> skill uses scripts to plan, split and merge the work, and leaves models to review code and check each finding. It also looks for small weaknesses that combine into a real attack, and runs in Claude Code, Codex, OpenCode and oh-my-pi.</p>
-          <p>On ten bugs people had already found in Cloudflare&rsquo;s own code, one blind run caught seven and the critical part of an eighth, for $190 in all. Both misses were in third-party libraries it did not read.</p>
-          <div class="sources"><a href="https://blog.cloudflare.com/new-security-audit-skill">Cloudflare</a> &middot; <span class="via">via TLDR (Dec 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (21)</summary>
+          <summary>Earlier in this section (22)</summary>
+
+          <article class="story" id="cloudflare-security-audit">
+            <span class="when">2026-12-09</span>
+            <h4><a href="https://blog.cloudflare.com/new-security-audit-skill">Cloudflare rebuilds its open-source security-audit skill, at about $15 to $100 for a full audit</a></h4>
+            <p>The new <strong>security-audit</strong> skill uses scripts to plan, split and merge the work, and leaves models to review code and check each finding. It also looks for small weaknesses that combine into a real attack, and runs in Claude Code, Codex, OpenCode and oh-my-pi.</p>
+            <p>On ten bugs people had already found in Cloudflare&rsquo;s own code, one blind run caught seven and the critical part of an eighth, for $190 in all. Both misses were in third-party libraries it did not read.</p>
+            <div class="sources"><a href="https://blog.cloudflare.com/new-security-audit-skill">Cloudflare</a> &middot; <span class="via">via TLDR (Dec 10)</span></div>
+          </article>
 
           <article class="story" id="fastsh">
             <span class="when">2026-12-08</span>
@@ -1765,6 +1775,14 @@
         <h3>Working when the agent writes the code</h3>
         <p class="lead">If agents write the code, what is the human doing? The answer taking shape is auditing rather than reviewing: attention allocated by blast radius, and evidence constructed rather than diffs skimmed. Most large productivity and quality numbers are organisations reporting on themselves; two outside studies, of 200 repositories and 500,000 developers, now sit beside them.</p>
 
+        <article class="story" id="willison-agents-edit-video">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#using-coding-agents-to-edit-video">Simon Willison had GPT-6.3 Astra and Claude Opus 5.6 edit his last Datasette advent videos, about as well as he does by hand</a></h4>
+          <p>Willison published 25 short Datasette demo videos in December and had Codex and Claude Code edit the last few from the raw MP4 and a subtitle file. Astra takes audio and samples frames; Opus 5.6 has no audio input, so it draws waveform images and reads those, and both drive ffmpeg.</p>
+          <p>He rates the edits comparable to his own, perhaps slightly better, and notes that he is not an experienced editor. Claude also built each video&rsquo;s transcript page from the subtitles and a few chosen frames, a routine he published as a skill.</p>
+          <div class="sources"><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#using-coding-agents-to-edit-video">Simon Willison</a> &middot; <a href="https://github.com/simonw/skills/blob/main/video-transcript-page/SKILL.md">video-transcript-page skill</a> &middot; <span class="via">via Simon Willison (Dec 29)</span></div>
+        </article>
+
         <article class="story" id="diffkind">
           <span class="when">2026-12-28</span>
           <h4><a href="https://diffkind.com/">Diffkind reviews pull requests against the API provider&rsquo;s own docs, and caught six of ten old bugs in its maker&rsquo;s test</a></h4>
@@ -1781,16 +1799,16 @@
           <div class="sources"><a href="https://www.nber.org/papers/w35275">NBER</a> &middot; <span class="via">via The Batch (Dec 27)</span></div>
         </article>
 
-        <article class="story" id="indexeddb-lean-spec">
-          <span class="when">2026-12-24</span>
-          <h4><a href="https://nolanlawson.com/2026/12/24/can-we-prove-a-browser-spec/">Nolan Lawson has Claude formalize the IndexedDB spec in Lean and files nine browser bugs</a></h4>
-          <p>Lawson asked Opus 5.5 to prove IndexedDB, the browser storage standard, in Lean. It found about a dozen browser bugs and a few inconsistencies in the spec. After checking each by hand he filed <strong>nine</strong>: three each on Chromium, Firefox and WebKit.</p>
-          <p>He doubts the proofs did the work. Most bugs came from generating thousands of test programs from the model and running them in the three browsers, which a model in any language might have allowed. He also says he cannot judge the roughly 8,000 lines of Lean himself.</p>
-          <div class="sources"><a href="https://nolanlawson.com/2026/12/24/can-we-prove-a-browser-spec/">Nolan Lawson</a> &middot; <span class="via">via TLDR (Dec 25)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (67)</summary>
+          <summary>Earlier in this section (69)</summary>
+
+          <article class="story" id="indexeddb-lean-spec">
+            <span class="when">2026-12-24</span>
+            <h4><a href="https://nolanlawson.com/2026/12/24/can-we-prove-a-browser-spec/">Nolan Lawson has Claude formalize the IndexedDB spec in Lean and files nine browser bugs</a></h4>
+            <p>Lawson asked Opus 5.5 to prove IndexedDB, the browser storage standard, in Lean. It found about a dozen browser bugs and a few inconsistencies in the spec. After checking each by hand he filed <strong>nine</strong>: three each on Chromium, Firefox and WebKit.</p>
+            <p>He doubts the proofs did the work. Most bugs came from generating thousands of test programs from the model and running them in the three browsers, which a model in any language might have allowed. He also says he cannot judge the roughly 8,000 lines of Lean himself.</p>
+            <div class="sources"><a href="https://nolanlawson.com/2026/12/24/can-we-prove-a-browser-spec/">Nolan Lawson</a> &middot; <span class="via">via TLDR (Dec 25)</span></div>
+          </article>
 
           <article class="story" id="openai-code-review-agent">
             <span class="when">2026-12-24</span>
@@ -1806,6 +1824,14 @@
             <p><strong>Proof-Driven Development Kit</strong> is an MIT-licensed set of skills and tools for coding agents. The agent asks what the code should do, writes that as a formal spec, proves the code against it and adds the check to CI. It supports Lean, Rust, TypeScript, C, C# and Go through existing verifiers. Its report separates what was proven, what was only tested and what is assumed.</p>
             <p>The human&rsquo;s job becomes checking the spec, since code can be proven against a wrong one. The project calls itself a research prototype that can change significantly between releases. Meta&rsquo;s <a href="#meta-code-proof">code-proof</a> and Anthropic&rsquo;s <a href="#anthropic-rattle">Rattle</a> go after the same problem.</p>
             <div class="sources"><a href="https://github.com/githubnext/pdd-kit">GitHub</a> &middot; <span class="via">via TLDR (Dec 22)</span></div>
+          </article>
+
+          <article class="story" id="cherny-software-singularity">
+            <span class="when">2026-12-21</span>
+            <h4><a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">Boris Cherny: Claude now writes nearly 100% of the code merged at Anthropic, up from low single digits in February 2025</a></h4>
+            <p>Cherny, who started the Claude Code team, writes that Claude&rsquo;s share of merged code at Anthropic passed 80% after fifteen months and is near 100% now, and that he has not written a line by hand in over a year. His team&rsquo;s roadmaps shrank from four to six months of work to one month, and it has stopped writing long ones.</p>
+            <p>He puts one product engineer&rsquo;s output at 10 to 100 times that of a couple of years ago, with fewer shipped defects. These are Anthropic&rsquo;s figures about itself, given without a method, and he also recounts a March bug that made Claude forgetful for two weeks after passing every human and automated check.</p>
+            <div class="sources"><a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">Boris Cherny</a> &middot; <span class="via">via Simon Willison (Dec 29)</span></div>
           </article>
 
           <article class="story" id="anthropic-rattle">
@@ -2457,6 +2483,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#willison-agents-edit-video">Simon Willison had GPT-6.3 Astra and Claude Opus 5.6 edit his last Datasette advent videos, about as well as he does by hand</a></span></li>
         <li><span class="date">2026-12-29</span><span class="label"><a href="#sourcefs-git">SourceFS checks out Android&rsquo;s source 26 times faster by downloading files only when something opens them</a></span></li>
         <li><span class="date">2026-12-28</span><span class="label"><a href="#codex-cloud-ios-previews">Codex Cloud shows a live iPhone or iPad preview of the app it is building, with no Mac needed until release</a></span></li>
         <li><span class="date">2026-12-28</span><span class="label"><a href="#diffkind">Diffkind reviews pull requests against the API provider&rsquo;s own docs, and caught six of ten old bugs in its maker&rsquo;s test</a></span></li>
@@ -2466,11 +2493,13 @@
         <li><span class="date">2026-12-24</span><span class="label"><a href="#antigravity-apps">Antigravity Apps takes a web app from a chat prompt to a live address, with up to 10 hosted free</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#indexeddb-lean-spec">Nolan Lawson has Claude formalize the IndexedDB spec in Lean and files nine browser bugs</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#openai-code-review-agent">OpenAI ships a prebuilt code review agent in its Agents API beta, built from the prompts it uses on its own pull requests</a></span></li>
+        <li><span class="date">2026-12-23</span><span class="label"><a href="#datasette-edit">Datasette Edit cleans and reshapes SQLite files entirely in the browser, with an optional agent paid from your own OpenRouter account</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#blood-language">Blood is a programming language made for agents to write, and people shipped working apps in it within five days</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#acumen">Acumen finds one-shot agent skills barely help, while skills tuned against real failures lift task success from 54% to 93%</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#devin-ios">Devin comes to iPhone and iPad, where you can start a session, review the pull request and merge it</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#claude-projects-messaging">Claude projects can now message each other, in beta on Pro, Max and Ultra plans</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#pdd-kit">PDD Kit, from GitHub Next and Microsoft Research, has a coding agent write the spec, prove the code meets it and keep the proof in CI</a></span></li>
+        <li><span class="date">2026-12-21</span><span class="label"><a href="#cherny-software-singularity">Boris Cherny: Claude now writes nearly 100% of the code merged at Anthropic, up from low single digits in February 2025</a></span></li>
         <li><span class="date">2026-12-21</span><span class="label"><a href="#antigravity-mobile">Google Antigravity gets Android and iOS apps that start cloud agents and steer ones running on your own computer</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#anthropic-rattle">Anthropic previews Rattle, a Rust-like language whose proofs reach down to the bytes of the executable</a></span></li>
         <li><span class="date">2026-12-17</span><span class="label"><a href="#perplexity-for-engineering">Perplexity for Engineering is a coding agent that switches model provider mid-task and runs on any connected machine</a></span></li>
