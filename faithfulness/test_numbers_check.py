@@ -59,6 +59,14 @@ class StoryNumbers(unittest.TestCase):
         self.assertEqual(written("on 2026-12-17 it scored 9"), ["9"])
 
 
+class NumberSpans(unittest.TestCase):
+    def test_gives_where_each_number_starts(self):
+        text = "It scores 56.9 on 108 tasks."
+        spans = numbers_check.number_spans(text)
+        self.assertEqual([(start, number.written) for start, number in spans], [(10, "56.9"), (18, "108")])
+        self.assertTrue(all(text.startswith(number.written, start) for start, number in spans))
+
+
 class Unfound(unittest.TestCase):
     def test_a_number_the_source_states_is_found(self):
         self.assertEqual(numbers_check.unfound("in 108 trials", "No escape in 108 runs."), [])

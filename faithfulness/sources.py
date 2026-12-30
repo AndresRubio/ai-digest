@@ -14,6 +14,7 @@ import http.client
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 from html.parser import HTMLParser
@@ -25,6 +26,9 @@ TIMEOUT_SECONDS = 30
 MAX_BYTES = 5_000_000
 # A page with less text than this is a shell that fills itself in with JavaScript.
 MIN_WORDS = 150
+# Seconds between two requests to one host. arXiv asks automated readers for three.
+GAP_SECONDS = 1.0
+HOST_GAP_SECONDS = {"arxiv.org": 3.0}
 
 GITHUB_REPO_RE = re.compile(r"^https?://github\.com/([^/#?]+)/([^/#?]+?)(?:\.git)?/?(?:[#?].*)?$")
 ARXIV_ABS_RE = re.compile(r"^https?://arxiv\.org/abs/([^?#]+)")
@@ -78,6 +82,28 @@ def http_get(url, headers):
             return Response(reply.status, reply.headers.get("Content-Type", ""), body)
     except urllib.error.HTTPError as exc:
         return Response(exc.code, "", "")
+
+
+class Paced:
+    """Wraps a `get` so that two requests to one host are never closer than the gap."""
+
+    def __init__(self, get, clock=time.monotonic, sleep=time.sleep):
+        self.get = get
+        self.clock = clock
+        self.sleep = sleep
+        self.last_request = {}
+
+    def __call__(self, url, headers):
+        host = urlsplit(url).netloc
+        if host in self.last_request:
+            gap = HOST_GAP_SECONDS.get(host, GAP_SECONDS)
+            wait = self.last_request[host] + gap - self.clock()
+            if wait > 0:
+                self.sleep(wait)
+        try:
+            return self.get(url, headers)
+        finally:
+            self.last_request[host] = self.clock()
 
 
 class _TextExtractor(HTMLParser):
@@ -165,7 +191,10 @@ class Reader:
         page = self._remembered(key)
         if page is None:
             page = self._read(url, as_of)
-            if _worth_remembering(page):
+            # A dated source that came back as today's page may only have been rate
+            # limited, so it is looked up again next time.
+            fell_back = bool(dated) and not page.read_as_of
+            if _worth_remembering(page) and not fell_back:
                 self._remember(key, page)
         return page
 

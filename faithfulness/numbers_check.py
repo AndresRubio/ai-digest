@@ -45,50 +45,57 @@ def _is_a_date_part(text, start, number):
     return bool(MONTH_BEFORE_RE.search(text[max(0, start - 12) : start]))
 
 
-def story_numbers(text):
-    """The standalone numbers a story states, in order. Numbers inside a name, dotted
-    runs such as a release number, years and days of the month are left out, since
-    none of them is a figure a source could contradict."""
-    found = []
+def number_spans(text):
+    """The standalone numbers a story states, in order, each with the place it starts.
+    Numbers inside a name, dotted runs such as a release number, years and days of the
+    month are left out, since none of them is a figure a source could contradict."""
+    spans = []
     for match in TOKEN_RE.finditer(text):
         token = match.group()
         if token.count(".") > 1 or _part_of_a_name(text, match.start()):
             continue
         number = _number(token)
         if not _is_a_date_part(text, match.start(), number):
-            found.append(number)
-    return found
+            spans.append((match.start(), number))
+    return spans
 
 
-def _source_values(text):
+def story_numbers(text):
+    """The standalone numbers a story states, in order."""
+    return [number for _, number in number_spans(text)]
+
+
+def source_values(text):
     """Every number in the source, however it is attached to the words around it."""
     return {
         _number(token).value for token in TOKEN_RE.findall(text) if token.count(".") <= 1
     }
 
 
-def _stated(number, values):
+def stated(number, values):
     """Whether one of `values` is `number`, or rounds to it at the precision it was
     written with."""
     half_a_unit = HALF.scaleb(-number.places)
     return any(abs(value - number.value) <= half_a_unit for value in values)
 
 
-def _split(story_text, source_text):
-    values = _source_values(source_text)
-    found, unfound_ = [], []
+def compare(story_text, source_text):
+    """The story's distinct numbers, as written and in story order, in two lists: those
+    the source states and those it does not."""
+    values = source_values(source_text)
+    found_, unfound_ = [], []
     for number in story_numbers(story_text):
-        bucket = found if _stated(number, values) else unfound_
+        bucket = found_ if stated(number, values) else unfound_
         if number.written not in bucket:
             bucket.append(number.written)
-    return found, unfound_
+    return found_, unfound_
 
 
 def found(story_text, source_text):
-    """The story's numbers that the source states, as written, in story order."""
-    return _split(story_text, source_text)[0]
+    """The story's numbers that the source states."""
+    return compare(story_text, source_text)[0]
 
 
 def unfound(story_text, source_text):
-    """The story's numbers that the source does not state, as written, in story order."""
-    return _split(story_text, source_text)[1]
+    """The story's numbers that the source does not state."""
+    return compare(story_text, source_text)[1]

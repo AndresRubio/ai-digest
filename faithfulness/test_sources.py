@@ -239,6 +239,14 @@ class Cache(ReaderCase):
         new = reader.read("https://github.com/acme/tool", datetime.date(2026, 12, 20))
         self.assertNotEqual(old.text, new.text)
 
+    def test_a_dated_source_read_as_of_today_is_looked_up_again_next_time(self):
+        pages = GitHubRepository().pages()
+        pages[GitHubRepository.COMMITS] = html(status=403)
+        reader = self.reader(pages)
+        self.assertEqual(reader.read("https://github.com/acme/tool", AS_OF).read_as_of, "")
+        self.web.pages[GitHubRepository.COMMITS] = GitHubRepository().pages()[GitHubRepository.COMMITS]
+        self.assertEqual(reader.read("https://github.com/acme/tool", AS_OF).read_as_of, "2026-11-26")
+
     def test_a_network_failure_is_tried_again_next_time(self):
         reader = self.reader({"https://example.com/post": OSError("timed out")})
         reader.read("https://example.com/post", AS_OF)
@@ -250,6 +258,47 @@ class Cache(ReaderCase):
         reader.read("https://example.com/post", AS_OF)
         self.web.pages["https://example.com/post"] = html(PAGE)
         self.assertTrue(reader.read("https://example.com/post", AS_OF).readable)
+
+
+class Paced(unittest.TestCase):
+    def setUp(self):
+        self.now = 100.0
+        self.slept = []
+        self.web = Web({})
+
+        def sleep(seconds):
+            self.slept.append(round(seconds, 2))
+            self.now += seconds
+
+        self.get = sources.Paced(self.web, clock=lambda: self.now, sleep=sleep)
+
+    def test_waits_between_two_requests_to_the_same_host(self):
+        self.get("https://example.com/a", {})
+        self.now += 0.25
+        self.get("https://example.com/b", {})
+        self.assertEqual(self.slept, [0.75])
+
+    def test_does_not_wait_for_another_host(self):
+        self.get("https://example.com/a", {})
+        self.get("https://example.org/a", {})
+        self.assertEqual(self.slept, [])
+
+    def test_does_not_wait_once_the_gap_has_passed(self):
+        self.get("https://example.com/a", {})
+        self.now += 5
+        self.get("https://example.com/b", {})
+        self.assertEqual(self.slept, [])
+
+    def test_leaves_three_seconds_between_requests_to_arxiv(self):
+        self.get("https://arxiv.org/html/1", {})
+        self.get("https://arxiv.org/abs/1", {})
+        self.assertEqual(self.slept, [3.0])
+
+    def test_passes_the_request_and_the_answer_through(self):
+        self.web.pages["https://example.com/a"] = html(PAGE)
+        answer = self.get("https://example.com/a", {"Accept": "x"})
+        self.assertEqual(answer, html(PAGE))
+        self.assertEqual(self.web.calls, [("https://example.com/a", {"Accept": "x"})])
 
 
 if __name__ == "__main__":
