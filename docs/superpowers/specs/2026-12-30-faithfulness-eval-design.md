@@ -129,8 +129,10 @@ any money is spent. These wait for him:
   A 200-story run costs about $0.28 and $0.86 at the prices on OVHcloud's catalogue that
   day. Scaleway serves the same two at about €0.41 and €1.48. Confirm the host with him
   before the first paid call. He has no key for either yet.
-- The labels. axial refuses machine labels, so he labels: 140 stories for axial's default
-  bar of 30 failures and 30 passes in the test split, or 80 with the bar lowered.
+- The labels. The plan was for him to label 140 stories for axial's default bar of 30
+  failures and 30 passes in the test split, or 80 with the bar lowered. On 2026-12-31 he
+  chose a model's labels, see
+  [Changed on 2026-12-31](#changed-on-2026-12-31-a-model-labels-the-set).
 - The axial version. Its `v0.1.0` tag is 80 commits behind `main`. Pin a commit, or a new
   tag if he cuts one.
 - The results table in the top-level README. Pull request 2 edits that file, so the
@@ -145,3 +147,22 @@ any money is spent. These wait for him:
 - The command, with a report of coverage, unfound numbers and an estimated cost per host.
 - A plumbing run of axial on a few traces with the local Gemma model, to find its bugs
   before a paid run does.
+
+## Changed on 2026-12-31: a model labels the set
+
+The design above has the owner label the set by hand. On 2026-12-31 he chose to have a
+model label it and to use its verdicts as the labels. Claude Sonnet 5.6 labelled the 71
+stories of the first round, and
+[faithfulness/README.md](../../../faithfulness/README.md#how-the-set-was-labelled) says
+how and with what result.
+
+That changes what the design says in three places. The error rates in the first goal are
+measured against a model's labels. The judge is validated in axial against those labels,
+and axial refuses them until it is changed to accept a model that a project names. The
+tracked files hold the model's labels, each under the model's name.
+
+One line under "What would make this a failure" is now open: "A published rate from a
+judge nobody compared with human labels." With the labels as they are, the first
+published rate would be one. The owner has not said whether a person checks a sample of
+the labels or whether that line goes. The line after it still holds: no label that a
+model wrote is recorded as a person's.

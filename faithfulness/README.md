@@ -9,12 +9,13 @@ here.
 
 ## Where it stands
 
-The parts that cost nothing are built and have run on real stories. No hosted model has
-judged anything yet, so there is no faithfulness score to report.
+The parts that need no API key are built and have run on real stories. The judge has not
+run on the hosted model it names, so there is no faithfulness score to report.
 
 | Date | Sample | Checked by | Result |
 |---|---|---|---|
 | 2026-12-30 | 60 stories, seed 1 | Number check, no model | 56 stories had a readable source. 42 of the 245 numbers they state are not on the cited pages, in 10 stories. |
+| 2026-12-31 | Label set, 71 stories, 38 with a planted error | Claude Sonnet 5.6, as the labeller | It failed 50 stories and passed 21. It failed 37 of the 38 with a planted error and 13 of the 33 without one. |
 
 A number that is not on the page is not an error. 33 of those 42 are in six stories where
 one of the cited pages could not be read, a MarkTechPost article in three of them. Six
@@ -35,9 +36,11 @@ stories, so it says nothing about the digest. It does show that a small model mi
 the rule about missing details, and that an answer runs to about 1,450 tokens with the
 reasoning. The cost estimate now assumes 1,500.
 
-The first label set is drawn and loaded into axial: 80 stories, 71 of them with a
-readable source. None is labelled yet. The steps are under
-[Label the set](#label-the-set).
+The first label set is drawn and labelled: 80 stories, 71 of them with a readable source.
+On 2026-12-31 the owner chose to have a model label it, so the labels are Claude Sonnet
+5.6's and no person has checked them. axial refuses labels made by a model, so they are
+not loaded yet and no judge has been compared with them. The detail is under
+[How the set was labelled](#how-the-set-was-labelled).
 
 ## Run it
 
@@ -131,9 +134,11 @@ validated, and the model it names has not been called.
 
 ## The label set and planted errors
 
-A judge is only worth trusting once it agrees with a person. axial measures that on
-hand-labelled stories and refuses labels made by a model, so the labels have to be the
-owner's.
+A judge is only worth trusting once its verdicts have been compared with labels it did
+not make. The design called for the owner's own labels. On 2026-12-31 he chose to use a
+model's, so the comparison will be between two models: Claude Sonnet 5.6 as the labeller
+and the judge that `judge.yaml` names. The planted errors give a second check that does
+not depend on the labeller, because each one is known from how it was made.
 
 A hand check of 14 stories found one real contradiction and one dropped qualifier, which
 is too few to measure how many a judge catches. So about half the stories in the label
@@ -155,8 +160,9 @@ line with the keys `trace_id`, `kind`, `find`, `replace` and `why`. Claude wrote
 checked each against the page it contradicts. Nobody else has reviewed them. A story
 with an edit is always in the label set, and a story takes one edit at most.
 
-Whoever labels should not open that file first. The repository's `.gitattributes` asks
-GitHub to fold it in a diff for that reason.
+A person who labels by hand should not open that file first, or the model's labels in
+`labels/labelset-80.jsonl`. The repository's `.gitattributes` asks GitHub to fold the
+edits file in a diff for that reason.
 
 In about seven in ten of the other stories that can take one, the command changes a
 number that the page states into one it does not state, everywhere the story states it.
@@ -189,32 +195,97 @@ The number check finds every number the script plants, because the script uses t
 rule to choose them. Its catch rate on those says nothing, and the comparison with the
 judge has to be made on real errors and on the hand-written edits.
 
-## Label the set
+## How the set was labelled
 
-On 2026-12-30 the owner chose 80 drawn stories for the first round. Four commands build
-the set and open it in axial's labelling page at http://127.0.0.1:8000. The first three
-have run and the session they made is tracked, so the last one is all that is left:
+On 2026-12-30 the owner chose 80 drawn stories for the first round, which gives 71 with a
+readable source. On 2026-12-31 he chose to have a model label them and to use its
+verdicts as the labels.
+
+Ten Claude Sonnet 5.6 subagents each took a batch of 2 to 13 stories. A labeller got the
+story and the text of its cited pages in a folder named `s01`, `s02` and so on, with the
+instructions in [labels/instructions.md](labels/instructions.md), which hold the judge's
+definition word for word. It was not given the story's id or told which stories carry a
+planted error, and it was told to stay off the web. It listed the checkable statements of
+each story, marked each as supported, missing or in conflict with a quotation from the
+page, and failed the story when at least one was in conflict. The record of each
+subagent's run shows file reads and commands in its own batch folder and the
+instructions only, and no call to a web tool.
+
+The labels are in [labels/labelset-80.jsonl](labels/labelset-80.jsonl), one line per
+story with the keys that axial's `label-import` reads: `trace_id`, `label` (true when the
+story contradicts a page), `critique`, `annotator` and `ts`. About half the stories carry
+a planted error, so a critique can quote words that the published story does not have.
+
+A script checked the labellers' output without knowing what was planted. All 71 lines
+were valid, each of the 1,080 quotations was found word for word in the file it was said
+to come from, and every number in every story was inside a statement the labeller had
+checked. The statement-by-statement record stays in `faithfulness/.work/`, outside git.
+
+| | Stories | Failed | Passed |
+|---|---|---|---|
+| With a planted error | 38 | 37 | 1 |
+| Nothing planted | 33 | 13 | 20 |
+
+The critique names the planted error in 36 of the 38: all 19 written by hand and 17 of
+the 19 changed numbers. One story with a changed number was failed for another
+statement. The other was passed, with the doubt written into the critique. That label is
+wrong by the planting, and it is in the file as the labeller gave it.
+
+Thirteen of the 33 stories with nothing planted were failed. Claude read those 13 against
+their pages afterwards and found eight clear by the definition and five that a careful
+reader could call either way. In six of the 13 the story says that something is not
+stated or not disclosed, and the cited page states it. The definition counts that as a
+contradiction. The story may mean that the newsletter did not state it, so whether those
+six are errors in the digest is the owner's to say.
+
+The labels have three limits. This was one pass by one model, so there is no agreement
+rate between labellers. Nobody reviewed the 20 passes on stories with nothing planted.
+And a judge that agrees with these labels agrees with another model, which can miss what
+the judge misses.
+
+### Loading the labels into axial
+
+`axial` is the command from [AndresRubio/ai-evals](https://github.com/AndresRubio/ai-evals).
+It refuses a label whose annotator looks like a model, and `claude-sonnet-5-6` does:
+
+```bash
+axial label-import contradicts_source --path faithfulness/labels/labelset-80.jsonl --repo faithfulness
+```
+
+At axial's commit `70a61d0` that command answers "annotator 'claude-sonnet-5-6' looks
+like a model, not a human" and records nothing. The labels wait for a change in axial
+that lets a project name the models whose labels it accepts. Recording them under a
+person's name would get past the check, and it is not done here.
+
+`axial split` comes after the import and fixes the test split for good, so it waits
+until the set has its final size. To grow the set, `labelset` runs with a larger `--n`
+and the new stories go through the same labelling. The stories already labelled keep
+their text and their labels.
+
+### Labelling by hand
+
+The review session `labelset-80` is tracked with no verdict in it, so a person can still
+label any of the 71 stories in axial's page and compare the result with the model's:
 
 ```bash
 sh scripts/faithfulness.sh labelset --n 80
 axial ingest faithfulness/.work/labelset-n80-seed2/traces.jsonl --repo faithfulness
-axial sample --name labelset-80 --n 1000 --repo faithfulness
 axial annotate --name labelset-80 --repo faithfulness
 ```
 
-`axial` is the command from [AndresRubio/ai-evals](https://github.com/AndresRubio/ai-evals).
-Label with its commit `70a61d0` of 2026-12-31 or a later one. The page before that
+The first two commands rebuild the traces, which hold page text and stay out of git. A
+page fetched again may have changed since the model read it. The session came from
+`axial sample --name labelset-80 --n 1000 --repo faithfulness`, which takes all 71
+stories in the order of their names. The page opens at http://127.0.0.1:8000, or at
+another port with `--port`.
+
+Label with axial's commit `70a61d0` of 2026-12-31 or a later one. The page before that
 commit could save a verdict nobody gave: with Cmd+F, with a double click on Pass, or
 with Space after a click on Pass. This installs that commit:
 
 ```bash
 uv tool install git+https://github.com/AndresRubio/ai-evals@70a61d0
 ```
-
-`--n 1000` is more than the set holds, so the session takes all 71 stories, in the order
-of their names. A fresh checkout has the session and no traces, because the traces hold
-page text and stay out of git. There the first two commands run again before the last,
-and a page fetched again may have changed since the labelling.
 
 The page shows the cited pages under Input on the left and the story under Output on the
 right, each in a box that scrolls. Fail means the story states something as fact and a
@@ -248,41 +319,47 @@ The page still has gaps at that commit, so label this way:
 
 Ctrl+Alt+Enter in a text box also saves a fail.
 
-When the stories are labelled, this turns the reviews into labels under
-`faithfulness/.axial/datasets/`:
+This turns the verdicts given in the page into labels under `faithfulness/.axial/datasets/`:
 
 ```bash
 axial label-from-reviews contradicts_source labelset-80 --repo faithfulness
 ```
 
-It can run again as more stories are labelled. `axial split` is different: it fixes the
-test split for good, so it waits until the set has its final size. To grow the set, the
-first two commands run with a larger `--n`. `axial sample` would then offer every story
-again, the labelled ones too, so the second session needs a file that lists the new ones
-alone.
+It can run again as more stories are labelled. A label recorded later replaces an
+earlier one for the same story, so a person's labels go in after the model's.
 
 ## What waits for the owner
 
 On 2026-12-30 he asked for everything free to be finished before any money is spent.
 These are his to settle, in this order:
 
-1. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
+1. Whether a person checks any of the model's labels. The design lists "a published rate
+   from a judge nobody compared with human labels" among the things that would make this
+   eval a failure. With the labels as they are, the first result would be one.
+2. How axial takes a model's labels. At `70a61d0` it refuses them, as described under
+   [Loading the labels into axial](#loading-the-labels-into-axial).
+3. The one label that is wrong by the planting. It can stay as the labeller gave it or
+   be set to a fail.
+4. Whether a story that says a detail is not stated contradicts a page that states it.
+   Six of the labels turn on that.
+5. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
    open-weight candidate found. A judge pass over the 60-story sample is estimated at
    $0.08 there and $0.24 with `DeepSeek-V4.1-Flash-1017`, and a pass over the label set
    at about $0.17 and $0.53. The prices are in [prices.json](prices.json) with the day they
    were read.
-2. The final size of the label set. He chose 80 drawn stories for the first round,
-   which gives 71 to label. axial's default bar of 30 real failures and 30 real passes
-   in the test split needs about 140 labelled, which is `--n 160`. So after the first
-   round either the set grows or the bar is lowered.
-3. The labelling itself, with the steps under [Label the set](#label-the-set).
-4. The axial version to pin. Its `v0.1.0` tag is 86 commits behind `main`, and the
-   labelling page needs `70a61d0` or later.
-5. A results table in the top-level README, once the pull request that rewrites that
+6. The final size of the label set. The 71 labels hold 50 failures and 21 passes, and
+   axial's default split would put 21 failures and 9 passes in the test split. Its bar
+   is 30 of each. Passes are the short side, because 13 of the 33 stories with nothing
+   planted failed too. At the rates seen here a larger set drawn the same way would add
+   more than two failures for each pass. So the choice is between planting fewer errors
+   in the stories that are added and lowering the bar.
+7. The axial version to pin. Its `v0.1.0` tag is 86 commits behind `main`, and the
+   version pinned has to hold the change from item 2.
+8. A results table in the top-level README, once the pull request that rewrites that
    file has merged.
 
 After that the remaining commands are axial's own, run with `--repo faithfulness`:
-`label-from-reviews`, `split`, `judge`, `align`, `promote` and `measure`.
+`label-import`, `split`, `judge`, `align`, `promote` and `measure`.
 
 ## Files
 
@@ -293,7 +370,8 @@ After that the remaining commands are axial's own, run with `--repo faithfulness
 | `numbers_check.py` | Which numbers a story states and which the page lacks |
 | `traces.py` | The seeded sample, and a story paired with its source text |
 | `planted.py` | Plants one known error in a story |
-| `plant_edits.jsonl` | The hand-written errors for the label set. Not to be read before labelling |
+| `plant_edits.jsonl` | The hand-written errors for the label set. Not to be read before labelling by hand |
+| `labels/` | The label set's labels, made by a model, and the instructions the labeller got |
 | `report.py` | Counts over a sample, and the cost estimate |
 | `run.py` | The command |
 | `prices.json` | Judge prices per million tokens, with the date they were read |
