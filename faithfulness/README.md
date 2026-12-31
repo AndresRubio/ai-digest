@@ -202,30 +202,51 @@ axial sample --name labelset-80 --n 1000 --repo faithfulness
 axial annotate --name labelset-80 --repo faithfulness
 ```
 
-`axial` is the command from [AndresRubio/ai-evals](https://github.com/AndresRubio/ai-evals),
-here at commit `f3a403c`. `--n 1000` is more than the set holds, so the session takes all
-71 stories, in the order of their names. A fresh checkout has the session and no traces,
-because the traces hold page text and stay out of git. There the first two commands run
-again before the last, and a page fetched again may have changed since the labelling.
+`axial` is the command from [AndresRubio/ai-evals](https://github.com/AndresRubio/ai-evals).
+Label with its commit `70a61d0` of 2026-12-31 or a later one. The page before that
+commit could save a verdict nobody gave: with Cmd+F, with a double click on Pass, or
+with Space after a click on Pass. This installs that commit:
 
-The page shows the cited pages under Input and the story under Output. Fail means the
-story states something as fact and a cited page says otherwise, as the judge definition
-puts it. A detail the pages lack is a pass, and so is a figure rounded the way a reader
-would. Every verdict needs a line in the critique box, a pass too. The page saves a
-verdict without one, and `label-from-reviews` then refuses it. For a fail, give the
-story's words and the page's words that conflict. The session file is tracked in a
-public repository, so keep quotations short.
+```bash
+uv tool install git+https://github.com/AndresRubio/ai-evals@70a61d0
+```
+
+`--n 1000` is more than the set holds, so the session takes all 71 stories, in the order
+of their names. A fresh checkout has the session and no traces, because the traces hold
+page text and stay out of git. There the first two commands run again before the last,
+and a page fetched again may have changed since the labelling.
+
+The page shows the cited pages under Input on the left and the story under Output on the
+right, each in a box that scrolls. Fail means the story states something as fact and a
+cited page says otherwise, as the judge definition puts it. A detail the pages lack is a
+pass, and so is a figure rounded the way a reader would. Every verdict needs a line in
+the critique box, a pass too. The page saves a verdict without one, says so, and lists
+the story at the top until it has one, because `label-from-reviews` refuses a review
+without it. For a fail, give the story's words and the page's words that conflict. The
+session file is tracked in a public repository, so keep quotations short.
+
+`p` and `f` give the verdict from anywhere outside the two text boxes. Inside one, Cmd
+or Ctrl with Enter saves a fail, and with Shift added a pass. A click on Pass or Fail
+works too. A key with Cmd, Ctrl or Alt held is otherwise left to the browser, so Cmd+F
+searches the page.
 
 Each verdict is written to `faithfulness/.axial/reviews/labelset-80.jsonl` as it is
 given. The page reopens at the first story without one, and saving a story again
 replaces its verdict.
 
-The page at that commit gets in the way twice. A shortcut still counts with Cmd or Ctrl
-held, so Cmd+F records a fail, Cmd+P records a pass, and the page moves to the next
-story. That does not happen while the cursor is in one of the two text boxes, so click
-into one before searching. And the source text sits above the story with no limit on
-its height, so the story and the buttons are several screens down: 6,484 pixels on the
-first story.
+The page still has gaps at that commit, so label this way:
+
+- Save a story before leaving it. Text typed and not saved is lost on moving to another
+  story.
+- Look at the count of annotated stories after each save. A save that fails says
+  nothing.
+- Label in one tab. Two tabs that save at the same moment can lose a verdict.
+- Use Chrome or Chromium. The page has been tried in nothing else, and Safari and
+  Firefox may treat Space on a button differently.
+- Leave Tab alone unless you mean to label with it. A button reached with Tab takes a
+  plain Space or Enter as a click and keeps the focus afterwards.
+
+Ctrl+Alt+Enter in a text box also saves a fail.
 
 When the stories are labelled, this turns the reviews into labels under
 `faithfulness/.axial/datasets/`:
@@ -255,7 +276,8 @@ These are his to settle, in this order:
    in the test split needs about 140 labelled, which is `--n 160`. So after the first
    round either the set grows or the bar is lowered.
 3. The labelling itself, with the steps under [Label the set](#label-the-set).
-4. The axial version to pin. Its `v0.1.0` tag is 80 commits behind `main`.
+4. The axial version to pin. Its `v0.1.0` tag is 86 commits behind `main`, and the
+   labelling page needs `70a61d0` or later.
 5. A results table in the top-level README, once the pull request that rewrites that
    file has merged.
 
