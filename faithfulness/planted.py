@@ -19,27 +19,63 @@ FACTORS = (Decimal("0.5"), Decimal("0.6"), Decimal("1.5"), Decimal("2"))
 # of it: 3D, 1080p, 2FA, 3rd.
 UNITS = frozenset(" B M K k T GB MB TB x ms s m kW GW bn cm mm px".split(" "))
 LETTERS_RE = re.compile(r"[A-Za-z]*")
-# A capitalised word just before a number says what the number is a version of.
-NAME_BEFORE_RE = re.compile(r"[A-Z]\S*\s$")
+# A capitalised word just before a number says what the number is a version of, and
+# the numbers that follow that one belong to the same name: Model 4 70B.
+NAME_BEFORE_RE = re.compile(r"[A-Z]\S*(?:\s\d\S*)*\s$")
 # A number joined to another by a dash or by "to" is one end of a range.
 JOIN = r"(?:\s?[-\u2011\u2013\u2014]\s?| to )\$?"
 RANGE_BEFORE_RE = re.compile(rf"\d[^\s\d]*{JOIN}$")
 RANGE_AFTER_RE = re.compile(rf"[^\s\d]*{JOIN}\d")
 PERCENT_AFTER_RE = re.compile(r"%| ?percent\b")
+# A word between two numbers that are read together. It holds no digit and ends no
+# sentence, so a pair never reaches into the next sentence or past a third number.
+WORD = r"[^\s\d.;:!?]+"
+FEW_WORDS = rf"(?:{WORD}\s+){{0,4}}"
+# What clings to a number: %, M, ms.
+UNIT = r"[^\s\d.;:!?]*"
+
+
+def _pair(opening, joining, before_joining=FEW_WORDS, after_joining=FEW_WORDS):
+    """Patterns for two numbers that words join, as in "from 9 hours to just over 7":
+    the text before the first, the text after the first, the text before the second."""
+    link = rf"{UNIT}\s+{before_joining}{joining}\s+{after_joining}\$?"
+    first = rf"{opening}{FEW_WORDS}\$?"
+    return (
+        re.compile(rf"{first}$", re.I),
+        re.compile(rf"{link}\d"),
+        re.compile(rf"{first}{numbers_check.TOKEN_RE.pattern}{link}$", re.I),
+    )
+
+
+PAIRS = (
+    _pair(r"\bfrom\s+", "to"),
+    _pair(r"\bbetween\s+", "and"),
+    # A count out of a total: 9 of 10, 3 out of 5, 57 of a possible 100.
+    _pair("", r"(?:out\s+)?of", before_joining="", after_joining=rf"(?:{WORD}\s+){{0,2}}"),
+)
+
+
+def _in_a_pair(before, after):
+    """Whether the number between `before` and `after` is one of two that words join."""
+    return any(
+        (opens.search(before) and follows.match(after)) or closes.search(before)
+        for opens, follows, closes in PAIRS
+    )
 
 
 def _fits_a_change(text, start, number):
     """Whether another value can stand where this number does and still read as
     something a writer might have got wrong. It cannot in a name (RTX 4070, 1080p,
-    3rd), in one number over another (24/7), or at an end of a range (10 to 13),
-    where the change would show without a look at the source."""
+    3rd, Model 4 70B), in one number over another (24/7, 9 of 10), or at an end of a
+    range (10 to 13, from 9 hours to just over 7), where the change would show without
+    a look at the source."""
     end = start + len(number.written)
-    before, after = text[max(0, start - 40) : start], text[end : end + 12]
+    before, after = text[max(0, start - 120) : start], text[end : end + 80]
     if before.endswith("/") or after.startswith("/") or LETTERS_RE.match(after).group() not in UNITS:
         return False
     if NAME_BEFORE_RE.search(before):
         return False
-    return not (RANGE_BEFORE_RE.search(before) or RANGE_AFTER_RE.match(after))
+    return not (RANGE_BEFORE_RE.search(before) or RANGE_AFTER_RE.match(after) or _in_a_pair(before, after))
 
 
 def _figures(text):

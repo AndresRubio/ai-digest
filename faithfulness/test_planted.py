@@ -126,6 +126,44 @@ class PlantNumber(unittest.TestCase):
         for story in stories:
             self.assertIsNone(planted.plant_number(row(story, "10 13 5.1 6.7 22.9 0.9"), 1), story)
 
+    def test_leaves_alone_a_size_that_follows_a_name_and_its_version(self):
+        for story in ("It runs Model 4 70B on one card.", "The largest is Llama 3.1 70B."):
+            self.assertIsNone(planted.plant_number(row(story, "Model 4 70B, Llama 3.1 70B"), 1), story)
+
+    def test_a_number_after_a_version_and_a_word_can_still_change(self):
+        new, record = planted.plant_number(row("Model 4 scores 70 points.", "Model 4 scores 70"), 1)
+        self.assertEqual(record["was"], "70")
+        self.assertIn("Model 4 scores", new["output"])
+
+    def test_leaves_alone_the_ends_of_a_change_with_words_between(self):
+        stories = (
+            "It cut the wait from more than 9 hours to just over 7.",
+            "The wait fell from 9 hours to 7.",
+            "Latency went from about 40 ms to under 10 ms.",
+            "It takes between 5 and 7 hours.",
+            "A call costs between $2 and about $3.",
+        )
+        for story in stories:
+            self.assertIsNone(planted.plant_number(row(story, "9 7 40 10 5 2 3"), 1), story)
+
+    def test_a_range_does_not_reach_across_the_end_of_a_sentence(self):
+        new, record = planted.plant_number(row("It moved from 9. The move to 7 came later.", "moved from 9"), 1)
+        self.assertEqual(record["was"], "9")
+
+    def test_leaves_alone_a_count_out_of_a_total(self):
+        stories = (
+            "It leads on 9 of 10 benchmarks.",
+            "It solved 3 out of 5 tasks.",
+            "It passed 9 of the 10 tests.",
+            "It scores 57 of a possible 100 points.",
+        )
+        for story in stories:
+            self.assertIsNone(planted.plant_number(row(story, "9 10 3 5 57 100"), 1), story)
+
+    def test_a_share_of_something_unnumbered_can_still_change(self):
+        _, record = planted.plant_number(row("It flags 87% of harmless cases.", "flags 87% of cases"), 1)
+        self.assertEqual(record["was"], "87")
+
     def test_changes_a_number_that_carries_a_unit_of_size(self):
         for story, unit in (("a model of 8B parameters", "B"), ("it answers in 40ms", "ms"), ("a 16GB card", "GB")):
             new, record = planted.plant_number(row(story, "8B 40ms 16GB"), 1)
