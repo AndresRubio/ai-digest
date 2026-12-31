@@ -6,14 +6,18 @@ repository's README and a Hugging Face model or dataset card. An arXiv abstract 
 is read as the paper's full text. Everything else is read as it is today.
 
 One request per URL, a plain client, and no way round a refusal: a page that answers
-403 or serves an empty shell is reported as unreadable.
+403 or serves an empty shell is reported as unreadable. Only web pages on the public
+internet are read. A story's links come from newsletters, so someone else chose them,
+and what is read here is later shown to a judge on another host.
 """
 import datetime
 import hashlib
 import http.client
+import ipaddress
 import json
 import os
 import re
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -22,8 +26,12 @@ from typing import NamedTuple
 from urllib.parse import urlsplit
 
 USER_AGENT = "Mozilla/5.0 (compatible; faithfulness-eval/0.1)"
+# The longest one wait on the network may last, and the longest a whole page may take.
+# A server that keeps sending a little never trips the first.
 TIMEOUT_SECONDS = 30
+MAX_SECONDS = 120
 MAX_BYTES = 5_000_000
+PIECE_BYTES = 65_536
 # A page with less text than this is a shell that fills itself in with JavaScript.
 MIN_WORDS = 150
 # Part of every cache key. Raise it when html_to_text or markdown_text change what
@@ -73,12 +81,37 @@ class Page(NamedTuple):
         return self.status == "ok"
 
 
+class NotPublic(OSError):
+    """The URL is not a web page on the public internet."""
+
+
+def _addresses(host, port):
+    """The addresses `host` stands for, found the way a connection finds them, so a
+    number written in an odd form (2130706433, 0x7f.1) comes back as what it means."""
+    return [found[4][0] for found in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)]
+
+
+def _require_public(url):
+    """Raise NotPublic unless `url` is a web address and every address of its host is
+    on the public internet: not this machine, a private network or a link-local one.
+    The name is looked up here and again by the connection, so a name that changes
+    its answer between the two gets through."""
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        raise NotPublic("not a web address")
+    port = parts.port or (443 if parts.scheme == "https" else 80)
+    for address in _addresses(parts.hostname, port):
+        if not ipaddress.ip_address(address).is_global:
+            raise NotPublic("not a public address")
+
+
 class _Redirects(urllib.request.HTTPRedirectHandler):
     """Follows a 308 the way urllib follows a 307. urllib learnt 308 in Python 3.11."""
 
     http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        _require_public(newurl)
         new = super().redirect_request(req, fp, 307 if code == 308 else code, msg, headers, newurl)
         if new is not None and urlsplit(newurl)[:2] != urlsplit(req.full_url)[:2]:
             # A token is for the host it was sent to. urllib would hand it to the next one.
@@ -89,15 +122,35 @@ class _Redirects(urllib.request.HTTPRedirectHandler):
 _OPENER = urllib.request.build_opener(_Redirects)
 
 
+def _body(reply, deadline):
+    """The reply's body up to MAX_BYTES, read a piece at a time so that the clock is
+    looked at between pieces. A piece waits TIMEOUT_SECONDS at most, so the body can
+    run that far past the deadline."""
+    pieces, size = [], 0
+    while size < MAX_BYTES:
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"took more than {MAX_SECONDS} seconds")
+        piece = reply.read1(min(PIECE_BYTES, MAX_BYTES - size))
+        if not piece:
+            break
+        pieces.append(piece)
+        size += len(piece)
+    return b"".join(pieces)
+
+
 def http_get(url, headers):
-    """One GET. An HTTP error status comes back as a Response; a network failure raises."""
+    """One GET of a public web page. An HTTP error status comes back as a Response. A
+    network failure raises, and so do an address that is not public, on the way in or
+    after a redirect, and a page that takes longer than MAX_SECONDS."""
+    _require_public(url)
+    deadline = time.monotonic() + MAX_SECONDS
     request = urllib.request.Request(
         url,
         headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8", **headers},
     )
     try:
         with _OPENER.open(request, timeout=TIMEOUT_SECONDS) as reply:
-            raw = reply.read(MAX_BYTES)
+            raw = _body(reply, deadline)
             charset = reply.headers.get_content_charset() or "utf-8"
             try:
                 body = raw.decode(charset, "replace")

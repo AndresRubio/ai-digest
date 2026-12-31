@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 
@@ -19,6 +20,8 @@ AS_OF = datetime.date(2026, 11, 27)
 TODAY = datetime.date(2026, 12, 30)
 LONG = " ".join(f"word{n}" for n in range(200))
 PAGE = f"<html><head><title>T</title></head><body><p>{LONG}</p></body></html>"
+# An address on the public internet, for a name that is said to resolve to one.
+PUBLIC = "93.184.216.34"
 
 
 def html(body="", status=200, content_type="text/html; charset=utf-8"):
@@ -345,7 +348,8 @@ class Cache(ReaderCase):
 
 
 class _Site(http.server.BaseHTTPRequestHandler):
-    """A local site: a page, a page in Latin-1, redirects and a missing page."""
+    """A local site: a page, a page in Latin-1, redirects, a missing page and two pages
+    that arrive a little at a time."""
 
     seen = []
     elsewhere = ""
@@ -364,8 +368,25 @@ class _Site(http.server.BaseHTTPRequestHandler):
             self._send("text/html; charset=x-no-such-charset", "<p>caf\u00e9</p>".encode())
         elif self.path == "/long":
             self._send("text/html; charset=utf-8", b"0123456789" * 10)
+        elif self.path == "/pieces":
+            self._trickle(b"abcde", times=5, gap=0.01)
+        elif self.path == "/slow":
+            self._trickle(b"x", times=60, gap=0.05)
         else:
             self.send_error(404)
+
+    def _trickle(self, piece, times, gap):
+        """Send `piece` again and again with a pause between, until the reader hangs up."""
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        try:
+            for _ in range(times):
+                self.wfile.write(piece)
+                self.wfile.flush()
+                time.sleep(gap)
+        except OSError:
+            pass
 
     def _redirect(self, status, location):
         self.send_response(status)
@@ -383,7 +404,9 @@ class _Site(http.server.BaseHTTPRequestHandler):
         pass
 
 
-class HttpGet(unittest.TestCase):
+class _Served:
+    """Two local sites, for tests that send real requests."""
+
     @classmethod
     def setUpClass(cls):
         cls.servers = [http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Site) for _ in range(2)]
@@ -401,6 +424,15 @@ class HttpGet(unittest.TestCase):
 
     def setUp(self):
         del _Site.seen[:]
+
+
+class HttpGet(_Served, unittest.TestCase):
+    def setUp(self):
+        super().setUp()
+        # The local sites stand in for public ones, which the reader would refuse to read.
+        public = mock.patch.object(sources, "_addresses", return_value=[PUBLIC])
+        public.start()
+        self.addCleanup(public.stop)
 
     def test_returns_the_status_the_content_type_and_the_text(self):
         answer = sources.http_get(f"{self.base}/page", {})
@@ -439,6 +471,64 @@ class HttpGet(unittest.TestCase):
         port, path, headers = _Site.seen[-1]
         self.assertEqual((answer.status, port, path), (200, self.other_port, "/page"))
         self.assertNotIn("Authorization", headers)
+
+    def test_reads_a_page_that_arrives_in_pieces(self):
+        self.assertEqual(sources.http_get(f"{self.base}/pieces", {}).body, "abcde" * 5)
+
+    def test_gives_up_on_a_page_that_takes_longer_than_the_time_allowed(self):
+        started = time.monotonic()
+        with mock.patch.object(sources, "MAX_SECONDS", 0.3):
+            with self.assertRaises(TimeoutError):
+                sources.http_get(f"{self.base}/slow", {})
+        self.assertLess(time.monotonic() - started, 2)
+
+
+class PublicAddressesOnly(_Served, unittest.TestCase):
+    def refused(self, url):
+        with self.assertRaises(sources.NotPublic, msg=url):
+            sources.http_get(url, {})
+
+    def test_refuses_a_page_on_this_machine(self):
+        self.refused(f"{self.base}/page")
+        self.assertEqual(_Site.seen, [])
+
+    def test_refuses_a_redirect_to_this_machine(self):
+        resolve = sources._addresses
+
+        def localhost_is_public(host, port):
+            return [PUBLIC] if host == "localhost" else resolve(host, port)
+
+        with mock.patch.object(sources, "_addresses", localhost_is_public):
+            self.refused(f"http://localhost:{self.port}/elsewhere")
+        self.assertEqual([port for port, _, _ in _Site.seen], [self.port])
+
+    def test_refuses_private_and_reserved_addresses(self):
+        addresses = (
+            "10.0.0.5", "172.16.0.9", "192.168.1.1", "169.254.169.254", "100.64.0.1", "0.0.0.0",
+            "::1", "fc00::1", "fe80::1%lo0", "::ffff:127.0.0.1",
+        )  # fmt: skip
+        for address in addresses:
+            with mock.patch.object(sources, "_addresses", return_value=[address]):
+                self.refused(f"{self.base}/page?{address}")
+        self.assertEqual(_Site.seen, [])
+
+    def test_refuses_a_name_that_has_a_private_address_among_its_public_ones(self):
+        with mock.patch.object(sources, "_addresses", return_value=[PUBLIC, "10.0.0.5"]):
+            self.refused(f"{self.base}/page")
+
+    def test_refuses_what_is_not_a_web_address(self):
+        with tempfile.NamedTemporaryFile(suffix=".html") as page:
+            page.write(PAGE.encode())
+            page.flush()
+            self.refused(f"file://{page.name}")
+            with mock.patch.object(sources, "_addresses", return_value=[PUBLIC]):
+                self.refused(f"file://localhost{page.name}")
+
+    def test_the_reader_reports_a_refused_page_as_unreadable_and_does_not_remember_it(self):
+        with tempfile.TemporaryDirectory() as cache:
+            page = sources.Reader(cache, today=TODAY).read(f"{self.base}/page", AS_OF)
+            self.assertEqual((page.readable, page.status), (False, "error: not a public address"))
+            self.assertEqual(os.listdir(cache), [])
 
 
 class Paced(unittest.TestCase):
