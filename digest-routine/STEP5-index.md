@@ -59,7 +59,7 @@ when no story was taken from it. Shape:
 a source.
 
 **Update account state in `sources.json`.** For any account that ran on a backfill window:
-if every message inside that window has now been processed, set
+if every newsletter message inside that window has now been processed, set
 `"backfillState": "done"` and add `"backfillCompletedOn": "YYYY-MM-DD"`. If messages
 remain (the per-run cap was hit), leave it `pending` and record the remaining count so the
 next run continues. Also append any newly discovered account that STEP 1 found. A tier or
@@ -100,7 +100,9 @@ Check and report, rather than assuming:
   phrases past runs used and nothing more, so reread today's page and run-log line for
   any sentence about the rest of the inbox before trusting a `PASS`. A hit means the
   sentence or the row is deleted. Rewording it into something the screen does not know
-  is the same leak.
+  is the same leak. The one exception is a hit on a line about a story or about a
+  source's own issue, such as a product that sends notifications. Keep that line and
+  change its wording until the scan passes.
 - **no paragraph is a wall of text**: every touched topic page keeps its `Current state`
   as `<p>` paragraphs with the older cycles inside `<details>`, and no `<p>` anywhere on
   the page runs past ~350 words (`check_no_wall_of_text` in the gate below checks the length)

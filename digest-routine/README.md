@@ -69,7 +69,11 @@ get no ledger row. STEP 1.4a has the full rule.
 tiers in `sources.example.json`, so a tier change in `sources.json` has to be mirrored
 there. It also screens the daily pages and the run log for the wording earlier leaks
 used. That screen only knows those phrases, so the instructions in STEP 1.4a carry the
-rule and the check is a backstop.
+rule and the check is a backstop. On the text earlier runs wrote, it flags 73 of the 77
+run-log lines that had to change. It misses a mailing that is named only by its sender,
+such as a job platform or a shop, because those names are kept out of `leakscan.py`.
+It also misses a promotion from a sender that is not a source, and any wording no
+earlier run used.
 
 ## Which inbox this reads
 

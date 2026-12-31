@@ -48,7 +48,7 @@ read or not. In Gmail syntax: `(is:unread OR newer_than:7d)`.
 
 A backfill is **not** finished just because one run touched it. The 25-message cap in 1.5
 applies per run, and a month of a busy inbox can exceed it. Leave `backfillState` as
-`pending` while any message inside the backfill window remains unprocessed, and record the
+`pending` while any newsletter message inside the backfill window remains unprocessed, and record the
 remaining count; the next run continues where this one stopped. Only when the window is
 exhausted does STEP 5 flip the account to `"backfillState": "done"`, after which it uses
 the normal window like every other inbox.

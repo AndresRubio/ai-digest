@@ -58,8 +58,10 @@ Reject, regardless of sender:
   "our plans are great" is not.
 - Restatements of something already on the topic pages with nothing new added.
 
-When a message is entirely rejected, it still counts toward "newsletters scanned" in the
-daily log, and its id still goes into `processed.json` — it has been dealt with.
+When a message from a source is entirely rejected, it still counts toward "newsletters
+scanned" in the daily log, and its id still goes into `processed.json`, because it has
+been dealt with. A mailing from a sender that is not a source is different: when it
+yields no story it gets no count, no mention and no row (STEP 1.4a).
 
 ## 2.3 De-duplicate across messages
 

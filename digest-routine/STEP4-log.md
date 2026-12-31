@@ -101,7 +101,7 @@ The first `<li>` is where the run is honest about itself. Record:
 
 - which newsletters were read, by name and issue date
 - what was de-duplicated against stories already ingested, and against which date
-- what was dropped and why ("event promotions dropped")
+- what was dropped from a source's mail and why ("event promotions dropped")
 - any query that failed, and which sources may therefore be missing
 - any backlog remainder from the STEP 1 cap: "N further qualifying messages remain
   unprocessed"

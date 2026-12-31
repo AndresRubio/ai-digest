@@ -1,4 +1,6 @@
 """Tests for leakscan.py, each in a throwaway git repository."""
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -36,6 +38,38 @@ OTHER_MAIL_NOTES = [
     "A billing notice from a newsletter sender.",
     "Routine personal/internal email.",
     "Course marketing and work tickets, all filtered out.",
+    # Counts in shorthand, as the run log wrote them.
+    "8 handled unfetched (4 LinkedIn, 1 personal).",
+    "12 handled unfetched (9 GitHub, 2 GitHub CI, 1 retail).",
+    "5 handled unfetched (a course promo, 3 LinkedIn, 2 from a jobs platform).",
+    "4 handled unfetched (a publisher, 2 GitHub, a sale).",
+    "2 handled without extraction (LinkedIn, GitHub).",
+    "A vendor&rsquo;s individual outreach to the user.",
+    "Left alone: 3 LinkedIn, 2 Discord.",
+    "3 handled unfetched (2 promos, 1 retail).",
+    "Two sale mails from a publisher.",
+    "9 dropped unfetched (a webinar, 6 personal including 2 sent).",
+    "~14 personal/promo, none fetched.",
+    "3 handled without extraction (2 jobs platform, 1 sale).",
+    "Two recruiter messages, left unread.",
+    "An interview invitation, not opened.",
+    "A receipt from a cloud vendor.",
+    "A shipping notice from a publisher.",
+    "An event registration confirmation.",
+    "A terms-of-service notice from a course platform.",
+    "Signature requests, left alone.",
+    "Internal HR threads and internal Jira/Confluence mail.",
+    "All other mail in the 24-hour window was dropped.",
+    "2 other messages set aside.",
+    "7 trashed non-newsletter messages, left out of the ledger.",
+    "No sent mail fell in the window.",
+    "A Substack follow notification (a teaser).",
+    "Job and social notifications &mdash; five, none opened.",
+    "One post notification and one message notification.",
+    "An account notification from a hosting service.",
+    "A notification thread on a watched model, already dropped.",
+    "Notifications &mdash; a reminder and a digest.",
+    "Una oferta de empleo y una factura, sin abrir.",
 ]
 
 # What a day's log does say: stories and dropped items about the same companies.
@@ -49,6 +83,19 @@ NEWS_NOTES = [
     "<li>Oracle&rsquo;s force-majeure notice and a &ldquo;Built with&rdquo; notice.</li>",
     "<li>Warp Sciences links a LinkedIn post; TLDR&rsquo;s own job postings were dropped.</li>",
     "<li>The GitLab, Node.js and Railway alerts were named in one story.</li>",
+    "<li>Claude Code gained push notifications for finished tasks.</li>",
+    "<li>Slack&rsquo;s agent now sorts notifications and alerts by urgency.</li>",
+    "<li>GitHub, LinkedIn and Discord each shipped an agent this week.</li>",
+    "<li>3 GitHub repositories and 2 LinkedIn posts carry the benchmark.</li>",
+    "<li>A recruiter&rsquo;s essay on AI interviews, and a personal essay on hiring.</li>",
+    "<li>Altman declined an interview request about the leaked internal email.</li>",
+    "<li>An agent that reads receipts from photos and files invoices for a team.</li>",
+    "<li>Mail agents that sort the other messages in a thread.</li>",
+    "<li>Sponsor issues from two sources, dropped without fetching.</li>",
+    # Counts of newsletters read and of pages linked, as the run log writes them.
+    "25 messages scanned (4 TLDR AI, 4 Unwind AI, 6 Substack, 1 keyword-pass sender)",
+    "15 headlines linked, all primary (7 arXiv, 4 GitHub, 4 lab or Hugging Face pages)",
+    "every other message in the window was already processed by the two earlier runs",
 ]
 
 
@@ -160,15 +207,47 @@ class LeakScanTest(unittest.TestCase):
 
     def test_a_source_row_whose_outcome_names_other_mail_is_reported(self):
         for outcome in ("dropped: receipt (unfetched)", "excluded: personal mail",
-                        "dropped: notification, no AI news", "dropped: job alert"):
+                        "dropped: notification, no AI news", "dropped: job alert",
+                        "dropped: trial billing reminder", "excluded: personal",
+                        "dropped: watched-discussion notification thread"):
             with self.subTest(outcome=outcome):
                 self.ledger(("dan@tldrnewsletter.com", outcome))
                 self.assertEqual(leakscan.check_ledger_holds_sources_only(), [
                     "digest-routine/state/processed.json row 1 outcome names other mail"])
 
+    def test_an_outcome_that_shares_a_word_with_other_mail_passes(self):
+        for outcome in ("dropped: personal essay", "dropped: job-market commentary",
+                        "dropped: billing-model change, no artifact",
+                        "dropped: calendar app launch, not AI"):
+            with self.subTest(outcome=outcome):
+                self.ledger(("dan@tldrnewsletter.com", outcome))
+                self.assertEqual(leakscan.check_ledger_holds_sources_only(), [])
+
     def test_story_names_in_an_outcome_are_not_screened(self):
         self.ledger(("dan@tldrnewsletter.com", "3 stories (Personal Agent Protocol, job market)"))
         self.assertEqual(leakscan.check_ledger_holds_sources_only(), [])
+
+    def run_command(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = leakscan.main()
+        return code, out.getvalue()
+
+    def test_the_command_passes_a_clean_repo(self):
+        code, _ = self.run_command()
+        self.assertEqual(code, 0)
+
+    def test_the_command_fails_on_other_mail_in_a_daily_page(self):
+        self.write("site/daily/a.html", "<li>Five LinkedIn job alerts.</li>\n")
+        code, out = self.run_command()
+        self.assertEqual(code, 1)
+        self.assertIn("site/daily/a.html:1 mail other than newsletters", out)
+
+    def test_the_command_fails_on_a_ledger_row_from_another_sender(self):
+        self.ledger(("alerts@jobs.example", "dropped: no AI news"))
+        code, out = self.run_command()
+        self.assertEqual(code, 1)
+        self.assertIn("row 1 sender is not a source", out)
 
 
 if __name__ == "__main__":

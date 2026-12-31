@@ -20,8 +20,10 @@ Only newsletter mail is on the record (the third rule, STEP1 section 1.4a). Adde
 describing job alerts, personal threads and account notices:
   * daily pages and the run log -- no wording that describes any other mail. The
     patterns name kinds of mail, never topics: a story about LinkedIn passes, a note
-    that the inbox held a LinkedIn alert fails. Wording is a floor, so a new way of
-    saying it gets through until it is added here.
+    that the inbox held a LinkedIn alert fails. Wording is a floor. On the text those
+    runs wrote it flags 73 of the 77 run-log lines that had to change. It misses a
+    mailing named only by its sender, such as a job platform or a shop, because those
+    names are kept out of this file, and it misses wording no earlier run used.
   * the ledger -- every row comes from a source, which is a sender the published
     allowlist names or one the digest has taken a story from. A source's row still
     fails when its outcome names other mail, such as a receipt from a listed vendor.
@@ -54,23 +56,63 @@ MAILBOX = re.compile(
     + CONNECTOR + "|" + ADDRESS.pattern
 )
 TAG = re.compile(r"<[^>]+>")
-OTHER_MAIL = re.compile(
-    r"\bnotifications?\b"
-    r"|job[ -](alert|match|application)"
-    r"|recruit\w*[ -](agenc|mail|e-?mail)|vacancy mail"
-    r"|personal(/\w+)? (sent )?(mail|e-?mail|message|thread|correspondence)"
-    r"|(recorded|excluded|dropped) as personal"
-    r"|\bwork (mail|e-?mail|ticket)"
-    r"|(sale|retail|bank|delivery) (mail|e-?mail|promo)"
-    r"|LinkedIn\W+(\w+\W+)?(alert|mail|e-?mail|digest)"
-    r"|(account|billing|pricing|cancellation|failure|CI) notice"
-    r"|calendar (invit|accept|decline)|security alert|invoices? and receipts?",
-    re.IGNORECASE,
+# Each kind of mail is tied to words about mail, so a story on the same subject passes:
+# "push notifications" is a story and "two GitHub notifications" is the inbox. Platform
+# names keep their capitals. The smaller job and course platforms are left out, because
+# listing them here would publish them.
+_COUNT = r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+_PLATFORM = (r"\b(?-i:LinkedIn|GitHub|GitLab|Hugging Face|HF|Teams|Jira|Confluence|Discord"
+             r"|Meetup|Substack)\b")
+_LIST_END = r"(?=\s*[,;)/]|\s+(?:and|including|excluded)\b|\s*$)"
+OTHER_MAIL_KINDS = (
+    # Notifications and notices about the user's own accounts and activity.
+    _PLATFORM + r"(?:(?: and |/| &amp; | )[\w-]+){0,2} notifications?\b",
+    r"\b(?:account|CI|follow|follower|new-follower|job|operational|platform|social"
+    r"|social-network) notifications?\b",
+    r"\b" + _COUNT + r" (?:[\w-]+ )?notifications?\b",
+    r"\bnotifications? (?:thread|mail|e-?mails?)\b",
+    r"\bnotifications? (?:&mdash;|\u2014) (?:an?|" + _COUNT + r")\b",
+    r"(?:account|billing|pricing|cancellation|failure|CI|shipping|terms-of-service) notice",
+    r"calendar (?:invit|accept|decline)|security alert",
+    # Job search and work.
+    r"job[ -](?:alert|match|application)|\b\d+ jobs? (?:platform|board|site)",
+    r"recruit\w*[ -](?:agenc|mail|e-?mail)|vacancy mail",
+    r"\b(?:an?|" + _COUNT + r") recruit\w* (?:messages?|notes?)",
+    r"interview invit|application confirmation",
+    r"\bwork (?:mail|e-?mail|ticket)|signature requests?|individual outreach",
+    r"\binternal (?:HR|ERE/HR|Jira\S*|Teams\S*|Confluence\S*) (?:thread|notice|mail|notif)",
+    # Personal mail.
+    r"personal(?:/\w+)? (?:sent )?(?:mail|e-?mail|message|thread|correspondence)",
+    r"(?:recorded|excluded|dropped) as personal|personal/promo|promo/personal",
+    r"\b\d+ personal" + _LIST_END + r"|including \d+ sent\b|\bsent (?:mail|folder)\b",
+    # Receipts, deliveries and retail.
+    r"\b(?:an?|" + _COUNT + r") (?:receipts?|invoices?) from\b|invoices? and receipts?",
+    r"(?:sale|retail|bank|delivery) (?:mail|e-?mail|promo)|\b\d+ retail" + _LIST_END,
+    r"(?:registration|order|event) confirmation",
+    # Mail from the big platforms in shorthand, and the rest of the inbox as a whole.
+    # A count of GitHub or Substack alone is not screened: the run log counts pages
+    # linked and newsletters read the same way.
+    r"\b\d+ (?-i:LinkedIn|GitHub CI|Discord|Teams|Jira|Meetup)\b" + _LIST_END,
+    r"(?:unfetched|without (?:fetching|extraction))\s*\((?=(?:[^()]*, )?(?:\d+ )?"
+    r"(?-i:LinkedIn|GitHub|GitLab|Discord)(?: CI)?[,)])",
+    r"LinkedIn\W+(?:\w+\W+)?(?:alert|mail|e-?mail|digest)",
+    r"\ball other (?:mail|e-?mails?|messages?) in the (?:[\w-]+ )?(?:window|inbox)",
+    r"\bother (?:mail|e-?mails?|messages?) set aside",
+    r"non-newsletter (?:mail|e-?mails?|messages?)",
+    # The same kinds in Spanish, the language of much of that mail.
+    r"ofertas? de (?:empleo|trabajo)|alertas? de empleo|\bcandidaturas?\b"
+    r"|\bfacturas?\b|\bn[o\u00f3]minas?\b",
 )
+OTHER_MAIL = re.compile("|".join(OTHER_MAIL_KINDS), re.IGNORECASE)
 # A ledger outcome is a label, then the story names in brackets. Only the label is
-# screened, with a wider net than prose allows.
+# screened. It is the run's own word for the message, so "notification" alone is enough
+# there, while "personal essay" and "job-market commentary" describe a newsletter issue.
 OTHER_OUTCOME = re.compile(
-    r"receipt|invoice|billing|personal|job|notification|calendar", re.IGNORECASE
+    r"receipt|invoice|notification|calendar invit"
+    r"|\b(?:billing|payment|renewal|trial) (?:reminder|notice|statement)"
+    r"|\bpersonal(?: (?:mail|e-?mail|message|thread|reply|correspondence)|\s*$)"
+    r"|\bjobs?[ -](?:alert|match|application|offer)|\brecruiter",
+    re.IGNORECASE,
 )
 TOOK_A_STORY = re.compile(r"\b[1-9]\d* (new )?(stor(y|ies)|updates?)\b")
 
@@ -137,6 +179,11 @@ def _label(row):
 
 
 def check_ledger_holds_sources_only():
+    """A tier entry is a fragment of a From header, matched the way STEP 1 matches it.
+
+    So "substack" admits every Substack sender, and a longer address that contains an
+    entry passes too. The outcome screen is what catches other mail from such a sender.
+    """
     if not os.path.exists(LEDGER):
         return []
     with open(ALLOWLIST, encoding="utf-8") as f:
