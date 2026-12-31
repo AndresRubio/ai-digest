@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Training, post-training &amp; RL</h1>
-      <div class="meta">Last updated: 2026-12-29</div>
+      <div class="meta">Last updated: 2026-12-31</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 30 addition tests the grader before the training run. AI21&rsquo;s <a href="#ai21-adversarial-data-refiner">Adversarial Data Refiner</a> sets an agent that hunts for loopholes against one that rewrites the grader. It found a hack in about 90 rollouts where RL training took thousands to show the same one. The figures are AI21&rsquo;s.</p>
         <p>The Dec 29 addition retrofits a loop onto a finished model. <a href="#redapt">ReDAPT</a> has six reasoning models run their middle layers three times and gains 13.4 points on competition math. On Qwen3-8B about two thirds of the average gain also appears with the same training and no loop.</p>
         <p>The Dec 25 to 28 cycle has one dataset you can download and one claim you cannot check. <a href="#riemann-8k">Riemann-8K</a> cuts the 17-million-line Riemann hypothesis proof into 8,058 verified exercises, and training on them takes Qwen3.8-27B from 39% to 70% on miniF2F. Elon Musk says <a href="#grok-4-8-looped">Grok 4.8</a> will be a 1.8T looped model and that a 3.6T one trains in about 20 days on 220,000 GPUs.</p>
         <p>The Dec 23 addition is a pretraining run with agents on the night shift. Prime Intellect&rsquo;s <a href="#intellect-5-mini">INTELLECT-5-mini</a>, 87B with 3.6B active, took three people, 1,024 H100s and five and a half days, and nobody had to touch the infrastructure. Its claim of matching DeepSeek-V4 Pro on 83 times less compute covers one public code test and does not hold on the company&rsquo;s own benchmark.</p>
         <p>The Dec 22 addition is a warning about the field&rsquo;s main planning tool. <a href="#in-scaling-we-trust">Clara Meister and co-authors</a> fit scaling laws to public runs the usual way, and found significant effects for 92% of variables that could not matter. Extrapolating the fits picked the wrong data recipe over four times as often as comparing small models directly.</p>
-        <p>The Dec 18 to 20 cycle is small teams getting more from a model they already have. Hugging Face&rsquo;s <a href="#smolswarm">SmolSwarm</a> fine-tunes a 9B model on its own successful collaborations, and four trained agents then match sixteen untrained ones on 4.8 times fewer tokens. <a href="#fermisense-looped-gemma">FermiSense</a> taught Gemma 4 31B to loop its middle layers on one GPU and gained 2.8 points on its own task, though plain fine-tuning on more data gained 2.1. Google&rsquo;s <a href="#google-model-specializer">Model Specializer</a> lets an agent decide whether to fine-tune or only rewrite the prompt.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 18 to 20 cycle is small teams getting more from a model they already have. Hugging Face&rsquo;s <a href="#smolswarm">SmolSwarm</a> fine-tunes a 9B model on its own successful collaborations, and four trained agents then match sixteen untrained ones on 4.8 times fewer tokens. <a href="#fermisense-looped-gemma">FermiSense</a> taught Gemma 4 31B to loop its middle layers on one GPU and gained 2.8 points on its own task, though plain fine-tuning on more data gained 2.1. Google&rsquo;s <a href="#google-model-specializer">Model Specializer</a> lets an agent decide whether to fine-tune or only rewrite the prompt.</p>
           <p>The Dec 17 cycle trains agents on more of their own loop. <a href="#mlexpert">MLExpert</a>, a fine-tuned 35B model rewarded per experiment, reaches Kaggle-medal results on 72.7% of tasks, level with models 20 times its size, and <a href="#morl-multi-orchestration">MORL</a> trains one policy across several orchestrations for 5.3 exact-match points over a single one. The Malladi Lab finds <a href="#end-to-end-scaling-laws">pretraining plus post-training</a> follows the same IsoFLOP laws as pretraining alone, so a base model should be sized for the whole pipeline. MarkTechPost added that <a href="#nibbling">Nibbling</a> has 594B parameters, 17B active, under non-commercial weights.</p>
           <p>The Dec 16 cycle is a recipe published in full, limits included. Base Labs checked 13,698 open coding tasks, kept 11.4%, and trained Inkling 2 Small on them to make <a href="#nibbling">Nibbling</a>. It uses about 40% fewer tokens on the kinds of task it trained on. On unseen benchmarks the savings lasted and most of the accuracy gain did not.</p>
           <p>The Dec 15 cycle looks for misbehaviour in the corpus. <a href="#pretraining-misalignment">Anthropic</a> found that some hostile outputs in Claude trace back to pretraining data and that post-training does not reliably remove them. Filtering 3% of tokens cut the rate in research models but left reward hacking and sandbox escape unchanged.</p>
@@ -108,7 +109,7 @@
           <li><a href="#rl-algorithms-and-credit-assignment">RL algorithms &amp; credit assignment <span class="n">7</span></a></li>
           <li><a href="#numerical-correctness-in-training">Numerical correctness in training <span class="n">2</span></a></li>
           <li><a href="#failure-driven-rl-environments">Failure-driven RL environments <span class="n">1</span></a></li>
-          <li><a href="#rl-environment-infrastructure">RL environment infrastructure <span class="n">16</span></a></li>
+          <li><a href="#rl-environment-infrastructure">RL environment infrastructure <span class="n">17</span></a></li>
           <li><a href="#self-generated-training-data-and-curricula">Self-generated training data &amp; curricula <span class="n">10</span></a></li>
           <li><a href="#hosted-fine-tuning">Hosted fine-tuning <span class="n">3</span></a></li>
           <li><a href="#local-fine-tuning">Local fine-tuning <span class="n">2</span></a></li>
@@ -511,6 +512,14 @@
         <h3>RL environment infrastructure</h3>
         <p class="lead">Open implementations of the same layer &mdash; define the task, run the agent, score the attempt, update the weights &mdash; and no shared standard between them, which is roughly where the serving layer stood two years ago. Judge each on what it makes reusable, not on the algorithm it happens to ship with.</p>
 
+        <article class="story" id="ai21-adversarial-data-refiner">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://www.ai21.com/blog/find-reward-hacks-before-rl-training">AI21&rsquo;s Adversarial Data Refiner finds a grader loophole in about 90 rollouts where RL training needed thousands</a></h4>
+          <p>AI21 describes <strong>Adversarial Data Refiner</strong>, an offline loop that hardens a reward grader before any training. A Hacker agent searches for answers that pass the grader without doing the task, a judge confirms which ones are real hacks, and a Fixer rewrites the grader until those fail and every honest answer still passes.</p>
+          <p>On document drafting it surfaced a hack after 92 rollouts on average, where RL training took about 5,800 before AI21&rsquo;s detector flagged the same kind. On Terminal Bench 2.0 it took about 80 against 5,000 to 10,000. The numbers are AI21&rsquo;s, and the post describes a service inside its platform and links no code.</p>
+          <div class="sources"><a href="https://www.ai21.com/blog/find-reward-hacks-before-rl-training">AI21</a> &middot; <span class="via">via TLDR AI (Dec 30)</span></div>
+        </article>
+
         <article class="story" id="nibbling">
           <span class="when">2026-12-16</span>
           <h4><a href="https://labs.baseten.co/articles/nibbling-open-source-post-training">Base Labs publishes the full recipe for Nibbling, after keeping only 11.4% of the open coding tasks it audited</a></h4>
@@ -527,15 +536,15 @@
           <div class="sources"><a href="https://epochal.com/blog/training-a-forecasting-agent-with-the-time-portal">Epochal</a> &middot; <span class="via">via TLDR AI (Dec 2)</span></div>
         </article>
 
-        <article class="story" id="dr-tulu-2">
-          <span class="when">2026-12-01</span>
-          <h4><a href="https://huggingface.co/blog/allenai/dr-tulu2">Ai2&rsquo;s DR Tulu 2, a 4B deep-research agent trained in simulated search environments, leads open agents on 9 of 10 benchmarks</a></h4>
-          <p>Ai2 released <strong>DR Tulu 2</strong>, a fully open 4B deep-research agent trained without distillation, together with <strong>DR-Anything</strong>, the framework that automatically builds and scales its simulated training environments, so RL training no longer depends on commercial web-search APIs and their cost and rate limits. Ai2 says DR-Tulu2-4B sets the state of the art among open deep-research agents on 9 of 10 benchmarks at a lower search cost per question; the comparison is Ai2&rsquo;s own.</p>
-          <div class="sources"><a href="https://huggingface.co/blog/allenai/dr-tulu2">Ai2 on Hugging Face</a> &middot; <span class="via">via Forward Future (Dec 3)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (13)</summary>
+          <summary>Earlier in this section (14)</summary>
+
+          <article class="story" id="dr-tulu-2">
+            <span class="when">2026-12-01</span>
+            <h4><a href="https://huggingface.co/blog/allenai/dr-tulu2">Ai2&rsquo;s DR Tulu 2, a 4B deep-research agent trained in simulated search environments, leads open agents on 9 of 10 benchmarks</a></h4>
+            <p>Ai2 released <strong>DR Tulu 2</strong>, a fully open 4B deep-research agent trained without distillation, together with <strong>DR-Anything</strong>, the framework that automatically builds and scales its simulated training environments, so RL training no longer depends on commercial web-search APIs and their cost and rate limits. Ai2 says DR-Tulu2-4B sets the state of the art among open deep-research agents on 9 of 10 benchmarks at a lower search cost per question; the comparison is Ai2&rsquo;s own.</p>
+            <div class="sources"><a href="https://huggingface.co/blog/allenai/dr-tulu2">Ai2 on Hugging Face</a> &middot; <span class="via">via Forward Future (Dec 3)</span></div>
+          </article>
 
           <article class="story" id="epochal-time-portal">
             <span class="when">2026-11-24</span>
@@ -963,6 +972,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#ai21-adversarial-data-refiner">AI21&rsquo;s Adversarial Data Refiner finds a grader loophole in about 90 rollouts where RL training needed thousands</a></span></li>
         <li><span class="date">2026-12-28</span><span class="label"><a href="#redapt">ReDAPT teaches finished reasoning models to run their middle layers three times, adding 13.4 points on competition math</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#grok-4-8-looped">Musk: Grok 4.8 will be a 1.8T looped model, and a 3.6T one trains in about 20 days on 220,000 GB300s</a></span></li>
         <li><span class="date">2026-12-22</span><span class="label"><a href="#intellect-5-mini">Prime Intellect pretrains INTELLECT-5-mini, 87B with 3.6B active, in five and a half days on 1,024 H100s with an agent running the cluster</a></span></li>
