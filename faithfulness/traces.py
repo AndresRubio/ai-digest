@@ -13,7 +13,7 @@ import numbers_check
 # Capturing a story's public URL became a requirement of the routine in September 2026.
 SINCE = "2026-09-01"
 # About 28,000 tokens, which leaves room for the story and the judge's answer in a
-# 64,000-token context. One story in sixty cites more than this.
+# 64,000-token context. Four of the sixty stories in the first run cite more than this.
 MAX_SOURCE_WORDS = 20_000
 CUT_MARK = "[the page continues; cut here]"
 HEADER_RE = re.compile(r"^SOURCE \d+: .+ \(as (?:it stood|fetched) on \d{4}-\d{2}-\d{2}\)\n", re.M)

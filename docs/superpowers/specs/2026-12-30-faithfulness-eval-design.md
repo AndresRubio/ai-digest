@@ -77,11 +77,13 @@ source for 54. MarkTechPost, x.com and the large news sites refuse it.
 One unit is a linked story dated 2026-09-01 or later (1,470 today) with the text of the
 pages its `.sources` block links.
 
-Sources are fetched once each with the standard library and cached outside git. A GitHub
-repository link is read as its README stood the day after the story's latest newsletter
-date, and a Hugging Face model or dataset link as its card stood then. An arXiv abstract
-link is read together with the paper's HTML full text. Any other page is read as it is
-today. A page with fewer than 150 words of text counts as unreadable.
+Sources are fetched once each with the standard library and cached outside git. Only web
+pages on the public internet are fetched: a link or a redirect that leads to the machine
+running the eval, or to a private network, is refused. A GitHub repository link is read
+as its README stood the day after the story's latest newsletter date, and a Hugging Face
+model or dataset link as its card stood then. An arXiv abstract link is read as the
+paper's HTML full text, or as the abstract page when the paper has none. Any other page
+is read as it is today. A page with fewer than 150 words of text counts as unreadable.
 
 Two checks run on each story.
 

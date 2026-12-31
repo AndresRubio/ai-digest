@@ -86,6 +86,12 @@ Each page is requested once, by a plain client that names itself
 because it builds itself with JavaScript, counts as not read. A story with no readable
 page is reported as not checked.
 
+The reader goes to web pages on the public internet and nowhere else. Story links come
+from newsletters, so someone else chose them, and what is read is later shown to a judge
+on another host. A link, or a redirect, that leads to this machine or to a private
+network is refused and counts as not read. So does a page that takes more than two
+minutes to arrive.
+
 Two checks apply to a story that has a readable page.
 
 The number check is free and has no model in it. It lists the standalone numbers in the
@@ -137,8 +143,8 @@ set carry one planted error:
 sh scripts/faithfulness.sh labelset
 ```
 
-On 2026-12-30 that drew 140 stories, of which 124 had a readable source, and planted 65
-errors: 19 written by hand and 46 changed numbers. With `--n 80`, the size of the first
+On 2026-12-31 that drew 140 stories, of which 124 had a readable source, and planted 64
+errors: 19 written by hand and 45 changed numbers. With `--n 80`, the size of the first
 round, it drew 80 stories, of which 71 had a readable source, and planted 38: the same 19
 by hand and 19 changed numbers. Those 71 are among the 124, with the same text and the
 same planted errors.
@@ -154,14 +160,20 @@ GitHub to fold it in a diff for that reason.
 
 In about seven in ten of the other stories that can take one, the command changes a
 number that the page states into one it does not state, everywhere the story states it.
-It leaves alone a number that is part of a name (RTX 4070, 1080p), a position (3rd), an
-end of a range, and a story whose source was cut for length. A percentage stays at or
-under 100. A changed number can still disagree with another figure in the same story,
-such as a total it was part of.
+It leaves alone a number that is part of a name (RTX 4070, 1080p, the 70B in Model 4 70B),
+a position (3rd), a count out of a total (9 of 10), an end of a range (10 to 13, from 9
+hours to just over 7, between 5 and 7), and a story whose source was cut for length. A
+percentage stays at or under 100. A changed number can still disagree with the rest of
+the same story: with a total it was part of, or with words that compare it to another
+figure. Such an error is easier to spot than a real one, and no rule here catches it.
 
-Labels are slow to make, so nothing about a story changes when the set grows or is built
-again. Whether a story gets a changed number, and which, depends on the seed and that
-story alone. The set is drawn from stories dated up to 2026-12-30, the default of
+Labels are slow to make, so growing the set leaves the stories already in it as they
+were. Whether a story gets a changed number, and which, depends on the seed and that
+story alone. Building the set again is another matter. The command reads each story from
+`site/` as the checkout has it, and the daily routine updates old stories, so a story
+updated since the last build comes out with its new text and sources. A label made on
+the old text no longer fits it. A change to the planting rules moves planted numbers
+too, so build the set once, before the first label. The set is drawn from stories dated up to 2026-12-30, the default of
 `--until` for this command. So 80 stories can grow to 140, or 140 to 160, without
 relabelling. A story with that date or an earlier one that is published later can still
 take a place near the end of the set.
