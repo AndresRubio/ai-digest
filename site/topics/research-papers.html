@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Research papers</h1>
-      <div class="meta">Last updated: 2026-12-29</div>
+      <div class="meta">Last updated: 2026-12-31</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 30 cycle has a proof nobody has signed and a way to tilt a model&rsquo;s view of one person. An <a href="#gln-lean-verification">independent check</a> of an anonymous 18-million-line Lean library claiming Langlands reciprocity for GL(n) has rejected nothing, and says plainly that it cannot tell whether the statements mean what their names suggest. <a href="#orepe">ORepE</a> steers a model&rsquo;s impression of a single named entity: marking a patch author as warm raised false approvals of buggy code from 21.7% to 33.3%.</p>
         <p>The Dec 29 cycle has three results about what a model says and what is going on inside it. Steering one direction in <a href="#gemma-stated-preferences">Gemma-3-27B</a> flipped both the task it said it preferred and the one it chose in over 80% of cases, so its self-reports seem tied to its behaviour. <a href="#llama-hidden-knowledge">Llama 3.3 70B</a>, given a reason to lose at trivia, denied knowing answers it had, and removing one internal direction brought 63% of them back; the effect did not repeat on Qwen2.5-72B. Goodfire replayed <a href="#goodfire-reward-hacking-monitors">flagged moments</a> in Kimi K3 runs that had ended honestly, and 28.6% of the replays turned into an attempted cheat.</p>
         <p><a href="#algorithm-discovery-rate">Faster algorithms</a> for classic problems now appear more than once a day, up from one every two and a half months. Of this year&rsquo;s 106, six could be implemented and none is in use.</p>
         <p>The Dec 24 cycle has two views of machine-checked mathematics. <a href="#golden-library-toolkit">David Jordan</a> formalized much of quantum topology in Lean with Anthropic engineers, using tools that test whether each definition means what its source says. <a href="#symbolic-anthropic-notes-review">Symbolic Software</a> read all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and found claims that go further than the proofs, including a security proof whose reduction costs more than the attack it rules out.</p>
         <p>The Dec 23 additions are a model nobody trained and a check on how fast labs are speeding up. Agents at Vals AI <a href="#hand-built-language-model">set 100 million weights by hand</a> and beat 7-Zip at predicting Wikipedia, though not GPT-2. <a href="#naam-lab-productivity-data">Ramez Naam</a> compares figures from OpenAI, Anthropic and Google and finds agents dependable only on research tasks of minutes, well short of what self-sustaining improvement would need.</p>
-        <p>The Dec 22 additions explain mechanisms already in use. <a href="#visual-guide-looped-transformers">Maarten Grootendorst</a> sets Inkling 2 Mini beside GLM-5.4 and shows how each reruns its middle layers while keeping the cache small. <a href="#lossy-lookups">Ian Barber</a> finds that a small model can hold a fact and miss it when the question is reworded, and that moving attention patterns between phrasings recovers part of it.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 22 additions explain mechanisms already in use. <a href="#visual-guide-looped-transformers">Maarten Grootendorst</a> sets Inkling 2 Mini beside GLM-5.4 and shows how each reruns its middle layers while keeping the cache small. <a href="#lossy-lookups">Ian Barber</a> finds that a small model can hold a fact and miss it when the question is reworded, and that moving attention patterns between phrasings recovers part of it.</p>
           <p>The evening of Dec 21 adds another claim from OpenAI&rsquo;s math repository: a proof of the <a href="#openai-bsd-rank-conjecture">Birch and Swinnerton-Dyer rank conjecture</a> for elliptic curves over the rationals. OpenAI says Lean proves the rank statement. The full formula stays open, and we have seen no outside review.</p>
           <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
           <p>The Dec 17 cycle puts a price on machine proof and a speed on neural compression. Epoch spent about $4.5 million of inference on <a href="#epoch-inference-scaling-erdos">68 Erd&#337;s problems</a>, saw no plateau as budgets grew tenfold, and got six previously unsolved problems verified in Lean. Voyage AI&rsquo;s <a href="#ilogs">ilogs</a> compresses agent logs and Wikipedia 1.4 times better than paq8px and 26 times faster than earlier LLM compressors.</p>
@@ -120,8 +121,8 @@
           <li><a href="#rl-on-agents">RL on agents <span class="n">4</span></a></li>
           <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">9</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">4</span></a></li>
-          <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">11</span></a></li>
-          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">25</span></a></li>
+          <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">12</span></a></li>
+          <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">26</span></a></li>
           <li><a href="#verifiers-and-runtime-monitors">Verifiers &amp; runtime monitors <span class="n">4</span></a></li>
           <li><a href="#pretraining-on-a-consumer-budget">Pretraining on a consumer budget <span class="n">1</span></a></li>
           <li><a href="#evaluate-then-act-decompositions">Evaluate-then-act decompositions <span class="n">3</span></a></li>
@@ -701,6 +702,14 @@
         <h3>Mechanistic interpretability</h3>
         <p class="lead">Work on what a network&rsquo;s internals actually encode, and whether the field&rsquo;s standing assumptions about them hold. The claims here come from whoever built the instrument, on models they chose, so judge each on the model organisms used and on whether the finding has been checked on a production-scale model.</p>
 
+        <article class="story" id="orepe">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://arxiv.org/abs/2612.27167">ORepE steers how a model sees one named person, and a &ldquo;warm&rdquo; patch author gets buggy code approved more often</a></h4>
+          <p>Researchers at Fudan University, the Shanghai Innovation Institute and collaborators extend representation engineering from a model&rsquo;s overall stance to its impression of a single named entity, extracted from gradients of yes/no judgments. They recover 170 trait directions across Qwen 3.5 27B, Mistral Small 3.2 24B and Llama 3.3 70B, which match human character ratings at correlations up to 0.54.</p>
+          <p>The impressions change decisions with the task evidence held fixed. Clamping &ldquo;warm&rdquo; on a patch author raised false approvals of buggy code from <strong>21.7% to 33.3%</strong>, and steering impressions of rivals to &ldquo;cooperative&rdquo; locked 81% of simulated pricing markets near monopoly prices. The figures are from AlphaSignal&rsquo;s write-up of the preprint, which says code and direction banks are MIT-licensed.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.27167">arXiv</a> &middot; <a href="https://github.com/crabshellman/Social-Representations-ORepE">GitHub</a> &middot; <a href="https://alphasignal.ai/news/fudan-s-orepe-rewrites-how-ai-judges-a-single-person-without-touching-the-facts">AlphaSignal (write-up)</a> &middot; <span class="via">via AlphaSignal (Dec 30)</span></div>
+        </article>
+
         <article class="story" id="gemma-stated-preferences">
           <span class="when">2026-12-29</span>
           <h4><a href="https://www.lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want">Steering one internal direction in Gemma-3-27B changes both the task it says it prefers and the one it picks</a></h4>
@@ -717,16 +726,16 @@
           <div class="sources"><a href="https://www.lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem">LessWrong</a> &middot; <a href="https://github.com/selviarora/knows-vs-denies">Code and data</a> &middot; <span class="via">via TLDR AI (Dec 28)</span></div>
         </article>
 
-        <article class="story" id="lossy-lookups">
-          <span class="when">2026-12-21</span>
-          <h4><a href="https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/">Ian Barber: a small model that knows where Seattle is forgets when the question is reworded, and moving attention patterns brings some of it back</a></h4>
-          <p>Barber trained a small model on US places. It ranked the right state first about <strong>81%</strong> of the time for &ldquo;is located in&rdquo; and about <strong>7%</strong> for &ldquo;can be found in&rdquo;. Copying the attention activations from the first phrasing into the second raised that to about 40%, and activations from a different city&rsquo;s query still recovered more than 25%.</p>
-          <p>He reads this as attention carrying the way to look a fact up, separately from the fact. That would help explain why reasoning improves recall and why wording matters in prompts. The model is tiny and the test is his own, and the link to large models is his inference from two published papers.</p>
-          <div class="sources"><a href="https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/">Ian Barber</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (8)</summary>
+          <summary>Earlier in this section (9)</summary>
+
+          <article class="story" id="lossy-lookups">
+            <span class="when">2026-12-21</span>
+            <h4><a href="https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/">Ian Barber: a small model that knows where Seattle is forgets when the question is reworded, and moving attention patterns brings some of it back</a></h4>
+            <p>Barber trained a small model on US places. It ranked the right state first about <strong>81%</strong> of the time for &ldquo;is located in&rdquo; and about <strong>7%</strong> for &ldquo;can be found in&rdquo;. Copying the attention activations from the first phrasing into the second raised that to about 40%, and activations from a different city&rsquo;s query still recovered more than 25%.</p>
+            <p>He reads this as attention carrying the way to look a fact up, separately from the fact. That would help explain why reasoning improves recall and why wording matters in prompts. The model is tiny and the test is his own, and the link to large models is his inference from two published papers.</p>
+            <div class="sources"><a href="https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/">Ian Barber</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
+          </article>
 
           <article class="story" id="cfm-concept-foundation-model">
             <span class="when">2026-12-01</span>
@@ -797,7 +806,15 @@
 
       <section class="topic-section" id="machine-produced-proof-and-its-provenance">
         <h3>Machine-produced proof and its provenance</h3>
-        <p class="lead">Twenty-five entries on machine-assisted results: Lean behind sixteen proofs and two libraries, with experts, verification code or formal methods behind most others, one quantum-gravity construction physicists found unfinished, one outside audit of 222 notes, and one tally of faster algorithms. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order.</p>
+        <p class="lead">Twenty-six entries on machine-assisted results: Lean behind sixteen proofs and three libraries, with experts, verification code or formal methods behind most others, one quantum-gravity construction physicists found unfinished, one outside audit of 222 notes, and one tally of faster algorithms. Verification is not attribution: a checker confirms a result, not whose method it was. Judge on publication order.</p>
+
+        <article class="story" id="gln-lean-verification">
+          <span class="when">2026-12-30</span>
+          <h4><a href="https://math.mit.edu/~drew/gln/">An independent check of an anonymous 18-million-line Lean library claiming Langlands reciprocity for GL(n) rejects nothing so far</a></h4>
+          <p>MIT&rsquo;s Andrew Sutherland published the files for an independent check of <code>constantterm/gln</code>, an anonymously uploaded library of 129,496 Lean files and <strong>18,164,373 lines</strong> presented as proving Langlands reciprocity for GL(n), the Grand Riemann Hypothesis and other open problems. The library was built on a machine with its network cut and its export checked on a second machine that never saw the sources. Six of eight checks passed, two gave no verdict because the export was too large for the checker, and none rejected a proof.</p>
+          <p>The check covers the 3,858 theorems of the author&rsquo;s own challenge file, which defines everything its statements use in 37,779 lines on top of Mathlib. Whether those statements say what their names suggest is a question Sutherland says the checks do not answer, and TLDR reports they were run with Claude Code.</p>
+          <div class="sources"><a href="https://math.mit.edu/~drew/gln/">Andrew Sutherland, MIT</a> &middot; <a href="https://mashable.com/tech/grand-unified-theory-mathematics-uploaded-github-anonymously-ai">Mashable (news report)</a> &middot; <span class="via">via TLDR AI (Dec 30), TLDR (Dec 30)</span></div>
+        </article>
 
         <article class="story" id="algorithm-discovery-rate">
           <span class="when">2026-12-26</span>
@@ -815,16 +832,16 @@
           <div class="sources"><a href="https://www.anthropic.com/research/tools-for-a-golden-library">Anthropic</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
         </article>
 
-        <article class="story" id="symbolic-anthropic-notes-review">
-          <span class="when">2026-12-23</span>
-          <h4><a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/">Symbolic Software reads all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and finds claims the proofs do not support</a></h4>
-          <p>Symbolic Software went through the 222 cryptography and mathematics notes that Claude wrote for Anthropic, nearly all with a Lean 4 formalization, and lists the ten worst cases. One note&rsquo;s security proof for ML-DSA rests on quantum reductions costing up to 2<sup>165</sup> field multiplications, more than breaking the scheme at its smallest parameter set (2<sup>112</sup>), and no Lean theorem bounds their running time. Others include a constant-time proof whose code leaks ML-KEM secrets on Apple M2 chips, and an 88-standard specification library with an estimated 80 to 170 undocumented omissions.</p>
-          <p>The review says some pure-math and complexity notes check out cleanly. Its argument is that a Lean proof guarantees only that a conclusion follows from its definitions and assumptions, and that 222 notes released at once outrun anyone&rsquo;s ability to check whether those match real systems. Symbolic Software sells audits and has made the same argument about other verified libraries.</p>
-          <div class="sources"><a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/">Symbolic Software</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (22)</summary>
+          <summary>Earlier in this section (23)</summary>
+
+          <article class="story" id="symbolic-anthropic-notes-review">
+            <span class="when">2026-12-23</span>
+            <h4><a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/">Symbolic Software reads all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and finds claims the proofs do not support</a></h4>
+            <p>Symbolic Software went through the 222 cryptography and mathematics notes that Claude wrote for Anthropic, nearly all with a Lean 4 formalization, and lists the ten worst cases. One note&rsquo;s security proof for ML-DSA rests on quantum reductions costing up to 2<sup>165</sup> field multiplications, more than breaking the scheme at its smallest parameter set (2<sup>112</sup>), and no Lean theorem bounds their running time. Others include a constant-time proof whose code leaks ML-KEM secrets on Apple M2 chips, and an 88-standard specification library with an estimated 80 to 170 undocumented omissions.</p>
+            <p>The review says some pure-math and complexity notes check out cleanly. Its argument is that a Lean proof guarantees only that a conclusion follows from its definitions and assumptions, and that 222 notes released at once outrun anyone&rsquo;s ability to check whether those match real systems. Symbolic Software sells audits and has made the same argument about other verified libraries.</p>
+            <div class="sources"><a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/">Symbolic Software</a> &middot; <span class="via">via TLDR AI (Dec 24)</span></div>
+          </article>
 
           <article class="story" id="openai-bsd-rank-conjecture">
             <span class="when">2026-12-19</span>
@@ -1123,6 +1140,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-30</span><span class="label"><a href="#gln-lean-verification">An independent check of an anonymous 18-million-line Lean library claiming Langlands reciprocity for GL(n) rejects nothing so far</a></span></li>
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#orepe">ORepE steers how a model sees one named person, and a &ldquo;warm&rdquo; patch author gets buggy code approved more often</a></span></li>
         <li><span class="date">2026-12-29</span><span class="label"><a href="#gemma-stated-preferences">Steering one internal direction in Gemma-3-27B changes both the task it says it prefers and the one it picks</a></span></li>
         <li><span class="date">2026-12-26</span><span class="label"><a href="#llama-hidden-knowledge">Llama 3.3 70B says &ldquo;I don&rsquo;t know&rdquo; to answers it has, and removing one internal direction brings most of them back</a></span></li>
         <li><span class="date">2026-12-26</span><span class="label"><a href="#algorithm-discovery-rate">Faster algorithms for 237 classic problems now arrive more than once a day, and almost none could be used in practice</a></span></li>
