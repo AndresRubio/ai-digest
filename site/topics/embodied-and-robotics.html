@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Embodied AI &amp; robotics</h1>
-      <div class="meta">Last updated: 2026-12-31</div>
+      <div class="meta">Last updated: 2027-01-01</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 31 addition is a generalist model with a factory shift behind it. Two robots running Xiaomi&rsquo;s <a href="#xiaomi-robotics-2">XR-2</a> folded 3,294 boxes in 20 hours, and Xiaomi says the same weights follow instructions for more than 200 tasks in new settings without fine-tuning. Only a README and a blog post are public; the model and an API are promised.</p>
         <p>The Dec 30 cycle is a first delivery and a cheaper way to pick training data. <a href="#neo-first-deliveries">1X</a> shipped NEO to friends and family, having dropped remote operation and moved its world model onto the robot, and gave no count of units. A <a href="#rerun-counterfactual-drift">Rerun reproduction</a> found that twenty frames, chosen by how far an edit moves the policy&rsquo;s action, brought error back within 1% of clean on one seed.</p>
         <p>The Dec 29 addition is a hand you can train yourself. Unitree published the code that teaches its <a href="#unitree-dex5-s-skills">Dex5-S</a> to spin a pen, with 93.4% success in simulation and no figure for the real hand, plus a controller that copies your hand from a webcam.</p>
         <p>The Dec 25 to 28 addition is a retreat from legs. <a href="#wheeled-humanoids">Walden, Apptronik and others</a> are putting humanoid upper bodies on wheels, because factories already have safety rules for wheeled machines and a robot that cannot fall is easier to approve. Stairs and narrow doorways are the price.</p>
         <p>The Dec 23 addition is a building full of robots doing the dishes. Figure&rsquo;s <a href="#figure-the-loop">The Loop</a> runs 400 humanoids on one chore, retrains on their results every five minutes and sends the update back to all of them. It is a serious setup for comparing learning methods, and Figure has published no results from it yet.</p>
-        <p>The Dec 17 cycle stretches how long a robot keeps working. Physical Intelligence&rsquo;s <a href="#pi1">&pi;1</a> runs for nearly 7 minutes per task against 39 seconds for its predecessor and transfers zero-shot to unseen robots. Genmo&rsquo;s <a href="#mochi-2">Mochi 2</a> controls robots from a 45B world model with no robot data, at 59.6% on MolmoSpaces, and <a href="#dexreach">DexReach</a> checks grasps on the GPU for up to 182% more completed transfers.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 17 cycle stretches how long a robot keeps working. Physical Intelligence&rsquo;s <a href="#pi1">&pi;1</a> runs for nearly 7 minutes per task against 39 seconds for its predecessor and transfers zero-shot to unseen robots. Genmo&rsquo;s <a href="#mochi-2">Mochi 2</a> controls robots from a 45B world model with no robot data, at 59.6% on MolmoSpaces, and <a href="#dexreach">DexReach</a> checks grasps on the GPU for up to 182% more completed transfers.</p>
           <p>The Dec 16 cycle is a driving release. comma.ai&rsquo;s <a href="#openpilot-1-0">openpilot 1.0</a> stops for red lights and slows for curves by default, using a model improved by reinforcement learning inside a learned simulation. The evidence given is simulated driving and not road results.</p>
           <p>The Dec 11 addition is mapping. Niantic Spatial&rsquo;s <a href="#niantic-vega">Vega</a> builds a 3D map from ordinary camera footage and can place a photo in it to within 17 centimeters; a robot navigation model trained on its data succeeded 98% of the time against 94% on synthetic data, by the company&rsquo;s count.</p>
           <p>The Dec 1 addition is touch at reflex speed. <a href="#omnivta">OmniVTA</a> pairs a visuo-tactile world model with a 60 Hz tactile controller, trained on OmniViTac&rsquo;s 21,879 trajectories across 86 tasks, and reports 90% real-robot success on grasping and 85% on cutting. The data and code are promised but not yet out, so the numbers rest on the authors&rsquo; own runs for now.</p>
@@ -99,7 +100,7 @@
           <li><a href="#robbyants-open-embodied-stack">Robbyant's open embodied stack <span class="n">1</span></a></li>
           <li><a href="#perception-foundations">Perception foundations <span class="n">3</span></a></li>
           <li><a href="#tactile-sensing-and-dexterous-contact">Tactile sensing &amp; dexterous contact <span class="n">6</span></a></li>
-          <li><a href="#vision-language-action-and-video-action-policies">Vision-language-action &amp; video-action policies <span class="n">23</span></a></li>
+          <li><a href="#vision-language-action-and-video-action-policies">Vision-language-action &amp; video-action policies <span class="n">24</span></a></li>
           <li><a href="#world-models">World models <span class="n">23</span></a></li>
           <li><a href="#the-competitive-landscape">The competitive landscape <span class="n">7</span></a></li>
           <li><a href="#hardware-and-real-world-deployment">Hardware &amp; real-world deployment <span class="n">22</span></a></li>
@@ -206,7 +207,15 @@
 
       <section class="topic-section" id="vision-language-action-and-video-action-policies">
         <h3>Vision-language-action &amp; video-action policies</h3>
-        <p class="lead">The expensive input is the demonstration. Five entries make it cheap (a glove, one video, a $10-an-hour UMI pipeline, repairs filmed for free, drift-picked frames); one bets video pretraining replaces it, one that a generalist model needs none. Five papers fix what breaks on hardware: latency, camera choice, metric depth, sensor drift, attention. Judge each on what outsiders can check.</p>
+        <p class="lead">The expensive input is the demonstration. Five entries make it cheap (a glove, one video, a $10-an-hour UMI pipeline, repairs filmed for free, drift-picked frames); one bets video pretraining replaces it, two that a generalist model needs none. Five papers fix what breaks on hardware: latency, camera choice, metric depth, sensor drift, attention. Judge each on what outsiders can check.</p>
+
+        <article class="story" id="xiaomi-robotics-2">
+          <span class="when">2026-12-30</span>
+          <h4><a href="https://github.com/XiaomiRobotics/Xiaomi-Robotics-2">Xiaomi&rsquo;s XR-2 folds 3,294 boxes in a 20-hour factory run and follows instructions for over 200 tasks without fine-tuning</a></h4>
+          <p><strong>Xiaomi-Robotics-2</strong> is a generalist robot foundation model. Xiaomi says one set of weights follows open-ended language instructions for more than 200 tasks in new environments, and that with under two hours of fine-tuning data per task it more than doubles the average success rate of XR-1 and &pi;0.5 on six manipulation tasks.</p>
+          <p>Two robots running it folded 3,294 boxes in 20 hours at the box-folding station of Xiaomi&rsquo;s EV factory. Only a README and a technical blog are out; Xiaomi says the model and an API will follow, so none of it can be reproduced yet.</p>
+          <div class="sources"><a href="https://github.com/XiaomiRobotics/Xiaomi-Robotics-2">Xiaomi Robotics (GitHub)</a> &middot; <span class="via">via TLDR AI (Dec 31)</span></div>
+        </article>
 
         <article class="story" id="rerun-counterfactual-drift">
           <span class="when">2026-12-30</span>
@@ -224,16 +233,16 @@
           <div class="sources"><a href="https://www.pi.website/blog/pi1">Physical Intelligence</a> &middot; <span class="via">via AlphaSignal (Dec 17)</span></div>
         </article>
 
-        <article class="story" id="amp1">
-          <span class="when">2026-11-10</span>
-          <h4><a href="https://arxiv.org/abs/2611.09892">AMP1: a generalist model steering the arm directly reaches 85.6% zero-shot on RoboLab-120, against 49.2% for a leading VLA</a></h4>
-          <p>The <strong>AMP1</strong> harness has a generalist AI model command a manipulator directly, with no grasping or placing skills supplied, and runs unchanged across single-arm, bimanual and mobile setups. It reports 85.6% zero-shot on RoboLab-120 against 49.2% for a leading VLA and 42.9% for a world-action model, and 104 of 108 real-world trials across twelve tasks and three robots.</p>
-          <p>A memory store carried between episodes cuts the failure rate on RoboDojo bimanual tasks a further 4.6&times;. The baselines are the authors&rsquo; choice, and the abstract does not name the generalist model.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2611.09892">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 10)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (20)</summary>
+          <summary>Earlier in this section (21)</summary>
+
+          <article class="story" id="amp1">
+            <span class="when">2026-11-10</span>
+            <h4><a href="https://arxiv.org/abs/2611.09892">AMP1: a generalist model steering the arm directly reaches 85.6% zero-shot on RoboLab-120, against 49.2% for a leading VLA</a></h4>
+            <p>The <strong>AMP1</strong> harness has a generalist AI model command a manipulator directly, with no grasping or placing skills supplied, and runs unchanged across single-arm, bimanual and mobile setups. It reports 85.6% zero-shot on RoboLab-120 against 49.2% for a leading VLA and 42.9% for a world-action model, and 104 of 108 real-world trials across twelve tasks and three robots.</p>
+            <p>A memory store carried between episodes cuts the failure rate on RoboDojo bimanual tasks a further 4.6&times;. The baselines are the authors&rsquo; choice, and the abstract does not name the generalist model.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2611.09892">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 10)</span></div>
+          </article>
 
           <article class="story" id="fastvla">
             <span class="when">2026-11-03</span>
@@ -861,6 +870,7 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-30</span><span class="label"><a href="#xiaomi-robotics-2">Xiaomi&rsquo;s XR-2 folds 3,294 boxes in a 20-hour factory run and follows instructions for over 200 tasks without fine-tuning</a></span></li>
         <li><span class="date">2026-12-30</span><span class="label"><a href="#rerun-counterfactual-drift">Twenty counterfactual frames chosen by action drift bring a robot policy back within 1% under lighting and clutter changes</a></span></li>
         <li><span class="date">2026-12-29</span><span class="label"><a href="#neo-first-deliveries">1X ships its first NEO home robots to friends and family, with teleoperation dropped and the world model running onboard</a></span></li>
         <li><span class="date">2026-12-28</span><span class="label"><a href="#unitree-dex5-s-skills">Unitree opens the code that teaches its Dex5-S hand to spin a pen, and a webcam controller for the same hand</a></span></li>
