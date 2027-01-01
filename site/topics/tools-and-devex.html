@@ -30,18 +30,18 @@
     </aside>
     <main>
       <h1>Tools, IDEs &amp; developer experience</h1>
-      <div class="meta">Last updated: 2026-12-31</div>
+      <div class="meta">Last updated: 2027-01-01</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 31 cycle has a local route into coding agents and a month of data on running many of them. <a href="#unsloth-desktop">Unsloth</a> is now a desktop app whose start command serves a local model to Claude Code or Codex. One team&rsquo;s <a href="#ten-agents-one-repo">count of 709 agent sessions</a> in a single repository found that shared Git configuration, test processes and disk space failed before merges did: 132 worktrees took 82 GB.</p>
         <p>The Dec 30 newsletters are about agents working where the team can see them. <a href="#antigravity-sandbox-fork">Antigravity</a> can now fork a running remote session into a second sandbox, and <a href="#leverage">Leverage</a> is a team chat where a mentioned agent gets its own machine at $0.50 an hour. <a href="#lazycue">LazyCue</a> has an agent repair browser tests when CI fails, and <a href="#free-claude-code">Free Claude Code</a> routes 12 coding agents to the free tiers of 61 providers.</p>
         <p>The Dec 30 run read one newsletter, Simon Willison&rsquo;s, and its three entries are about work passing to the agent. Willison had Codex and Claude Code <a href="#willison-agents-edit-video">edit the last of his 25 Datasette videos</a> and rates the result about equal to his own editing. Boris Cherny says Claude now writes <a href="#cherny-software-singularity">nearly 100% of the code merged at Anthropic</a>, which is the company&rsquo;s figure about itself. <a href="#datasette-edit">Datasette Edit</a> cleans a SQLite file inside the browser and adds an agent only if you connect your own OpenRouter account.</p>
         <p>The Dec 29 cycle takes local setup out of the way. Codex Cloud shows a <a href="#codex-cloud-ios-previews">live iPhone preview</a> of the app it is building, though releasing it still needs a Mac. <a href="#sourcefs-git">SourceFS</a> checks out Android&rsquo;s source 26 times faster by fetching files only when they are opened, by the vendor&rsquo;s count.</p>
         <p>The morning&rsquo;s tools move more of the job to the agent, from hosting to accepting changes. Google&rsquo;s <a href="#antigravity-apps">Antigravity Apps</a> puts a generated web app online with a database and sign-in, free for up to 10 apps on paid personal plans. Steve Krouse&rsquo;s <a href="#krouse-fabric">Fabric</a> lets a stranger&rsquo;s agent propose a change to your app in plain words, and nothing runs until you have looked.</p>
-        <p><a href="#diffkind">Diffkind</a> checks pull requests against each API provider&rsquo;s own documentation. Anthropic closed its plugin repository to outsiders, so <a href="#claude-plugin-portal">the portal</a> is now the only way in.</p>
-        
-<details>
+        <details>
           <summary>Earlier cycles</summary>
+          <p><a href="#diffkind">Diffkind</a> checks pull requests against each API provider&rsquo;s own documentation. Anthropic closed its plugin repository to outsiders, so <a href="#claude-plugin-portal">the portal</a> is now the only way in.</p>
           <p>The Dec 25 to 28 cycle has one number to keep in mind. An <a href="#nber-writing-vs-shipping">NBER study</a> of more than 500,000 developers found that AI tools raised commits by 240% and releases by 30%. The authors blame the human steps in between.</p>
           <p>The rest is agents building and checking. <a href="#blood-language">Blood</a>, a pre-alpha language meant for agents to write, had working apps within five days. <a href="#t3os">t3os</a> gives each agent on a spare PC its own screen, which nearly halved the time in one test. Nolan Lawson had Claude <a href="#indexeddb-lean-spec">formalize a browser spec</a> and filed nine bugs, and he suspects the generated tests did more than the proofs.</p>
           <p>The Dec 24 cycle is about written instructions for agents. OpenAI published a <a href="#openai-code-review-agent">prebuilt code review agent</a> based on the prompts it uses on its own pull requests, which checks each change for a caller that could break. <a href="#acumen">Acumen</a> measured agent skills on one Python package: skills written in one pass did nothing, and skills revised against real failures raised task success from 54% to 93%.</p>
@@ -159,12 +159,12 @@
           <li><a href="#knowledge-graphs-and-agent-memory-hygiene">Knowledge graphs &amp; agent memory hygiene <span class="n">6</span></a></li>
           <li><a href="#agent-native-tooling">Agent-native tooling <span class="n">58</span></a></li>
           <li><a href="#plugin-and-extensibility-layers-for-coding-agents">Plugin &amp; extensibility layers for coding agents <span class="n">23</span></a></li>
-          <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">21</span></a></li>
+          <li><a href="#model-selection-inside-coding-agents">Model selection inside coding agents <span class="n">22</span></a></li>
           <li><a href="#small-models-and-inference-hardware">Small models &amp; inference hardware <span class="n">4</span></a></li>
           <li><a href="#open-source-agent-infrastructure">Open-source agent infrastructure <span class="n">25</span></a></li>
           <li><a href="#the-agentic-harness-build-vs-buy">The agentic harness: build vs buy <span class="n">25</span></a></li>
           <li><a href="#working-when-the-agent-writes-the-code">Working when the agent writes the code <span class="n">72</span></a></li>
-          <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">18</span></a></li>
+          <li><a href="#multi-session-and-parallel-work">Multi-session and parallel work <span class="n">19</span></a></li>
         </ul>
       </nav>
 
@@ -1171,6 +1171,14 @@
         <h3>Model selection inside coding agents</h3>
         <p class="lead">The harness is model-agnostic: swapping the underlying coding model is a one-line config change, and effort level is becoming a routing parameter too. What a tool sells is no longer the model it bundles but the integration surface &mdash; live documentation, reachable devices, enforced permissions, review put in front of you.</p>
 
+        <article class="story" id="unsloth-desktop">
+          <span class="when">2026-12-30</span>
+          <h4><a href="https://alphasignal.ai/news/unsloth-turns-its-fine-tuning-library-into-a-full-desktop-app">Unsloth becomes a desktop app, and one command points Claude Code or Codex at a local GGUF model</a></h4>
+          <p><strong>Unsloth</strong> now ships as a native app for Windows, macOS and Linux, alongside its browser Studio and the original Python library. Its new unsloth start command serves a local GGUF or MLX model behind the API that Claude Code, Codex or VS Code expects.</p>
+          <p>It also fine-tunes GGUF models directly on NVIDIA, AMD and CPU. Training on macOS and full multi-GPU support are still on the roadmap, and the Studio interface is AGPL-3.0.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/unsloth-turns-its-fine-tuning-library-into-a-full-desktop-app">AlphaSignal (write-up)</a> &middot; <span class="via">via AlphaSignal (Dec 31)</span></div>
+        </article>
+
         <article class="story" id="free-claude-code">
           <span class="when">2026-12-29</span>
           <h4><a href="https://github.com/Alishahryar1/free-claude-code">Free Claude Code proxies 12 coding agents to 61 model providers, pooling free tiers it adds up to 1.3 billion tokens a month</a></h4>
@@ -1187,17 +1195,17 @@
           <div class="sources"><a href="https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering">Perplexity</a> &middot; <span class="via">via TLDR AI (Dec 18)</span></div>
         </article>
 
-        <article class="story" id="antigravity-orchestrator-settings">
-          <span class="when">2026-11-23</span>
-          <h4><a href="https://www.testingcatalog.com/google-adds-task-checklists-to-antigravity-and-carbon-for-pro/">Google Antigravity lets users pick planner and executor models separately and moves Carbon down to Pro</a></h4>
-          <p>Antigravity gained an <strong>Orchestrator Settings</strong> panel: the user picks one model to plan, decide and review and another to search, edit, build and test, each with its own effort level. Varun Mohan, who leads the product, says he pairs Gemini 4 Neon High with Hydrogen High. Long tasks now show a live checklist.</p>
-          <p>Alongside it, paid Pro users get Gemini 4 Carbon, Hydrogen opens to all users, quotas were reset, and the separate Argon quota bucket for Pro was folded into the general Gemini one. The source is Testing Catalog&rsquo;s write-up of Mohan&rsquo;s posts on X, not Google documentation.</p>
-          <p><em>Updated Nov 27:</em> The Batch, citing Antigravity&rsquo;s documentation, describes the mechanism: one agent in one context window with the model behind it swapped, a planner that reads the code and writes the plan without editing, and Hydrogen executing and handing control back when a check fails twice or an interface behaves unexpectedly. Google says Carbon planning with Hydrogen executing came close to Carbon alone on Terminal-Bench while finishing <strong>19% faster</strong> and using <strong>24% less</strong> token quota; Google&rsquo;s figures, with no scores published.</p>
-          <div class="sources"><a href="https://www.testingcatalog.com/google-adds-task-checklists-to-antigravity-and-carbon-for-pro/">Testing Catalog (news report)</a> &middot; <a href="https://antigravity.google/docs/models#orchestrator">Antigravity docs</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#carbon-hydrogen-neon-oh-my">The Batch write-up</a> &middot; <span class="via">via TLDR AI (Nov 25), The Batch (Nov 27)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (18)</summary>
+          <summary>Earlier in this section (19)</summary>
+
+          <article class="story" id="antigravity-orchestrator-settings">
+            <span class="when">2026-11-23</span>
+            <h4><a href="https://www.testingcatalog.com/google-adds-task-checklists-to-antigravity-and-carbon-for-pro/">Google Antigravity lets users pick planner and executor models separately and moves Carbon down to Pro</a></h4>
+            <p>Antigravity gained an <strong>Orchestrator Settings</strong> panel: the user picks one model to plan, decide and review and another to search, edit, build and test, each with its own effort level. Varun Mohan, who leads the product, says he pairs Gemini 4 Neon High with Hydrogen High. Long tasks now show a live checklist.</p>
+            <p>Alongside it, paid Pro users get Gemini 4 Carbon, Hydrogen opens to all users, quotas were reset, and the separate Argon quota bucket for Pro was folded into the general Gemini one. The source is Testing Catalog&rsquo;s write-up of Mohan&rsquo;s posts on X, not Google documentation.</p>
+            <p><em>Updated Nov 27:</em> The Batch, citing Antigravity&rsquo;s documentation, describes the mechanism: one agent in one context window with the model behind it swapped, a planner that reads the code and writes the plan without editing, and Hydrogen executing and handing control back when a check fails twice or an interface behaves unexpectedly. Google says Carbon planning with Hydrogen executing came close to Carbon alone on Terminal-Bench while finishing <strong>19% faster</strong> and using <strong>24% less</strong> token quota; Google&rsquo;s figures, with no scores published.</p>
+            <div class="sources"><a href="https://www.testingcatalog.com/google-adds-task-checklists-to-antigravity-and-carbon-for-pro/">Testing Catalog (news report)</a> &middot; <a href="https://antigravity.google/docs/models#orchestrator">Antigravity docs</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#carbon-hydrogen-neon-oh-my">The Batch write-up</a> &middot; <span class="via">via TLDR AI (Nov 25), The Batch (Nov 27)</span></div>
+          </article>
 
           <article class="story" id="github-copilot-fusion">
             <span class="when">2026-10-28</span>
@@ -2367,6 +2375,14 @@
         <h3>Multi-session and parallel work</h3>
         <p class="lead">Running 3&ndash;6 sessions in parallel via tmux and git worktrees is the practitioner default, and the bottleneck moved from execution to writing clear specs and reviewing output. Every coordinator here is itself an agent whose output someone still has to check.</p>
 
+        <article class="story" id="ten-agents-one-repo">
+          <span class="when">2026-12-30</span>
+          <h4><a href="https://discuss.huggingface.co/t/ten-coding-agents-one-repo-what-breaks-first/194935">A month of 709 agent sessions in one repository: shared Git state and disk space broke before merge conflicts did</a></h4>
+          <p>A developer building Origin reviewed 30 days of work in one repository: 1,052 commits on main, 845 of them from 709 agent sessions, with up to 17 sessions landing commits in a single hour. Merge conflicts were not the problem.</p>
+          <p>Shared state was: agents committed each other&rsquo;s unfinished changes, one changed the repository configuration for every session, test runs killed each other, and 132 worktrees took 82 GB and left 115 MB free. The author concludes that critical rules have to be enforced in code, since worktrees still share configuration and stash; it is one team&rsquo;s account.</p>
+          <div class="sources"><a href="https://discuss.huggingface.co/t/ten-coding-agents-one-repo-what-breaks-first/194935">Hugging Face Forums</a> &middot; <span class="via">via TLDR AI (Dec 31)</span></div>
+        </article>
+
         <article class="story" id="leverage">
           <span class="when">2026-12-30</span>
           <h4><a href="https://leverage.computer/">Leverage is a team chat where a mentioned agent gets its own cloud machine, at $0.50 per agent hour with free seats</a></h4>
@@ -2383,16 +2399,16 @@
           <div class="sources"><a href="https://alphasignal.ai/news/google-ships-four-antigravity-updates-bridging-browser-and-desktop-agents">AlphaSignal (write-up)</a> &middot; <a href="https://antigravity.google/docs/mcp-apps/">Antigravity docs: MCP Apps</a> &middot; <span class="via">via AlphaSignal (Dec 30), The Code (Dec 30)</span></div>
         </article>
 
-        <article class="story" id="devin-ios">
-          <span class="when">2026-12-22</span>
-          <h4><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">Devin comes to iPhone and iPad, where you can start a session, review the pull request and merge it</a></h4>
-          <p>Cognition&rsquo;s app leaves the waitlisted beta it had been in since September 28. Devin keeps working in the cloud when the app is closed and sends a notification when it needs a decision; the app also takes live voice sessions. An Android version, which Cognition says one of its own Devin bots built, is in open testing.</p>
-          <p>It follows <a href="#antigravity-mobile">Google&rsquo;s Antigravity app</a> by a day. Merging from a phone makes the review step quicker to skip, and TechCrunch&rsquo;s report gives no usage or quality figures.</p>
-          <div class="sources"><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">TechCrunch (press report)</a> &middot; <span class="via">via TLDR AI (Dec 23), Forward Future (Dec 23)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (15)</summary>
+          <summary>Earlier in this section (16)</summary>
+
+          <article class="story" id="devin-ios">
+            <span class="when">2026-12-22</span>
+            <h4><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">Devin comes to iPhone and iPad, where you can start a session, review the pull request and merge it</a></h4>
+            <p>Cognition&rsquo;s app leaves the waitlisted beta it had been in since September 28. Devin keeps working in the cloud when the app is closed and sends a notification when it needs a decision; the app also takes live voice sessions. An Android version, which Cognition says one of its own Devin bots built, is in open testing.</p>
+            <p>It follows <a href="#antigravity-mobile">Google&rsquo;s Antigravity app</a> by a day. Merging from a phone makes the review step quicker to skip, and TechCrunch&rsquo;s report gives no usage or quality figures.</p>
+            <div class="sources"><a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/">TechCrunch (press report)</a> &middot; <span class="via">via TLDR AI (Dec 23), Forward Future (Dec 23)</span></div>
+          </article>
 
           <article class="story" id="claude-projects-messaging">
             <span class="when">2026-12-22</span>
@@ -2516,6 +2532,8 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-30</span><span class="label"><a href="#ten-agents-one-repo">A month of 709 agent sessions in one repository: shared Git state and disk space broke before merge conflicts did</a></span></li>
+        <li><span class="date">2026-12-30</span><span class="label"><a href="#unsloth-desktop">Unsloth becomes a desktop app, and one command points Claude Code or Codex at a local GGUF model</a></span></li>
         <li><span class="date">2026-12-30</span><span class="label"><a href="#leverage">Leverage is a team chat where a mentioned agent gets its own cloud machine, at $0.50 per agent hour with free seats</a></span></li>
         <li><span class="date">2026-12-29</span><span class="label"><a href="#free-claude-code">Free Claude Code proxies 12 coding agents to 61 model providers, pooling free tiers it adds up to 1.3 billion tokens a month</a></span></li>
         <li><span class="date">2026-12-29</span><span class="label"><a href="#lazycue">LazyCue writes browser tests from a paragraph of English and has an agent repair the cached steps when CI fails</a></span></li>

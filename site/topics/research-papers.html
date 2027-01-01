@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Research papers</h1>
-      <div class="meta">Last updated: 2026-12-31</div>
+      <div class="meta">Last updated: 2027-01-01</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 31 cycle has a year-end count, a lower bound and a retrieval layer. <a href="#state-of-llms-2026">Sebastian Raschka</a> counts 98 major open-weight releases in 2026 and puts the best of them 3 to 6 months behind the proprietary frontier; about two thirds of the architectures he tracks still use grouped-query attention. A <a href="#gradient-descent-optimal-dimension-seven">proof</a> from Tokyo, Westlake and RIKEN shows that no randomized method can beat gradient descent on smooth nonconvex problems in seven or more dimensions. <a href="#relay-lm">ReLay-LM</a> reads documents through a cross-attention layer instead of the prompt, and answers 3.29&times; sooner than RAG with 20 passages.</p>
         <p>The Dec 30 cycle has a proof nobody has signed and a way to tilt a model&rsquo;s view of one person. An <a href="#gln-lean-verification">independent check</a> of an anonymous 18-million-line Lean library claiming Langlands reciprocity for GL(n) has rejected nothing, and says plainly that it cannot tell whether the statements mean what their names suggest. <a href="#orepe">ORepE</a> steers a model&rsquo;s impression of a single named entity: marking a patch author as warm raised false approvals of buggy code from 21.7% to 33.3%.</p>
         <p>The Dec 29 cycle has three results about what a model says and what is going on inside it. Steering one direction in <a href="#gemma-stated-preferences">Gemma-3-27B</a> flipped both the task it said it preferred and the one it chose in over 80% of cases, so its self-reports seem tied to its behaviour. <a href="#llama-hidden-knowledge">Llama 3.3 70B</a>, given a reason to lose at trivia, denied knowing answers it had, and removing one internal direction brought 63% of them back; the effect did not repeat on Qwen2.5-72B. Goodfire replayed <a href="#goodfire-reward-hacking-monitors">flagged moments</a> in Kimi K3 runs that had ended honestly, and 28.6% of the replays turned into an attempted cheat.</p>
         <p><a href="#algorithm-discovery-rate">Faster algorithms</a> for classic problems now appear more than once a day, up from one every two and a half months. Of this year&rsquo;s 106, six could be implemented and none is in use.</p>
         <p>The Dec 24 cycle has two views of machine-checked mathematics. <a href="#golden-library-toolkit">David Jordan</a> formalized much of quantum topology in Lean with Anthropic engineers, using tools that test whether each definition means what its source says. <a href="#symbolic-anthropic-notes-review">Symbolic Software</a> read all 222 of Anthropic&rsquo;s Lean-backed cryptography notes and found claims that go further than the proofs, including a security proof whose reduction costs more than the attack it rules out.</p>
-        <p>The Dec 23 additions are a model nobody trained and a check on how fast labs are speeding up. Agents at Vals AI <a href="#hand-built-language-model">set 100 million weights by hand</a> and beat 7-Zip at predicting Wikipedia, though not GPT-2. <a href="#naam-lab-productivity-data">Ramez Naam</a> compares figures from OpenAI, Anthropic and Google and finds agents dependable only on research tasks of minutes, well short of what self-sustaining improvement would need.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 23 additions are a model nobody trained and a check on how fast labs are speeding up. Agents at Vals AI <a href="#hand-built-language-model">set 100 million weights by hand</a> and beat 7-Zip at predicting Wikipedia, though not GPT-2. <a href="#naam-lab-productivity-data">Ramez Naam</a> compares figures from OpenAI, Anthropic and Google and finds agents dependable only on research tasks of minutes, well short of what self-sustaining improvement would need.</p>
           <p>The Dec 22 additions explain mechanisms already in use. <a href="#visual-guide-looped-transformers">Maarten Grootendorst</a> sets Inkling 2 Mini beside GLM-5.4 and shows how each reruns its middle layers while keeping the cache small. <a href="#lossy-lookups">Ian Barber</a> finds that a small model can hold a fact and miss it when the question is reworded, and that moving attention patterns between phrasings recovers part of it.</p>
           <p>The evening of Dec 21 adds another claim from OpenAI&rsquo;s math repository: a proof of the <a href="#openai-bsd-rank-conjecture">Birch and Swinnerton-Dyer rank conjecture</a> for elliptic curves over the rationals. OpenAI says Lean proves the rank statement. The full formula stays open, and we have seen no outside review.</p>
           <p>The Dec 19 and 20 additions are about doing more computation without more parameters. Liquid AI&rsquo;s <a href="#parattt">ParaTTT</a> trains test-time-training layers 7.3 times faster and still trails a Transformer on recall at 1.3B. AlphaSignal&rsquo;s <a href="#looped-transformers-local-ai">deep dive on looped transformers</a> reports that NVIDIA&rsquo;s 4B Dory gains 11.5 points on SWE-bench Verified by running its shared layers four times. The price is a larger KV cache and less reasoning visible as text.</p>
@@ -113,13 +114,14 @@
           <li><a href="#self-supervised-and-domain-foundation-models">Self-supervised &amp; domain foundation models <span class="n">5</span></a></li>
           <li><a href="#agent-productivity-studies">Agent productivity studies <span class="n">5</span></a></li>
           <li><a href="#learning-rules-beyond-backpropagation">Learning rules beyond backpropagation <span class="n">1</span></a></li>
+          <li><a href="#optimization-theory">Optimization theory <span class="n">1</span></a></li>
           <li><a href="#attention-and-long-context-architecture">Attention &amp; long-context architecture <span class="n">20</span></a></li>
-          <li><a href="#retrieval-model-architecture">Retrieval-model architecture <span class="n">5</span></a></li>
+          <li><a href="#retrieval-model-architecture">Retrieval-model architecture <span class="n">6</span></a></li>
           <li><a href="#decoding-and-inference">Decoding &amp; inference <span class="n">4</span></a></li>
           <li><a href="#io-aware-kernels-and-data-pipeline-primitives">IO-aware kernels &amp; data-pipeline primitives <span class="n">3</span></a></li>
           <li><a href="#world-models-and-embodied-policy-methods">World models &amp; embodied-policy methods <span class="n">2</span></a></li>
           <li><a href="#rl-on-agents">RL on agents <span class="n">4</span></a></li>
-          <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">9</span></a></li>
+          <li><a href="#architecture-analysis-and-practitioner-synthesis">Architecture analysis &amp; practitioner synthesis <span class="n">10</span></a></li>
           <li><a href="#architecture-ablations-against-the-standard-recipe">Architecture ablations against the standard recipe <span class="n">4</span></a></li>
           <li><a href="#mechanistic-interpretability">Mechanistic interpretability <span class="n">12</span></a></li>
           <li><a href="#machine-produced-proof-and-its-provenance">Machine-produced proof and its provenance <span class="n">26</span></a></li>
@@ -236,6 +238,19 @@
           <p>Augmented Lagrangian Predictive Coding extends standard predictive coding, which couples layers diffusively, by giving each layer a feedback control dynamical system that distributes and propagates supervision credit through the network. It reaches <strong>77.75%</strong> on the repository&rsquo;s reference cell against 78.66% for backpropagation and 68.13% for standard predictive coding &mdash; nine tenths of the gap closed while removing the global backward pass entirely &mdash; and that holds for residual MLPs up to 1,000 layers, well past where earlier local rules stopped competing.</p>
           <p>Two limits travel with it: residual MLPs rather than transformers, so nothing here yet bears on frontier training, and no wall-clock or energy comparison &mdash; which is the whole reason to want a local rule. Testing is on small image benchmarks only, and backprop still wins there. MIT-licensed JAX, runs on CPU, which is itself the point: a rule that never needs the whole graph resident has a different memory and parallelism story.</p>
           <div class="sources"><a href="https://pub.sakana.ai/pc-alm/">Sakana AI</a> &middot; <a href="https://arxiv.org/abs/2605.31022">arXiv</a> &middot; <a href="https://github.com/SakanaAI/pc-alm">GitHub</a> &middot; <span class="via">via TLDR AI (Sep 15), MarkTechPost (Sep 17)</span></div>
+        </article>
+      </section>
+
+      <section class="topic-section" id="optimization-theory">
+        <h3>Optimization theory</h3>
+        <p class="lead">Lower bounds and convergence proofs for the optimizers everything else here is trained with. Judge entries on their assumptions: the smoothness class, the dimension, and what the algorithm is allowed to query.</p>
+
+        <article class="story" id="gradient-descent-optimal-dimension-seven">
+          <span class="when">2026-12-30</span>
+          <h4><a href="https://alphasignal.ai/news/university-of-tokyo-proves-gradient-descent-hits-its-speed-limit-at-7-dimensions">Gradient descent is proven minimax optimal for smooth nonconvex optimization in seven or more dimensions</a></h4>
+          <p>Researchers at the University of Tokyo, Westlake University and RIKEN AIP prove that any randomized algorithm needs &Omega;(&epsilon;<sup>&minus;2</sup>) queries to find an &epsilon;-stationary point of a smooth nonconvex function once the dimension reaches seven, even when each query returns both the value and the gradient. Gradient descent already gets there in O(&epsilon;<sup>&minus;2</sup>), so nothing can beat it in that setting.</p>
+          <p>Faster randomized methods are known in one and two dimensions, which is why low dimensions had stayed open. It is a theoretical result with no code, and this entry rests on AlphaSignal&rsquo;s write-up; the arXiv paper was not opened.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/university-of-tokyo-proves-gradient-descent-hits-its-speed-limit-at-7-dimensions">AlphaSignal (write-up)</a> &middot; <span class="via">via AlphaSignal (Dec 31)</span></div>
         </article>
       </section>
 
@@ -405,6 +420,14 @@
         <h3>Retrieval-model architecture</h3>
         <p class="lead">Retrieval keeps being rebuilt out of parts meant for something else &mdash; a generative decoder, a shared multimodal sequence, a quantized table of static vectors. The question each answers differently is what a representation must preserve, and what serving it costs. Judge them on the concession, which is always stated somewhere.</p>
 
+        <article class="story" id="relay-lm">
+          <span class="when">2026-12-30</span>
+          <h4><a href="https://alphasignal.ai/news/columbia-s-relay-lm-folds-retrieval-into-qwen3-4b-hitting-3-29x-faster-responses">ReLay-LM moves retrieval into a cross-attention layer of Qwen3-4B and answers 3.29&times; sooner than RAG with 20 passages</a></h4>
+          <p>Researchers at Columbia, NYU and IBM post-trained Qwen3-4B so that a sparse cross-attention layer reads a precomputed key-value bank of documents during generation, in place of retrieved passages stuffed into the prompt. The document encoder and the model are trained end to end.</p>
+          <p>On multi-hop question answering <strong>ReLay-LM</strong> averages 70.49% against 63.41% for RAG with 20 passages, with time to first token 3.29&times; lower, and it finds a needle in 32M tokens at 95.83% on two H100s. The concession is that changed documents have to be encoded into the bank again; code, data and checkpoints are released.</p>
+          <div class="sources"><a href="https://alphasignal.ai/news/columbia-s-relay-lm-folds-retrieval-into-qwen3-4b-hitting-3-29x-faster-responses">AlphaSignal (write-up)</a> &middot; <span class="via">via AlphaSignal (Dec 31)</span></div>
+        </article>
+
         <article class="story unlinked" id="ibm-stair">
           <span class="when">2026-10-28</span>
           <h4>IBM&rsquo;s STAIR retrieval system is claimed to hallucinate 65&times; less than standard RAG</h4>
@@ -420,16 +443,16 @@
           <div class="sources"><a href="https://www.linkup.so/blog/introducing-sparseup-by-linkup">Linkup Research</a> &middot; <a href="https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v1">Weights</a> &middot; <span class="via">via MarkTechPost (Sep 20)</span></div>
         </article>
 
-        <article class="story" id="flat">
-          <span class="when">2026-09-17</span>
-          <h4><a href="https://guangyusun.com/flat-website/">Meta&rsquo;s FLAT puts images and text in one variable-length continuous token sequence</a></h4>
-          <p>FLAT encodes images and text into the same flexible-length sequence of continuous tokens, usable for both retrieval and generation, and applies nested dropout so that information is ordered coarse to fine across the sequence. The consequence is a knob that did not previously exist: a caller varies the number of tokens spent on an image and trades computation against visual detail at inference time, without a separate model per resolution. Both halves of the multimodal stack &mdash; the retrieval encoder and the generative decoder &mdash; read the same representation, which removes the usual translation step between them.</p>
-          <p>The unresolved question is the one every shared-representation result raises: retrieval rewards representations that discard, generation rewards representations that preserve. No head-to-head against separate specialised encoders is reported.</p>
-          <div class="sources"><a href="https://guangyusun.com/flat-website/">Project page</a> &middot; <span class="via">via TLDR AI (Sep 17)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (2)</summary>
+          <summary>Earlier in this section (3)</summary>
+
+          <article class="story" id="flat">
+            <span class="when">2026-09-17</span>
+            <h4><a href="https://guangyusun.com/flat-website/">Meta&rsquo;s FLAT puts images and text in one variable-length continuous token sequence</a></h4>
+            <p>FLAT encodes images and text into the same flexible-length sequence of continuous tokens, usable for both retrieval and generation, and applies nested dropout so that information is ordered coarse to fine across the sequence. The consequence is a knob that did not previously exist: a caller varies the number of tokens spent on an image and trades computation against visual detail at inference time, without a separate model per resolution. Both halves of the multimodal stack &mdash; the retrieval encoder and the generative decoder &mdash; read the same representation, which removes the usual translation step between them.</p>
+            <p>The unresolved question is the one every shared-representation result raises: retrieval rewards representations that discard, generation rewards representations that preserve. No head-to-head against separate specialised encoders is reported.</p>
+            <div class="sources"><a href="https://guangyusun.com/flat-website/">Project page</a> &middot; <span class="via">via TLDR AI (Sep 17)</span></div>
+          </article>
 
           <article class="story unlinked" id="static-retrieval-8mb">
             <span class="when">2026-08-13</span>
@@ -438,6 +461,7 @@
             <p>Static embeddings give up the contextual sensitivity of a transformer encoder, which is the trade being made explicit here; what comes back is a retrieval layer with no serving infrastructure, no GPU and no per-query cost, which changes which applications can justify retrieval at all (see <a href="infrastructure.html">vector-index &amp; RAG-pipeline economics</a>).</p>
             <div class="sources"><span class="via">via MLOps Community (Aug 13) &mdash; no public URL given</span></div>
           </article>
+
           <article class="story unlinked" id="lfm2-5-retrieval">
             <span class="when">2026-06-20</span>
             <h4>Liquid AI LFM2.5 retrieval models &mdash; a causal decoder patched into an encoder</h4>
@@ -580,6 +604,14 @@
         <h3>Architecture analysis &amp; practitioner synthesis</h3>
         <p class="lead">Nothing here is a release; all of it is someone reading work they did not build. That makes the reading only as good as its access, so the thing to check first is what the author could actually see &mdash; published behaviour, open weights, or a system someone else has already critiqued.</p>
 
+        <article class="story" id="state-of-llms-2026">
+          <span class="when">2026-12-31</span>
+          <h4><a href="https://magazine.sebastianraschka.com/p/the-state-of-llms-2026">Raschka&rsquo;s State of LLMs 2026 counts 98 major open-weight releases and puts the best of them 3 to 6 months behind</a></h4>
+          <p>Sebastian Raschka&rsquo;s year-end review counts 98 major open-weight LLM releases in 2026, drawn from his architecture gallery. Of the 110 architectures in it, 65.5% use grouped-query attention and 74.5% are mixtures of experts; recurrent hybrids more than doubled to 40.0% in the second half, when more than half of new models listed contexts above 1M tokens.</p>
+          <p>He puts the best open weights, such as Kimi K3.1 Pro, about 3 to 6 months behind the best public proprietary models on the Artificial Analysis Progress Index, and finds the median disclosed pretraining set grew from 14.8 to 18.8 trillion tokens. The counts come from a gallery he curates and calls incomplete, and he predicts that 30 to 50% of open releases in the second half of 2027 will loop their layers.</p>
+          <div class="sources"><a href="https://magazine.sebastianraschka.com/p/the-state-of-llms-2026">Sebastian Raschka (Ahead of AI)</a> &middot; <span class="via">via Ahead of AI (Dec 31)</span></div>
+        </article>
+
         <article class="story" id="visual-guide-looped-transformers">
           <span class="when">2026-12-22</span>
           <h4><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers">Maarten Grootendorst&rsquo;s visual guide compares how Inkling 2 Mini and GLM-5.4 loop their layers without tripling the cache</a></h4>
@@ -596,16 +628,16 @@
           <div class="sources"><a href="https://alphasignal.ai/deep_dive/how-looped-transformers-are-reshaping-local-ai">AlphaSignal</a> &middot; <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4">Dory 1.0 4B on Hugging Face</a> &middot; <span class="via">via AlphaSignal (Dec 20)</span></div>
         </article>
 
-        <article class="story" id="wolfe-decision-models-survey">
-          <span class="when">2026-12-14</span>
-          <h4><a href="https://cameronrwolfe.substack.com/p/decision-models">Cameron Wolfe&rsquo;s decision-model survey: Bison-1 scores 76 on the Artificial Analysis Decision Index, and overconfidence persists</a></h4>
-          <p>Cameron Wolfe surveys <strong>decision models</strong>, LLM-derived models that return a probability over fixed answer options in one forward pass with no text generation, covering Jev, Mammoth-1 and Elephant-1, Bison-1 and Groundhog-1, Bespoke Nimble and Kev; Cloudflare&rsquo;s <a href="model-releases.html#cloudflare-clef-2">Clef</a> is left to further reading. On the Artificial Analysis Decision Index the Gemma-4-based Bison-1 (31B dense) scores <strong>76</strong>, and Nimble rose from 56.88 to 72.74 between v3 and v4.1 after moving from a 9B to a 27B Qwen base.</p>
-          <p>The limits he states: many decision models are still overconfident on knowledge and reasoning tasks, one global temperature does not calibrate every question type, and most of Jev&rsquo;s development is undisclosed. The post explains other people&rsquo;s work and releases nothing new.</p>
-          <div class="sources"><a href="https://cameronrwolfe.substack.com/p/decision-models">Deep (Learning) Focus</a> &middot; <span class="via">via Deep (Learning) Focus (Dec 14)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (6)</summary>
+          <summary>Earlier in this section (7)</summary>
+
+          <article class="story" id="wolfe-decision-models-survey">
+            <span class="when">2026-12-14</span>
+            <h4><a href="https://cameronrwolfe.substack.com/p/decision-models">Cameron Wolfe&rsquo;s decision-model survey: Bison-1 scores 76 on the Artificial Analysis Decision Index, and overconfidence persists</a></h4>
+            <p>Cameron Wolfe surveys <strong>decision models</strong>, LLM-derived models that return a probability over fixed answer options in one forward pass with no text generation, covering Jev, Mammoth-1 and Elephant-1, Bison-1 and Groundhog-1, Bespoke Nimble and Kev; Cloudflare&rsquo;s <a href="model-releases.html#cloudflare-clef-2">Clef</a> is left to further reading. On the Artificial Analysis Decision Index the Gemma-4-based Bison-1 (31B dense) scores <strong>76</strong>, and Nimble rose from 56.88 to 72.74 between v3 and v4.1 after moving from a 9B to a 27B Qwen base.</p>
+            <p>The limits he states: many decision models are still overconfident on knowledge and reasoning tasks, one global temperature does not calibrate every question type, and most of Jev&rsquo;s development is undisclosed. The post explains other people&rsquo;s work and releases nothing new.</p>
+            <div class="sources"><a href="https://cameronrwolfe.substack.com/p/decision-models">Deep (Learning) Focus</a> &middot; <span class="via">via Deep (Learning) Focus (Dec 14)</span></div>
+          </article>
 
           <article class="story" id="generative-recommender-report">
             <span class="when">2026-12-02</span>
@@ -1140,6 +1172,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-31</span><span class="label"><a href="#state-of-llms-2026">Raschka&rsquo;s State of LLMs 2026 counts 98 major open-weight releases and puts the best of them 3 to 6 months behind</a></span></li>
+        <li><span class="date">2026-12-30</span><span class="label"><a href="#relay-lm">ReLay-LM moves retrieval into a cross-attention layer of Qwen3-4B and answers 3.29&times; sooner than RAG with 20 passages</a></span></li>
+        <li><span class="date">2026-12-30</span><span class="label"><a href="#gradient-descent-optimal-dimension-seven">Gradient descent is proven minimax optimal for smooth nonconvex optimization in seven or more dimensions</a></span></li>
         <li><span class="date">2026-12-30</span><span class="label"><a href="#gln-lean-verification">An independent check of an anonymous 18-million-line Lean library claiming Langlands reciprocity for GL(n) rejects nothing so far</a></span></li>
         <li><span class="date">2026-12-29</span><span class="label"><a href="#orepe">ORepE steers how a model sees one named person, and a &ldquo;warm&rdquo; patch author gets buggy code approved more often</a></span></li>
         <li><span class="date">2026-12-29</span><span class="label"><a href="#gemma-stated-preferences">Steering one internal direction in Gemma-3-27B changes both the task it says it prefers and the one it picks</a></span></li>
