@@ -82,7 +82,7 @@ OTHER_MAIL_KINDS = (
     r"\bwork (?:mail|e-?mail|ticket)|signature requests?|individual outreach",
     r"\binternal (?:HR|ERE/HR|Jira\S*|Teams\S*|Confluence\S*) (?:thread|notice|mail|notif)",
     # Personal mail.
-    r"personal(?:/\w+)? (?:sent )?(?:mail|e-?mail|message|thread|correspondence)",
+    r"personal(?:/\w+)? (?:sent )?(?:mail|e-?mail|message|thread|correspondence|invit)",
     r"(?:recorded|excluded|dropped) as personal|personal/promo|promo/personal",
     r"\b\d+ personal" + _LIST_END + r"|including \d+ sent\b|\bsent (?:mail|folder)\b",
     # Receipts, deliveries and retail.
@@ -99,6 +99,8 @@ OTHER_MAIL_KINDS = (
     r"\ball other (?:mail|e-?mails?|messages?) in the (?:[\w-]+ )?(?:window|inbox)",
     r"\bother (?:mail|e-?mails?|messages?) set aside",
     r"non-newsletter (?:mail|e-?mails?|messages?)",
+    # A source's message always gets a row, so only other mail is ever "left out".
+    r"\bleft out of the ledger\b",
     # The same kinds in Spanish, the language of much of that mail.
     r"ofertas? de (?:empleo|trabajo)|alertas? de empleo|\bcandidaturas?\b"
     r"|\bfacturas?\b|\bn[o\u00f3]minas?\b",

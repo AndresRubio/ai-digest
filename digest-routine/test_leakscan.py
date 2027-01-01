@@ -61,7 +61,7 @@ OTHER_MAIL_NOTES = [
     "Internal HR threads and internal Jira/Confluence mail.",
     "All other mail in the 24-hour window was dropped.",
     "2 other messages set aside.",
-    "7 trashed non-newsletter messages, left out of the ledger.",
+    "7 trashed non-newsletter messages seen in the trash search.",
     "No sent mail fell in the window.",
     "A Substack follow notification (a teaser).",
     "Job and social notifications &mdash; five, none opened.",
@@ -70,6 +70,9 @@ OTHER_MAIL_NOTES = [
     "A notification thread on a watched model, already dropped.",
     "Notifications &mdash; a reminder and a digest.",
     "Una oferta de empleo y una factura, sin abrir.",
+    # Written by the runs of 31 December and 1 January, which the scan let through.
+    "One starred personal invitation matched the keyword search.",
+    "Shop promotions are not newsletters and were left out of the ledger.",
 ]
 
 # What a day's log does say: stories and dropped items about the same companies.
@@ -96,6 +99,7 @@ NEWS_NOTES = [
     "25 messages scanned (4 TLDR AI, 4 Unwind AI, 6 Substack, 1 keyword-pass sender)",
     "15 headlines linked, all primary (7 arXiv, 4 GitHub, 4 lab or Hugging Face pages)",
     "every other message in the window was already processed by the two earlier runs",
+    "Every other newsletter in that window was already in the ledger.",
 ]
 
 
