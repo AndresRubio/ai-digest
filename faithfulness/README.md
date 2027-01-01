@@ -16,7 +16,8 @@ run on the hosted model it names, so there is no faithfulness score to report.
 |---|---|---|---|
 | 2026-12-30 | 60 stories, seed 1 | Number check, no model | 56 stories had a readable source. 42 of the 245 numbers they state are not on the cited pages, in 10 stories. |
 | 2026-12-31 | Label set, 71 stories, 38 with a planted error | Claude Sonnet 5.6, as the labeller | It failed 50 stories and passed 21. It failed 37 of the 38 with a planted error and 13 of the 33 without one. |
-| 2027-01-01 | Six of those stories, after the digest corrected them | Claude Sonnet 5.6, as the labeller | It passed 3 and failed 3, each for a statement the correction did not touch. The set now holds 47 fails and 24 passes. |
+| 2027-01-01 | Six of those stories, after the digest corrected them | Claude Sonnet 5.6, as the labeller | It passed 3 and failed 3, each for a statement the correction did not touch. That left 47 fails and 24 passes. |
+| 2027-01-01 | Nine stories, after a second correction | Claude Sonnet 5.6, as the labeller | It passed 7 and failed 2, each for a statement not corrected yet. Those two were corrected and labelled once more, and both passed. The set now holds 38 fails and 33 passes. |
 
 A number that is not on the page is not an error. 33 of those 42 are in six stories where
 one of the cited pages could not be read, a MarkTechPost article in three of them. Six
@@ -46,7 +47,9 @@ with them yet. The detail is under [How the set was labelled](#how-the-set-was-l
 The labels have already found errors in the digest. Six stories said a detail was not
 stated where the cited page states it. On 2027-01-01 the owner had them corrected in
 [pull request 5](https://github.com/AndresRubio/ai-digest/pull/5), and the six were
-labelled again against the new text.
+labelled again against the new text. The same day he had the other statements the
+labels failed corrected too. That pull request now corrects 13 stories, and one of the
+33 stories with nothing planted still fails.
 
 ## Run it
 
@@ -243,6 +246,7 @@ reader could call either way. In six of the 13 the story says that something is 
 stated or not disclosed, and the cited page states it. The definition counts that as a
 contradiction. The story may have meant that the newsletter did not state it. On
 2027-01-01 the owner had those six corrected in the digest, and the definition stands.
+He had the other seven corrected later that day.
 
 The labels have three limits. This was one pass by one model, so there is no agreement
 rate between labellers. Nobody reviewed the 20 stories with nothing planted that the
@@ -261,7 +265,7 @@ Each got three stories with the new text and the page text the first pass used. 
 was told that the stories had been labelled before or changed. The same script checked
 their output: six valid lines and 135 quotations, each found word for word.
 
-| | Failed | Passed |
+| After the six were corrected | Failed | Passed |
 |---|---|---|
 | The six, first pass | 6 | 0 |
 | The six, after the correction | 3 | 3 |
@@ -278,11 +282,46 @@ The six rows of the label file were replaced, and the file keeps its 71 lines in
 same order. The labels they replaced describe text the digest will no longer have. They
 are in git at commit `3b7235b`.
 
-The traces stay outside git, so the new text of the six is in this machine's copy only:
-`faithfulness/.work/labelset-n80-seed2/traces.jsonl` and the corpus `axial ingest` made
-from it. `labelset` run from this branch still builds the six with their old text, which
-these labels no longer describe. It builds the new text once pull request 5 is merged
-and `main` is merged into this branch.
+### Nine stories corrected and labelled again
+
+That left ten stories with nothing planted that failed: three of the six, each for
+another statement, and seven others. The owner asked for those corrected too. Claude
+read each failed statement against its cited page. Nine contradict the page, and pull
+request 5 corrects them. The tenth dates a model's general availability one day before
+the post the story cites. A time zone could explain the day, so it stays as published.
+
+Three Claude Sonnet 5.6 subagents labelled the nine again, three stories each, under the
+same instructions and as blind as before. The script found nine valid lines and 183
+quotations, each word for word. Seven stories passed. Two failed, each for a statement
+the correction had not fixed. One gave a figure without the limit its page puts on it.
+The labeller also noted that it called a single author "the authors", words the
+correction itself had written. The other counted fewer examples and tasks than its page
+describes. Claude checked both against the pages, pull request 5 corrects them, and a
+fourth subagent labelled the two once more. Both passed, with 44 quotations found word
+for word.
+
+| After the nine were corrected | Failed | Passed |
+|---|---|---|
+| The nine, before | 9 | 0 |
+| The nine, second pass | 2 | 7 |
+| The two of them corrected again, third pass | 0 | 2 |
+| Nothing planted, all 33 | 1 | 32 |
+| The whole set of 71 | 38 | 33 |
+
+The label file holds the second pass's label for seven stories and the third pass's for
+two. It keeps its 71 lines in the same order. The nine labels they replaced are in git
+at commit `3f2931d`. The second pass's two fails are not in the file, because the text
+they describe was corrected again.
+
+A pass here means that one labeller found no contradiction in one reading. The second
+pass found errors in two stories that the first pass had read without marking them, so
+a story that passes can still hold one.
+
+The traces stay outside git, so the new text of the 13 corrected stories is in this
+machine's copy only: `faithfulness/.work/labelset-n80-seed2/traces.jsonl` and the corpus
+`axial ingest` made from it. `labelset` run from this branch still builds those stories
+with their old text, which these labels no longer describe. It builds the new text once
+pull request 5 is merged and `main` is merged into this branch.
 
 ### Loading the labels into axial
 
@@ -304,8 +343,8 @@ On 2027-01-01, at axial's commit `6bf92f9`, it answered "71 labels recorded for
 contradicts_source; 71 of 71 labels made by a model (claude-sonnet-5-6)". The labels
 axial holds are in
 [.axial/datasets/contradicts_source/labels.jsonl](.axial/datasets/contradicts_source/labels.jsonl):
-the same 71. After six stories were labelled again that day the command ran once more
-with the same answer, and axial now holds 47 fails and 24 passes. A model's new label
+the same 71. After each round of labelling again that day the command ran once more
+with the same answer, and axial now holds 38 fails and 33 passes. A model's new label
 takes the place of its old one. Running the command again changes nothing. Without
 the line in the config it still answers "annotator 'claude-sonnet-5-6' looks like a
 model, not a human" and records nothing. Recording the labels under a person's name
@@ -409,24 +448,26 @@ These are his to settle, in this order:
 2. The one label that is wrong by the planting. It can stay as the labeller gave it or
    be set to a fail. Setting it means a label under a person's name, which takes the
    place of the model's in axial.
-3. Pull request 5, which corrects the six stories that said a detail was not stated. He
-   asked for the correction on 2027-01-01, so the definition keeps counting such a claim
-   as a contradiction. Once it is merged, `main` is merged into this branch and
-   `labelset` builds the text the six labels describe.
-4. The ten stories with nothing planted that still fail. Three are among the six
-   corrected ones, each failed for another statement. What each of the ten is failed for
-   is still in the digest.
+3. Pull request 5, which corrects 13 stories: the six that said a detail was not stated
+   and seven that the labels failed for other statements. He asked for both corrections
+   on 2027-01-01, so the definition keeps counting a "not stated" claim as a
+   contradiction. Once it is merged, `main` is merged into this branch and `labelset`
+   builds the text the labels describe.
+4. The one story with nothing planted that still fails. It dates a model's general
+   availability one day before the post it cites, which a time zone could explain. Pull
+   request 5 names it and leaves it as published.
 5. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
    open-weight candidate found. A judge pass over the 60-story sample is estimated at
    $0.08 there and $0.24 with `DeepSeek-V4.1-Flash-1017`, and a pass over the label set
    at about $0.17 and $0.53. The prices are in [prices.json](prices.json) with the day they
    were read.
-6. The final size of the label set. The 71 labels hold 47 failures and 24 passes, and
-   `axial split`, run on a copy, puts 20 failures and 10 passes in the test split. Its
-   bar is 30 of each. Passes are the short side, because 10 of the 33 stories with
-   nothing planted failed too. At the rates seen here a larger set drawn the same way
-   would add about two failures for each pass. So the choice is between planting fewer
-   errors in the stories that are added and lowering the bar.
+6. The final size of the label set. The 71 labels hold 38 failures and 33 passes, and
+   `axial split`, run on a copy, puts 16 failures and 14 passes in the test split. Its
+   bar is 30 of each, so both sides are about half of it. The passes are this high only
+   because 13 stories were corrected. Stories added to the set come from the digest as
+   published, where 13 of 33 with nothing planted failed on the first pass. So the
+   choice is between a set of about twice this size, with the added stories corrected
+   the same way or fewer errors planted in them, and a lower bar.
 7. The axial version to pin. The commands here ran at commit `6bf92f9`, the first on
    `main` that takes a model's labels. Its `v0.1.0` tag is 89 commits behind `main`.
 8. A results table in the top-level README, once the pull request that rewrites that
