@@ -158,8 +158,13 @@ how and with what result.
 
 That changes what the design says in three places. The error rates in the first goal are
 measured against a model's labels. The judge is validated in axial against those labels,
-and axial refuses them until it is changed to accept a model that a project names. The
+and axial refused them until it was changed to accept a model that a project names. The
 tracked files hold the model's labels, each under the model's name.
+
+That change to axial was merged on 2027-01-01 as pull request 32 of AndresRubio/ai-evals.
+The project names the model in `faithfulness/.axial/config.toml`, and the 71 labels were
+loaded the same day. The owner chose that a judge measured on a model's labels may be
+promoted, and axial prints how many labels a model made next to every rate.
 
 One line under "What would make this a failure" is now open: "A published rate from a
 judge nobody compared with human labels." With the labels as they are, the first

@@ -38,9 +38,9 @@ reasoning. The cost estimate now assumes 1,500.
 
 The first label set is drawn and labelled: 80 stories, 71 of them with a readable source.
 On 2026-12-31 the owner chose to have a model label it, so the labels are Claude Sonnet
-5.6's and no person has checked them. axial refuses labels made by a model, so they are
-not loaded yet and no judge has been compared with them. The detail is under
-[How the set was labelled](#how-the-set-was-labelled).
+5.6's and no person has checked them. On 2027-01-01 they were loaded into axial, which
+takes a model's labels from a project that names the model. No judge has been compared
+with them yet. The detail is under [How the set was labelled](#how-the-set-was-labelled).
 
 ## Run it
 
@@ -246,16 +246,36 @@ the judge misses.
 ### Loading the labels into axial
 
 `axial` is the command from [AndresRubio/ai-evals](https://github.com/AndresRubio/ai-evals).
-It refuses a label whose annotator looks like a model, and `claude-sonnet-5-6` does:
+It refuses a label whose annotator looks like a model, unless the project names that
+model. This project names it in [.axial/config.toml](.axial/config.toml):
+
+```toml
+machine_annotators = ["claude-sonnet-5-6"]
+```
+
+With that line this command loads the labels:
 
 ```bash
 axial label-import contradicts_source --path faithfulness/labels/labelset-80.jsonl --repo faithfulness
 ```
 
-At axial's commit `70a61d0` that command answers "annotator 'claude-sonnet-5-6' looks
-like a model, not a human" and records nothing. The labels wait for a change in axial
-that lets a project name the models whose labels it accepts. Recording them under a
-person's name would get past the check, and it is not done here.
+On 2027-01-01, at axial's commit `6bf92f9`, it answered "71 labels recorded for
+contradicts_source; 71 of 71 labels made by a model (claude-sonnet-5-6)". The labels
+axial holds are in
+[.axial/datasets/contradicts_source/labels.jsonl](.axial/datasets/contradicts_source/labels.jsonl):
+the same 71, 50 fails and 21 passes. Running the command again changes nothing. Without
+the line in the config it still answers "annotator 'claude-sonnet-5-6' looks like a
+model, not a human" and records nothing. Recording the labels under a person's name
+would also get past the check, and it is not done here. A test fails if a label held
+under the model's name differs from the one the model gave.
+
+The owner chose on 2026-12-31 that axial may promote a judge measured on a model's
+labels, at the same bar as any other. Every axial command that prints a rate then prints
+whose labels are behind it, for example "test: 30 of 30 labels made by a model
+(claude-sonnet-5-6)". Such a rate says how often the judge agrees with Claude Sonnet 5.6.
+It does not say that either is right. axial's README warns that a judge running on the
+model that made the labels, or on a close relative, shares its mistakes. The judge named
+in `judge.yaml` is gpt-oss-120b, which comes from another maker.
 
 `axial split` comes after the import and fixes the test split for good, so it waits
 until the set has its final size. To grow the set, `labelset` runs with a larger `--n`
@@ -265,7 +285,9 @@ their text and their labels.
 ### Labelling by hand
 
 The review session `labelset-80` is tracked with no verdict in it, so a person can still
-label any of the 71 stories in axial's page and compare the result with the model's:
+label any of the 71 stories in axial's page and compare the result with the model's.
+The label file and `.axial/datasets/` hold the model's verdicts, so leave both closed
+until the labelling is done.
 
 ```bash
 sh scripts/faithfulness.sh labelset --n 80
@@ -279,12 +301,13 @@ page fetched again may have changed since the model read it. The session came fr
 stories in the order of their names. The page opens at http://127.0.0.1:8000, or at
 another port with `--port`.
 
-Label with axial's commit `70a61d0` of 2026-12-31 or a later one. The page before that
-commit could save a verdict nobody gave: with Cmd+F, with a double click on Pass, or
-with Space after a click on Pass. This installs that commit:
+Use axial's commit `6bf92f9` of 2027-01-01 or a later one. An older axial stops at the
+`machine_annotators` line with "unknown key". That commit also holds the fixes to the
+page from `70a61d0`. Before those the page could save a verdict nobody gave: with Cmd+F,
+with a double click on Pass, or with Space after a click on Pass. This installs it:
 
 ```bash
-uv tool install git+https://github.com/AndresRubio/ai-evals@70a61d0
+uv tool install git+https://github.com/AndresRubio/ai-evals@6bf92f9
 ```
 
 The page shows the cited pages under Input on the left and the story under Output on the
@@ -325,8 +348,10 @@ This turns the verdicts given in the page into labels under `faithfulness/.axial
 axial label-from-reviews contradicts_source labelset-80 --repo faithfulness
 ```
 
-It can run again as more stories are labelled. A label recorded later replaces an
-earlier one for the same story, so a person's labels go in after the model's.
+It can run again as more stories are labelled. A person's label takes the place of the
+model's for the same story, whichever was recorded first. Importing the model's file
+again leaves the person's label in place and says how many of the model's it left out.
+The label file keeps the model's verdict, so the two can still be compared.
 
 ## What waits for the owner
 
@@ -335,31 +360,32 @@ These are his to settle, in this order:
 
 1. Whether a person checks any of the model's labels. The design lists "a published rate
    from a judge nobody compared with human labels" among the things that would make this
-   eval a failure. With the labels as they are, the first result would be one.
-2. How axial takes a model's labels. At `70a61d0` it refuses them, as described under
-   [Loading the labels into axial](#loading-the-labels-into-axial).
-3. The one label that is wrong by the planting. It can stay as the labeller gave it or
-   be set to a fail.
-4. Whether a story that says a detail is not stated contradicts a page that states it.
+   eval a failure. With the labels as they are, the first result would be one. A person's
+   labels for a sample, given in axial's page without seeing the model's, would answer
+   it, and axial counts them apart from the model's.
+2. The one label that is wrong by the planting. It can stay as the labeller gave it or
+   be set to a fail. Setting it means a label under a person's name, which takes the
+   place of the model's in axial.
+3. Whether a story that says a detail is not stated contradicts a page that states it.
    Six of the labels turn on that.
-5. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
+4. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
    open-weight candidate found. A judge pass over the 60-story sample is estimated at
    $0.08 there and $0.24 with `DeepSeek-V4.1-Flash-1017`, and a pass over the label set
    at about $0.17 and $0.53. The prices are in [prices.json](prices.json) with the day they
    were read.
-6. The final size of the label set. The 71 labels hold 50 failures and 21 passes, and
-   axial's default split would put 21 failures and 9 passes in the test split. Its bar
+5. The final size of the label set. The 71 labels hold 50 failures and 21 passes, and
+   `axial split`, run on a copy, puts 21 failures and 9 passes in the test split. Its bar
    is 30 of each. Passes are the short side, because 13 of the 33 stories with nothing
    planted failed too. At the rates seen here a larger set drawn the same way would add
    more than two failures for each pass. So the choice is between planting fewer errors
    in the stories that are added and lowering the bar.
-7. The axial version to pin. Its `v0.1.0` tag is 86 commits behind `main`, and the
-   version pinned has to hold the change from item 2.
-8. A results table in the top-level README, once the pull request that rewrites that
+6. The axial version to pin. The commands here ran at commit `6bf92f9`, the first on
+   `main` that takes a model's labels. Its `v0.1.0` tag is 89 commits behind `main`.
+7. A results table in the top-level README, once the pull request that rewrites that
    file has merged.
 
 After that the remaining commands are axial's own, run with `--repo faithfulness`:
-`label-import`, `split`, `judge`, `align`, `promote` and `measure`.
+`split`, `judge`, `align`, `promote` and `measure`.
 
 ## Files
 
@@ -376,7 +402,7 @@ After that the remaining commands are axial's own, run with `--repo faithfulness
 | `run.py` | The command |
 | `prices.json` | Judge prices per million tokens, with the date they were read |
 | `runs/` | One summary per `check`, without page or story text |
-| `.axial/` | The axial project: its settings, the judge definition and the review sessions |
+| `.axial/` | The axial project: its settings, the judge definition, the review sessions and the labels it holds |
 | `.work/` | Fetched pages and traces. Ignored by git |
 
 The design and the reasons behind it are in
