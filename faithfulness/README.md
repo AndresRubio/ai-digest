@@ -48,7 +48,8 @@ The labels have already found errors in the digest. Six stories said a detail wa
 stated where the cited page states it. On 2027-01-01 the owner had them corrected in
 [pull request 5](https://github.com/AndresRubio/ai-digest/pull/5), and the six were
 labelled again against the new text. The same day he had the other statements the
-labels failed corrected too. That pull request now corrects 13 stories. One of the 33
+labels failed corrected too. That pull request corrects 13 stories and was merged the
+same day. One of the 33
 stories with nothing planted still fails, on a date that a page the labeller could not
 read supports.
 
@@ -258,8 +259,7 @@ which can miss what the judge misses.
 
 [Pull request 5](https://github.com/AndresRubio/ai-digest/pull/5) corrects the six
 stories and names them. Each sentence was checked against its cited page and rewritten
-from it. That pull request is a branch off `main`, so the `site/` folder of this branch
-still holds the old text of the six.
+from it. It was merged into `main` on 2027-01-01.
 
 Two Claude Sonnet 5.6 subagents then labelled the six again with the same instructions.
 Each got three stories with the new text and the page text the first pass used. Neither
@@ -321,11 +321,31 @@ A pass here means that one labeller found no contradiction in one reading. The s
 pass found errors in two stories that the first pass had read without marking them, so
 a story that passes can still hold one.
 
-The traces stay outside git, so the new text of the 13 corrected stories is in this
-machine's copy only: `faithfulness/.work/labelset-n80-seed2/traces.jsonl` and the corpus
-`axial ingest` made from it. `labelset` run from this branch still builds those stories
-with their old text, which these labels no longer describe. It builds the new text once
-pull request 5 is merged and `main` is merged into this branch.
+### After pull request 5 was merged
+
+Pull request 5 was merged on 2027-01-01 and `main` was merged into this branch, so
+`site/` here holds the corrected text of the 13 stories. The traces stay outside git.
+The labelled ones are in this machine's copy,
+`faithfulness/.work/labelset-n80-seed2/traces.jsonl`, and in the corpus `axial ingest`
+made from it.
+
+`labelset` was then run again without the network, from a copy of the page cache, to
+see what it builds now. It differs from the labelled set in two ways.
+
+`--n 80` no longer draws the same 80 stories. The two daily runs that came in with
+`main` added 33 stories dated up to 2026-12-30. Four of them sort into the first 80 and
+push four labelled stories out. `--n 84` draws all 71 labelled stories, with the same
+page text and the same 38 planted errors.
+
+One corrected story now gets a planted number. Its correction added figures that its
+cited page states, so the command can now change one of them. The labelled text of
+that story has nothing planted, and its label is a pass. So 70 of the 71 stories come
+out with the text that was labelled, and that one comes out with an error its label
+does not describe.
+
+Both come from building the set again from `site/`, which
+[The label set and planted errors](#the-label-set-and-planted-errors) warns about. The
+traces on this machine are the ones the labels describe.
 
 ### Loading the labels into axial
 
@@ -376,13 +396,17 @@ The label file and `.axial/datasets/` hold the model's verdicts, so leave both c
 until the labelling is done.
 
 ```bash
-sh scripts/faithfulness.sh labelset --n 80
-axial ingest faithfulness/.work/labelset-n80-seed2/traces.jsonl --repo faithfulness
+sh scripts/faithfulness.sh labelset --n 84
+axial ingest faithfulness/.work/labelset-n84-seed2/traces.jsonl --repo faithfulness
 axial annotate --name labelset-80 --repo faithfulness
 ```
 
 The first two commands rebuild the traces, which hold page text and stay out of git. A
-page fetched again may have changed since the model read it. The session came from
+page fetched again may have changed since the model read it. It takes `--n 84` since
+`main` was merged in on 2027-01-01, and the build then also holds up to four stories
+nobody has labelled and one labelled story with a planted number its label does not
+describe. [After pull request 5 was merged](#after-pull-request-5-was-merged) has the
+detail. The session came from
 `axial sample --name labelset-80 --n 1000 --repo faithfulness`, which takes all 71
 stories in the order of their names. The page opens at http://127.0.0.1:8000, or at
 another port with `--port`.
@@ -452,11 +476,13 @@ These are his to settle, in this order:
 2. The one label that is wrong by the planting. It can stay as the labeller gave it or
    be set to a fail. Setting it means a label under a person's name, which takes the
    place of the model's in axial.
-3. Pull request 5, which corrects 13 stories: the six that said a detail was not stated
-   and seven that the labels failed for other statements. He asked for both corrections
-   on 2027-01-01, so the definition keeps counting a "not stated" claim as a
-   contradiction. Once it is merged, `main` is merged into this branch and `labelset`
-   builds the text the labels describe.
+3. Whether to pin the label set. He had 13 stories corrected on 2027-01-01 and merged
+   pull request 5, so the definition keeps counting a "not stated" claim as a
+   contradiction. Built again from `site/`, the set now needs `--n 84` to hold every
+   labelled story, and one corrected story comes out with a planted number its label
+   does not describe. Later daily runs can move it again. A tracked list of the set's
+   stories and planted errors, which the command would apply as recorded, would stop
+   that. It is a stored format, so it waits for him.
 4. The one story with nothing planted that still fails. Its date is one day before a
    post it cites, and a second cited page, which the eval's reader could not fetch,
    gives the story's date. Pull request 5 names it and leaves it as published. The
