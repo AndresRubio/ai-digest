@@ -2,6 +2,7 @@
 shape `axial label-import` reads, and the labels axial holds and measures a judge against."""
 import json
 import os
+import re
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -10,6 +11,8 @@ SESSION = os.path.join(HERE, ".axial", "reviews", "labelset-80.jsonl")
 CONFIG = os.path.join(HERE, ".axial", "config.toml")
 IN_AXIAL = os.path.join(HERE, ".axial", "datasets", "contradicts_source", "labels.jsonl")
 FIELDS = {"trace_id", "label", "critique", "annotator", "ts"}
+RECORD = os.path.join(HERE, "labels", "labelset-80.set.jsonl")
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
 
 
 def rows(path):
@@ -71,6 +74,36 @@ class LabelsInAxial(unittest.TestCase):
         for label in self.held:
             if label["annotator"] in models:
                 self.assertEqual(label, given[label["trace_id"]], label["trace_id"])
+
+
+class SetRecord(unittest.TestCase):
+    """The record `labelset --set labelset-80` builds the labelled stories from."""
+
+    def setUp(self):
+        self.entries = rows(RECORD)
+
+    def test_records_each_labelled_story_once_in_the_order_of_the_names(self):
+        recorded = [entry["trace_id"] for entry in self.entries]
+        self.assertEqual(recorded, sorted(label["trace_id"] for label in rows(LABELS)))
+
+    def test_an_entry_has_the_four_keys_and_no_other(self):
+        for entry in self.entries:
+            self.assertEqual(set(entry), {"trace_id", "story_sha256", "pages_sha256", "planted"}, entry.get("trace_id"))
+
+    def test_a_fingerprint_is_a_sha256(self):
+        for entry in self.entries:
+            for key in ("story_sha256", "pages_sha256"):
+                self.assertRegex(entry[key], SHA256_RE, entry["trace_id"])
+
+    def test_a_planted_error_says_its_kind_and_what_it_changed(self):
+        for entry in self.entries:
+            error = entry["planted"]
+            if error is None:
+                continue
+            self.assertLessEqual({"kind", "was", "now"}, set(error), entry["trace_id"])
+            self.assertLessEqual(set(error), {"kind", "was", "now", "why"}, entry["trace_id"])
+            for value in error.values():
+                self.assertTrue(value.strip(), entry["trace_id"])
 
 
 if __name__ == "__main__":

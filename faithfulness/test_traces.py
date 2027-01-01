@@ -50,6 +50,13 @@ class Sample(unittest.TestCase):
         after = traces.sample(self.stories + later, 80, seed=7)
         self.assertEqual([s for s in after if s in before], before)
 
+    def test_stories_that_join_later_can_push_some_of_the_first_out(self):
+        before = traces.sample(self.stories, 20, seed=7)
+        joined = [story(f"new{n}") for n in range(40)]
+        after = traces.sample(self.stories + joined, 20, seed=7)
+        self.assertTrue(set(after) & set(joined))
+        self.assertLess(len(set(after) & set(before)), 20)
+
     def test_leaves_out_stories_dated_after_the_last_day(self):
         pool = [story("early", date="2026-12-30"), story("late", date="2026-12-31")]
         self.assertEqual([s.story_id for s in traces.sample(pool, 10, seed=1, until="2026-12-30")], ["early"])

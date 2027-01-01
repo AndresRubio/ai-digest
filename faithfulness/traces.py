@@ -34,8 +34,9 @@ def pool(stories, until=None):
 def sample(stories, n, seed, until=None, always=()):
     """`n` stories from the pool: first those whose key is in `always`, then the rest,
     each group in an order that `seed` sets story by story. Anyone can repeat the draw,
-    a larger sample starts with the smaller one, and a story published later takes its
-    own place in the order without moving the others."""
+    and a larger sample starts with the smaller one. A story that joins the pool later
+    takes its own place in the order and leaves the others in theirs, so it can still
+    push the last of the `n` out."""
     ordered = sorted(pool(stories, until), key=lambda s: (s.key not in always, draw(seed, s.key, "sample")))
     return ordered[:n]
 

@@ -30,7 +30,8 @@ class Number(NamedTuple):
     places: int
 
 
-def _number(written):
+def number(written):
+    """The number that `written` writes, a thousands separator included."""
     plain = written.replace(",", "")
     return Number(written, Decimal(plain), len(plain.partition(".")[2]))
 
@@ -44,7 +45,7 @@ def _starts_a_range(text, hyphen):
     """Whether the hyphen at `hyphen` follows a number that stands alone, as in 12-20.
     A year there starts a date such as 2026-12-30."""
     match = RANGE_START_RE.search(text[max(0, hyphen - 24) : hyphen])
-    return bool(match) and _whole(_number(match.group())) not in YEARS
+    return bool(match) and _whole(number(match.group())) not in YEARS
 
 
 def _part_of_a_name(text, start):
@@ -74,9 +75,9 @@ def number_spans(text):
         token = match.group()
         if token.count(".") > 1 or _part_of_a_name(text, match.start()):
             continue
-        number = _number(token)
-        if not _is_a_date_part(text, match.start(), number):
-            spans.append((match.start(), number))
+        found = number(token)
+        if not _is_a_date_part(text, match.start(), found):
+            spans.append((match.start(), found))
     return spans
 
 
@@ -88,7 +89,7 @@ def story_numbers(text):
 def source_values(text):
     """Every number in the source, however it is attached to the words around it."""
     return {
-        _number(token).value for token in TOKEN_RE.findall(text) if token.count(".") <= 1
+        number(token).value for token in TOKEN_RE.findall(text) if token.count(".") <= 1
     }
 
 

@@ -1,9 +1,11 @@
 """Tests for run.py: the command, from the topic pages to the files it leaves."""
 import contextlib
 import datetime
+import hashlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -75,6 +77,7 @@ class CommandCase(unittest.TestCase):
             runs=os.path.join(root, "runs"),
             prices=os.path.join(root, "prices.json"),
             edits=os.path.join(root, "plant_edits.jsonl"),
+            labels=os.path.join(root, "labels"),
         )
         with open(self.layout.prices, "w", encoding="utf-8") as f:
             json.dump(
@@ -98,6 +101,14 @@ class CommandCase(unittest.TestCase):
     def write_edits(self, *edits):
         with open(self.layout.edits, "w", encoding="utf-8") as f:
             f.writelines(json.dumps(edit) + "\n" for edit in edits)
+
+    def rewrite_site(self, old, new):
+        path = os.path.join(self.layout.site, "topics", "models.html")
+        with open(path, encoding="utf-8") as f:
+            page = f.read()
+        self.assertIn(old, page)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(page.replace(old, new))
 
 
 class Check(CommandCase):
@@ -191,20 +202,34 @@ class LabelSet(CommandCase):
     def test_plants_an_error_and_records_it_apart_from_the_traces(self):
         self.planted_run()
         (row,) = self.read_lines(self.layout.work, self.NAME, "traces.jsonl")
-        (record,) = self.read_lines(self.layout.work, self.NAME, "planted.jsonl")
-        self.assertEqual((record["trace_id"], record["kind"]), ("models#read", "number"))
-        self.assertIn(record["now"], row["output"])
+        (entry,) = self.read_lines(self.layout.work, self.NAME, "set.jsonl")
+        self.assertEqual((entry["trace_id"], entry["planted"]["kind"]), ("models#read", "number"))
+        self.assertIn(entry["planted"]["now"], row["output"])
         self.assertNotIn("planted", row)
+        self.assertFalse(os.path.exists(os.path.join(self.layout.work, self.NAME, "planted.jsonl")))
+
+    def test_records_each_story_of_the_set_with_what_tells_its_text_apart(self):
+        self.run_command("labelset", "--n", "10", "--seed", "1", "--plant-share", "0")
+        (row,) = self.read_lines(self.layout.work, self.NAME, "traces.jsonl")
+        (entry,) = self.read_lines(self.layout.work, self.NAME, "set.jsonl")
+        self.assertEqual(set(entry), {"trace_id", "story_sha256", "pages_sha256", "planted"})
+        self.assertEqual(entry["story_sha256"], hashlib.sha256(row["output"].encode("utf-8")).hexdigest())
+        self.assertIsNone(entry["planted"])
+
+    def test_the_record_holds_no_page_text(self):
+        self.planted_run()
+        with open(os.path.join(self.layout.work, self.NAME, "set.jsonl"), encoding="utf-8") as f:
+            self.assertNotIn("filler", f.read())
 
     def test_keeps_the_number_check_apart_so_a_trace_does_not_point_at_what_was_planted(self):
         self.planted_run()
         (row,) = self.read_lines(self.layout.work, self.NAME, "traces.jsonl")
-        (record,) = self.read_lines(self.layout.work, self.NAME, "planted.jsonl")
+        (entry,) = self.read_lines(self.layout.work, self.NAME, "set.jsonl")
         (numbers,) = self.read_lines(self.layout.work, self.NAME, "numbers.jsonl")
         self.assertNotIn("numbers_unfound", row)
         self.assertNotIn("numbers_stated", row)
         self.assertEqual(numbers["trace_id"], "models#read")
-        self.assertIn(record["now"], numbers["numbers_unfound"])
+        self.assertIn(entry["planted"]["now"], numbers["numbers_unfound"])
 
     def test_lists_the_traces_by_name_whatever_was_planted(self):
         self.add_stories(
@@ -218,9 +243,10 @@ class LabelSet(CommandCase):
 
     def test_says_how_many_errors_it_planted_without_saying_which(self):
         text = self.planted_run()
-        (record,) = self.read_lines(self.layout.work, self.NAME, "planted.jsonl")
+        (entry,) = self.read_lines(self.layout.work, self.NAME, "set.jsonl")
         self.assertIn("Planted 1 error in 1 story with a readable source", text)
-        self.assertNotIn(record["now"], text)
+        self.assertIn(os.path.join(self.layout.work, self.NAME, "set.jsonl"), text)
+        self.assertNotIn(entry["planted"]["now"], text)
         self.assertNotIn("models#read", text)
 
     def test_keeps_nothing_inside_git(self):
@@ -231,9 +257,9 @@ class LabelSet(CommandCase):
         self.write_edits(EDIT)
         self.run_command("labelset", "--n", "10", "--seed", "1", "--plant-share", "1")
         (row,) = self.read_lines(self.layout.work, self.NAME, "traces.jsonl")
-        (record,) = self.read_lines(self.layout.work, self.NAME, "planted.jsonl")
+        (entry,) = self.read_lines(self.layout.work, self.NAME, "set.jsonl")
         self.assertTrue(row["output"].endswith("on 108 tasks, more than any model before."))
-        self.assertEqual(record["kind"], "dropped qualifier")
+        self.assertEqual(entry["planted"]["kind"], "dropped qualifier")
 
     def test_a_story_with_a_listed_edit_is_in_the_set_whatever_the_draw(self):
         self.write_edits(EDIT)
@@ -263,12 +289,160 @@ class LabelSet(CommandCase):
         self.assertIn("Planted 0 errors", text)
         self.assertIn("1 hand-written error was left out", text)
 
-    def test_draws_from_stories_up_to_a_fixed_day_so_the_set_stays_the_same_later(self):
+    def test_draws_from_stories_up_to_a_fixed_day_so_a_story_dated_later_stays_out(self):
         self.add_stories(article("later", "2026-12-31", "It scores 56.9 again.", "https://example.com/a"))
         _, text = self.run_command("labelset", "--n", "10", "--seed", "1")
         self.assertTrue(text.startswith(f"Sample {self.NAME}: 2 stories,"), text)
         _, text = self.run_command("labelset", "--n", "10", "--seed", "1", "--until", "2026-12-31")
         self.assertTrue(text.startswith(f"Sample {self.NAME}: 3 stories,"), text)
+
+
+def get_updated(url, headers):
+    """A web whose one readable page has been rewritten."""
+    return sources.Response(200, "text/html", f"<p>The model now scores 61.2 on 108 tasks. {FILLER}</p>")
+
+
+class RecordedSet(CommandCase):
+    """`labelset --set`: the stories a record lists, built as they were labelled."""
+
+    DRAWN = "labelset-n10-seed1"
+    PUBLISHED = "HEADLINE: Headline read\n\nIt scores 56.9 on 108 tasks, 7 more than before."
+
+    def record_a_draw(self, *argv):
+        """Draw a set, keep its record as the set `kept`, and return the traces drawn."""
+        code, _ = self.run_command("labelset", "--n", "10", "--seed", "1", *argv)
+        self.assertEqual(code, 0)
+        os.makedirs(self.layout.labels, exist_ok=True)
+        shutil.copy(os.path.join(self.layout.work, self.DRAWN, "set.jsonl"), self.record_path)
+        return self.read_lines(self.layout.work, self.DRAWN, "traces.jsonl")
+
+    @property
+    def record_path(self):
+        return os.path.join(self.layout.labels, "kept.set.jsonl")
+
+    def forget_pages(self):
+        shutil.rmtree(os.path.join(self.layout.work, "cache"))
+
+    def built(self, file="traces.jsonl"):
+        return self.read_lines(self.layout.work, "kept", file)
+
+    def test_builds_the_traces_that_were_drawn_planted_error_included(self):
+        drawn = self.record_a_draw("--plant-share", "1")
+        code, _ = self.run_command("labelset", "--set", "kept")
+        self.assertEqual(code, 0)
+        self.assertEqual(self.built(), drawn)
+        self.assertNotEqual(drawn[0]["output"], self.PUBLISHED)
+        self.assertEqual(self.built("numbers.jsonl"), self.read_lines(self.layout.work, self.DRAWN, "numbers.jsonl"))
+
+    def test_a_story_recorded_with_nothing_planted_is_built_as_published(self):
+        drawn = self.record_a_draw("--plant-share", "0")
+        self.run_command("labelset", "--set", "kept")
+        self.assertEqual(self.built(), drawn)
+        self.assertEqual(drawn[0]["output"], self.PUBLISHED)
+
+    def test_builds_the_recorded_stories_whatever_a_draw_would_take_now(self):
+        drawn = self.record_a_draw()
+        self.add_stories(
+            article("b", "2026-12-08", "It scores 56.9 again.", "https://example.com/a"),
+            article("a", "2026-12-09", "It scores 56.9 once more.", "https://example.com/a"),
+        )
+        self.run_command("labelset", "--set", "kept")
+        self.assertEqual(self.built(), drawn)
+        self.run_command("labelset", "--n", "10", "--seed", "1")
+        self.assertEqual(len(self.read_lines(self.layout.work, self.DRAWN, "traces.jsonl")), 3)
+
+    def test_says_how_many_came_out_as_labelled_without_naming_a_story(self):
+        self.record_a_draw("--plant-share", "1")
+        _, text = self.run_command("labelset", "--set", "kept")
+        lines = text.splitlines()
+        self.assertEqual(lines[0], "Label set kept: 1 story recorded, 1 built as labelled.")
+        self.assertEqual(lines[1], "Set aside: 0 story text differs, 0 page text differs, 0 not on the site.")
+        self.assertIn(os.path.join(self.layout.work, "kept", "traces.jsonl"), text)
+        self.assertNotIn("models#read", text)
+        self.assertNotIn("changed.jsonl", text)
+
+    def test_sets_aside_a_story_the_site_has_changed(self):
+        self.record_a_draw()
+        self.rewrite_site("7 more than before", "8 more than before")
+        code, text = self.run_command("labelset", "--set", "kept")
+        self.assertEqual(code, 0)
+        self.assertEqual(self.built(), [])
+        self.assertEqual(self.built("numbers.jsonl"), [])
+        self.assertEqual(self.built("changed.jsonl"), [{"trace_id": "models#read", "why": "story text differs"}])
+        self.assertIn("1 story recorded, 0 built as labelled.", text)
+        self.assertIn("Set aside: 1 story text differs, 0 page text differs, 0 not on the site.", text)
+        self.assertIn(os.path.join(self.layout.work, "kept", "changed.jsonl"), text)
+
+    def test_sets_aside_a_story_whose_page_has_changed(self):
+        self.record_a_draw()
+        self.forget_pages()
+        _, text = self.run_command("labelset", "--set", "kept", get=get_updated)
+        self.assertEqual(self.built(), [])
+        self.assertEqual(self.built("changed.jsonl"), [{"trace_id": "models#read", "why": "page text differs"}])
+        self.assertIn("Set aside: 0 story text differs, 1 page text differs, 0 not on the site.", text)
+
+    def test_sets_aside_a_story_the_site_no_longer_has(self):
+        self.record_a_draw()
+        self.rewrite_site('id="read"', 'id="renamed"')
+        _, text = self.run_command("labelset", "--set", "kept")
+        self.assertEqual(self.built(), [])
+        self.assertEqual(self.built("changed.jsonl"), [{"trace_id": "models#read", "why": "not on the site"}])
+        self.assertIn("Set aside: 0 story text differs, 0 page text differs, 1 not on the site.", text)
+
+    def test_a_build_with_nothing_set_aside_leaves_no_list_from_an_earlier_one(self):
+        self.record_a_draw()
+        self.rewrite_site("7 more than before", "8 more than before")
+        self.run_command("labelset", "--set", "kept")
+        self.rewrite_site("8 more than before", "7 more than before")
+        self.run_command("labelset", "--set", "kept")
+        self.assertEqual(self.built("changed.jsonl"), [])
+
+    def test_builds_nothing_when_no_cited_page_could_be_read(self):
+        self.record_a_draw()
+        self.forget_pages()
+        code, text = self.run_command("labelset", "--set", "kept", get=get_none)
+        self.assertEqual(code, 1)
+        self.assertIn("No cited page could be read", text)
+        self.assertFalse(os.path.exists(os.path.join(self.layout.work, "kept")))
+
+    def test_a_set_that_has_no_record_is_an_error(self):
+        code, text = self.run_command("labelset", "--set", "nowhere")
+        self.assertEqual(code, 1)
+        self.assertIn(os.path.join(self.layout.labels, "nowhere.set.jsonl"), text)
+        self.assertFalse(os.path.exists(os.path.join(self.layout.work, "nowhere")))
+
+    def test_takes_none_of_the_options_of_a_draw(self):
+        self.record_a_draw()
+        for option in (("--n", "5"), ("--seed", "3"), ("--until", "2026-12-01"), ("--plant-share", "0.5")):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as said:
+                self.run_command("labelset", "--set", "kept", *option)
+            self.assertIn("--set", said.getvalue(), option)
+
+    def test_a_set_is_named_without_a_folder(self):
+        for name in ("../kept", "a/b", "", ".."):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                self.run_command("labelset", "--set", name)
+
+    def test_leaves_the_record_and_everything_else_inside_git_alone(self):
+        self.record_a_draw()
+        with open(self.record_path, "rb") as f:
+            before = f.read()
+        self.rewrite_site("7 more than before", "8 more than before")
+        self.run_command("labelset", "--set", "kept")
+        with open(self.record_path, "rb") as f:
+            self.assertEqual(f.read(), before)
+        self.assertEqual(os.listdir(self.layout.labels), ["kept.set.jsonl"])
+        self.assertFalse(os.path.exists(self.layout.runs))
+
+    def test_a_trace_shows_nothing_that_points_at_what_was_planted(self):
+        self.record_a_draw("--plant-share", "1")
+        self.run_command("labelset", "--set", "kept")
+        (row,) = self.built()
+        (entry,) = self.read_lines(self.record_path)
+        (numbers,) = self.built("numbers.jsonl")
+        self.assertNotIn("planted", row)
+        self.assertNotIn("numbers_unfound", row)
+        self.assertIn(entry["planted"]["now"], numbers["numbers_unfound"])
 
 
 if __name__ == "__main__":

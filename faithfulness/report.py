@@ -90,6 +90,17 @@ def planted(count, left_out, scorable):
     return "\n".join(lines)
 
 
+def rebuilt(name, recorded, changed, reasons):
+    """How many stories of a recorded label set built as they were labelled, and how
+    many were set aside for each of the `reasons`."""
+    counts = Counter(row["why"] for row in changed)
+    aside = ", ".join(f"{counts[why]} {why}" for why in reasons)
+    return (
+        f"Label set {name}: {stories(recorded)} recorded, {recorded - len(changed)} built as labelled.\n"
+        f"Set aside: {aside}."
+    )
+
+
 def coverage(name, summary):
     """How much of the sample could be read."""
     not_checked = summary["stories"] - summary["scorable"]

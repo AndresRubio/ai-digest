@@ -53,6 +53,12 @@ same day. One of the 33
 stories with nothing planted still fails, on a date that a page the labeller could not
 read supports.
 
+Since 2027-01-01 the label set is built from a record of what was labelled,
+`labels/labelset-80.set.jsonl`. A story published or corrected later then cannot change
+which text a label belongs to.
+[Building the set again as it was labelled](#building-the-set-again-as-it-was-labelled)
+says how.
+
 ## Run it
 
 ```bash
@@ -63,9 +69,9 @@ That draws 60 linked stories dated 2026-09-01 or later, fetches the pages they c
 prints what it found. It needs Python 3.9 or later, nothing else, and the network.
 
 `--n` and `--seed` change the draw, and `--until` sets the last story date to draw from.
-The order of the draw is set story by story, so the same seed gives the same stories, a
-larger sample starts with the smaller one, and a story published later takes its own
-place without moving the others.
+The order of the draw is set story by story, so the same seed gives the same stories
+and a larger sample starts with the smaller one. A story published later takes its own
+place in that order, so it can push the last stories of a sample out.
 
 Fetched pages are cached in `faithfulness/.work/`, which git ignores, so a second run of
 the same sample makes almost no requests. The run leaves one file inside git, a summary
@@ -171,9 +177,10 @@ line with the keys `trace_id`, `kind`, `find`, `replace` and `why`. Claude wrote
 checked each against the page it contradicts. Nobody else has reviewed them. A story
 with an edit is always in the label set, and a story takes one edit at most.
 
-A person who labels by hand should not open that file first, or the model's labels in
-`labels/labelset-80.jsonl`. The repository's `.gitattributes` asks GitHub to fold the
-edits file in a diff for that reason.
+A person who labels by hand should not open that file first, or the set's record in
+`labels/labelset-80.set.jsonl`, which says what was planted in each story, or the
+model's labels in `labels/labelset-80.jsonl`. The repository's `.gitattributes` asks
+GitHub to fold the edits file and the record in a diff for that reason.
 
 In about seven in ten of the other stories that can take one, the command changes a
 number that the page states into one it does not state, everywhere the story states it.
@@ -184,27 +191,87 @@ percentage stays at or under 100. A changed number can still disagree with the r
 the same story: with a total it was part of, or with words that compare it to another
 figure. Such an error is easier to spot than a real one, and no rule here catches it.
 
-Labels are slow to make, so growing the set leaves the stories already in it as they
-were. Whether a story gets a changed number, and which, depends on the seed and that
-story alone. Building the set again is another matter. The command reads each story from
-`site/` as the checkout has it, and the daily routine updates old stories, so a story
-updated since the last build comes out with its new text and sources. A label made on
-the old text no longer fits it. A change to the planting rules moves planted numbers
-too, so build the set once, before the first label. The set is drawn from stories dated up to 2026-12-30, the default of
-`--until` for this command. So 80 stories can grow to 140, or 140 to 160, without
-relabelling. A story with that date or an earlier one that is published later can still
-take a place near the end of the set.
+Labels are slow to make, so the draw is built to leave a story as it was when the set
+grows. Whether a story gets a changed number, and which, depends on the seed and that
+story alone. The set is drawn from stories dated up to 2026-12-30, the default of
+`--until` for this command, and a larger draw starts with the smaller one.
+
+That holds only while the site stays as it was. The command reads each story from
+`site/` as the checkout has it. A story corrected since the last build comes out with
+its new text, and a figure added to it can get a planted number where the story had
+none. A story published later with a date up to 2026-12-30 takes its own place in the
+order, anywhere in it, and can push a labelled story past the end of the draw. A
+change to the planting rules moves planted numbers too. All but the last happened on
+2027-01-01, and [After pull request 5 was merged](#after-pull-request-5-was-merged) has
+the counts. So a set is drawn once, before the first label, and built from its record
+after that.
 
 The command writes three files under `faithfulness/.work/labelset-n140-seed2/`, or
 `labelset-n80-seed2/` with `--n 80`. The
 traces to label are in `traces.jsonl`, in the order of their names. What was planted is
-in `planted.jsonl`, to be read after the labelling. The number check's answer for each
-story is in `numbers.jsonl`, apart from the traces, because it lists a planted number as
-not found.
+in `set.jsonl`, to be read after the labelling. It is the record of the set: one line
+per story with the error planted in it, or `null`, and two hashes of its text. The
+number check's answer for each story is in `numbers.jsonl`, apart from the traces,
+because it lists a planted number as not found. A folder drawn before 2027-01-01 holds
+`planted.jsonl` in place of `set.jsonl`, with the planted stories alone.
 
 The number check finds every number the script plants, because the script uses the same
 rule to choose them. Its catch rate on those says nothing, and the comparison with the
 judge has to be made on real errors and on the hand-written edits.
+
+### Building the set again as it was labelled
+
+A label describes one text: the story as the labeller saw it, planted error included,
+next to the cited pages as they were shown. The record of a labelled set keeps what it
+takes to build that text again, and to notice when it can no longer be built. The one
+set labelled so far is recorded in `labels/labelset-80.set.jsonl`, one line per story:
+
+| Key | Holds |
+|---|---|
+| `trace_id` | The topic and the story's id, so nothing is drawn |
+| `story_sha256` | A hash of the story text that was labelled, planted error included |
+| `pages_sha256` | A hash of the page text the labeller was shown, without the lines that name each source and the day it was fetched |
+| `planted` | `null`, or the error that was planted: its `kind`, the text it replaced in `was`, the new text in `now`, and for a hand-written edit the `why` |
+
+The record holds no page text. It says what was planted, so it is not to be read before
+labelling by hand.
+
+```bash
+sh scripts/faithfulness.sh labelset --set labelset-80
+```
+
+That builds each recorded story from `site/`, reads its pages, plants the recorded error
+and compares both hashes. It takes none of `--n`, `--seed`, `--until` and
+`--plant-share`, which belong to a new draw. It writes under
+`faithfulness/.work/labelset-80/`:
+
+| Result for a story | Meaning | Where it goes |
+|---|---|---|
+| Built as labelled | The story and its pages are the text the label was made on | `traces.jsonl`, and `numbers.jsonl` as for a draw |
+| Story text differs | The site has changed the story, or it no longer holds what the planted error replaced | `changed.jsonl`, with the reason |
+| Page text differs | A cited page has changed or can no longer be read | `changed.jsonl`, with the reason |
+| Not on the site | No story has that id | `changed.jsonl`, with the reason |
+
+It prints the four counts and exits 0 when stories are set aside, since a changed page
+is to be expected on another machine or at a later date. It stops with an error when
+none of the recorded stories has a readable page, which is what an unreachable network
+looks like.
+
+On 2027-01-01, with this machine's page cache, it built 71 of the 71 stories as
+labelled. Their story and page text is the same, character for character, as in the
+traces that were labelled. Run in a scratch folder against `site/` as it was before the
+13 corrections, it built 58 and set the 13 corrected stories aside. On a machine
+without that cache every page is fetched again, and a story whose page has changed
+since 2026-12-30 is set aside.
+
+To record a new set, draw it, label it, and copy the draw's `set.jsonl` to
+`labels/NAME.set.jsonl`. The record of `labelset-80` was made another way, once: from
+the labelled traces on this machine and the errors planted in them, with the function a
+draw uses, because a draw no longer gives those stories.
+
+Two things are still done by hand. No command adds stories to a recorded set. A story
+that was set aside has to be labelled again, and its line in the record replaced,
+before it counts again.
 
 ## How the set was labelled
 
@@ -343,9 +410,9 @@ that story has nothing planted, and its label is a pass. So 70 of the 71 stories
 out with the text that was labelled, and that one comes out with an error its label
 does not describe.
 
-Both come from building the set again from `site/`, which
-[The label set and planted errors](#the-label-set-and-planted-errors) warns about. The
-traces on this machine are the ones the labels describe.
+Both come from drawing the set again from `site/`. Since the same day the set is built
+from its record, which stops both:
+[Building the set again as it was labelled](#building-the-set-again-as-it-was-labelled).
 
 ### Loading the labels into axial
 
@@ -384,29 +451,29 @@ model that made the labels, or on a close relative, shares its mistakes. The jud
 in `judge.yaml` is gpt-oss-120b, which comes from another maker.
 
 `axial split` comes after the import and fixes the test split for good, so it waits
-until the set has its final size. To grow the set, `labelset` runs with a larger `--n`
-and the new stories go through the same labelling. A story already labelled keeps its
-label for as long as the digest keeps its text.
+until the set has its final size. Growing a recorded set is not built. A draw with a
+larger `--n` no longer starts with the 71 labelled stories, so new stories would be
+drawn apart from them, labelled the same way and added to the record. A story already
+labelled keeps its label for as long as its story and its pages stay the text the
+record holds.
 
 ### Labelling by hand
 
 The review session `labelset-80` is tracked with no verdict in it, so a person can still
 label any of the 71 stories in axial's page and compare the result with the model's.
-The label file and `.axial/datasets/` hold the model's verdicts, so leave both closed
-until the labelling is done.
+The label file and `.axial/datasets/` hold the model's verdicts, and the set's record
+says what was planted, so leave all three closed until the labelling is done.
 
 ```bash
-sh scripts/faithfulness.sh labelset --n 84
-axial ingest faithfulness/.work/labelset-n84-seed2/traces.jsonl --repo faithfulness
+sh scripts/faithfulness.sh labelset --set labelset-80
+axial ingest faithfulness/.work/labelset-80/traces.jsonl --repo faithfulness
 axial annotate --name labelset-80 --repo faithfulness
 ```
 
-The first two commands rebuild the traces, which hold page text and stay out of git. A
-page fetched again may have changed since the model read it. It takes `--n 84` since
-`main` was merged in on 2027-01-01, and the build then also holds up to four stories
-nobody has labelled and one labelled story with a planted number its label does not
-describe. [After pull request 5 was merged](#after-pull-request-5-was-merged) has the
-detail. The session came from
+The first two commands rebuild the traces, which hold page text and stay out of git. The
+first builds the 71 recorded stories and sets aside any whose story or pages are no
+longer the text the model labelled, so read its counts before labelling. The session
+came from
 `axial sample --name labelset-80 --n 1000 --repo faithfulness`, which takes all 71
 stories in the order of their names. The page opens at http://127.0.0.1:8000, or at
 another port with `--port`.
@@ -476,33 +543,27 @@ These are his to settle, in this order:
 2. The one label that is wrong by the planting. It can stay as the labeller gave it or
    be set to a fail. Setting it means a label under a person's name, which takes the
    place of the model's in axial.
-3. Whether to pin the label set. He had 13 stories corrected on 2027-01-01 and merged
-   pull request 5, so the definition keeps counting a "not stated" claim as a
-   contradiction. Built again from `site/`, the set now needs `--n 84` to hold every
-   labelled story, and one corrected story comes out with a planted number its label
-   does not describe. Later daily runs can move it again. A tracked list of the set's
-   stories and planted errors, which the command would apply as recorded, would stop
-   that. It is a stored format, so it waits for him.
-4. The one story with nothing planted that still fails. Its date is one day before a
+3. The one story with nothing planted that still fails. Its date is one day before a
    post it cites, and a second cited page, which the eval's reader could not fetch,
    gives the story's date. Pull request 5 names it and leaves it as published. The
    label is the labeller's, made without that page. It can stay as it is, or the story
    can be labelled again once the reader gets the page.
-5. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
+4. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
    open-weight candidate found. A judge pass over the 60-story sample is estimated at
    $0.08 there and $0.24 with `DeepSeek-V4.1-Flash-1017`, and a pass over the label set
    at about $0.17 and $0.53. The prices are in [prices.json](prices.json) with the day they
    were read.
-6. The final size of the label set. The 71 labels hold 38 failures and 33 passes, and
+5. The final size of the label set. The 71 labels hold 38 failures and 33 passes, and
    `axial split`, run on a copy, puts 16 failures and 14 passes in the test split. Its
    bar is 30 of each, so both sides are about half of it. The passes are this high only
    because 13 stories were corrected. Stories added to the set come from the digest as
    published, where 13 of 33 with nothing planted failed on the first pass. So the
    choice is between a set of about twice this size, with the added stories corrected
-   the same way or fewer errors planted in them, and a lower bar.
-7. The axial version to pin. The commands here ran at commit `6bf92f9`, the first on
+   the same way or fewer errors planted in them, and a lower bar. No command adds
+   stories to a recorded set yet, so a larger set means building that first.
+6. The axial version to pin. The commands here ran at commit `6bf92f9`, the first on
    `main` that takes a model's labels. Its `v0.1.0` tag is 89 commits behind `main`.
-8. A results table in the top-level README, once the pull request that rewrites that
+7. A results table in the top-level README, once the pull request that rewrites that
    file has merged.
 
 After that the remaining commands are axial's own, run with `--repo faithfulness`:
@@ -517,8 +578,9 @@ After that the remaining commands are axial's own, run with `--repo faithfulness
 | `numbers_check.py` | Which numbers a story states and which the page lacks |
 | `traces.py` | The seeded sample, and a story paired with its source text |
 | `planted.py` | Plants one known error in a story |
+| `pinned.py` | The record of a label set, and building the set again from it |
 | `plant_edits.jsonl` | The hand-written errors for the label set. Not to be read before labelling by hand |
-| `labels/` | The label set's labels, made by a model, and the instructions the labeller got |
+| `labels/` | The label set's labels, made by a model, the set's record, and the instructions the labeller got |
 | `report.py` | Counts over a sample, and the cost estimate |
 | `run.py` | The command |
 | `prices.json` | Judge prices per million tokens, with the date they were read |

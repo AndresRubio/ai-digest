@@ -224,6 +224,61 @@ class ApplyEdit(unittest.TestCase):
             planted.apply_edit(STORY, {**self.EDIT, "find": "56.9"})
 
 
+def recorded(record):
+    """A planted error as a label set's record keeps it: without the story's name."""
+    return {key: value for key, value in record.items() if key != "trace_id"}
+
+
+class Replant(unittest.TestCase):
+    def test_plants_a_recorded_number_as_the_script_first_planted_it(self):
+        stories = (
+            STORY,
+            row("HEADLINE: Tool hits 56.9\n\nIt scores 56.9, yes 56.9.", "scores 56.9"),
+            row("HEADLINE: Tool hits 57\n\nIt scores 57.0 in all.", "scores 57.0"),
+            row("a 32,768-step context, 32,768 in all", "32,768 steps"),
+        )
+        for story in stories:
+            for seed in SEEDS:
+                planted_row, record = planted.plant_number(story, seed)
+                self.assertEqual(planted.replant(story, recorded(record)), planted_row, (seed, record))
+
+    def test_plants_the_recorded_number_whatever_the_source_says_now(self):
+        planted_row, record = planted.plant_number(STORY, 2)
+        elsewhere = {**STORY, "input": HEADER + "Another page altogether."}
+        self.assertEqual(planted.replant(elsewhere, recorded(record))["output"], planted_row["output"])
+
+    def test_plants_a_recorded_edit(self):
+        planted_row, record = planted.apply_edit(STORY, ApplyEdit.EDIT)
+        self.assertEqual(planted.replant(STORY, recorded(record)), planted_row)
+
+    def test_a_story_that_no_longer_states_the_number_takes_no_error(self):
+        _, record = planted.plant_number(STORY, 2)
+        other = row("HEADLINE: Tool does well\n\nIt beats the rest.", "The large model scores 56.9 on 108 tasks.")
+        self.assertIsNone(planted.replant(other, recorded(record)))
+
+    def test_a_number_the_story_now_states_where_it_cannot_change_takes_no_error(self):
+        story = row("It scores 56.9 today.", "scores 56.9")
+        _, record = planted.plant_number(story, 1)
+        in_a_range = row("It scores 56.9 today, up from 40 to 56.9.", "scores 56.9")
+        self.assertIsNone(planted.replant(in_a_range, recorded(record)))
+
+    def test_a_story_that_no_longer_holds_the_edited_text_takes_no_error(self):
+        _, record = planted.apply_edit(STORY, ApplyEdit.EDIT)
+        other = {**STORY, "output": STORY["output"].replace("3 more than before", "4 more than before")}
+        self.assertIsNone(planted.replant(other, recorded(record)))
+
+    def test_a_story_that_holds_the_edited_text_twice_takes_no_error(self):
+        _, record = planted.apply_edit(STORY, ApplyEdit.EDIT)
+        twice = {**STORY, "output": STORY["output"] + " Again, 3 more than before."}
+        self.assertIsNone(planted.replant(twice, recorded(record)))
+
+    def test_leaves_the_row_it_was_given_alone(self):
+        before = dict(STORY)
+        _, record = planted.plant_number(STORY, 2)
+        planted.replant(STORY, recorded(record))
+        self.assertEqual(STORY, before)
+
+
 def edit(trace_id, find="Story", replace="Tale"):
     return {"trace_id": trace_id, "kind": "swapped name", "find": find, "replace": replace, "why": "w"}
 

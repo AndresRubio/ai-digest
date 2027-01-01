@@ -170,6 +170,20 @@ def apply_edit(row, edit):
     return planted_row, record
 
 
+def replant(row, error):
+    """`row` with an error that was recorded planted in it again, whatever a seed would
+    plant now. `error` is a record without the story's name. None when the story no
+    longer holds what the error replaced: the number in places where it can change,
+    or the edited text exactly once."""
+    if error["kind"] == "number":
+        old, new = numbers_check.number(error["was"]), numbers_check.number(error["now"])
+        spans = _figures(row["output"]).get(old.value)
+        return {**row, "output": _rewrite(row["output"], spans, new.value)} if spans else None
+    if row["output"].count(error["was"]) != 1:
+        return None
+    return {**row, "output": row["output"].replace(error["was"], error["now"])}
+
+
 def _one_edit_per_story(edits):
     by_story = {}
     for edit in edits:

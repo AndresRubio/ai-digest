@@ -111,6 +111,15 @@ from the seed, which keeps one story's draw independent of the others. The label
 drawn from stories dated up to 2026-12-30. A story with that date or an earlier one can
 still be published later and take a place near the end of the set.
 
+Amended 2027-01-01. The draw alone did not keep that promise. Two daily runs added 33
+stories dated up to 2026-12-30, which took places anywhere in the order and pushed
+four labelled stories out of the first 80, and a corrected story got a planted number
+it did not have. The owner approved a record of each labelled set,
+`faithfulness/labels/NAME.set.jsonl`: one line per story with its id, a hash of the
+labelled story text, a hash of the page text shown, and the planted error. `labelset
+--set NAME` builds the set from it without a draw and sets aside a story whose text or
+pages no longer match.
+
 The number check finds every number the script plants, because the script chooses them
 by the same rule. So the baseline is compared with the judge on real errors and on the
 hand-written edits only.

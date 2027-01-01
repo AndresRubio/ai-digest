@@ -119,6 +119,14 @@ class Text(unittest.TestCase):
         )
         self.assertIn("2 hand-written errors were left out", report.planted(0, 2, 5))
 
+    def test_rebuilt_counts_what_built_as_labelled_and_what_was_set_aside_for_each_reason(self):
+        changed = [{"trace_id": "t#a", "why": "page moved"}, {"trace_id": "t#b", "why": "page moved"}]
+        text = report.rebuilt("kept", 5, changed, ("story edited", "page moved"))
+        self.assertEqual(
+            text.splitlines(),
+            ["Label set kept: 5 stories recorded, 3 built as labelled.", "Set aside: 0 story edited, 2 page moved."],
+        )
+
     def test_costs_prices_the_judge_pass_and_dates_the_prices(self):
         text = report.costs(report.estimate_costs(self.summary, Costs.PRICES), "2026-12-30")
         self.assertIn("prices read on 2026-12-30", text)
