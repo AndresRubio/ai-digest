@@ -31,9 +31,11 @@ wrote no page.
 
 ## 5.2 Close the run
 
-**Append to `state/processed.json`** every message id STEP 1 retained — including ones
+**Append to `state/processed.json`** every message id STEP 1 retained, including ones
 whose stories were rejected in STEP 2, since they have been dealt with and must not be
-re-examined. Shape:
+re-examined. Only mail from a source gets a row (STEP 1.4a). Other mail gets none, a
+drop-list match gets none, and neither does a mailing from a sender that is not a source
+when no story was taken from it. Shape:
 
 ```json
 {
@@ -52,18 +54,22 @@ re-examined. Shape:
 ```
 
 `outcome` is either `"N stories"` or a short reason: `"dropped: event promo"`,
-`"dedup: covered 2026-08-26"`.
+`"dedup: covered 2026-08-26"`. Keep the count first when a story or an update was taken
+(`"3 stories"`, `"1 update"`): that is how the check knows a sender outside the tiers is
+a source.
 
 **Update account state in `sources.json`.** For any account that ran on a backfill window:
-if every message inside that window has now been processed, set
+if every newsletter message inside that window has now been processed, set
 `"backfillState": "done"` and add `"backfillCompletedOn": "YYYY-MM-DD"`. If messages
 remain (the per-run cap was hit), leave it `pending` and record the remaining count so the
-next run continues. Also append any newly discovered account that STEP 1 found.
+next run continues. Also append any newly discovered account that STEP 1 found. A tier or
+drop-list change made this run is mirrored in `sources.example.json`, with its
+`accounts` block left redacted.
 
-**Append one line to `state/run-log.md`:**
+**Append one line to `state/run-log.md`,** about newsletter mail only:
 
 ```
-2026-09-03  6 stories  |  5 messages scanned across 1 account  |  model-releases, agents, industry-and-business
+2026-09-03  6 stories  |  5 newsletter messages scanned across 1 account  |  model-releases, agents, industry-and-business
 ```
 
 ## 5.3 Verify before finishing
@@ -82,11 +88,21 @@ Check and report, rather than assuming:
   catch it, so this is the check.
 - **no mailbox identifier appears anywhere in the site or the working tree.** Run
   `python3 digest-routine/leakscan.py` and paste the result. It must exit 0. It screens
-  `site/` for mailbox URLs and Gmail addresses, and every file git would commit (pages
+  `site/` for mailbox URLs, Gmail addresses and mail connector ids, and every file git
+  would commit (pages
   this run just wrote included) for Gmail addresses and bare mailbox local-parts. The
   local-parts come from the gitignored `digest-routine/sources.json`, so CI cannot run
   that third scan: **this step is its only line of defence.** If it prints `SKIPPED`,
   report the check as skipped, never as passed.
+- **only newsletter mail is on the record** (STEP 1.4a). The same `leakscan.py` run
+  checks that every ledger row comes from a source, and screens the daily pages and
+  `run-log.md` for wording that describes other mail. The wording screen knows the
+  phrases past runs used and nothing more, so reread today's page and run-log line for
+  any sentence about the rest of the inbox before trusting a `PASS`. A hit means the
+  sentence or the row is deleted. Rewording it into something the screen does not know
+  is the same leak. The one exception is a hit on a line about a story or about a
+  source's own issue, such as a product that sends notifications. Keep that line and
+  change its wording until the scan passes.
 - **no paragraph is a wall of text**: every touched topic page keeps its `Current state`
   as `<p>` paragraphs with the older cycles inside `<details>`, and no `<p>` anywhere on
   the page runs past ~350 words (`check_no_wall_of_text` in the gate below checks the length)
@@ -104,7 +120,7 @@ Check and report, rather than assuming:
   `… not converted yet (no topic-section)` line now means a page has *lost* its structure
   rather than never having had it: report it as the regression it is, restore the page from
   git, and never resolve it by rewriting the page from scratch inside a daily run.
-- `processed.json` grew by exactly the number of messages STEP 1 retained
+- `processed.json` grew by exactly the number of source messages STEP 1 retained
 
 If any check fails, fix it before reporting the run complete. State plainly what ran and
 what did not.

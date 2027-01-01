@@ -42,7 +42,7 @@ link is listed apart under `skippedNoLink`, and shows up as new once it gets a l
 its tests reads the topic pages at HEAD, so a story tag the script cannot read fails the
 check command.
 
-## Two rules the project does not bend
+## Three rules the project does not bend
 
 **It never writes to Gmail.** No labels, no read-state changes, no archiving, no sending.
 De-duplication is local, via `digest-routine/state/processed.json`. This is enforced at the
@@ -51,10 +51,19 @@ name, so the destructive ones never enter its context.
 
 **No mailbox identifier reaches the site.** This repo and the site are both public. Sources
 are cited by newsletter name and date, never as a link into a mailbox. `pages.yml` screens
-every push for a real Gmail address anywhere in the repo and a mailbox URL anywhere in
-`site/`, and fails the deploy rather than publish a violation. A bare mailbox local-part
+every push for a real Gmail address anywhere in the repo and a mailbox URL or mail
+connector id anywhere in `site/`, and fails the deploy rather than publish a violation.
+A bare mailbox local-part
 with no `@gmail.com` or `mail.google.com` attached is a different failure mode that CI
 cannot screen for without putting the actual local-parts in a tracked file — so that check
 runs locally only (`leakscan.py`, STEP 5.3), reading its patterns from the gitignored
 `digest-routine/sources.json` immediately before every push. It is the sole line of
 defence for that failure mode, not a backstop for a CI gate.
+
+**Only newsletter mail is on the record.** The mailbox holds much more than newsletters.
+The daily pages, the ledger and the run log cover mail from sources, which are the
+senders the allowlist names and the ones the digest has taken a story from. Personal
+mail, job-search mail, account notifications, receipts and retail promotions are never
+fetched, counted or described. `leakscan.py` compares every ledger row with the published
+allowlist and screens the logs for the wording earlier leaks used. The wording screen
+only knows those phrases, so the routine's own instructions (STEP 1.4a) carry the rule.

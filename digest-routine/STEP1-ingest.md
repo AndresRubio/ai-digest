@@ -48,7 +48,7 @@ read or not. In Gmail syntax: `(is:unread OR newer_than:7d)`.
 
 A backfill is **not** finished just because one run touched it. The 25-message cap in 1.5
 applies per run, and a month of a busy inbox can exceed it. Leave `backfillState` as
-`pending` while any message inside the backfill window remains unprocessed, and record the
+`pending` while any newsletter message inside the backfill window remains unprocessed, and record the
 remaining count; the next run continues where this one stopped. Only when the window is
 exhausted does STEP 5 flip the account to `"backfillState": "done"`, after which it uses
 the normal window like every other inbox.
@@ -79,16 +79,53 @@ STEP 2 has to catch the duplicate later by artifact name.
 
 Apply in this order:
 
-1. **Drop-list first.** If the sender matches `drop.senders`, or the subject matches any
+1. Other mail first. Mail that is not newsletter mail leaves the run here and leaves no
+   trace. Section 1.4a says what that covers.
+2. Drop-list. If the sender matches `drop.senders`, or the subject matches any
    `drop.subject_patterns` (case-insensitive substring), discard the message without
-   fetching its body. This applies even to Tier A senders — a billing notice from a
-   newsletter provider is still a billing notice.
-2. **Already-processed.** Discard any message id present in `state/processed.json`.
-3. **Tier.** Keep Tier A. Keep Tier B and C only as candidates — whether they survive is
-   decided by the quality bar in STEP 2, not here.
-4. **Everything else** goes to STEP 2 as a candidate on the strength of the keyword pass
-   alone. Personal mail, calendar invites, receipts, and pure marketing blasts are
-   dropped.
+   fetching its body and without recording it. This applies even to Tier A senders: a
+   billing notice from a newsletter provider is still a billing notice.
+3. Already-processed. Discard any message id present in `state/processed.json`.
+4. Tier. Keep Tier A. Keep Tier B and C only as candidates. The quality bar in STEP 2
+   decides whether they survive.
+5. Everything else that is a bulk mailing about AI goes to STEP 2 as a candidate on the
+   strength of the keyword pass alone. Section 1.4a says when such a mailing may be
+   recorded.
+
+## 1.4a Only newsletter mail is on the record
+
+The repository is as public as the site, and the mailbox holds far more than
+newsletters. This is the project's third unbendable rule, decided on 2026-12-30 after
+the daily pages, the run log and the ledger were found describing job alerts, personal
+threads and account notices. `leakscan.py` enforces it in STEP 5.3 and in CI.
+
+**A source** is a sender that `sources.json` names in a tier, or a sender the digest has
+already taken a story from. The record is the daily page, `state/processed.json`,
+`state/run-log.md` and the commit message. It covers mail from sources and nothing else.
+
+**Other mail is never fetched, opened, counted, named or described.** That means:
+
+- personal correspondence, received or sent
+- anything about the user's work or job search: job alerts and matches, recruiter and
+  application mail, mail from an employer's systems
+- notifications a service sends about the user's own account or activity: GitHub and
+  CI, LinkedIn, Hugging Face, Discord, calendar invitations, registrations
+- transactional and consumer mail: receipts, invoices, billing and pricing notices,
+  banking, deliveries, security alerts, retail and sale promotions
+
+The searches return this mail next to the newsletters. Skip it on its search-result line
+and move on. It gets no ledger row, so the same message comes back on the next run for
+as long as it sits in the scan window. That is expected and costs nothing, because
+nothing is fetched. Every count in the record counts newsletter messages only, and no
+sentence says what the rest of the inbox held.
+
+A bulk mailing from a sender that is not a source yet can still be judged, from its
+snippet first: a newsletter new to this inbox, or a course, book, event or vendor
+mailing about AI that the keyword pass surfaced. It enters the record on the day a
+story is taken from it, cited by name like any other source. If it yields nothing, it
+leaves no trace. When the same sender keeps turning up, settle it once by adding it to
+a tier or to `drop.senders` in `sources.json`, and mirror that change in
+`sources.example.json`, which is the copy the check reads.
 
 ## 1.5 Cap and fetch
 
