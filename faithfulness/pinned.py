@@ -19,6 +19,7 @@ STORY_DIFFERS = "story text differs"
 PAGES_DIFFER = "page text differs"
 NOT_ON_SITE = "not on the site"
 REASONS = (STORY_DIFFERS, PAGES_DIFFER, NOT_ON_SITE)
+KEYS = ("trace_id", "story_sha256", "pages_sha256", "planted")
 
 
 def _sha256(text):
@@ -45,6 +46,23 @@ def record(rows, errors):
     return [
         {"trace_id": row["trace_id"], **fingerprints(row), "planted": error_of.get(row["trace_id"])} for row in rows
     ]
+
+
+def check(entries):
+    """Raise ValueError when `entries` are not a record a set can be built from: a line
+    that lacks a key or has one of its own, or a story listed a second time. A record
+    is written by the command, and a line of it is replaced by hand when a story is
+    labelled again."""
+    seen = set()
+    for number, entry in enumerate(entries, start=1):
+        missing, extra = [key for key in KEYS if key not in entry], sorted(set(entry) - set(KEYS))
+        if missing:
+            raise ValueError(f"line {number} lacks {', '.join(missing)}")
+        if extra:
+            raise ValueError(f"line {number} has a key a record does not take: {', '.join(extra)}")
+        if entry["trace_id"] in seen:
+            raise ValueError(f"line {number} lists {entry['trace_id']} a second time")
+        seen.add(entry["trace_id"])
 
 
 class _SetAside(Exception):

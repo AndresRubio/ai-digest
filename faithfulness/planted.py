@@ -15,6 +15,9 @@ import traces
 # Each moves a number by a third or more once it is rounded to the places it was
 # written with, far more than a rounding difference.
 FACTORS = (Decimal("0.5"), Decimal("0.6"), Decimal("1.5"), Decimal("2"))
+# The kind of an error the script plants. A record of what was planted tells by it
+# how to plant the error again, so no hand-written edit may carry it.
+NUMBER = "number"
 # Letters that may follow a number as a unit of size, or none. Any others make a name
 # of it: 3D, 1080p, 2FA, 3rd.
 UNITS = frozenset(" B M K k T GB MB TB x ms s m kW GW bn cm mm px".split(" "))
@@ -148,7 +151,7 @@ def plant_number(row, seed):
     spans, others = options[_pick(sorted(options), seed, row["trace_id"], "number")]
     value = _pick(others, seed, row["trace_id"], "value")
     first = spans[0][1]
-    record = {"trace_id": row["trace_id"], "kind": "number", "was": first.written, "now": _written_like(first, value)}
+    record = {"trace_id": row["trace_id"], "kind": NUMBER, "was": first.written, "now": _written_like(first, value)}
     return {**row, "output": _rewrite(row["output"], spans, value)}, record
 
 
@@ -175,7 +178,7 @@ def replant(row, error):
     plant now. `error` is a record without the story's name. None when the story no
     longer holds what the error replaced: the number in places where it can change,
     or the edited text exactly once."""
-    if error["kind"] == "number":
+    if error["kind"] == NUMBER:
         old, new = numbers_check.number(error["was"]), numbers_check.number(error["now"])
         spans = _figures(row["output"]).get(old.value)
         return {**row, "output": _rewrite(row["output"], spans, new.value)} if spans else None
@@ -187,6 +190,8 @@ def replant(row, error):
 def _one_edit_per_story(edits):
     by_story = {}
     for edit in edits:
+        if edit["kind"] == NUMBER:
+            raise ValueError(f"{edit['trace_id']}: a listed edit is of the kind '{NUMBER}', which is the script's own")
         if edit["trace_id"] in by_story:
             raise ValueError(f"{edit['trace_id']}: two edits are listed, and a story takes one error")
         by_story[edit["trace_id"]] = edit

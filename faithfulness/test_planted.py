@@ -236,6 +236,8 @@ class Replant(unittest.TestCase):
             row("HEADLINE: Tool hits 56.9\n\nIt scores 56.9, yes 56.9.", "scores 56.9"),
             row("HEADLINE: Tool hits 57\n\nIt scores 57.0 in all.", "scores 57.0"),
             row("a 32,768-step context, 32,768 in all", "32,768 steps"),
+            row("It scores 56.9 today, against 156.9 last year.", "scores 56.9 against 156.9"),
+            row("It has 1,000 users. That is 1000 more than before.", "1,000 users"),
         )
         for story in stories:
             for seed in SEEDS:
@@ -325,6 +327,11 @@ class Plant(unittest.TestCase):
         new_rows, records = planted.plant(self.rows[:10], edits=[edit("models#s004")], share=1, seed=3)
         self.assertEqual(new_rows[4]["output"], "Tale 4 scores 56.9 on 108 tasks.")
         self.assertEqual(len(records), 10)
+
+    def test_refuses_a_listed_edit_of_the_kind_the_script_plants(self):
+        by_hand = {**edit("models#s004"), "kind": "number"}
+        with self.assertRaisesRegex(ValueError, "models#s004.*number"):
+            planted.plant(self.rows[:10], [by_hand], share=0, seed=3)
 
     def test_refuses_two_edits_for_one_story(self):
         edits = [edit("models#s004"), edit("models#s004", "scores", "hits")]

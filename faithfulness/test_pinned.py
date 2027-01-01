@@ -22,8 +22,8 @@ EDIT = {
 }
 
 
-def row(output=STORY_TEXT, source=PAGE_TEXT, trace_id="models#a", fetched="2026-12-30"):
-    header = f"SOURCE 1: https://example.com/a (as fetched on {fetched})\n"
+def row(output=STORY_TEXT, source=PAGE_TEXT, trace_id="models#a", fetched="2026-12-30", url="https://example.com/a"):
+    header = f"SOURCE 1: {url} (as fetched on {fetched})\n"
     return {
         "trace_id": trace_id,
         "input": header + source if source else "",
@@ -56,6 +56,9 @@ class Fingerprints(unittest.TestCase):
 
     def test_the_day_a_page_was_fetched_does_not_count(self):
         self.assertEqual(pinned.fingerprints(row()), pinned.fingerprints(row(fetched="2027-01-05")))
+
+    def test_the_address_of_a_page_does_not_count_when_its_text_is_the_same(self):
+        self.assertEqual(pinned.fingerprints(row()), pinned.fingerprints(row(url="https://example.org/moved")))
 
 
 class Record(unittest.TestCase):
@@ -93,6 +96,28 @@ class Record(unittest.TestCase):
         kept = json.dumps(self.entries)
         self.assertNotIn("large model", kept)
         self.assertNotIn("Tool hits", kept)
+
+
+class Check(unittest.TestCase):
+    def setUp(self):
+        self.entries = pinned.record([row(), row(trace_id="models#b")], [])
+
+    def test_takes_a_record_as_it_was_written(self):
+        self.assertIsNone(pinned.check(self.entries))
+
+    def test_refuses_a_story_listed_twice(self):
+        with self.assertRaisesRegex(ValueError, "line 3.*models#a"):
+            pinned.check(self.entries + self.entries[:1])
+
+    def test_refuses_a_line_that_lacks_a_key(self):
+        for key in ("trace_id", "story_sha256", "pages_sha256", "planted"):
+            short = {k: v for k, v in self.entries[1].items() if k != key}
+            with self.assertRaisesRegex(ValueError, f"line 2.*{key}"):
+                pinned.check([self.entries[0], short])
+
+    def test_refuses_a_line_with_a_key_of_its_own(self):
+        with self.assertRaisesRegex(ValueError, "line 1.*label"):
+            pinned.check([{**self.entries[0], "label": True}])
 
 
 class Rebuild(unittest.TestCase):

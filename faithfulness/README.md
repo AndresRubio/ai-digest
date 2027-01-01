@@ -173,7 +173,8 @@ same planted errors.
 
 The hand-written errors (a swapped name, a reversed claim, a wrong date or scope, a
 dropped qualifier, a false "none" claim) are in `faithfulness/plant_edits.jsonl`, one edit per
-line with the keys `trace_id`, `kind`, `find`, `replace` and `why`. Claude wrote them and
+line with the keys `trace_id`, `kind`, `find`, `replace` and `why`. The kind `number` is
+the script's own, and an edit that carries it is refused. Claude wrote them and
 checked each against the page it contradicts. Nobody else has reviewed them. A story
 with an edit is always in the label set, and a story takes one edit at most.
 
@@ -213,7 +214,8 @@ in `set.jsonl`, to be read after the labelling. It is the record of the set: one
 per story with the error planted in it, or `null`, and two hashes of its text. The
 number check's answer for each story is in `numbers.jsonl`, apart from the traces,
 because it lists a planted number as not found. A folder drawn before 2027-01-01 holds
-`planted.jsonl` in place of `set.jsonl`, with the planted stories alone.
+`planted.jsonl`, with the planted stories alone. A draw made again in such a folder
+writes `set.jsonl` and leaves the old `planted.jsonl` behind, out of date.
 
 The number check finds every number the script plants, because the script uses the same
 rule to choose them. Its catch rate on those says nothing, and the comparison with the
@@ -243,19 +245,23 @@ sh scripts/faithfulness.sh labelset --set labelset-80
 That builds each recorded story from `site/`, reads its pages, plants the recorded error
 and compares both hashes. It takes none of `--n`, `--seed`, `--until` and
 `--plant-share`, which belong to a new draw. It writes under
-`faithfulness/.work/labelset-80/`:
+`faithfulness/.work/sets/labelset-80/`, a folder no draw writes to:
 
 | Result for a story | Meaning | Where it goes |
 |---|---|---|
 | Built as labelled | The story and its pages are the text the label was made on | `traces.jsonl`, and `numbers.jsonl` as for a draw |
 | Story text differs | The site has changed the story, or it no longer holds what the planted error replaced | `changed.jsonl`, with the reason |
-| Page text differs | A cited page has changed or can no longer be read | `changed.jsonl`, with the reason |
+| Page text differs | A cited page has changed or can no longer be read, or the story no longer links one | `changed.jsonl`, with the reason |
 | Not on the site | No story has that id | `changed.jsonl`, with the reason |
 
 It prints the four counts and exits 0 when stories are set aside, since a changed page
 is to be expected on another machine or at a later date. It stops with an error when
-none of the recorded stories has a readable page, which is what an unreachable network
-looks like.
+none of the pages the recorded stories cite can be read, which is what an unreachable
+network looks like. It also stops when the record lists a story twice, or when a line
+lacks one of the four keys or has another.
+
+The page hash leaves out the lines that name each source. So a story whose link has
+moved to another address with the same text still builds as labelled.
 
 On 2027-01-01, with this machine's page cache, it built 71 of the 71 stories as
 labelled. Their story and page text is the same, character for character, as in the
@@ -466,7 +472,7 @@ says what was planted, so leave all three closed until the labelling is done.
 
 ```bash
 sh scripts/faithfulness.sh labelset --set labelset-80
-axial ingest faithfulness/.work/labelset-80/traces.jsonl --repo faithfulness
+axial ingest faithfulness/.work/sets/labelset-80/traces.jsonl --repo faithfulness
 axial annotate --name labelset-80 --repo faithfulness
 ```
 

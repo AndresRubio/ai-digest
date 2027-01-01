@@ -26,12 +26,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # stays out of it. A story published later with an earlier date still joins the draw,
 # which is why a set that has labels is built from its record.
 LABELSET_UNTIL = "2026-12-30"
-# What only a new draw takes. None of them goes with --set.
-DRAW_OPTIONS = ("n", "seed", "until", "plant_share")
 SET_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+# A recorded set is built under this folder of the work folder, where no draw writes,
+# so a set recorded under the name of its own draw leaves the drawn traces alone.
+SETS = "sets"
 # About a third of the stories state no number the script can change, so this share
 # of the others, with the hand-written errors, puts an error in about half the set.
 PLANT_SHARE = 0.7
+# What only a new draw takes. None of them goes with --set.
+DRAW_OPTIONS = ("n", "seed", "until", "plant_share")
+# What a draw takes when the command line does not say. An option is left unset
+# until the line is read, so --set can tell one that was given from one that was not.
+DRAW_DEFAULTS = {
+    "check": {"n": 60, "seed": 1},
+    "labelset": {"n": 140, "seed": 2, "plant_share": PLANT_SHARE},
+}
 TEXT_FIELDS = ("input", "output")
 NUMBER_FIELDS = ("numbers_stated", "numbers_unfound")
 
@@ -183,7 +192,7 @@ def _draw_labelset(args, layout, reader, out, progress):
     folder = os.path.join(layout.work, name)
     rows, traces_path = _write_set(folder, [row for row in rows if row["scorable"]])
     set_path = _write_jsonl(os.path.join(folder, "set.jsonl"), pinned.record(rows, records))
-    by_hand = sum(1 for record in records if record["kind"] != "number")
+    by_hand = sum(1 for record in records if record["kind"] != planted.NUMBER)
     print(report.coverage(name, summary), file=out)
     print("", report.planted(len(records), len(edits) - by_hand, summary["scorable"]), sep="\n", file=out)
     print(f"What was planted is in {set_path}. Label before you read it.", file=out)
@@ -191,22 +200,32 @@ def _draw_labelset(args, layout, reader, out, progress):
     return 0
 
 
+def _read_record(path):
+    """The entries of the record of a label set."""
+    entries = _read_jsonl(path)
+    if not entries:
+        raise Problem(f"No label set is recorded in {path}.")
+    try:
+        pinned.check(entries)
+    except ValueError as problem:
+        raise Problem(f"{path}: {problem}") from None
+    return entries
+
+
 def _rebuild_labelset(args, layout, reader, out, progress):
     """Build the stories a record lists as they were labelled, and set aside each one
     whose text or pages are no longer what its label was made on."""
-    record_path = os.path.join(layout.labels, f"{args.set}.set.jsonl")
-    entries = _read_jsonl(record_path)
-    if not entries:
-        raise Problem(f"No label set is recorded in {record_path}.")
+    entries = _read_record(os.path.join(layout.labels, f"{args.set}.set.jsonl"))
     on_site = {story.key: story for story in stories.load_stories(layout.site)}
     rows, pages_of = _read_sources(
         [on_site[entry["trace_id"]] for entry in entries if entry["trace_id"] in on_site], reader, progress
     )
-    if rows and not any(row["scorable"] for row in rows):
+    cited = [row for row in rows if pages_of[row["trace_id"]]]
+    if cited and not any(row["scorable"] for row in cited):
         raise Problem("No cited page could be read, so nothing was built. Is the network reachable?")
     rows, changed = pinned.rebuild(entries, rows)
     _check_numbers_again(rows, {entry["trace_id"] for entry in entries if entry["planted"]}, pages_of)
-    folder = os.path.join(layout.work, args.set)
+    folder = os.path.join(layout.work, SETS, args.set)
     _, traces_path = _write_set(folder, rows)
     changed_path = _write_jsonl(os.path.join(folder, "changed.jsonl"), changed)
     print(report.rebuilt(args.set, len(entries), changed, pinned.REASONS), file=out)
@@ -239,16 +258,26 @@ def _set_name(text):
     return text
 
 
+def _settle_draw(args, draw):
+    """Refuse a draw's options next to --set, and give a draw the ones it was not told."""
+    given = [option for option in DRAW_OPTIONS if getattr(args, option, None) is not None]
+    if getattr(args, "set", None) and given:
+        named = ", ".join(f"--{option.replace('_', '-')}" for option in given)
+        draw.error(f"--set builds the stories a record lists, and {named} belongs to a new draw")
+    for option, value in DRAW_DEFAULTS[args.command].items():
+        if getattr(args, option) is None:
+            setattr(args, option, value)
+    return args
+
+
 def _arguments(argv):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, function, n, seed, last_day in (
-        ("check", check, 60, 1, "today"),
-        ("labelset", labelset, 140, 2, LABELSET_UNTIL),
-    ):
+    for name, function, last_day in (("check", check, "today"), ("labelset", labelset, LABELSET_UNTIL)):
+        n, seed = DRAW_DEFAULTS[name]["n"], DRAW_DEFAULTS[name]["seed"]
         command = commands.add_parser(name, help=function.__doc__)
-        command.add_argument("--n", type=_count, default=n, help=f"stories to draw (default {n})")
-        command.add_argument("--seed", type=int, default=seed, help=f"seed of the draw (default {seed})")
+        command.add_argument("--n", type=_count, help=f"stories to draw (default {n})")
+        command.add_argument("--seed", type=int, help=f"seed of the draw (default {seed})")
         command.add_argument(
             "--until", type=_day, metavar="YYYY-MM-DD", help=f"last story date to draw from (default {last_day})"
         )
@@ -257,7 +286,6 @@ def _arguments(argv):
     draw.add_argument(
         "--plant-share",
         type=float,
-        default=PLANT_SHARE,
         help=f"share of the stories without a hand-written error that get a number changed (default {PLANT_SHARE})",
     )
     draw.add_argument(
@@ -269,13 +297,7 @@ def _arguments(argv):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] not in (*commands.choices, "-h", "--help"):
         argv.insert(0, "check")
-    args = parser.parse_args(argv)
-    if args.command == "labelset" and args.set:
-        given = [option for option in DRAW_OPTIONS if getattr(args, option) != draw.get_default(option)]
-        if given:
-            named = ", ".join(f"--{option.replace('_', '-')}" for option in given)
-            draw.error(f"--set builds the stories a record lists, and {named} belongs to a new draw")
-    return args
+    return _settle_draw(parser.parse_args(argv), draw)
 
 
 def main(argv=None, *, layout=None, get=None, today=None, out=None, progress=None):
