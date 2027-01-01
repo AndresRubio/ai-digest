@@ -28,9 +28,19 @@ checks cover the eleven topic pages; its mailbox check covers everything publish
 
 ## Checking a change
 
-`scripts/check.sh` runs the linter (ruff), the checker's tests, the structural gate and the
-mailbox scans (`digest-routine/leakscan.py`). `pages.yml` runs the same command before it
-deploys. It needs `python3` and either `uvx` or `pip install -r requirements-dev.txt`.
+`scripts/check.sh` runs the linter (ruff), the tests in `digest-routine/`, the structural gate
+and the mailbox scans (`digest-routine/leakscan.py`). `pages.yml` runs the same command before
+it deploys. It needs `python3` and either `uvx` or `pip install -r requirements-dev.txt`.
+
+## Reading what a run published
+
+`digest-routine/new_stories.py <repo> <old commit> [<new ref>]` prints, as JSON, the stories
+that are new or changed between two commits. The routine does not use it. It is for tools
+that read the digest after a run. A run moves old stories around inside a page, so the script
+compares story ids, where a diff would show a moved story as added. A story with no public
+link is listed apart under `skippedNoLink`, and shows up as new once it gets a link. One of
+its tests reads the topic pages at HEAD, so a story tag the script cannot read fails the
+check command.
 
 ## Two rules the project does not bend
 

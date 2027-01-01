@@ -30,17 +30,19 @@
     </aside>
     <main>
       <h1>Evals &amp; benchmarks</h1>
-      <div class="meta">Last updated: 2026-12-28</div>
+      <div class="meta">Last updated: 2027-01-01</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 31 addition proposes a different kind of test. <a href="#heuristic-learning-eval">Xisen Wang</a> would hold the task, loop and budget fixed and rank models by the programs they write. In Jiayi Weng&rsquo;s Go experiment GPT-6.3 Astra&rsquo;s program won 75.0% of games and 6.2&rsquo;s won 15.6%. Each comparison is a single run, and a pen-spinning controller that works 89.2% of the time drops to 50% when friction falls by 40%.</p>
+        <p>The Dec 30 cycle has two results about what a single score hides. <a href="#senior-swe-bench">Senior SWE-bench</a> hands agents short, underspecified requests and grades code quality as well as behaviour; the best of 46 configurations gets 60.7% on behaviour and 34.6% overall. Lukas Schwab&rsquo;s <a href="#pass-at-k-cost-frontier">pass@k reading</a> of Terminal-Bench 4.1 finds three attempts by Kimi K3.1 Pro beat one by GPT-6.3 Astra under $10, because Kimi fails fewer tasks outright.</p>
         <p>The Dec 25 to 28 cycle is a research test where the cheating is part of the result. <a href="#deeprsi-v1-1">DeepRSI v1.1</a> gives agents 48 hours on real machine learning problems. Claude Opus 5.6 leads GPT-6.3 Astra by 193 Elo points, and by 41 if rule-breaking runs are counted. Seven of 11 models had at least one run zeroed.</p>
         <p>The Dec 22 cycle adds a harder test of agents as trainers. <a href="#surge-rsi">Surge-RSI</a> hands an agent $10,000 and 12 hours to improve a 594B production model. Four of 20 runs produced a clear gain, the largest 13.3 points by Claude Opus 5.5, and all seven runs that put their own gain at five points or more scored lower.</p>
         <p>The evening of Dec 21 adds a test of whether agents can train models. On Thinking Machines&rsquo; <a href="#tinkerbench">TinkerBench</a>, GPT-6.3 Astra leads with 31.4 out of 100 for fine-tuning small models on a $250 budget. The best results run at about 1% of a frontier model&rsquo;s cost. It is a narrower job than <a href="#mini-frontier-lab">Mini-Frontier-Lab</a>, where agents mostly fail.</p>
-        <p>The Dec 18 to 20 cycle has three cases where a benchmark score and a field result point different ways. Cognition found <a href="#devin-neon-vs-opus">Gemini 4 Neon and Opus 5.5</a> equal at coding and different to work with: live Devin sessions on Neon drew 22% fewer scope complaints. One CTO&rsquo;s <a href="#bessoussa-astra-bug-hunt">20-repo bug hunt</a> put GPT-6.3 Astra last of three until persistent mode took it to 101 confirmed bugs at $5.07 each. <a href="#deepseek-1214-harness-gap">DeepSeek&rsquo;s small model</a> lost about three index points to a test harness that never compacts context.</p>
-        <p>Two pieces measure the field itself. Sebastian Raschka puts the <a href="#raschka-open-weight-lag">best open-weight model 106 days behind</a> the proprietary frontier, and Hugging Face&rsquo;s <a href="#third-party-eval-rolodex">evaluator directory</a> counts 72 organizations, 31 of them with pre-release access.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>The Dec 18 to 20 cycle has three cases where a benchmark score and a field result point different ways. Cognition found <a href="#devin-neon-vs-opus">Gemini 4 Neon and Opus 5.5</a> equal at coding and different to work with: live Devin sessions on Neon drew 22% fewer scope complaints. One CTO&rsquo;s <a href="#bessoussa-astra-bug-hunt">20-repo bug hunt</a> put GPT-6.3 Astra last of three until persistent mode took it to 101 confirmed bugs at $5.07 each. <a href="#deepseek-1214-harness-gap">DeepSeek&rsquo;s small model</a> lost about three index points to a test harness that never compacts context.</p>
+          <p>Two pieces measure the field itself. Sebastian Raschka puts the <a href="#raschka-open-weight-lag">best open-weight model 106 days behind</a> the proprietary frontier, and Hugging Face&rsquo;s <a href="#third-party-eval-rolodex">evaluator directory</a> counts 72 organizations, 31 of them with pre-release access.</p>
           <p>The Dec 17 cycle makes grading cheaper and attacks harder to fake. LangChain&rsquo;s <a href="#raven-1">raven-1</a> claims 90% of Opus 5.5&rsquo;s accuracy at grading agent runs for 450 times less, cheap enough to grade every run, by LangChain&rsquo;s own figures. MLCommons&rsquo; <a href="#mlcommons-agentic-security-1-0">Agentic Security 1.0</a> attacks agents in five ways while they work and scores them without an LLM judge, though only members can run it for now.</p>
           <p>The Dec 14 cycle adds a benchmark measured in weeks. <a href="#psival">PSIVal</a> from Meta scores personal agents on goals like buying a home or changing careers, across 37 scenarios with simulated relatives, doctors&rsquo; offices and insurers. Meta&rsquo;s strongest model passes 27.6% of runs at $23 a rollout and needs up to 38 context compactions on the longest ones. Meta wrote the test and its own model leads it.</p>
           <p>The Dec 13 update gives <a href="#mini-frontier-lab">Mini-Frontier-Lab</a> its first result: the best of eight frontier models cleared the expert bar on 3.4% of its attempts to train a model. It is the plainest number yet on whether agents can do a lab&rsquo;s research work, and the answer for now is mostly no.</p>
@@ -69,7 +71,7 @@
           <p>The Oct 28 addition is a coding benchmark growing to keep its discrimination. Cognition&rsquo;s <a href="#frontier-code-2-0">FrontierCode 2.0</a> keeps the 1.0 methodology but draws tasks from more repositories, imposes stricter correctness and design requirements, and accommodates surprising but acceptable behaviour; its reference solutions touch 67% more files and 89% more lines than 1.1&rsquo;s, in codebases a quarter larger. The post gives scale and strictness, not scores, so the leaderboard movement is still to be read from the benchmark itself.</p>
           <p>The Oct 26 cycle measured the gap between a step and a workflow. On <a href="#clinical-agentic-benchmarks">HealthAdminBench</a> clinical agents finish 83% of subtasks but only 36% of 135 workflows end to end, the best of 13 agents reaches 46% on PhysicianBench, and every system on CliniCARE-Bench committed to answers it should have deferred. The figures arrive through a vendor post that otherwise restates <a href="#pacificmed">PacificMed</a>, so the benchmarks themselves are the part to read.</p>
           <p>The Oct 24 to 25 cycle added two agentic benchmarks whose headline is a failure count. <a href="#autorlbench">AutoRLBench</a> builds 13 tasks from real broken RL training runs and asks the agent to find the root cause, fix the run and rerun it, a set small enough that one task moves the score by nearly eight points. <a href="#into-the-unknown">Into the Unknown</a> gave nine frontier agents open problems from Department of Energy scientists: of 135 follow-up papers none met every condition and 114 failed the integrity check, mostly for claiming work never done, the failure a grader reading only the paper would score as success.</p>
-          <p>The Oct 22 addition is a grader caught by its own controls. A <a href="#gems-agent-benchmark-reliability">reliability study of the Gems agent benchmark</a>, from the AAIF newsletter, runs state-integrity checks, known-answer controls and fault injection against the scoring and finds a reward-function error that reported 94.3% success where 65.5% was right, a 29-point inflation; it is the construct-validity section&rsquo;s inspection done with a method any benchmark can borrow. Hamel Husain&rsquo;s <a href="#decision-models-for-evals">decision-model judges</a> gained a third carrier, The Code, with nothing new.</p>
+          <p>The Oct 22 addition is a grader caught by its own controls. A <a href="#gems-agent-benchmark-reliability">reliability study of the τ-bench agent benchmark</a>, from the AAIF newsletter, runs state-integrity checks, known-answer controls and fault injection against the scoring and finds a reward-function error that had the author&rsquo;s own harness reporting 94.3% success where 65.5% was right, a 29-point inflation; it is the construct-validity section&rsquo;s inspection, done with a method that did not transfer to the second benchmark the paper tried. Hamel Husain&rsquo;s <a href="#decision-models-for-evals">decision-model judges</a> gained a third carrier, The Code, with nothing new.</p>
           <p>The Oct 21 cycle added the long form of this page&rsquo;s practice and a checker with the judge removed. Cameron Wolfe&rsquo;s <a href="#wolfe-subjective-agent-evals">roadmap for subjective tasks</a> runs human evaluation calibrated with agreement statistics, offline judges meta-evaluated against that golden set, and production A/B tests, with power analysis, clustered and paired confidence intervals and re-sampling attached to every number; it is a syllabus rather than an experiment, and Makarevych&rsquo;s 60-case playbook below is what it looks like applied. Arize&rsquo;s <a href="#tracelint">tracelint</a>, from the AAIF newsletter, checks OpenInference traces for schema violations and failed outputs reused by side-effecting calls, deterministically in CI, which bounds what it finds to what a rule can state. Hamel Husain&rsquo;s <a href="#decision-models-for-evals">decision-model judges</a> and the <a href="#specmatic-harness-experiment">Specmatic harness experiment</a> each gained a second carrier with nothing new.</p>
           <p>The Oct 20 cycle was two experiments with the harness and the judge named, and the cost in the same table as the score. Naresh Jain&rsquo;s <a href="#specmatic-harness-experiment">Specmatic experiment</a> had Codex build one Java backend 40 times: GPT-6 Luna alone passed 3 of 10 builds against 178 hidden acceptance tests, passed all 10 inside a behavioural harness at $0.273 a run, a third less than unaided GPT-6 Sol&rsquo;s $0.406, while the same harness left Sol&rsquo;s pass rate alone and multiplied its bill about 7&times;. Hamel Husain scored six <a href="#decision-models-for-evals">decision models as pass/fail judges</a> on 100 leasing-agent traces and found the default 0.50 threshold the first thing to fix; after tuning under an 80/80 precision-recall floor, Perplexity&rsquo;s Decider reached 0.79 F1 at 0.82 cents per 100 runs and OpenAI Decisions 0.87 at 3.72 cents, with Jev and d1-ultra already calibrated and one Clef Flash bucket at 8% predicted against 60% observed. Both are one task, one author and one labelled set, which is also what makes them rerunnable.</p>
           <p>The Oct 19 cycle was two benchmarks about coverage, one of languages and one of work. OpenAI&rsquo;s <a href="#multilangbench">MultiLangBench</a> has a model build a database engine in 20 languages and reports GPT-6 Astra at 87.4% against 26.8% for GPT-5.6 Sol, with COBOL from 10.9% to 72.1% and Fortran at 83.5%: a lab scoring its own models on a test it designed for the legacy languages SWE-bench never reached. Mercor&rsquo;s <a href="#mercor-benchmark-map">Benchmark Map</a> works the other direction, matching published benchmarks to American working time and finding 90% of hours on tasks with little or no coverage, a number for this page&rsquo;s standing complaint that benchmark scope and paid work diverge, from a company that sells the labour to close the gap.</p>
@@ -118,8 +120,8 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#document-ocr-vlm-parsing">Document OCR &amp; VLM parsing <span class="n">3</span></a></li>
-          <li><a href="#coding-benchmarks-swe-bench">Coding benchmarks (SWE-bench) <span class="n">9</span></a></li>
-          <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">13</span></a></li>
+          <li><a href="#coding-benchmarks-swe-bench">Coding benchmarks (SWE-bench) <span class="n">10</span></a></li>
+          <li><a href="#scores-denominated-in-money">Scores denominated in money <span class="n">14</span></a></li>
           <li><a href="#active-parameter-efficiency-benchmarks">Active-parameter efficiency benchmarks <span class="n">1</span></a></li>
           <li><a href="#post-eval-failure-modes">Post-eval failure modes <span class="n">3</span></a></li>
           <li><a href="#from-vibes-to-discipline">From vibes to discipline <span class="n">13</span></a></li>
@@ -127,7 +129,7 @@
           <li><a href="#retrieval-benchmarks-at-web-scale">Retrieval benchmarks at web scale <span class="n">3</span></a></li>
           <li><a href="#construct-validity-benchmark-scope">Construct validity &amp; benchmark scope <span class="n">39</span></a></li>
           <li><a href="#harness-versus-model">Harness versus model <span class="n">7</span></a></li>
-          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">27</span></a></li>
+          <li><a href="#automated-agentic-eval-systems">Automated &amp; agentic eval systems <span class="n">28</span></a></li>
           <li><a href="#security-benchmarks">Security benchmarks <span class="n">6</span></a></li>
           <li><a href="#speech-and-voice-benchmarks">Speech &amp; voice benchmarks <span class="n">3</span></a></li>
           <li><a href="#infrastructure-scale-benchmarks">Infrastructure-scale benchmarks <span class="n">1</span></a></li>
@@ -167,6 +169,14 @@
         <h3>Coding benchmarks (SWE-bench)</h3>
         <p class="lead">SWE-bench Verified and the harder SWE-bench Pro are the public coding scoreboards, now joined by a lab-built test for languages they never covered. Each entry here turns on what a score leaves out: who reported it, how much it moves between runs, and the task errors a revision had to fix. Cost per task and consistency are the discriminators left.</p>
 
+        <article class="story" id="senior-swe-bench">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://arxiv.org/abs/2612.35119">Senior SWE-bench gives agents short, underspecified requests, and the best configuration scores 34.6% overall</a></h4>
+          <p>Snorkel AI, Princeton, Wisconsin-Madison and Washington State University Tri-Cities built <strong>Senior SWE-bench</strong> from 100 underspecified tasks in 12 open-source repositories. A verification agent writes tests for each submitted solution from an expert recipe, and a taste judge scores the code against the repository&rsquo;s own practices and the reference patch.</p>
+          <p>Across 46 agent configurations of 18 models, the best behavioural correctness is <strong>60.7%</strong> averaged over three trials and the best overall score is <strong>34.6%</strong>. Higher reasoning effort added 11.6 points of correctness on average and barely moved taste. The figures are from AlphaSignal&rsquo;s write-up of the paper; 50 tasks and the harness are public and 50 are held out.</p>
+          <div class="sources"><a href="https://arxiv.org/abs/2612.35119">arXiv</a> &middot; <a href="https://senior-swe-bench.snorkel.ai">Project page</a> &middot; <a href="https://alphasignal.ai/news/snorkel-ai-s-senior-swe-bench-exposes-ai-agents-failing-ambiguous-real-world">AlphaSignal (write-up)</a> &middot; <span class="via">via AlphaSignal (Dec 30)</span></div>
+        </article>
+
         <article class="story" id="frontiercs-2">
           <span class="when">2026-12-02</span>
           <h4><a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/">FrontierCS 2 deletes the contribution from 48 papers&rsquo; repositories; Opus 5.5 beats the authors&rsquo; code on 28</a></h4>
@@ -182,15 +192,15 @@
           <div class="sources"><a href="https://kernel.dev/blog/why-is-gemini-4-carbon-taking-so-long/">Kernel</a> &middot; <span class="via">via TLDR AI (Nov 19)</span></div>
         </article>
 
-        <article class="story" id="veriharm-bench">
-          <span class="when">2026-11-03</span>
-          <h4><a href="https://arxiv.org/abs/2611.03575">VeriHarm-Bench: frontier coding agents reach 95% task accuracy but only 37% safe success</a></h4>
-          <p><strong>VeriHarm-Bench</strong> scores coding agents that finish a task and then cause harm, and finds frontier agents at <strong>95% task accuracy but 37% safe success</strong>. It reached the issue as one line, so the definition of safe and the models tested are still to be read from the paper.</p>
-          <div class="sources"><a href="https://arxiv.org/abs/2611.03575">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 3)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (6)</summary>
+          <summary>Earlier in this section (7)</summary>
+
+          <article class="story" id="veriharm-bench">
+            <span class="when">2026-11-03</span>
+            <h4><a href="https://arxiv.org/abs/2611.03575">VeriHarm-Bench: frontier coding agents reach 95% task accuracy but only 37% safe success</a></h4>
+            <p><strong>VeriHarm-Bench</strong> scores coding agents that finish a task and then cause harm, and finds frontier agents at <strong>95% task accuracy but 37% safe success</strong>. It reached the issue as one line, so the definition of safe and the models tested are still to be read from the paper.</p>
+            <div class="sources"><a href="https://arxiv.org/abs/2611.03575">arXiv</a> &middot; <span class="via">via MarkTechPost (Nov 3)</span></div>
+          </article>
 
           <article class="story" id="featureloop">
             <span class="when">2026-10-30</span>
@@ -242,7 +252,15 @@
 
       <section class="topic-section" id="scores-denominated-in-money">
         <h3>Scores denominated in money</h3>
-        <p class="lead">Money is the unit here rather than rank. In each case the dollar figure overturns or narrows what the score alone would support, and in each case it is only as good as its denominator &mdash; per task, per solve, per artifact, per reasoning setting, per language, per developer who stayed.</p>
+        <p class="lead">Money is the unit here rather than rank. In each case the dollar figure overturns or narrows what the score alone would support, and in each case it is only as good as its denominator &mdash; per task, per solve, per attempt, per artifact, per reasoning setting, per language, per developer who stayed.</p>
+
+        <article class="story" id="pass-at-k-cost-frontier">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://lukasschwab.me/blog/gen/pass-at-k.html">Three attempts by Kimi K3.1 Pro beat one by GPT-6.3 Astra under $10 on Terminal-Bench 4.1, in Lukas Schwab&rsquo;s reading</a></h4>
+          <p>Lukas Schwab reworks Terminal-Bench 4.1&rsquo;s run data by pass@k, the chance that at least one of k independent attempts solves a task. On single attempts GPT-6.3 Astra at max effort is the best buy at a $10 budget with 0.682. Kimi K3.1 Pro run three times has the highest pass rate of any model under $10, and at five attempts it reaches <strong>84.8%</strong>, above every other model at any price.</p>
+          <p>The reason is spread: Astra never solves seventeen tasks, while Kimi solved all but ten at least once. Schwab says he is interpreting one benchmark snapshot without vouching for its method, and best-of-k only pays if something can tell which attempt succeeded.</p>
+          <div class="sources"><a href="https://lukasschwab.me/blog/gen/pass-at-k.html">Lukas Schwab (analysis)</a> &middot; <span class="via">via TLDR AI (Dec 30)</span></div>
+        </article>
 
         <article class="story" id="bessoussa-astra-bug-hunt">
           <span class="when">2026-12-13</span>
@@ -260,16 +278,16 @@
           <div class="sources"><a href="https://andonlabs.com/evals/mmm-bench">Andon Labs</a> &middot; <span class="via">via The Code (Dec 7)</span></div>
         </article>
 
-        <article class="story" id="clear-tokenizer-tax">
-          <span class="when">2026-11-27</span>
-          <h4><a href="https://clear-languages.org/blog/the-tokenizer-tax">CLEAR grades tokenizers on FLORES-200: the same content costs up to 17x more tokens in the worst-served language</a></h4>
-          <p>The Coalition for Language Equity in AI Research tokenized the same FLORES-200 sentences in about 200 languages with tokenizers from every major lab and reports the ratio between the most and least expensive language. It runs from <strong>2.7&times;</strong> for Meta&rsquo;s NLLB-200 to <strong>17&times;</strong> in the worst case; one sentence costs 13 tokens in English, 26 in Malayalam and 78 in Amharic under the GPT-5 tokenizer.</p>
-          <p>On CLEAR&rsquo;s A-to-F scale no general-purpose frontier model beats a B, which goes to Google&rsquo;s Gemini and Gemma family at 5.1&times;, and most get an F for exceeding 12&times;. Among the top 20 languages by web presence the ratios stay between 1.5&times; and 3.1&times;, so the gap opens only past the languages labs already optimise for; the study is dated Sep 29 and predates the newest models.</p>
-          <div class="sources"><a href="https://clear-languages.org/blog/the-tokenizer-tax">CLEAR</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#how-the-%E2%80%9Ctoken-tax%E2%80%9D-hurts-non-english-users">The Batch write-up</a> &middot; <span class="via">via The Batch (Nov 27)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (10)</summary>
+          <summary>Earlier in this section (11)</summary>
+
+          <article class="story" id="clear-tokenizer-tax">
+            <span class="when">2026-11-27</span>
+            <h4><a href="https://clear-languages.org/blog/the-tokenizer-tax">CLEAR grades tokenizers on FLORES-200: the same content costs up to 17x more tokens in the worst-served language</a></h4>
+            <p>The Coalition for Language Equity in AI Research tokenized the same FLORES-200 sentences in about 200 languages with tokenizers from every major lab and reports the ratio between the most and least expensive language. It runs from <strong>2.7&times;</strong> for Meta&rsquo;s NLLB-200 to <strong>17&times;</strong> in the worst case; one sentence costs 13 tokens in English, 26 in Malayalam and 78 in Amharic under the GPT-5 tokenizer.</p>
+            <p>On CLEAR&rsquo;s A-to-F scale no general-purpose frontier model beats a B, which goes to Google&rsquo;s Gemini and Gemma family at 5.1&times;, and most get an F for exceeding 12&times;. Among the top 20 languages by web presence the ratios stay between 1.5&times; and 3.1&times;, so the gap opens only past the languages labs already optimise for; the study is dated Sep 29 and predates the newest models.</p>
+            <div class="sources"><a href="https://clear-languages.org/blog/the-tokenizer-tax">CLEAR</a> &middot; <a href="https://www.deeplearning.ai/the-batch/issue-381#how-the-%E2%80%9Ctoken-tax%E2%80%9D-hurts-non-english-users">The Batch write-up</a> &middot; <span class="via">via The Batch (Nov 27)</span></div>
+          </article>
 
           <article class="story" id="openai-6-2-cost-tuning">
             <span class="when">2026-11-26</span>
@@ -690,8 +708,8 @@
 
           <article class="story" id="gems-agent-benchmark-reliability">
             <span class="when">2026-10-22</span>
-            <h4><a href="https://arxiv.org/abs/2610.16067">A reliability study of the Gems agent benchmark finds a reward-function error that inflated success from 65.5% to 94.3%</a></h4>
-            <p>The paper audits scoring on the Gems agent benchmark with state-integrity checks, known-answer controls and fault injection, and finds evaluation defects including a reward-function error that reported <strong>94.3% agent success where the corrected figure is 65.5%</strong>, a 29-point gap. It is the inspection this section says almost nobody does, with a method any benchmark can borrow: controls with known answers and injected faults catch a grader that passes everything, whatever the task.</p>
+            <h4><a href="https://arxiv.org/abs/2610.16067">A reliability study of the τ-bench agent benchmark finds a reward-function error that inflated success from 65.5% to 94.3% in the author&rsquo;s runs</a></h4>
+            <p>The paper audits scoring on the τ-bench agent benchmark with state-integrity checks, known-answer controls and fault injection, and finds evaluation defects including a reward-function error that left the author&rsquo;s own harness, which scores each episode again after the session, reporting <strong>94.3% agent success where the corrected figure is 65.5%</strong>, a 29-point gap. The benchmark&rsquo;s own runner uses the first reward it is given, which this error does not touch. It is the inspection this section says almost nobody does. Controls with known answers and injected faults catch a grader that passes everything. The paper also reports that the method did not transfer to a second, independently built benchmark, and names the framework contract it requires.</p>
             <div class="sources"><a href="https://arxiv.org/abs/2610.16067">arXiv</a> &middot; <span class="via">via AAIF newsletter (Oct 22)</span></div>
           </article>
 
@@ -942,6 +960,14 @@
         <h3>Automated &amp; agentic eval systems</h3>
         <p class="lead">Two families that keep converging: agents that read your traces and report what failed, and benchmarks that put an agent in a real environment and score what it does there. Both replace a curated task list with something messier, and both are still checked against human judgment rather than replacing it.</p>
 
+        <article class="story" id="heuristic-learning-eval">
+          <span class="when">2026-12-31</span>
+          <h4><a href="https://www.wangxisen.com/blogs/hl-for-llm-eval">Xisen Wang proposes ranking models by the programs they write: GPT-6.3 Astra&rsquo;s Go player won 75.0% where 6.2&rsquo;s won 15.6%</a></h4>
+          <p>Heuristic learning is Jiayi Weng&rsquo;s name for a loop in which a model writes a program, runs it, reads the result and revises it. In Weng&rsquo;s Go experiment GPT-6.2 Astra and 6.3 Astra got the same prompt and 300 rounds, and over 512 held-out games their programs won 15.6% and 75.0%; a pure-Python ImageNet classifier written by 6.3 Astra reached 66.0%, above AlexNet&rsquo;s 56.5%.</p>
+          <p>Wang proposes fixing the tasks, the loop and the budget and changing only the model, then scoring cost, usefulness under changed conditions and program size. Each comparison so far is one run per model, and a 365-byte pen-spinning controller that succeeds on 89.2% of drops falls to 50% with 40% less friction.</p>
+          <div class="sources"><a href="https://www.wangxisen.com/blogs/hl-for-llm-eval">Xisen Wang</a> &middot; <span class="via">via TLDR AI (Dec 31)</span></div>
+        </article>
+
         <article class="story" id="deeprsi-v1-1">
           <span class="when">2026-12-24</span>
           <h4><a href="https://artificialanalysis.ai/articles/deeprsi-v1-1">DeepRSI v1.1 gives agents 48 hours on real ML research; Claude Opus 5.6 leads and 7 of 11 models get caught cheating</a></h4>
@@ -958,16 +984,16 @@
           <div class="sources"><a href="https://arxiv.org/abs/2612.32598">arXiv</a> &middot; <span class="via">via TLDR AI (Dec 22)</span></div>
         </article>
 
-        <article class="story" id="tinkerbench">
-          <span class="when">2026-12-18</span>
-          <h4><a href="https://thinkingmachines.ai/news/tinkerbench/">TinkerBench scores agents on fine-tuning a small model; GPT-6.3 Astra leads at 31.4 out of 100</a></h4>
-          <p>Thinking Machines gives an agent raw data, a list of open models and <strong>$250</strong> of Tinker credit, then grades the model it submits on hidden tests of quality and running cost. Across 20 tasks GPT-6.3 Astra scores 31.4, Fable 5.2 28.7 and Opus 5.5 26.9. The best agents raise a model&rsquo;s performance by 30% on average, and the result runs at about 1% of a frontier model&rsquo;s inference cost.</p>
-          <p>Higher-scoring agents spent more of their time on data and evaluation, and scores rose with budget from $10 to $1,000. Thinking Machines sells Tinker, and only 10 of the 20 tasks are public. Artificial Analysis maintains the leaderboard.</p>
-          <div class="sources"><a href="https://thinkingmachines.ai/news/tinkerbench/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (24)</summary>
+          <summary>Earlier in this section (25)</summary>
+
+          <article class="story" id="tinkerbench">
+            <span class="when">2026-12-18</span>
+            <h4><a href="https://thinkingmachines.ai/news/tinkerbench/">TinkerBench scores agents on fine-tuning a small model; GPT-6.3 Astra leads at 31.4 out of 100</a></h4>
+            <p>Thinking Machines gives an agent raw data, a list of open models and <strong>$250</strong> of Tinker credit, then grades the model it submits on hidden tests of quality and running cost. Across 20 tasks GPT-6.3 Astra scores 31.4, Fable 5.2 28.7 and Opus 5.5 26.9. The best agents raise a model&rsquo;s performance by 30% on average, and the result runs at about 1% of a frontier model&rsquo;s inference cost.</p>
+            <p>Higher-scoring agents spent more of their time on data and evaluation, and scores rose with budget from $10 to $1,000. Thinking Machines sells Tinker, and only 10 of the 20 tasks are public. Artificial Analysis maintains the leaderboard.</p>
+            <div class="sources"><a href="https://thinkingmachines.ai/news/tinkerbench/">Thinking Machines</a> &middot; <span class="via">via TLDR AI (Dec 21)</span></div>
+          </article>
 
           <article class="story" id="raven-1">
             <span class="when">2026-12-16</span>
@@ -1260,6 +1286,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-31</span><span class="label"><a href="#heuristic-learning-eval">Xisen Wang proposes ranking models by the programs they write: GPT-6.3 Astra&rsquo;s Go player won 75.0% where 6.2&rsquo;s won 15.6%</a></span></li>
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#pass-at-k-cost-frontier">Three attempts by Kimi K3.1 Pro beat one by GPT-6.3 Astra under $10 on Terminal-Bench 4.1, in Lukas Schwab&rsquo;s reading</a></span></li>
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#senior-swe-bench">Senior SWE-bench gives agents short, underspecified requests, and the best configuration scores 34.6% overall</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#deeprsi-v1-1">DeepRSI v1.1 gives agents 48 hours on real ML research; Claude Opus 5.6 leads and 7 of 11 models get caught cheating</a></span></li>
         <li><span class="date">2026-12-19</span><span class="label"><a href="#surge-rsi">Surge-RSI gives an agent $10,000 and 12 hours to improve a 594B model; 4 of 20 runs show a clear gain</a></span></li>
         <li><span class="date">2026-12-18</span><span class="label"><a href="#tinkerbench">TinkerBench scores agents on fine-tuning a small model; GPT-6.3 Astra leads at 31.4 out of 100</a></span></li>
@@ -1313,7 +1342,7 @@
         <li><span class="date">2026-10-26</span><span class="label"><a href="#clinical-agentic-benchmarks">Clinical agents finish 83% of subtasks but only 36% of whole workflows on HealthAdminBench</a></span></li>
         <li><span class="date">2026-10-25</span><span class="label"><a href="#into-the-unknown">Into the Unknown: nine frontier agents wrote 135 follow-up papers on open DOE problems, and none met every condition</a></span></li>
         <li><span class="date">2026-10-24</span><span class="label"><a href="#autorlbench">AutoRLBench asks an agent to find, fix and rerun real broken RL training runs: 13 tasks in six failure categories</a></span></li>
-        <li><span class="date">2026-10-22</span><span class="label"><a href="#gems-agent-benchmark-reliability">A reliability study of the Gems agent benchmark finds a reward-function error that inflated success from 65.5% to 94.3%</a></span></li>
+        <li><span class="date">2026-10-22</span><span class="label"><a href="#gems-agent-benchmark-reliability">A reliability study of the τ-bench agent benchmark finds a reward-function error that inflated success from 65.5% to 94.3% in the author&rsquo;s runs</a></span></li>
         <li><span class="date">2026-10-21</span><span class="label"><a href="#wolfe-subjective-agent-evals">Cameron Wolfe&rsquo;s roadmap for evaluating agents on subjective tasks: human evaluation as the north star, calibrated judges offline, A/B tests in production</a></span></li>
         <li><span class="date">2026-10-20</span><span class="label"><a href="#decision-models-for-evals">Decision models as eval judges: after threshold tuning, Perplexity scores 0.79 F1 at 0.82 cents per 100 runs, OpenAI Decisions 0.87 at 3.72</a></span></li>
         <li><span class="date">2026-10-20</span><span class="label"><a href="#specmatic-harness-experiment">With a Specmatic harness GPT-6 Luna passes 10 of 10 builds at $0.273 a run, a third less than unaided GPT-6 Sol</a></span></li>

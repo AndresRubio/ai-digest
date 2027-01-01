@@ -30,17 +30,18 @@
     </aside>
     <main>
       <h1>Infrastructure &amp; compute</h1>
-      <div class="meta">Last updated: 2026-12-29</div>
+      <div class="meta">Last updated: 2026-12-31</div>
 
       <h2>Current state</h2>
       <div class="current-state">
+        <p>The Dec 30 cycle is about waiting and memory. <a href="#vllm-router-agent-scheduling">vLLM-Router</a> found that agent sessions with a 95% cache hit rate still queued for nearly 20 seconds, and scheduling a whole session as one program got the first token out 5.6 seconds sooner with throughput unchanged. Moore Threads announced the <a href="#moore-threads-s180">S180</a>, a consumer card with 96 GB of memory whose performance figures are still calculated ones.</p>
         <p>The Dec 29 cycle fits more into the memory you have. <a href="#kvbits">KVBits</a> shrinks the attention cache 64 to 128 times and holds 169 long conversations on a 24 GB GPU, with little loss on the author&rsquo;s tests; its licence shuts out Anthropic&rsquo;s products. <a href="#atomic-engine">Atomic Engine</a> runs a 35B model at about 60 tokens a second on a laptop with 8 GB of video memory, using a 2-bit file.</p>
         <p>The morning&rsquo;s addition is a router that respects the cache. Vercel&rsquo;s <a href="#vercel-auto-routing">Auto Routing</a> rates each request&rsquo;s difficulty and picks a model, but keeps a conversation where it is while the cached context is still cheap to reuse. Vercel publishes no savings figure.</p>
         <p>The Dec 25 to 28 addition is a trend line. Epoch finds that open models fit <a href="#epoch-context-cache-efficiency">2.3 times more context</a> into each GB of memory per layer every year, from 2,048 bytes a token in Llama 2 to about 81 in DeepSeek V4. Epoch says this cuts serving costs significantly, since context memory limits how many requests a chip can hold.</p>
         <p>The Dec 24 cycle measures the new hardware. Epoch estimates Nvidia sold about <a href="#epoch-rubin-buildout">200,000 Rubin GPUs</a> in the chip&rsquo;s first quarter. Each equals 8.8 H100s in 8-bit compute, but the lead over Blackwell shrinks to about 20% per dollar once memory is counted, and early benchmarks fall short of the specifications.</p>
-        <p>DeepSeek&rsquo;s <a href="#deepseek-3fs">3FS</a> file system now has erasure coding and a KVCache client. DeepSeek&rsquo;s own 100 PiB cache deployment reports hit rates of 95 to 97.6%.</p>
         <details>
           <summary>Earlier cycles</summary>
+          <p>DeepSeek&rsquo;s <a href="#deepseek-3fs">3FS</a> file system now has erasure coding and a KVCache client. DeepSeek&rsquo;s own 100 PiB cache deployment reports hit rates of 95 to 97.6%.</p>
           <p>The Dec 23 cycle is cheaper inference for work nobody is waiting on. Fireworks&rsquo; <a href="#fireworks-flex-spot">Flex and Spot</a> cut prices by half each and make cached input free on one DeepSeek model, which matters because agents mostly resend what the model has already seen. Vercel&rsquo;s gateway now passes <a href="#vercel-ai-gateway-batch">batch jobs</a> to each provider at batch prices, but not with zero data retention switched on.</p>
           <p>Berkeley&rsquo;s <a href="#projection-healing">Projection Healing</a> deals with hardware that fails in place. It repairs a network&rsquo;s weights after radiation flips bits, and roughly doubles how long a small model lasts between memory clean-ups.</p>
           <p>The Dec 22 cycle adds one privacy control. OpenRouter&rsquo;s <a href="#openrouter-tee">:tee suffix</a> sends a request only to hardware that keeps the provider from reading it, and fails if none is free. OpenRouter itself still sees the prompt. The kernel gains OpenAI claims for its new partner-only model are under <a href="model-releases.html#gpt-ada">GPT-Ada</a>.</p>
@@ -135,14 +136,14 @@
         <h2>On this page</h2>
         <ul>
           <li><a href="#long-context-serving">Long-context serving <span class="n">14</span></a></li>
-          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">31</span></a></li>
+          <li><a href="#quantization-and-on-device-inference">Quantization &amp; on-device inference <span class="n">32</span></a></li>
           <li><a href="#browser-and-edge-ml-deployment">Browser &amp; edge ML deployment <span class="n">5</span></a></li>
           <li><a href="#high-throughput-serving-of-large-moes">High-throughput serving of large MoEs <span class="n">12</span></a></li>
           <li><a href="#serving-across-accelerators">Serving across accelerators <span class="n">12</span></a></li>
           <li><a href="#parallel-and-diffusion-decoding">Parallel &amp; diffusion decoding <span class="n">4</span></a></li>
           <li><a href="#compute-and-ai-factories">Compute &amp; AI factories <span class="n">39</span></a></li>
           <li><a href="#vector-index-and-rag-pipeline-economics">Vector-index &amp; RAG-pipeline economics <span class="n">13</span></a></li>
-          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">17</span></a></li>
+          <li><a href="#cache-and-context-economics">Cache &amp; context economics <span class="n">18</span></a></li>
           <li><a href="#kubernetes-as-the-ai-substrate">Kubernetes as the AI substrate <span class="n">7</span></a></li>
           <li><a href="#placement-scheduling-solvers">Placement &amp; scheduling solvers <span class="n">1</span></a></li>
           <li><a href="#enterprise-deployment-patterns">Enterprise deployment patterns <span class="n">35</span></a></li>
@@ -274,6 +275,14 @@
         <h3>Quantization &amp; on-device inference</h3>
         <p class="lead">Local inference is a memory-residency problem before it is a compute one. These entries move the same constraint three ways &mdash; fewer bits per value, fewer weights resident at once, more memory in the machine &mdash; and each is paid for in tokens per second. Note which hardware every rate was measured on.</p>
 
+        <article class="story" id="moore-threads-s180">
+          <span class="when">2026-12-29</span>
+          <h4><a href="https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai">Moore Threads S180 puts 96 GB of memory on a consumer graphics card, with its performance figures still on paper</a></h4>
+          <p>Moore Threads announced the <strong>S180</strong> at its MUSA developer conference, a two-die GPU with 96 GB of video memory on a 768-bit bus and a stated 920 GB/s of memory bandwidth. The company quotes 57.6 TFLOPS of theoretical FP32 and 920 TFLOPS of dense FP4 for AI work.</p>
+          <p>Those are calculated figures. Tom&rsquo;s Hardware reports that Moore Threads gave no power target, clock speed, price or availability.</p>
+          <div class="sources"><a href="https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai">Tom&rsquo;s Hardware (news report)</a> &middot; <span class="via">via TLDR AI (Dec 30)</span></div>
+        </article>
+
         <article class="story" id="atomic-engine">
           <span class="when">2026-12-29</span>
           <h4><a href="https://github.com/AtomicBot-ai/atomic-engine">Atomic Engine runs Qwen4-35B-A3B at about 60 tokens a second on a laptop with 8 GB of video memory</a></h4>
@@ -290,16 +299,16 @@
           <div class="sources"><a href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/">BAIR</a> &middot; <a href="https://arxiv.org/abs/2610.27621">arXiv</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
         </article>
 
-        <article class="story" id="deepseek-1214-exl3">
-          <span class="when">2026-12-19</span>
-          <h4><a href="https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw">A 2.9-bit build of DeepSeek-V4.1-Flash-1214 fits two DGX Sparks and picks the same next token 97% of the time</a></h4>
-          <p>Mia-AiLab compressed <a href="model-releases.html#deepseek-v4-1-flash-1214">DeepSeek-V4.1-Flash-1214</a> to <strong>199 GiB</strong> of memory for two DGX Sparks, with another 189 GiB of lookup tables left on SSD. On 123 held-out conversations it agreed with the original on 97.13% of next tokens. Tool calls and maths held up best, multi-step tool use and long chats worst at about 95%.</p>
-          <p>The test covers the first 4,096 tokens of a conversation, so it says nothing about long agent sessions. The card&rsquo;s quality tables give no benchmark scores. A smaller 172 GiB build targets two RTX PRO 6000 cards.</p>
-          <div class="sources"><a href="https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw">Hugging Face</a> &middot; <span class="via">via AlphaSignal (Dec 21)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (28)</summary>
+          <summary>Earlier in this section (29)</summary>
+
+          <article class="story" id="deepseek-1214-exl3">
+            <span class="when">2026-12-19</span>
+            <h4><a href="https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw">A 2.9-bit build of DeepSeek-V4.1-Flash-1214 fits two DGX Sparks and picks the same next token 97% of the time</a></h4>
+            <p>Mia-AiLab compressed <a href="model-releases.html#deepseek-v4-1-flash-1214">DeepSeek-V4.1-Flash-1214</a> to <strong>199 GiB</strong> of memory for two DGX Sparks, with another 189 GiB of lookup tables left on SSD. On 123 held-out conversations it agreed with the original on 97.13% of next tokens. Tool calls held up best at about 99%, multi-step tool use and long chats worst at about 95%.</p>
+            <p>The test covers the first 4,096 tokens of a conversation, so it says nothing about long agent sessions. The card&rsquo;s quality tables give no benchmark scores. A smaller 172 GiB build targets two RTX PRO 6000 cards.</p>
+            <div class="sources"><a href="https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw">Hugging Face</a> &middot; <span class="via">via AlphaSignal (Dec 21)</span></div>
+          </article>
 
           <article class="story" id="loyal-27b-apple-watch">
             <span class="when">2026-12-17</span>
@@ -1254,6 +1263,14 @@
         <h3>Cache &amp; context economics</h3>
         <p class="lead">For a long agent run the rate on the model card is nearly irrelevant: the bill is set by what gets re-read, at the cached rate or the fresh one. These entries make that visible, shrink it, route around it &mdash; and then point out that the hit is asserted by the party billing you.</p>
 
+        <article class="story" id="vllm-router-agent-scheduling">
+          <span class="when">2026-12-28</span>
+          <h4><a href="https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling">vLLM-Router schedules an agent&rsquo;s whole session as one program and gets the first token out 5.6 seconds sooner</a></h4>
+          <p>The vLLM project describes agent-aware scheduling in vLLM-Router. A client sends the same program ID on every turn, and the router decides when to admit, pause or resume the whole multi-turn session while weighing cached-prefix reuse against each replica&rsquo;s load. The measurement behind it: with a 95% prefix cache hit rate, requests still waited <strong>19.58 seconds</strong> in the engine queue.</p>
+          <p>Replaying SemiAnalysis&rsquo;s AgentX on 16 NVIDIA H20-3e GPUs with 128 concurrent sessions, an experimental build cut mean time to first token from 21.23 to 15.65 seconds against version 0.1.15. End-to-end latency fell only 1.71% and throughput was unchanged, so the saving is queueing time.</p>
+          <div class="sources"><a href="https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling">vLLM</a> &middot; <span class="via">via TLDR AI (Dec 30)</span></div>
+        </article>
+
         <article class="story" id="deepseek-3fs">
           <span class="when">2026-12-24</span>
           <h4><a href="https://github.com/deepseek-ai/3FS">DeepSeek&rsquo;s 3FS file system adds erasure coding and a KVCache client, with 95 to 97.6% hit rates on a 100 PiB deployment</a></h4>
@@ -1270,15 +1287,15 @@
           <div class="sources"><a href="https://fireworks.ai/blog/flex-spot-generally-available">Fireworks</a> &middot; <span class="via">via TLDR AI (Dec 23)</span></div>
         </article>
 
-        <article class="story" id="gemini-mid-conversation-instructions">
-          <span class="when">2026-12-03</span>
-          <h4><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Gemini API lets developers change system instructions or tools mid-conversation without losing the prompt cache</a></h4>
-          <p>A new <code>system_input</code> step in the Interactions API carries new instructions or tools at any turn, with the same authority as the original system prompt, while earlier turns stay cached. Until now developers either rewrote the prompt and paid to reprocess everything, or put the rule in a user message that users could imitate. It is in preview.</p>
-          <div class="sources"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Google</a> &middot; <span class="via">via TLDR AI (Dec 4)</span></div>
-        </article>
-
         <details>
-          <summary>Earlier in this section (14)</summary>
+          <summary>Earlier in this section (15)</summary>
+
+          <article class="story" id="gemini-mid-conversation-instructions">
+            <span class="when">2026-12-03</span>
+            <h4><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Gemini API lets developers change system instructions or tools mid-conversation without losing the prompt cache</a></h4>
+            <p>A new <code>system_input</code> step in the Interactions API carries new instructions or tools at any turn, with the same authority as the original system prompt, while earlier turns stay cached. Until now developers either rewrote the prompt and paid to reprocess everything, or put the rule in a user message that users could imitate. It is in preview.</p>
+            <div class="sources"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Google</a> &middot; <span class="via">via TLDR AI (Dec 4)</span></div>
+          </article>
 
           <article class="story" id="doordash-search-grounding">
             <span class="when">2026-12-02</span>
@@ -1857,7 +1874,9 @@
 
       <h2>Timeline</h2>
       <ul class="timeline index">
+        <li><span class="date">2026-12-29</span><span class="label"><a href="#moore-threads-s180">Moore Threads S180 puts 96 GB of memory on a consumer graphics card, with its performance figures still on paper</a></span></li>
         <li><span class="date">2026-12-29</span><span class="label"><a href="#atomic-engine">Atomic Engine runs Qwen4-35B-A3B at about 60 tokens a second on a laptop with 8 GB of video memory</a></span></li>
+        <li><span class="date">2026-12-28</span><span class="label"><a href="#vllm-router-agent-scheduling">vLLM-Router schedules an agent&rsquo;s whole session as one program and gets the first token out 5.6 seconds sooner</a></span></li>
         <li><span class="date">2026-12-26</span><span class="label"><a href="#vercel-auto-routing">Vercel&rsquo;s Auto Routing picks a model by difficulty, but stays put while the prompt cache is warm</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#kvbits">KVBits squeezes a token&rsquo;s whole attention cache into 2 KB, fitting 169 long conversations on a 24 GB GPU instead of three</a></span></li>
         <li><span class="date">2026-12-24</span><span class="label"><a href="#deepseek-3fs">DeepSeek&rsquo;s 3FS file system adds erasure coding and a KVCache client, with 95 to 97.6% hit rates on a 100 PiB deployment</a></span></li>
