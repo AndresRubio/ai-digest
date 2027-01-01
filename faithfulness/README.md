@@ -48,8 +48,9 @@ The labels have already found errors in the digest. Six stories said a detail wa
 stated where the cited page states it. On 2027-01-01 the owner had them corrected in
 [pull request 5](https://github.com/AndresRubio/ai-digest/pull/5), and the six were
 labelled again against the new text. The same day he had the other statements the
-labels failed corrected too. That pull request now corrects 13 stories, and one of the
-33 stories with nothing planted still fails.
+labels failed corrected too. That pull request now corrects 13 stories. One of the 33
+stories with nothing planted still fails, on a date that a page the labeller could not
+read supports.
 
 ## Run it
 
@@ -288,7 +289,10 @@ That left ten stories with nothing planted that failed: three of the six, each f
 another statement, and seven others. The owner asked for those corrected too. Claude
 read each failed statement against its cited page. Nine contradict the page, and pull
 request 5 corrects them. The tenth dates a model's general availability one day before
-the post the story cites. A time zone could explain the day, so it stays as published.
+a post the story cites. The story also cites a report that the eval's reader could not
+fetch. Read in a browser on 2027-01-01, that report is dated the day the story gives.
+So the story stays as published, and its label is a fail the labeller gave without
+that page.
 
 Three Claude Sonnet 5.6 subagents labelled the nine again, three stories each, under the
 same instructions and as blind as before. The script found nine valid lines and 183
@@ -453,9 +457,11 @@ These are his to settle, in this order:
    on 2027-01-01, so the definition keeps counting a "not stated" claim as a
    contradiction. Once it is merged, `main` is merged into this branch and `labelset`
    builds the text the labels describe.
-4. The one story with nothing planted that still fails. It dates a model's general
-   availability one day before the post it cites, which a time zone could explain. Pull
-   request 5 names it and leaves it as published.
+4. The one story with nothing planted that still fails. Its date is one day before a
+   post it cites, and a second cited page, which the eval's reader could not fetch,
+   gives the story's date. Pull request 5 names it and leaves it as published. The
+   label is the labeller's, made without that page. It can stay as it is, or the story
+   can be labelled again once the reader gets the page.
 5. The judge host and model. `judge.yaml` names `ovhcloud/gpt-oss-120b`, the cheapest
    open-weight candidate found. A judge pass over the 60-story sample is estimated at
    $0.08 there and $0.24 with `DeepSeek-V4.1-Flash-1017`, and a pass over the label set
