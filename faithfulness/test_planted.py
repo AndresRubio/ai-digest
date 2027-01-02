@@ -281,6 +281,39 @@ class Replant(unittest.TestCase):
         self.assertEqual(STORY, before)
 
 
+class CheckError(unittest.TestCase):
+    """What the record of a label set may keep as a planted error."""
+
+    NUMBER = {"kind": "number", "was": "56.9", "now": "28.5"}
+
+    def test_takes_what_a_draw_records(self):
+        _, by_script = planted.plant_number(STORY, 2)
+        _, by_hand = planted.apply_edit(STORY, ApplyEdit.EDIT)
+        for record in (by_script, by_hand):
+            self.assertIsNone(planted.check_error(recorded(record)))
+
+    def test_refuses_what_is_not_an_error_at_all(self):
+        for wrong in (False, 0, "number", ["number", "56.9", "28.5"]):
+            with self.assertRaisesRegex(ValueError, "neither null nor"):
+                planted.check_error(wrong)
+
+    def test_refuses_an_error_that_lacks_its_kind_or_either_text(self):
+        for key in ("kind", "was", "now"):
+            without = {k: v for k, v in self.NUMBER.items() if k != key}
+            for wrong in (without, {**self.NUMBER, key: " "}, {**self.NUMBER, key: 7}):
+                with self.assertRaisesRegex(ValueError, f"lacks.*{key}"):
+                    planted.check_error(wrong)
+
+    def test_refuses_an_empty_error(self):
+        with self.assertRaisesRegex(ValueError, "lacks.*kind, was, now"):
+            planted.check_error({})
+
+    def test_refuses_a_changed_number_that_does_not_write_a_number(self):
+        for key in ("was", "now"):
+            with self.assertRaisesRegex(ValueError, f"{key}.*not a number"):
+                planted.check_error({**self.NUMBER, key: "fifty"})
+
+
 def edit(trace_id, find="Story", replace="Tale"):
     return {"trace_id": trace_id, "kind": "swapped name", "find": find, "replace": replace, "why": "w"}
 

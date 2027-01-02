@@ -92,7 +92,7 @@ class Record(unittest.TestCase):
         self.assertEqual(self.entries[0]["story_sha256"], sha256(self.planted_row["output"]))
         self.assertNotEqual(self.entries[0]["story_sha256"], sha256(STORY_TEXT))
 
-    def test_holds_no_page_text_and_no_story_beyond_what_the_error_changed(self):
+    def test_adds_no_page_text_and_no_story_beyond_what_the_error_changed(self):
         kept = json.dumps(self.entries)
         self.assertNotIn("large model", kept)
         self.assertNotIn("Tool hits", kept)
@@ -118,6 +118,23 @@ class Check(unittest.TestCase):
     def test_refuses_a_line_with_a_key_of_its_own(self):
         with self.assertRaisesRegex(ValueError, "line 1.*label"):
             pinned.check([{**self.entries[0], "label": True}])
+
+    def test_takes_errors_planted_by_the_script_and_by_hand(self):
+        by_hand, edit_error = planted.apply_edit(row(), EDIT)
+        by_script, number_error = planted.plant_number(row(trace_id="models#b"), 2)
+        self.assertIsNone(pinned.check(pinned.record([by_hand, by_script], [edit_error, number_error])))
+
+    def test_refuses_a_planted_error_that_lacks_its_kind(self):
+        labelled, error = planted.plant_number(row(trace_id="models#b"), 2)
+        (entry,) = pinned.record([labelled], [error])
+        del entry["planted"]["kind"]
+        with self.assertRaisesRegex(ValueError, "line 2.*planted.*kind"):
+            pinned.check([self.entries[0], entry])
+
+    def test_refuses_what_is_neither_nothing_planted_nor_an_error(self):
+        for wrong in ({}, False, "number"):
+            with self.assertRaisesRegex(ValueError, "line 1.*planted"):
+                pinned.check([{**self.entries[0], "planted": wrong}])
 
 
 class Rebuild(unittest.TestCase):

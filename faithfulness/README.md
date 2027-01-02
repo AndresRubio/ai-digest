@@ -235,8 +235,11 @@ set labelled so far is recorded in `labels/labelset-80.set.jsonl`, one line per 
 | `pages_sha256` | A hash of the page text the labeller was shown, without the lines that name each source and the day it was fetched |
 | `planted` | `null`, or the error that was planted: its `kind`, the text it replaced in `was`, the new text in `now`, and for a hand-written edit the `why` |
 
-The record holds no page text. It says what was planted, so it is not to be read before
-labelling by hand.
+The record adds no page text of its own. The one place it repeats a page is the `why`
+of a hand-written edit, which can quote a phrase of the page, about a dozen words at
+the longest. Those phrases are the ones `plant_edits.jsonl` already holds, from public
+pages. The record says what was planted, so it is not to be read before labelling by
+hand.
 
 ```bash
 sh scripts/faithfulness.sh labelset --set labelset-80
@@ -257,8 +260,9 @@ and compares both hashes. It takes none of `--n`, `--seed`, `--until` and
 It prints the four counts and exits 0 when stories are set aside, since a changed page
 is to be expected on another machine or at a later date. It stops with an error when
 none of the pages the recorded stories cite can be read, which is what an unreachable
-network looks like. It also stops when the record lists a story twice, or when a line
-lacks one of the four keys or has another.
+network looks like. It also stops, naming the line, when a line of the record is not
+JSON, lacks one of the four keys or has another, lists a story a second time, or holds
+under `planted` what is neither `null` nor an error with its `kind`, `was` and `now`.
 
 The page hash leaves out the lines that name each source. So a story whose link has
 moved to another address with the same text still builds as labelled.
@@ -270,14 +274,30 @@ traces that were labelled. Run in a scratch folder against `site/` as it was bef
 without that cache every page is fetched again, and a story whose page has changed
 since 2026-12-30 is set aside.
 
-To record a new set, draw it, label it, and copy the draw's `set.jsonl` to
-`labels/NAME.set.jsonl`. The record of `labelset-80` was made another way, once: from
-the labelled traces on this machine and the errors planted in them, with the function a
-draw uses, because a draw no longer gives those stories.
+Ten of the 108 pages those stories cite could not be read when the set was labelled,
+so the labeller never saw them. A story is set aside, too, when one of those pages is
+read on a later build, because the page text is then more than what was shown. This
+machine's cache keeps nine of the ten as unreadable. The tenth was turned away by a
+rate limit. The reader does not keep that answer, so every build here asks for the
+page again.
+
+To record a new set, draw it and copy the draw's `set.jsonl` to `labels/NAME.set.jsonl`
+at once, without opening it. Then build the set from that record with `--set NAME`, and
+label the traces that build writes. The order matters because a draw's folder is named
+from `--n` and `--seed` alone. A second draw with the same two values writes over the
+first one's traces and record, whatever else it was told and however the site has
+changed in between, so a record copied after labelling can describe text nobody
+labelled. The record of `labelset-80` was made another way, once: from the labelled
+traces on this machine and the errors planted in them, with the function a draw uses,
+because a draw no longer gives those stories.
 
 Two things are still done by hand. No command adds stories to a recorded set. A story
 that was set aside has to be labelled again, and its line in the record replaced,
-before it counts again.
+before it counts again. `changed.jsonl` gives only the story and the reason, and no
+command builds a set-aside story for labelling or works out its new line. A draw that
+takes the story writes both: the trace in its `traces.jsonl` and the line in its
+`set.jsonl`. A draw always takes the stories `plant_edits.jsonl` names, and any other
+story only when the seed picks it.
 
 ## How the set was labelled
 

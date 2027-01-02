@@ -65,11 +65,25 @@ class Layout(NamedTuple):
         )
 
 
+class Problem(Exception):
+    """Something the person running the command has to put right."""
+
+
+def _json(line, path, number):
+    """What line `number` of the file at `path` holds."""
+    try:
+        return json.loads(line)
+    except json.JSONDecodeError as problem:
+        raise Problem(f"{path}, line {number}, is not JSON: {problem.msg}") from None
+
+
 def _read_jsonl(path):
+    """The rows of a file written by hand or by a command, one JSON object on a line.
+    No rows when there is no such file."""
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
+        return [_json(line, path, number) for number, line in enumerate(f, start=1) if line.strip()]
 
 
 def _write_jsonl(path, rows):
@@ -78,10 +92,6 @@ def _write_jsonl(path, rows):
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return path
-
-
-class Problem(Exception):
-    """Something the person running the command has to put right."""
 
 
 def _draw(args, layout, until, always=()):

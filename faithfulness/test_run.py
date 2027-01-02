@@ -309,10 +309,32 @@ class LabelSet(CommandCase):
         _, text = self.run_command("labelset", "--n", "10", "--seed", "1", "--until", "2026-12-31")
         self.assertTrue(text.startswith(f"Sample {self.NAME}: 3 stories,"), text)
 
+    def test_an_edits_line_that_is_not_json_is_an_error(self):
+        self.write_edits(EDIT)
+        with open(self.layout.edits, "a", encoding="utf-8") as f:
+            f.write('{"trace_id": "models#read",\n')
+        code, text = self.run_command("labelset", "--n", "10", "--seed", "1")
+        self.assertEqual(code, 1)
+        self.assertIn(self.layout.edits, text)
+        self.assertIn("line 2", text)
+        self.assertFalse(os.path.exists(os.path.join(self.layout.work, self.NAME)))
+
 
 def get_updated(url, headers):
     """A web whose one readable page has been rewritten."""
     return sources.Response(200, "text/html", f"<p>The model now scores 61.2 on 108 tasks. {FILLER}</p>")
+
+
+LIMITED = "https://limited.example/c"
+# A story that cites the readable page and one more.
+TWO_PAGES = article("two", "2026-12-08", "It scores 56.9 once more.", "https://example.com/a").replace(
+    "source</a>", f'source</a> <a href="{LIMITED}">another</a>'
+)
+
+
+def get_limited(url, headers):
+    """A web that turns one page away for now, as a rate limit does."""
+    return sources.Response(429, "", "") if url == LIMITED else get(url, headers)
 
 
 class RecordedSet(CommandCase):
@@ -434,6 +456,16 @@ class RecordedSet(CommandCase):
         self.assertEqual(self.built("changed.jsonl"), [{"trace_id": "models#blocked", "why": "page text differs"}])
         self.assertIn("2 stories recorded, 1 built as labelled.", text)
 
+    def test_sets_aside_a_story_once_a_page_that_was_turned_away_is_read(self):
+        self.add_stories(TWO_PAGES)
+        self.record_a_draw(get=get_limited)
+        self.run_command("labelset", "--set", "kept", get=get_limited)
+        self.assertEqual([row["trace_id"] for row in self.built()], ["models#read", "models#two"])
+        self.assertEqual(self.built("changed.jsonl"), [])
+        self.run_command("labelset", "--set", "kept", get=get_any)
+        self.assertEqual([row["trace_id"] for row in self.built()], ["models#read"])
+        self.assertEqual(self.built("changed.jsonl"), [{"trace_id": "models#two", "why": "page text differs"}])
+
     def test_a_story_that_no_longer_links_a_page_is_set_aside_and_the_network_is_not_blamed(self):
         self.record_a_draw()
         self.rewrite_site("https://example.com/a", "/a-page-of-this-site")
@@ -487,6 +519,39 @@ class RecordedSet(CommandCase):
         self.assertEqual(code, 1)
         self.assertIn(self.record_path, text)
         self.assertIn("line 1", text)
+
+    def test_a_record_line_that_is_not_json_is_an_error(self):
+        self.record_a_draw()
+        with open(self.record_path, encoding="utf-8") as f:
+            (line,) = f.readlines()
+        self.write_record([line, "\n", line.rstrip("}\n") + "\n"])
+        code, text = self.run_command("labelset", "--set", "kept")
+        self.assertEqual(code, 1)
+        self.assertIn(self.record_path, text)
+        self.assertIn("line 3", text)
+        self.assertFalse(os.path.exists(os.path.join(self.layout.work, "sets")))
+
+    def test_a_record_whose_planted_error_lacks_its_kind_is_an_error(self):
+        self.record_a_draw("--plant-share", "1")
+        (entry,) = self.read_lines(self.record_path)
+        del entry["planted"]["kind"]
+        self.write_record([json.dumps(entry) + "\n"])
+        code, text = self.run_command("labelset", "--set", "kept")
+        self.assertEqual(code, 1)
+        self.assertIn(self.record_path, text)
+        self.assertIn("line 1", text)
+        self.assertIn("kind", text)
+        self.assertFalse(os.path.exists(os.path.join(self.layout.work, "sets")))
+
+    def test_a_record_that_plants_nothing_with_an_empty_error_is_an_error(self):
+        self.record_a_draw("--plant-share", "0")
+        (entry,) = self.read_lines(self.record_path)
+        self.assertIsNone(entry["planted"])
+        for wrong in ({}, False):
+            self.write_record([json.dumps({**entry, "planted": wrong}) + "\n"])
+            code, text = self.run_command("labelset", "--set", "kept")
+            self.assertEqual(code, 1, text)
+            self.assertIn("line 1", text)
 
     def test_takes_none_of_the_options_of_a_draw(self):
         self.record_a_draw()

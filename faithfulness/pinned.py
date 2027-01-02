@@ -6,8 +6,10 @@ shown. Both can change afterwards. The site corrects a story, a page is rewritte
 and a draw made again takes other stories once more have been published. A record
 keeps, for each story of a set, the error that was planted in it and a fingerprint of
 both texts. From it the set is built again without a draw, and a story whose text or
-pages are no longer the ones labelled is told apart. A record holds no page text, so
-it can be committed.
+pages are no longer the ones labelled is told apart. A record adds no page text of its
+own, so it can be committed. The one place it can repeat a page is the `why` of a
+hand-written edit, which may quote a few of the page's words and is tracked already in
+the list of those edits.
 """
 import hashlib
 
@@ -50,8 +52,9 @@ def record(rows, errors):
 
 def check(entries):
     """Raise ValueError when `entries` are not a record a set can be built from: a line
-    that lacks a key or has one of its own, or a story listed a second time. A record
-    is written by the command, and a line of it is replaced by hand when a story is
+    that lacks a key or has one of its own, a story listed a second time, or under
+    `planted` what is neither null nor an error that can be planted again. A record is
+    written by the command, and a line of it is replaced by hand when a story is
     labelled again."""
     seen = set()
     for number, entry in enumerate(entries, start=1):
@@ -63,6 +66,17 @@ def check(entries):
         if entry["trace_id"] in seen:
             raise ValueError(f"line {number} lists {entry['trace_id']} a second time")
         seen.add(entry["trace_id"])
+        _check_planted(number, entry["planted"])
+
+
+def _check_planted(number, error):
+    """Raise ValueError when line `number` plants what cannot be planted again."""
+    if error is None:
+        return
+    try:
+        planted.check_error(error)
+    except ValueError as problem:
+        raise ValueError(f"line {number}: planted {problem}") from None
 
 
 class _SetAside(Exception):

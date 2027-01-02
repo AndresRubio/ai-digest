@@ -173,6 +173,24 @@ def apply_edit(row, edit):
     return planted_row, record
 
 
+def check_error(error):
+    """Raise ValueError, saying what is wrong, when `error` is not the record of a
+    planted error that `replant` can plant again: its kind, the text it replaced in
+    `was` and the text it put there in `now`, both of them numbers when the kind is the
+    script's own."""
+    if not isinstance(error, dict):
+        raise ValueError("is neither null nor an error with its kind, was and now")
+    missing = [key for key in ("kind", "was", "now") if not (isinstance(error.get(key), str) and error[key].strip())]
+    if missing:
+        raise ValueError(f"lacks the text of {', '.join(missing)}")
+    if error["kind"] == NUMBER:
+        for key in ("was", "now"):
+            try:
+                numbers_check.number(error[key])
+            except ArithmeticError:
+                raise ValueError(f"is of the kind '{NUMBER}', and its {key} is not a number") from None
+
+
 def replant(row, error):
     """`row` with an error that was recorded planted in it again, whatever a seed would
     plant now. `error` is a record without the story's name. None when the story no
