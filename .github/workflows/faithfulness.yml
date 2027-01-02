@@ -1,0 +1,35 @@
+name: Faithfulness eval tests
+
+# Unit tests for the code under faithfulness/. They run on pull requests that touch it
+# and are no part of the deploy: scripts/check.sh and pages.yml do not call them.
+on:
+  pull_request:
+    paths:
+      - 'faithfulness/**'
+      - 'scripts/faithfulness.sh'
+      - '.github/workflows/faithfulness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.9 is what macOS ships and what the code is written for. setup-python
+          # offers it for Ubuntu 24.04 and earlier.
+          - python: '3.9'
+            os: ubuntu-24.04
+          - python: '3.x'
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 -m unittest discover -s faithfulness
